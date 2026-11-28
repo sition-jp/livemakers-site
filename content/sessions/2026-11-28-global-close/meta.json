@@ -1,0 +1,109 @@
+{
+  "sessionId": "2026-11-28-global-close",
+  "date": "2026-11-28",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-11-28-global-close",
+  "canonicalArticleUrl": "/sessions/2026-11-28-global-close",
+  "publishedAt": "2026-11-29T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261128_2303_0ea75a7f",
+  "asOfJst": "2026-11-28T23:03:03+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 11月28日 23:03 JST",
+  "bullets": [
+    "BTC/USD $61,467 → $59,113（-3.83%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +9.2% / ETH/USD -4.8%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261128_2358_22ba5f4b",
+    "crawlAnchorJst": "2026-11-28T23:03:00+09:00",
+    "writtenAtJst": "2026-11-28T23:58:03+09:00",
+    "lead": "米国で 2 年ぶりの大型銀行破綻が出て、トランプ一族系の暗号資産 WLFI は先物の強制決済を挟んで半値になった。安全保障では日本が防衛費を 60 兆円弱へ抑える調整に入る一方、ドイツは借入を積んで防衛費を冷戦後最大にした。台湾の地方選は与党が県市長の数を伸ばし、台北は野党が守った。",
+    "items": [
+      {
+        "headline": "米インディアナ州のユナイテッド・フィデリティ銀行が破綻、2 年超で最大規模",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2126539131299807245",
+        "note": "米当局が閉鎖した。総資産は約 59 億ドルで、米国の銀行破綻としては 2024 年 4 月以来の大きさになる。"
+      },
+      {
+        "headline": "トランプ一族系の WLFI トークンが半値、記録的な安値へ",
+        "sourceUrl": "https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50"
+      },
+      {
+        "headline": "WLFI、Binance の先物の自動決済に「関与していない」と声明",
+        "sourceUrl": "https://x.com/worldlibertyfi/status/2126656770705699066",
+        "note": "Binance が買い・売り両方の建玉を自動で閉じ、利益の出ていた建玉が決済で損失になったという利用者の報告があると説明した。"
+      },
+      {
+        "headline": "BNB Chain、韓国のウリィ銀行とステーブルコインの国際送金を試験へ",
+        "sourceUrl": "https://x.com/BNBCHAIN/status/2126647329029537889",
+        "note": "ブラジルと韓国、香港と韓国を結ぶ送金から始める計画で、送金網の BPN も加わる。"
+      },
+      {
+        "headline": "米中央軍、空母リンカーン被弾とホルムズの通航料をめぐるイランの主張を否定",
+        "sourceUrl": "https://www.cnbc.com/2026/11/28/centcom-iran-abraham-lincoln-hormuz-tanker-claims.html",
+        "note": "中央軍はホルムズ海峡を米軍と協力国が管理していると述べたうえで、通航料は取っていないとした。"
+      },
+      {
+        "headline": "米軍、オマーン湾で対イラン封鎖の突破を図った商船を航行不能に",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2126368660189065453"
+      },
+      {
+        "headline": "台湾統一地方選、与党・民進党が前回を上回る 9 県市で当選",
+        "sourceUrl": "https://x.com/jijicom/status/2126658379900940409"
+      },
+      {
+        "headline": "台北市長選は国民党の蔣万安氏が再選",
+        "sourceUrl": "https://x.com/mainichi/status/2126650009898656088"
+      },
+      {
+        "headline": "防衛費の 5 年総額を「60 兆円弱」で調整、米側は難色",
+        "sourceUrl": "https://x.com/kyodo_official/status/2126600638549373439",
+        "note": "防衛省の当初の試算は 80 兆円で、年末の安保 3 文書の改定に向けて圧縮が進む。"
+      },
+      {
+        "headline": "次期戦闘機の日英伊の分担金も減額を検討と産経が報道",
+        "sourceUrl": "https://x.com/Sankei_news/status/2126658334266913092"
+      },
+      {
+        "headline": "ドイツ連邦議会が 2027 年予算を可決、防衛費を増やし借入は戦後 2 番目の規模",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2126388304798966088"
+      },
+      {
+        "headline": "S&P、フランスの格付け見通しをネガティブに引き下げ",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2126436525017604587"
+      },
+      {
+        "headline": "ECB のブイチッチ副総裁、12 月の利上げは市場の予想どおりと発言",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2126423050501443802"
+      },
+      {
+        "headline": "米 10 月のモノの貿易赤字が 1,495 億ドルに拡大、AI 投資で輸入が急増",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2126319294019408333"
+      },
+      {
+        "headline": "英国の年金省で「深刻」なサイバー事案、サービスを停止",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2126514652414640351"
+      },
+      {
+        "headline": "インドの証券規制当局、上場前株を取引する場の創設を検討",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-28/india-s-sebi-weighs-exchange-platform-for-pre-ipo-shares"
+      },
+      {
+        "headline": "タイムズカー、漏えいに便乗した脅迫メールに注意を呼びかけ",
+        "sourceUrl": "https://x.com/timescar_jp/status/2126632202561868272",
+        "note": "「運転免許証の情報を入手した」として電子マネーでの支払いを求めるメールを確認した。返信やリンクの開封、支払いをしないよう求めている。"
+      }
+    ],
+    "watch": [
+      "WLFI と USD1 の値動き、Binance が自動決済について説明するか",
+      "日本の防衛力整備計画の総額と財源 — 年末の安保 3 文書の閣議決定",
+      "台湾の新北市・台中市の確定結果と北京の反応"
+    ]
+  }
+}
