@@ -1,0 +1,92 @@
+{
+  "sessionId": "2026-11-28-asia-open",
+  "date": "2026-11-28",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-11-28-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-11-28-asia-open",
+  "publishedAt": "2026-11-29T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261128_0730_3b2f39b9",
+  "asOfJst": "2026-11-28T07:30:08+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 11月28日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 57,800 → 58,832（+1.79%）",
+    "変動幅上位: Gold（perp） +2.5% / ETH/USD -2.3%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261128_0616_0fbbe4f7",
+    "crawlAnchorJst": "2026-11-28T05:03:00+09:00",
+    "writtenAtJst": "2026-11-28T06:16:25+09:00",
+    "lead": "感謝祭明けの米国市場は、上場したばかりの Anthropic 株の上げと S&P 500 の戻りで週を終えた。一方で、輸出禁止の Nvidia 製半導体が中国のデータセンターで見つかったとの報道が出て、AI 半導体の輸出管理は新しい火種を抱えた。イランへの海上封鎖は続き、米軍は封鎖を破ろうとした船をまた止めている。",
+    "items": [
+      {
+        "headline": "Anthropic 株、上場初週の最終日に大きく上げる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-27/anthropic-shares-jump-after-volatile-first-week-since-record-ipo",
+        "note": "公開価格の 83 ドルを上回って初週を終えた。"
+      },
+      {
+        "headline": "S&P 500、1.6% 高と 11 月 18 日以来の高値で引ける",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2126375863121834116"
+      },
+      {
+        "headline": "米株は上げて引けるが、Nvidia は一時下げる",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-us-boersen-schliessen-im-plus-anthropic-wieder-ueber-ausgabepreis/100273324.html",
+        "note": "Handelsblatt の市況。"
+      },
+      {
+        "headline": "輸出禁止の Nvidia Blackwell、アリス・フアン氏に関わる上海のデータセンターで見つかったと報道",
+        "sourceUrl": "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/",
+        "note": "ブルームバーグの報道を The Decoder が伝えた。"
+      },
+      {
+        "headline": "OpenAI、Apple が取引先に自社の端末を避けるよう圧力をかけたと主張",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-27/openai-says-apple-pressured-suppliers-to-shun-its-devices"
+      },
+      {
+        "headline": "米軍、イランへの海上封鎖を破ろうとした船をまた航行不能にしたと発表",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/nov/27/us-military-says-disabled-another-ship-attempted-breach-naval/"
+      },
+      {
+        "headline": "欧州でのロシアの破壊工作が増え、多数の死傷者が出る事態もありうると英シンクタンクが警告",
+        "sourceUrl": "https://www.theguardian.com/world/2026/nov/27/mass-casualty-event-europe-possible-russian-sabotage-says-thinktank"
+      },
+      {
+        "headline": "フランクリン・テンプルトン、暗号資産指数 ETF に HYPE を 12 月 1 日ごろ組み入れへ",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2126341257710453038",
+        "note": "SEC への提出書類によると 8 銘柄目。"
+      },
+      {
+        "headline": "SAP、AI への転換で少なくとも 1 万人を削減する計画",
+        "sourceUrl": "https://the-decoder.com/sap-plans-to-cut-at-least-10000-jobs-as-it-pivots-to-ai/"
+      },
+      {
+        "headline": "米空軍の主要クラウド基盤 Cloud One に侵入と報道",
+        "sourceUrl": "https://the-decoder.com/hackers-breached-the-us-air-forces-flagship-cloud-one-platform-report-says/"
+      },
+      {
+        "headline": "東京海上ダイレクトの契約者向けマイページに不正アクセス、個人情報が流出",
+        "sourceUrl": "https://www.security-next.com/193168"
+      },
+      {
+        "headline": "BTC は米株の取引開始後に 5 万 9,000 ドル台へ下げる",
+        "sourceUrl": "https://x.com/BitcoinNews/status/2126334736956379208"
+      },
+      {
+        "headline": "LlamaRisk、Anthropic のトークン化株を Aave V4 の Base 市場で担保にする案を提出",
+        "sourceUrl": "https://x.com/LlamaRisk/status/2126367083642642931"
+      }
+    ],
+    "watch": [
+      "12 月 9 日の FOMC を前に、FRB の発言が止まる週末の暗号資産の値動き",
+      "Nvidia 製半導体の中国での発見をめぐる米当局の調査の有無",
+      "HYPE の ETF 組み入れ（12 月 1 日ごろ）と、湾岸での海上封鎖の続報"
+    ]
+  }
+}
