@@ -1,0 +1,96 @@
+{
+  "sessionId": "2026-11-29-ny-open",
+  "date": "2026-11-29",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-11-29-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-11-29-ny-open",
+  "publishedAt": "2026-11-30T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261129_1803_a9b705ee",
+  "asOfJst": "2026-11-29T18:03:03+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 11月29日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,286.50 → 7,294.40（+0.11%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +5.5% / 米10年金利 +1.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261129_1837_f6a473f2",
+    "crawlAnchorJst": "2026-11-29T18:03:00+09:00",
+    "writtenAtJst": "2026-11-29T18:37:56+09:00",
+    "lead": "週末の暗号資産市場は恐怖・強欲指数が 9 まで沈み、ETH 現物 ETF からの資金流出も止まらない。その足元で、明日 11 月 30 日に Trump Media の転換社債 8.835 億ドルの償還請求期日が来る。暗号資産を抱えた上場企業の資金繰りが、相場の弱さと同じ週に試される。",
+    "items": [
+      {
+        "headline": "Trump Media、転換社債 8.835 億ドルの償還請求期日が 11 月 30 日に来る",
+        "sourceUrl": "https://x.com/SimonDixonTwitt/status/2126883808536404011",
+        "note": "残高は 11 月 17 日に同社が 1 億ドルを買い戻した後の額。株価は転換価格 34.72 ドルを大きく下回り、保有者が現金での償還を求めやすい形になっている。"
+      },
+      {
+        "headline": "Binance、12 月 1 日に香港株の取引を始める計画",
+        "sourceUrl": "https://thedefiant.io/converge/tradfi-and-fintech/binance-plans-dec-1-launch-for-hong-kong-stock-trading",
+        "note": "暗号資産の取引所が株式の受け皿へ広がる動きが続く。"
+      },
+      {
+        "headline": "暗号資産の恐怖・強欲指数が 9 まで下がり「極度の恐怖」に",
+        "sourceUrl": "https://x.com/coinbureau/status/2126866236315152668"
+      },
+      {
+        "headline": "ETH 現物 ETF、今週は 2 億 8,680 万ドルの売り越し",
+        "sourceUrl": "https://x.com/AshCrypto/status/2126892544286212396",
+        "note": "AshCrypto の集計。週ベースの流出が続いている。"
+      },
+      {
+        "headline": "米 7〜9 月期の実質 GDP 改定値、年率 4.3% 増",
+        "sourceUrl": "https://x.com/stlouisfed/status/2126907763796107416",
+        "note": "セントルイス連銀が BEA の 2 次推計として紹介した数字。"
+      },
+      {
+        "headline": "自民党の人口戦略の提言案、第 3 子以降に 1,000 万円の給付と「人口戦略庁」の創設を盛り込む",
+        "sourceUrl": "https://x.com/nhk_news/status/2126889150628733151",
+        "note": "NHK の報道で、提言案の段階。党の正式な提言はこれから。"
+      },
+      {
+        "headline": "核融合、経産省の補助事業に新興 2 社が採択",
+        "sourceUrl": "https://x.com/Sankei_news/status/2126936835607986358",
+        "note": "産経の報道。基礎研究から産業化へ移す支援で、米中の開発競争が背景にある。"
+      },
+      {
+        "headline": "台湾の統一地方選、台北市は国民党の現職が勝ち、台中は与党が取り返す",
+        "sourceUrl": "https://x.com/Sankei_news/status/2126799071184916567"
+      },
+      {
+        "headline": "スペインで前倒しの総選挙、欧州の行方を占う一戦",
+        "sourceUrl": "https://www.theguardian.com/world/2026/nov/29/spain-bellwether-election-big-repercussions-europe-world",
+        "note": "開票は日本時間 30 日の未明。"
+      },
+      {
+        "headline": "ネタニヤフ氏、首相の輪番を提案",
+        "sourceUrl": "https://x.com/47news_official/status/2126949040894197845",
+        "note": "共同通信の速報。"
+      },
+      {
+        "headline": "不正アクセスを受けた KARTE、12 億人分のデータを解析する基盤だった",
+        "sourceUrl": "https://x.com/nikkei/status/2126828666579530064",
+        "note": "日経の報道。委託先を通じた漏えいの広がりはまだ止まっていない。"
+      },
+      {
+        "headline": "Flare、機密計算をメインネットに入れる提案 FIP.17 の投票を月曜に始める",
+        "sourceUrl": "https://x.com/FlareNetworks/status/2126888892032745612"
+      },
+      {
+        "headline": "Render、2026 年 12 月〜2027 年 12 月の排出配分 RNP-025 が最初の投票を通過",
+        "sourceUrl": "https://x.com/rendernetwork/status/2126881392525201796"
+      }
+    ],
+    "watch": [
+      "11 月 30 日: Trump Media の転換社債の償還請求の結果と、資金の出し方（現金・借入・保有資産の売却）",
+      "日本時間 30 日未明: スペイン総選挙の開票結果",
+      "12 月 1 日: Binance の香港株の取引開始"
+    ]
+  }
+}
