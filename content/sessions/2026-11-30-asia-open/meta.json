@@ -1,0 +1,138 @@
+{
+  "sessionId": "2026-11-30-asia-open",
+  "date": "2026-11-30",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-11-30-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-11-30-asia-open",
+  "publishedAt": "2026-12-01T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261130_0730_7404b394",
+  "asOfJst": "2026-11-30T07:30:07+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 11月30日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 58,819 → 59,102（+0.48%）",
+    "変動幅上位: 米10年金利 +1.9% / 米テック100（perp） +0.7%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261130_0602_913f1358",
+    "crawlAnchorJst": "2026-11-30T05:03:00+09:00",
+    "writtenAtJst": "2026-11-30T06:02:52+09:00",
+    "lead": "週末の 48 時間は、衛星と暗号という見えない基盤が、戦場と市場の両方で争点に浮かんだ。ワシントン・ポストは、イランがスターリンクを使って米軍への攻撃を支えたと報じ、国防総省は報告の記録はないと否定した。暗号資産では、AI による暗号解読の噂を受けて暗号学者が検証の組織を立ち上げ、MSCI は 30 日の取引終了時に Strategy とメタプラネットを指数から外す。中東ではサウジとフーシ派の応酬が続き、イランの通貨は最安値を更新した。",
+    "items": [
+      {
+        "headline": "パキスタンは、フーシ派からの防衛のためサウジアラビアへの部隊の派遣を進めている（Washington Times）",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/nov/29/pakistan-deploys-troops-saudi-arabia-defend-houthis-war-escalates/"
+      },
+      {
+        "headline": "イランの通貨リアルは初めて 1 ドル＝300 万リアルを超えて最安値を更新し、この 12 か月で価値の 6 割超を失った",
+        "sourceUrl": "https://x.com/coinbureau/status/2127058823903093018"
+      },
+      {
+        "headline": "暗号学者 21 人が「暗号インシデント検証グループ（CIRG）」を立ち上げ、暗号の破られ方の検証と公表の助言を担う",
+        "sourceUrl": "https://x.com/coinbureau/status/2127026995653689734"
+      },
+      {
+        "headline": "MSCI は、BTC を大量に持つ Strategy とメタプラネットを 11 月 30 日の米国市場の取引終了時に指数から外す",
+        "sourceUrl": "https://x.com/coinbureau/status/2127042143638499565",
+        "note": "2 社の保有は合わせて約 89.5 万 BTC にのぼる。"
+      },
+      {
+        "headline": "米国の個人投資家は 11 月、エヌビディアと Anthropic の株を計 44 億ドル買い越し、それ以外の個別株は 14 億ドル売り越した",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2127073097614598340"
+      },
+      {
+        "headline": "25 日に伝えたエヌビディアのフアン CEO の復帰の続報で、米議会は安全保障上の脅威をめぐる同氏への追及を本格化させる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-29/huang-s-nvidia-comeback-tour-takes-him-to-a-hostile-congress",
+        "note": "フアン氏は厳しい議会と向き合うことになる（ブルームバーグ・共同）。"
+      },
+      {
+        "headline": "世界の株式ファンドからは 11 月 25 日までの週に 227 億ドルが流出し、14 か月ぶりの大きさになった",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2127088448892710961",
+        "note": "米国の株式ファンドが流出の中心だった。"
+      },
+      {
+        "headline": "AI 相場は熱狂と不安の間で乱高下し、ウォール街はトランプ氏の介入に揺れている（ブルームバーグ）",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2127058787966079439"
+      },
+      {
+        "headline": "米民主党は、テック富豪が相続税を避けるのに使う GRAT（譲渡人保有年金信託）の抜け穴を塞ぐ動きを見せている",
+        "sourceUrl": "https://x.com/coinbureau/status/2127093113500168228",
+        "note": "フアン氏夫妻の株の保有の調査がきっかけだ。"
+      },
+      {
+        "headline": "SpaceX の稼ぎの実態は「設備貸し」で、衛星通信で AI 投資の資金を生み出している（日経）",
+        "sourceUrl": "https://x.com/nikkei/status/2127131662014099630"
+      },
+      {
+        "headline": "マスク氏は、SpaceX の Colossus 2 を TVA の送電網に 50 万ボルトでつなぎ、約 1 ギガワットの電力を加えると投稿した",
+        "sourceUrl": "https://x.com/elonmusk/status/2127108500866126131"
+      },
+      {
+        "headline": "OpenAI と Anthropic の社員の一部は、未公開のモデルを出すのは安全でないかもしれないと懸念していると報じられた",
+        "sourceUrl": "https://x.com/knowRowan/status/2126678246632689822"
+      },
+      {
+        "headline": "エコノミストは、アルポーゲ氏のリーマン予想の証明は約 1,700 万行のコンピューターのコードの形で示されたと伝えた",
+        "sourceUrl": "https://x.com/Polymarket/status/2127128362757796118",
+        "note": "AI 数学の Axiom は拡張リーマン予想での進展を発表した。"
+      },
+      {
+        "headline": "Glassnode によると、公開鍵が露出した BTC は過去最多の 712 万 BTC になり、AI と量子への懸念で注目が集まっている",
+        "sourceUrl": "https://x.com/BitcoinNews/status/2127087693708333547"
+      },
+      {
+        "headline": "Injective は、機関投資家向けの RWA の基盤「Veyra」をメインネットで始めた",
+        "sourceUrl": "https://x.com/injective/status/2127047489333186571"
+      },
+      {
+        "headline": "Zcash のノード Zakura 1.9.0 が公開され、P2Pv2 のメインネット導入に備える",
+        "sourceUrl": "https://x.com/ZakuraZcash/status/2126764240816275602"
+      },
+      {
+        "headline": "Google の Gemini API に、PDF のページや表、音声・動画の区間だけを読ませる機能が加わった",
+        "sourceUrl": "https://x.com/xxxxxthhh/status/2127135609269657641"
+      },
+      {
+        "headline": "ウクライナとロシアで攻撃が続き少なくとも 4 人が死亡し、ロシアは 1,000 機超の無人機を撃ち落としたと主張した（Washington Times）",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/nov/29/attacks-kill-least-4-ukraine-russia-moscow-says-downed-1000-drones/"
+      },
+      {
+        "headline": "新たに議会に入る民主党の退役軍人の議員たちが、イランとの戦争の終結とヘグセス長官の退任を求めた（Politico）",
+        "sourceUrl": "https://www.politico.com/news/2026/11/29/incoming-democratic-veterans-iran-hegseth-impeachment-01184625"
+      },
+      {
+        "headline": "フィリピンのドゥテルテ前大統領が、麻薬戦争の殺害をめぐり ICC の裁判にかけられる（Washington Times）",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/nov/29/ex-philippine-president-duterte-faces-icc-trial-drug-war-killings/"
+      },
+      {
+        "headline": "新興国の債券は、AI 相場の崩れのなかで意外な安定を見せている（ブルームバーグ）",
+        "sourceUrl": "https://x.com/business/status/2127048718037708811"
+      },
+      {
+        "headline": "アルゼンチンのペソが最安値を更新した",
+        "sourceUrl": "https://x.com/coinbureau/status/2127081402265145533"
+      },
+      {
+        "headline": "NHK 文化センターは、不正アクセスで個人情報 121 万件が漏えいしたと公表した（日経）",
+        "sourceUrl": "https://x.com/nikkei/status/2127020427222380774"
+      },
+      {
+        "headline": "朝日新聞は、首相の会見を分析した記事の公開を止めた",
+        "sourceUrl": "https://x.com/kyodo_official/status/2127010337442631872",
+        "note": "分析した専門家の側に首相の政治団体から政治資金が出ていた（共同）。"
+      }
+    ],
+    "watch": [
+      "MSCI の除外が実施される 30 日の米国市場の終わり値と、Strategy・メタプラネットの株価の反応",
+      "CFTC と SEC の委員の指名をめぐる上院の委員会採決（11/30・12/1）",
+      "サウジとフーシ派の応酬が紅海の海運と原油の値動きに広がるか"
+    ]
+  }
+}
