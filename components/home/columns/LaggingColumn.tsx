@@ -9,6 +9,7 @@ import { DeepDiveShelf } from "../DeepDiveShelf";
 import { EventRiskModule } from "../EventRiskModule";
 import { IndexEntryCard } from "../IndexEntryCard";
 import { LatestArticlesCard } from "../LatestArticlesCard";
+import { FeatureRailCard } from "@/components/features/FeatureCards";
 import { VideoRailCard } from "@/components/videos/VideoRailCard";
 
 const REGION = "lagging" satisfies GradientRegion;
@@ -31,7 +32,7 @@ const MODULE_CLASSNAMES: Readonly<Record<string, string>> = {
  */
 export type LaggingColumnProps = Pick<
   HomeCompositionProps,
-  "slots" | "surfacePublished" | "copy" | "videoCard" | "latestVideoRows"
+  "slots" | "surfacePublished" | "copy" | "videoCard" | "latestVideoRows" | "featurePromo"
 >;
 
 export function LaggingColumn({
@@ -40,6 +41,7 @@ export function LaggingColumn({
   copy,
   videoCard = null,
   latestVideoRows = null,
+  featurePromo = null,
 }: LaggingColumnProps) {
   const atlas = buildAtlasEntry(surfacePublished, slots.atlasLatest);
   const indexCopy = { familyLabels: copy.familyLabels };
@@ -147,6 +149,13 @@ export function LaggingColumn({
       data-lagging-order="newest-first"
       className="min-w-0 space-y-6"
     >
+      {/* 2026-12-01 田平氏: 特集のカードは広い画面では右の列の一番上 (台帳の動的な並べ替えの外に
+          固定)。狭い画面では右の列が下に回るので、見出しの下の札 (app/[locale]/page.tsx) が受け持つ */}
+      {featurePromo ? (
+        <div data-feature-slot="lagging-top" className="hidden xl:block">
+          <FeatureRailCard promo={featurePromo} />
+        </div>
+      ) : null}
       {modules.map((module) =>
         module === "turning-point-reserved" ||
         (module === "video" && !videoCard) ? (
