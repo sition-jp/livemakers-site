@@ -86,21 +86,21 @@ describe("Language toggle hidden (2026-09-21 田平氏指示)", () => {
 });
 
 /**
- * 段階バッジ (2026-09-21 田平氏指示): ALPHA → ベータ版。ロゴ横に出す。
+ * 正式版 (2027-01-01 田平氏指示): 段階バッジ (ベータ版) を外す。
+ * (ロゴは 2026-12-03 に先行して切り替え済み — 下の "Header logo tile")
  */
-describe("Release stage badge", () => {
-  it("shows ベータ版 next to the logo and no ALPHA text", () => {
+describe("Official release (2027-01-01)", () => {
+  it("shows no stage badge in the header", () => {
     usePathnameMock.mockReturnValue("/");
     const { container } = renderChrome();
-    const badge = screen.getByText("ベータ版");
-    expect(container.querySelector("header")?.contains(badge)).toBe(true);
-    expect(screen.queryByText("ALPHA")).toBeNull();
+    const header = container.querySelector("header")!;
+    expect(header.textContent).not.toMatch(/ベータ版|BETA|ALPHA/);
   });
 });
 
 /**
  * ロゴ (2026-12-03 田平氏指示): 正式版 (1/1) を待たずに、ライムの四角 + 黒いマーク
- * (X のアイコン・タブのアイコンと同じ形) へ先に切り替える。ベータ版の表示は 1/1 まで残す。
+ * (X のアイコン・タブのアイコンと同じ形) へ先に切り替えた。
  */
 describe("Header logo tile", () => {
   it("renders the logo as the lime tile in the header", () => {
