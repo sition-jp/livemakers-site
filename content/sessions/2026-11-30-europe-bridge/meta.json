@@ -1,0 +1,108 @@
+{
+  "sessionId": "2026-11-30-europe-bridge",
+  "date": "2026-11-30",
+  "sessionSlug": "europe-bridge",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-11-30-europe-bridge",
+  "canonicalArticleUrl": "/sessions/2026-11-30-europe-bridge",
+  "publishedAt": "2026-12-01T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261130_1203_0fc20a40",
+  "asOfJst": "2026-11-30T12:03:04+09:00",
+  "focusInstruments": [
+    "eur_usd",
+    "us10y"
+  ],
+  "titleJa": "Europe Bridge Terminal — 11月30日 12:03 JST",
+  "bullets": [
+    "EUR/USD（perp） 1.0938 → 1.0919（-0.17%）",
+    "変動幅上位: BTCボラティリティ（BVIV） -2.9% / BTC/USD +1.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261130_1242_d3e3e9f5",
+    "crawlAnchorJst": "2026-11-30T12:03:00+09:00",
+    "writtenAtJst": "2026-11-30T12:42:47+09:00",
+    "lead": "日本の物価と金利が同じ日に動いた。植田総裁は 12 月を含む毎回の会合で利上げを検討すると述べ、食品は消費税の減税を前に来年の値上げが前倒しで集中する。減税の効果が価格の先回りで薄まる構図が、日銀の判断材料に重なる。欧州ではスペインで右派が過半数を握り、政権交代が決まった。",
+    "items": [
+      {
+        "headline": "植田日銀総裁が名古屋で講演、12 月を含む毎回の会合で利上げを検討する姿勢を示した",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-30/ueda-says-boj-to-mull-rate-hike-at-every-meeting-including-next",
+        "note": "市場は 12 月の利上げの見方を強めた。"
+      },
+      {
+        "headline": "来年 1〜3 月の食品値上げは前年の 2.5 倍、消費税の減税を前に値上げが集中する",
+        "sourceUrl": "https://x.com/nikkei/status/2127235845597835564",
+        "note": "食料品の消費税ゼロの直前月に価格改定が寄る構図。"
+      },
+      {
+        "headline": "12 月の値上げは 167 品目、来年は減税の前に値上げラッシュの見通し",
+        "sourceUrl": "https://x.com/nhk_news/status/2127232416658104341"
+      },
+      {
+        "headline": "10 月の鉱工業生産、在庫の積み上がりで予想に反して低下",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-29/japan-s-factory-output-unexpectedly-falls-in-october"
+      },
+      {
+        "headline": "スペイン総選挙で右派が明確な過半数、8 年ぶりの政権交代へ",
+        "sourceUrl": "https://www.nzz.ch/international/spanien-hat-gewaehlt-konservative-laut-ersten-prognosen-vorn-wahlbeteiligung-auf-rekordkurs-ld.10076286",
+        "note": "トランプ氏とメローニ氏が祝意を示した。"
+      },
+      {
+        "headline": "金正恩氏が習近平氏の招きで訪中へ、中国共産党の対外連絡部が発表",
+        "sourceUrl": "https://x.com/Sankei_news/status/2127221933528023149",
+        "note": "10 月の丹東訪問に続く動き。"
+      },
+      {
+        "headline": "米国の圧力を受け、イスラエルがガザへの平和維持部隊の派遣を承認",
+        "sourceUrl": "https://www.nzz.ch/international/auf-druck-der-usa-israel-billigt-entsendung-einer-friedenstruppe-nach-gaza-ld.10078244"
+      },
+      {
+        "headline": "ハセット国家経済会議委員長、半導体が中国に渡っていれば規制を強めると発言",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/us-to-tighten-controls-if-chips-reached-china-trumps-economic-adviser-hassett-says"
+      },
+      {
+        "headline": "xAI の Colossus 2 が TVA の送電網に接続、大型蓄電池と組み合わせる",
+        "sourceUrl": "https://x.com/TVAnews/status/2127183212132925751",
+        "note": "AI の計算基盤の電力確保が系統接続の段階に入った。"
+      },
+      {
+        "headline": "中国の工場の景況感が一段と悪化、減速が広がる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-30/china-s-factory-activity-extends-decline-as-economic-woes-mount"
+      },
+      {
+        "headline": "インドの成長率は再び 8% 近辺の見通し、利上げの継続も視野",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-30/india-growth-seen-near-8-again-with-more-rate-hikes-ahead"
+      },
+      {
+        "headline": "ダンゴテ製油所が 20.4 億ドルを調達、アフリカ最大の新規上場",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-29/dangote-refinery-raises-2-04-billion-in-africa-s-biggest-ipo"
+      },
+      {
+        "headline": "マイクロチップ・テクノロジー、データセンター向け事業を分離して上場へ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-29/microchip-technology-to-spin-off-list-data-center-focused-unit"
+      },
+      {
+        "headline": "ラトビアの金融情報機関、ロシアの暗号資産への傾斜は制裁が効いている証拠と分析",
+        "sourceUrl": "https://www.coindesk.com/policy/2026/11/28/russia-s-crypto-pivot-shows-sanctions-work-as-evasion-networks-evolve-latvia-fiu-says"
+      },
+      {
+        "headline": "ZOZOTOWN の開発環境への不正アクセス、注文情報など最大約 594 万人分が漏えい",
+        "sourceUrl": "https://x.com/itmedia_news/status/2127221124375445729"
+      },
+      {
+        "headline": "京王電鉄のランサムウェア被害、マイナンバーやカード情報を含む個人情報の漏えいの可能性",
+        "sourceUrl": "https://scan.netsecurity.ne.jp/article/2026/11/30/56930.html"
+      },
+      {
+        "headline": "金はやや上昇、米雇用統計を前にリスク選好が戻る",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-11-29/gold-advances-as-risk-appetite-recovers-ahead-of-us-jobs-data"
+      }
+    ],
+    "watch": [
+      "植田総裁の午後の会見で、12 月会合への言い方がどこまで具体的になるか",
+      "今週の米雇用統計と、日米の金利差・円の動き",
+      "スペインの連立の組み方と、スペイン国債の利回り差"
+    ]
+  }
+}
