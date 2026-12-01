@@ -1,0 +1,104 @@
+# 正式版への切り替え (2027-01-01 00:00 JST) の予約 merge — 1 回きり
+#
+# 田平氏 2026-12-01 GO。head ブランチ release/official-2027 の PR を
+# 2027-01-01 00:00 JST (= 2026-12-31 15:00 UTC) に merge する。merge = Vercel が
+# 本番を作り直す。予約実行の遅れ・取りこぼしに備えて 15:20 / 15:45 UTC にも起動し、
+# merge 済みなら何もせず終わる。12/29 は preflight (merge できる状態かの予行) で、
+# 衝突していれば失敗 = GitHub から失敗メールが届く。
+# 切り替え PR 自身がこのファイルを消すので、merge 後は二度と動かない。
+# 止めたいときは切り替え PR を close する。
+# 設計: SITION core 08_DOCS/knowledge/specs/2026-12-01-lvm-lmk-official-launch-design.md
+
+name: official-launch-2027
+
+on:
+  schedule:
+    - cron: "0 15 31 12 *"
+    - cron: "20 15 31 12 *"
+    - cron: "45 15 31 12 *"
+    - cron: "0 0 29 12 *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preflight = merge できるか確かめるだけ / merge = 2027-01-01 (JST) なら merge"
+        type: choice
+        options: [preflight, merge]
+        default: preflight
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: official-launch-2027
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge release/official-2027 on 2027-01-01 JST
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+          LAUNCH_DATE_JST: "2027-01-01"
+          RELEASE_BRANCH: release/official-2027
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            MODE="$INPUT_MODE"
+          elif [ "$EVENT_SCHEDULE" = "0 0 29 12 *" ]; then
+            MODE=preflight
+          else
+            MODE=merge
+          fi
+          echo "mode=$MODE"
+
+          PR_JSON=$(gh pr list --head "$RELEASE_BRANCH" --state all --limit 1 --json number,state,mergeable,isDraft --jq '.[0] // empty')
+          if [ -z "$PR_JSON" ]; then
+            echo "::error::$RELEASE_BRANCH の PR が見つからない"
+            exit 1
+          fi
+          NUMBER=$(echo "$PR_JSON" | jq -r .number)
+          STATE=$(echo "$PR_JSON" | jq -r .state)
+          echo "PR #$NUMBER state=$STATE"
+
+          if [ "$STATE" = "MERGED" ]; then
+            echo "merge 済み — 何もしない"
+            exit 0
+          fi
+          if [ "$STATE" != "OPEN" ]; then
+            echo "::error::PR #$NUMBER が open でない (state=$STATE) — 切り替えは止められている"
+            exit 1
+          fi
+
+          # mergeable は GitHub が裏で計算するので UNKNOWN の間は少し待つ
+          MERGEABLE=UNKNOWN
+          for _ in 1 2 3 4 5 6; do
+            MERGEABLE=$(gh pr view "$NUMBER" --json mergeable --jq .mergeable)
+            [ "$MERGEABLE" != "UNKNOWN" ] && break
+            sleep 10
+          done
+          DRAFT=$(echo "$PR_JSON" | jq -r .isDraft)
+          echo "mergeable=$MERGEABLE draft=$DRAFT"
+          if [ "$MERGEABLE" != "MERGEABLE" ] || [ "$DRAFT" = "true" ]; then
+            echo "::error::PR #$NUMBER は merge できる状態でない (mergeable=$MERGEABLE draft=$DRAFT)"
+            exit 1
+          fi
+
+          if [ "$MODE" = "preflight" ]; then
+            echo "merge できる状態 (preflight)"
+            exit 0
+          fi
+
+          TODAY_JST=$(TZ=Asia/Tokyo date +%F)
+          if [ "$TODAY_JST" != "$LAUNCH_DATE_JST" ]; then
+            echo "日付外 (JST $TODAY_JST) — merge しない"
+            exit 0
+          fi
+
+          gh pr merge "$NUMBER" --merge
+          echo "PR #$NUMBER を merge した"
