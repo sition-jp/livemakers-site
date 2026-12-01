@@ -101,7 +101,7 @@ export default async function OverviewPage({
       {/* masthead は勾配台帳の対象外 (chrome 項 0) — data-ledger-group の
           外側・page 直下の全幅 header として描画する (G44 D8/P3-6)。 */}
       <header className="w-full">
-        <div className="mx-auto max-w-[1760px] px-4 pt-6 md:px-8 xl:flex xl:items-center xl:justify-between xl:gap-8">
+        <div className="mx-auto max-w-[1760px] px-4 pt-6 md:px-8">
           <div className="min-w-0">
             {/* 2026-10-12: 3 句 (見る・読む・描く) になり mobile で折り返すため、
                 句の途中では折らず区切り記号の直後だけで折る。split の奇数番は
@@ -127,7 +127,9 @@ export default async function OverviewPage({
             </p>
           </div>
           {featurePromo ? (
-            <div className="mt-3 xl:mt-0 xl:w-[440px] xl:shrink-0">
+            // 2026-12-01 田平氏: 広い画面 (xl) では右の列の一番上のカードへ移した
+            // (この札は絵が小さい)。狭い画面だけ見出しの下に出す
+            <div className="mt-3 xl:hidden">
               <FeatureMastheadCard promo={featurePromo} />
             </div>
           ) : null}
@@ -144,6 +146,7 @@ export default async function OverviewPage({
         surfacePublished={surfacePublished}
         videoCard={videoCard}
         latestVideoRows={latestVideoRows}
+        featurePromo={featurePromo}
       />
     </>
   );

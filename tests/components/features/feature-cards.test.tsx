@@ -1,10 +1,15 @@
 /* @vitest-environment jsdom */
+import path from "node:path";
+
 import { render } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SeriesRail, buildTestSeriesRailCopy } from "@/components/articles/SeriesRail";
 import { FeatureMastheadCard, FeatureRailCard } from "@/components/features/FeatureCards";
+import { HomeComposition } from "@/components/home/HomeComposition";
+import { buildHomeCompositionProps } from "@/lib/home/build-home-props";
+import { buildTestHomeCopy } from "@/lib/home/home-copy";
 import { buildFeaturePromo, featureProgressLabelJa, type FeaturePromo } from "@/lib/features/promo";
 import { isAllowedChromeRoute } from "@/lib/livemakers-terminal-preview/public-topology";
 
@@ -135,3 +140,31 @@ describe("特集の入口のカード", () => {
     expect(without.container.querySelector("[data-feature-rail]")).toBeNull();
   });
 });
+
+describe("トップの右の列 (2026-12-01 田平氏: 広い画面では右の列の一番上)", () => {
+  const props = buildHomeCompositionProps({
+    today: "2026-07-10",
+    articleCutoffToday: "2026-07-10",
+    contentDir: path.join(process.cwd(), "tests", "fixtures", "content", "articles"),
+  });
+  const copy = buildTestHomeCopy();
+
+  it("特集があれば右の列の先頭に xl だけで出す・台帳の枠には数えない", () => {
+    const { container } = render(
+      <HomeComposition {...props} surfacePublished={false} copy={copy} featurePromo={promo()} />,
+    );
+    const column = container.querySelector('[data-ledger-group="lagging"]')!;
+    const first = column.firstElementChild!;
+    expect(first.getAttribute("data-feature-slot")).toBe("lagging-top");
+    expect(first.className).toContain("hidden");
+    expect(first.className).toContain("xl:block");
+    expect(first.querySelector("a")?.getAttribute("href")).toBe("/features/2027-prophecy");
+    expect(first.hasAttribute("data-column-module")).toBe(false);
+  });
+
+  it("特集が無ければ何も足さない", () => {
+    const { container } = render(<HomeComposition {...props} surfacePublished={false} copy={copy} />);
+    expect(container.querySelector("[data-feature-slot]")).toBeNull();
+  });
+});
+

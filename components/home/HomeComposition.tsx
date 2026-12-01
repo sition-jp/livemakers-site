@@ -11,6 +11,7 @@ import { FlashBand } from "./FlashBand";
 import { CoincidentColumn } from "./columns/CoincidentColumn";
 import { LaggingColumn } from "./columns/LaggingColumn";
 import { LeadingColumn } from "./columns/LeadingColumn";
+import type { FeaturePromo } from "@/lib/features/promo";
 
 export type HomeCompositionProps = ReturnType<
   typeof buildHomeCompositionProps
@@ -29,6 +30,8 @@ export type HomeCompositionProps = ReturnType<
   videoCard?: Omit<VideoRailCardProps, "placement"> | null;
   /** 2026-10-31: 右列⑤「最新の記事」に混ぜる動画の記事 (YouTube に上がった回)。 */
   latestVideoRows?: LatestVideoRows | null;
+  /** 特集のカード (2026-12-01 田平氏 GO)。広い画面 (xl) では右の列の一番上に出す */
+  featurePromo?: FeaturePromo | null;
 };
 
 /**
@@ -64,6 +67,7 @@ export function HomeComposition({
   locale = "ja",
   videoCard = null,
   latestVideoRows = null,
+  featurePromo = null,
 }: HomeCompositionProps) {
   return (
     <div
@@ -107,6 +111,7 @@ export function HomeComposition({
           copy={copy}
           videoCard={videoCard}
           latestVideoRows={latestVideoRows}
+          featurePromo={featurePromo}
         />
       </div>
     </div>
