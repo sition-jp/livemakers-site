@@ -24,7 +24,8 @@
     "landmark": "節目シグナル",
     "restartMap": "金融再起動の現在地",
     "cycleForecast": "サイクル予報",
-    "videos": "動画"
+    "videos": "動画",
+    "features": "特集"
   },
   "assets": {
     "dashboard": {
@@ -1583,5 +1584,20 @@
     "seriesHeading": "シリーズから探す",
     "bodyTier": "本文に一致",
     "fulltextUnavailable": "本文検索は一時的に使えません。タイトルと抜粋で検索しています。"
+  },
+  "features": {
+    "title": "特集",
+    "intro": "1 つのテーマを、記事と動画でまとめて追う特集の一覧。",
+    "listHeading": "特集の一覧",
+    "episodesHeading": "20 の予言",
+    "videosHeading": "動画",
+    "summaryLabel": "まとめ",
+    "readArticle": "記事を読む",
+    "upcoming": "{date} 公開",
+    "pending": "準備中",
+    "playlist": "ショート動画の再生リスト (YouTube)",
+    "answerHeading": "答え合わせ",
+    "answerBody": "2027 年の年末に、20 本の予言を 1 本ずつ採点する。採点の記事が出たら、ここに足す。",
+    "toFeature": "特集のページへ"
   }
 }

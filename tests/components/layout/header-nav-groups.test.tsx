@@ -58,6 +58,7 @@ describe("flat header nav (2026-08-14 田平氏指示 — dropdown 廃止)", () 
     // 2026-11-14 田平氏指示: 動画 (YouTube の受け皿) は Deep Dive と 朝の12指標の間
     // (旧 2026-10-31: 節目シグナルと About の間)
     "/videos",
+      "/features",
     "/articles/series/mkt12-morning",
     "/articles/series/mkt12-weekend",
     "/articles/series/event-risk-radar",

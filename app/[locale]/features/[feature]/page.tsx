@@ -1,0 +1,196 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+
+import { LatestArticlesRailLayout } from "@/components/articles/LatestArticlesRailLayout";
+import { FeatureArt, FeatureBadge } from "@/components/features/FeatureCards";
+import { VideoRailCard } from "@/components/videos/VideoRailCard";
+import { Link } from "@/i18n/navigation";
+import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
+import { loadLatestArticlesRail } from "@/lib/articles/latest-articles-rail";
+import {
+  FEATURES,
+  buildFeatureIndex,
+  featureHref,
+  formatMonthDayJa,
+  getFeature,
+  jstDate,
+} from "@/lib/features/features";
+import { localeAlternates } from "@/lib/seo/locale-alternates";
+import { SITE_NAME, X_SITE_HANDLE } from "@/lib/site";
+import { getPostedVideoCards } from "@/lib/videos";
+
+// 特集のページ (2026-12-01 田平氏 GO・core specs/2026-12-01-lvm-feature-index-2027-prophecy-design.md)。
+// 回は記事のカタログから題の照合で拾う。記事の公開の合図で作り直し (lib/revalidate.ts の
+// ARTICLE_LISTING_ROUTES)、時間での作り直しは保険 (6 時間)
+export const revalidate = 21600;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return FEATURES.map((feature) => ({ feature: feature.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; feature: string }>;
+}): Promise<Metadata> {
+  const { locale, feature: slug } = await params;
+  const feature = getFeature(slug);
+  if (!feature) notFound();
+  const image = feature.ogImage ?? feature.hero;
+  return {
+    title: feature.titleJa,
+    description: feature.leadJa,
+    alternates: localeAlternates(locale, featureHref(feature)),
+    openGraph: {
+      title: feature.titleJa,
+      description: feature.leadJa,
+      type: "website",
+      locale: "ja_JP",
+      siteName: SITE_NAME,
+      ...(image
+        ? { images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: X_SITE_HANDLE,
+      ...(image ? { images: [image.src] } : {}),
+    },
+  };
+}
+
+export default async function FeaturePage({
+  params,
+}: {
+  params: Promise<{ locale: string; feature: string }>;
+}) {
+  const { locale, feature: slug } = await params;
+  setRequestLocale(locale);
+  const feature = getFeature(slug);
+  if (!feature) notFound();
+  const t = await getTranslations({ locale, namespace: "features" });
+  const tVideos = await getTranslations({ locale, namespace: "videos" });
+
+  const catalog = await loadPublicArticleInflowCatalog();
+  const index = buildFeatureIndex(feature, catalog.articles);
+  // 予定日を過ぎても記事が無い回 (止めた回など) は「準備中」
+  const today = jstDate();
+  const rail = await loadLatestArticlesRail({
+    locale,
+    articles: catalog.articles,
+    exceptFeatureSlug: feature.slug,
+  });
+  const videos = getPostedVideoCards().filter((video) =>
+    feature.videoSlugs.some((videoSlug) => video.href === `/videos/${videoSlug}`),
+  );
+
+  return (
+    <LatestArticlesRailLayout rail={rail}>
+      <article data-feature-page={feature.slug} className="min-w-0">
+        <div className="aspect-[16/9] overflow-hidden rounded-lg">
+          <FeatureArt hero={feature.hero} titleJa={feature.titleJa} size="lg" eager />
+        </div>
+        <header className="mt-6">
+          <p className="flex items-center gap-2 text-xs text-text-tertiary">
+            <FeatureBadge />
+            <Link href="/features" className="hover:text-accent">
+              {t("listHeading")}
+            </Link>
+          </p>
+          <h1 className="mt-2 text-2xl font-bold text-text-primary md:text-3xl">{feature.titleJa}</h1>
+          <p className="mt-3 text-sm leading-relaxed text-text-secondary">{feature.leadJa}</p>
+        </header>
+
+        {index.summary ? (
+          <section data-feature-summary="" className="mt-8">
+            <Link
+              href={index.summary.href}
+              className="block rounded-lg border border-[#c94a2e] bg-bg-secondary p-4 hover:border-accent"
+            >
+              <span className="text-[11px] font-bold text-[#c94a2e]">{t("summaryLabel")}</span>
+              <span className="mt-1 block text-base font-bold text-text-primary">
+                {index.summary.headline}
+              </span>
+            </Link>
+          </section>
+        ) : null}
+
+        <section className="mt-8">
+          <h2 className="text-sm font-bold text-text-primary">{t("episodesHeading")}</h2>
+          <ol data-feature-episodes="" className="mt-3 divide-y divide-border-primary border-y border-border-primary">
+            {index.episodes.map((row) => (
+              <li
+                key={row.n}
+                data-feature-episode={row.n}
+                data-state={row.article ? "published" : "upcoming"}
+                className="flex items-baseline gap-3 py-3"
+              >
+                <span className="w-10 shrink-0 font-mono text-sm font-bold text-[#c94a2e]">#{row.n}</span>
+                {row.article ? (
+                  <Link href={row.article.href} className="group min-w-0 flex-1">
+                    <span className="block text-sm font-bold leading-snug text-text-primary group-hover:text-accent">
+                      {row.article.headline}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-text-tertiary">
+                      {formatMonthDayJa(row.article.publishedAtJst.slice(0, 10))} ・ {t("readArticle")} ▶
+                    </span>
+                  </Link>
+                ) : (
+                  <span className="min-w-0 flex-1 text-sm text-text-tertiary">
+                    {row.plannedDateJst && row.plannedDateJst >= today
+                      ? t("upcoming", { date: formatMonthDayJa(row.plannedDateJst) })
+                      : t("pending")}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-sm font-bold text-text-primary">{t("videosHeading")}</h2>
+          {videos.length > 0 ? (
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              {videos.map((video) => (
+                <VideoRailCard
+                  key={video.href}
+                  video={video}
+                  heading={video.titleJa}
+                  watchLabel={tVideos("railWatch")}
+                  placement="latest"
+                />
+              ))}
+            </div>
+          ) : null}
+          {feature.videoNoteJa && videos.length < 2 ? (
+            <p className="mt-3 text-sm text-text-secondary">{feature.videoNoteJa}</p>
+          ) : null}
+          {feature.playlistUrl ? (
+            <p className="mt-3 text-sm">
+              <a
+                href={feature.playlistUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-feature-playlist=""
+                className="font-bold text-accent hover:underline"
+              >
+                ▶ {t("playlist")}
+              </a>
+            </p>
+          ) : null}
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-sm font-bold text-text-primary">{t("answerHeading")}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-text-secondary">{t("answerBody")}</p>
+        </section>
+
+        <p className="mt-10 border-t border-border-primary pt-4 text-[11px] leading-relaxed text-text-tertiary">
+          {feature.noteJa}
+        </p>
+      </article>
+    </LatestArticlesRailLayout>
+  );
+}

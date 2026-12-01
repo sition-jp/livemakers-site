@@ -55,10 +55,21 @@ describe("buildFlatNav", () => {
     for (const surfacePublished of [false, true]) {
       const keys = buildFlatNav(surfacePublished).map((i) => i.key);
       const at = keys.indexOf("videos");
-      expect(keys.slice(at - 1, at + 2)).toEqual(["deepDive", "videos", "mkt12Morning"]);
+      expect(keys.slice(at - 1, at + 3)).toEqual(["deepDive", "videos", "features", "mkt12Morning"]);
       expect(keys.filter((k) => k === "videos")).toHaveLength(1);
       expect(keys.slice(-2)).toEqual(["landmark", "about"]);
     }
     expect(buildFlatNav(false).find((i) => i.key === "videos")?.href).toBe("/videos");
+  });
+});
+
+describe("buildFlatNav 特集", () => {
+  it("places 特集 right after 動画, once, pointing at /features (2026-12-01 田平氏 GO)", () => {
+    for (const surfacePublished of [false, true]) {
+      const keys = buildFlatNav(surfacePublished).map((i) => i.key);
+      expect(keys.indexOf("features")).toBe(keys.indexOf("videos") + 1);
+      expect(keys.filter((k) => k === "features")).toHaveLength(1);
+    }
+    expect(buildFlatNav(true).find((i) => i.key === "features")?.href).toBe("/features");
   });
 });

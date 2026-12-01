@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SeriesRail } from "@/components/articles/SeriesRail";
+import { buildFeaturePromo } from "@/lib/features/promo";
 import { VideoJsonLd } from "@/components/seo/VideoJsonLd";
 import { VideoArticle } from "@/components/videos/VideoArticle";
 import { loadRailContext } from "@/lib/articles/article-detail-context";
@@ -102,6 +103,7 @@ export default async function VideoDetailPage({
       <VideoArticle video={video} />
       <SeriesRail
         articles={railArticles}
+        feature={buildFeaturePromo({ articles: railArticles, locale })}
         current={null}
         surfacePublished={surfacePublished}
         copy={await loadSeriesRailCopy()}

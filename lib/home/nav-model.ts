@@ -61,7 +61,7 @@ export function buildNavModel(surfacePublished: boolean): NavModel {
  * フラット 1 列ナビ (2026-08-14 田平氏指示 — dropdown 廃止・左揃え)。
  * ヘッダ 1 段目・モバイルパネル・フッタが同一順で共有する:
  * トップ → Intelligence Terminal → 速報 → Daily Intel → Signal → Deep Dive → 動画 →
- * 朝の12指標 → 週末の12指標 → Event Risk Radar → Weekly Brief →
+ * 特集 → 朝の12指標 → 週末の12指標 → Event Risk Radar → Weekly Brief →
  * 次の時代の地図 (published 時は同じ位置に 未来アトラス) → 金融再起動の現在地 →
  * 節目シグナル → About
  * 動画 (YouTube @LiveMakersCom の受け皿 /videos): 2026-11-14 田平氏指示で Deep Dive と
@@ -77,7 +77,15 @@ export function buildFlatNav(surfacePublished: boolean): NavItem[] {
       )
     : articlesGroup;
   const withVideos = articles.flatMap((item) =>
-    item.key === "deepDive" ? [item, { key: "videos", href: "/videos" }] : [item],
+    item.key === "deepDive"
+      ? [
+          item,
+          { key: "videos", href: "/videos" },
+          // 2026-12-01 田平氏 GO: 特集の一覧 (/features) を動画の後ろへ 1 項目だけ
+          // (特集ごとには足さない・core specs/2026-12-01-lvm-feature-index-2027-prophecy-design.md)
+          { key: "features", href: "/features" },
+        ]
+      : [item],
   );
   return [
     { key: "overview", href: "/" },
