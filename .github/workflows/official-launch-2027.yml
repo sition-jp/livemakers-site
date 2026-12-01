@@ -5,6 +5,9 @@
 # 本番を作り直す。予約実行の遅れ・取りこぼしに備えて 15:20 / 15:45 UTC にも起動し、
 # merge 済みなら何もせず終わる。12/29 は preflight (merge できる状態かの予行) で、
 # 衝突していれば失敗 = GitHub から失敗メールが届く。
+# merge は rebase で行う: 本番に出るコミットの作者が PR の作者 (SITION.jp) のまま残り、
+# Vercel が bot 作者のコミットを本番に出さない場合を避けるため (merge commit だと作者が
+# github-actions[bot] になる)。切り替え PR に merge commit を入れないこと。
 # 切り替え PR 自身がこのファイルを消すので、merge 後は二度と動かない。
 # 止めたいときは切り替え PR を close する。
 # 設計: SITION core 08_DOCS/knowledge/specs/2026-12-01-lvm-lmk-official-launch-design.md
@@ -83,9 +86,12 @@ jobs:
             sleep 10
           done
           DRAFT=$(echo "$PR_JSON" | jq -r .isDraft)
-          echo "mergeable=$MERGEABLE draft=$DRAFT"
-          if [ "$MERGEABLE" != "MERGEABLE" ] || [ "$DRAFT" = "true" ]; then
-            echo "::error::PR #$NUMBER は merge できる状態でない (mergeable=$MERGEABLE draft=$DRAFT)"
+          REBASEABLE=$(gh api graphql -F owner="${GH_REPO%%/*}" -F name="${GH_REPO##*/}" -F number="$NUMBER" \
+            -f query='query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){pullRequest(number:$number){canBeRebased}}}' \
+            --jq .data.repository.pullRequest.canBeRebased)
+          echo "mergeable=$MERGEABLE rebaseable=$REBASEABLE draft=$DRAFT"
+          if [ "$MERGEABLE" != "MERGEABLE" ] || [ "$REBASEABLE" != "true" ] || [ "$DRAFT" = "true" ]; then
+            echo "::error::PR #$NUMBER は merge できる状態でない (mergeable=$MERGEABLE rebaseable=$REBASEABLE draft=$DRAFT)"
             exit 1
           fi
 
@@ -100,5 +106,5 @@ jobs:
             exit 0
           fi
 
-          gh pr merge "$NUMBER" --merge
+          gh pr merge "$NUMBER" --rebase
           echo "PR #$NUMBER を merge した"
