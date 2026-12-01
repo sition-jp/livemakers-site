@@ -1,14 +1,22 @@
 # 正式版への切り替え (2027-01-01 00:00 JST) の予約 merge — 1 回きり
 #
 # 田平氏 2026-12-01 GO。head ブランチ release/official-2027 の PR を
-# 2027-01-01 00:00 JST (= 2026-12-31 15:00 UTC) に merge する。merge = Vercel が
+# 2027-01-01 00:00 JST (= 2026-12-31 15:00 UTC) に rebase で merge する。merge = Vercel が
 # 本番を作り直す。予約実行の遅れ・取りこぼしに備えて 15:20 / 15:45 UTC にも起動し、
-# merge 済みなら何もせず終わる。12/29 は preflight (merge できる状態かの予行) で、
-# 衝突していれば失敗 = GitHub から失敗メールが届く。
-# merge は rebase で行う: 本番に出るコミットの作者が PR の作者 (SITION.jp) のまま残り、
-# Vercel が bot 作者のコミットを本番に出さない場合を避けるため (merge commit だと作者が
-# github-actions[bot] になる)。切り替え PR に merge commit を入れないこと。
-# 切り替え PR 自身がこのファイルを消すので、merge 後は二度と動かない。
+# merge 済みなら何もせず終わる。
+#
+# 予行 (preflight): 12/26〜12/31 の毎朝 09:00 JST。PR が merge できる状態か (衝突・保護の
+# 条件) を見て、PR を main に重ねた中身でテストを回す。失敗すれば GitHub から失敗メールが届く。
+# 予行が落ちたら: release/official-2027 を main の上に rebase して push し直す (merge commit は
+# 入れない — rebase merge できなくなる)。
+#
+# merge を rebase にする理由: 本番に出るコミットの作者が PR の作者 (SITION.jp) のまま残る。
+# merge commit だと作者が github-actions[bot] になり、Vercel が本番を出さないおそれがある。
+#
+# 🔴 切り替え PR で .github/workflows/ のファイルを足す・変える・消すことはしない。
+#    このワークフローの token (GITHUB_TOKEN) は workflows の権限を持てないので、
+#    そうした PR は 00:00 の merge で拒否される。このファイルは 2027-01-01 の後に通常の PR で消す
+#    (merge 後に起動しても「merge 済み — 何もしない」で終わる)。
 # 止めたいときは切り替え PR を close する。
 # 設計: SITION core 08_DOCS/knowledge/specs/2026-12-01-lvm-lmk-official-launch-design.md
 
@@ -19,11 +27,11 @@ on:
     - cron: "0 15 31 12 *"
     - cron: "20 15 31 12 *"
     - cron: "45 15 31 12 *"
-    - cron: "0 0 29 12 *"
+    - cron: "0 0 26-31 12 *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "preflight = merge できるか確かめるだけ / merge = 2027-01-01 (JST) なら merge"
+        description: "preflight = merge できるか・テストが通るかを確かめるだけ / merge = 2027-01-01 (JST) なら merge"
         type: choice
         options: [preflight, merge]
         default: preflight
@@ -39,8 +47,12 @@ concurrency:
 jobs:
   launch:
     runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.run.outputs.mode }}
+      number: ${{ steps.run.outputs.number }}
     steps:
-      - name: Merge release/official-2027 on 2027-01-01 JST
+      - name: Check (preflight) or merge release/official-2027 on 2027-01-01 JST
+        id: run
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -53,14 +65,15 @@ jobs:
           set -euo pipefail
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             MODE="$INPUT_MODE"
-          elif [ "$EVENT_SCHEDULE" = "0 0 29 12 *" ]; then
+          elif [ "$EVENT_SCHEDULE" = "0 0 26-31 12 *" ]; then
             MODE=preflight
           else
             MODE=merge
           fi
           echo "mode=$MODE"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
 
-          PR_JSON=$(gh pr list --head "$RELEASE_BRANCH" --state all --limit 1 --json number,state,mergeable,isDraft --jq '.[0] // empty')
+          PR_JSON=$(gh pr list --head "$RELEASE_BRANCH" --state all --limit 1 --json number,state,isDraft --jq '.[0] // empty')
           if [ -z "$PR_JSON" ]; then
             echo "::error::$RELEASE_BRANCH の PR が見つからない"
             exit 1
@@ -79,24 +92,27 @@ jobs:
           fi
 
           # mergeable は GitHub が裏で計算するので UNKNOWN の間は少し待つ
-          MERGEABLE=UNKNOWN
+          QUERY='query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){pullRequest(number:$number){mergeable mergeStateStatus canBeRebased isDraft}}}'
           for _ in 1 2 3 4 5 6; do
-            MERGEABLE=$(gh pr view "$NUMBER" --json mergeable --jq .mergeable)
-            [ "$MERGEABLE" != "UNKNOWN" ] && break
+            PR_STATE=$(gh api graphql -F owner="${GH_REPO%%/*}" -F name="${GH_REPO##*/}" -F number="$NUMBER" \
+              -f query="$QUERY" --jq .data.repository.pullRequest)
+            [ "$(echo "$PR_STATE" | jq -r .mergeable)" != "UNKNOWN" ] && break
             sleep 10
           done
-          DRAFT=$(echo "$PR_JSON" | jq -r .isDraft)
-          REBASEABLE=$(gh api graphql -F owner="${GH_REPO%%/*}" -F name="${GH_REPO##*/}" -F number="$NUMBER" \
-            -f query='query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){pullRequest(number:$number){canBeRebased}}}' \
-            --jq .data.repository.pullRequest.canBeRebased)
-          echo "mergeable=$MERGEABLE rebaseable=$REBASEABLE draft=$DRAFT"
-          if [ "$MERGEABLE" != "MERGEABLE" ] || [ "$REBASEABLE" != "true" ] || [ "$DRAFT" = "true" ]; then
-            echo "::error::PR #$NUMBER は merge できる状態でない (mergeable=$MERGEABLE rebaseable=$REBASEABLE draft=$DRAFT)"
+          MERGEABLE=$(echo "$PR_STATE" | jq -r .mergeable)
+          MERGE_STATE=$(echo "$PR_STATE" | jq -r .mergeStateStatus)
+          REBASEABLE=$(echo "$PR_STATE" | jq -r .canBeRebased)
+          DRAFT=$(echo "$PR_STATE" | jq -r .isDraft)
+          echo "mergeable=$MERGEABLE mergeState=$MERGE_STATE rebaseable=$REBASEABLE draft=$DRAFT"
+          if [ "$MERGEABLE" != "MERGEABLE" ] || [ "$REBASEABLE" != "true" ] || [ "$DRAFT" = "true" ] \
+             || [ "$MERGE_STATE" = "DIRTY" ] || [ "$MERGE_STATE" = "BLOCKED" ] || [ "$MERGE_STATE" = "BEHIND" ]; then
+            echo "::error::PR #$NUMBER は merge できる状態でない (mergeable=$MERGEABLE mergeState=$MERGE_STATE rebaseable=$REBASEABLE draft=$DRAFT)"
             exit 1
           fi
 
           if [ "$MODE" = "preflight" ]; then
-            echo "merge できる状態 (preflight)"
+            echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+            echo "merge できる状態 (preflight) — 続けてテストを回す"
             exit 0
           fi
 
@@ -108,3 +124,20 @@ jobs:
 
           gh pr merge "$NUMBER" --rebase
           echo "PR #$NUMBER を merge した"
+
+  verify:
+    needs: launch
+    if: needs.launch.outputs.mode == 'preflight' && needs.launch.outputs.number != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ needs.launch.outputs.number }}/merge
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
