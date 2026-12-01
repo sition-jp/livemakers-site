@@ -41,6 +41,9 @@ export const PAGE_CHROME_ROUTES = [
   "/sessions/archive",
   // 動画 (YouTube @LiveMakersCom の受け皿・2026-10-31 田平氏指示でメニューへ)
   "/videos",
+  // 特集 (2026-12-01 田平氏 GO): メニューの「特集」= 一覧・トップの見出しの横の札と右の列のカード = 特集のページ
+  "/features",
+  "/features/2027-prophecy",
   "/future-atlas",
   "/future-atlas/ledger",
   "/future-atlas/methodology",

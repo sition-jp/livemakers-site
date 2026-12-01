@@ -74,7 +74,12 @@ describe("series page with empty inventory", () => {
     render(page);
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
     expect(document.querySelectorAll("[data-article-id]")).toHaveLength(0);
-    expect(screen.getByRole("link").getAttribute("href")).toBe("/brief");
+    // 右の列の特集のカード (2026-12-01〜2027-01-31 の期間だけ出る) は数えない
+    const links = screen
+      .getAllByRole("link")
+      .filter((link) => !link.closest("[data-feature-rail]"));
+    expect(links).toHaveLength(1);
+    expect(links[0]?.getAttribute("href")).toBe("/brief");
   });
 
   it("shows one Future Atlas guidance link only after the surface is published", async () => {

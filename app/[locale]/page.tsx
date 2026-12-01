@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Fragment } from "react";
 
+import { FeatureMastheadCard } from "@/components/features/FeatureCards";
 import { HomeComposition } from "@/components/home/HomeComposition";
+import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
+import { buildFeaturePromo } from "@/lib/features/promo";
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { loadFutureAtlas } from "@/lib/future-atlas/load";
 import { loadEffectiveSurfacePublished } from "@/lib/future-atlas/surface";
@@ -83,6 +86,12 @@ export default async function OverviewPage({
       }
     : null;
   const latestVideoRows = { items: getPostedVideoCards(), label: tVideos("rowLabel") };
+  // 特集の札 (2026-12-01 田平氏の案: 見出しの右の空いた場所)。カタログは
+  // loadHomeCompositionProps と同じ呼び方なので、同じ request の中では取りに行き直さない
+  const featurePromo = buildFeaturePromo({
+    articles: (await loadPublicArticleInflowCatalog()).articles,
+    locale,
+  });
 
   return (
     <>
@@ -92,29 +101,36 @@ export default async function OverviewPage({
       {/* masthead は勾配台帳の対象外 (chrome 項 0) — data-ledger-group の
           外側・page 直下の全幅 header として描画する (G44 D8/P3-6)。 */}
       <header className="w-full">
-        <div className="mx-auto max-w-[1760px] px-4 pt-6 md:px-8">
-          {/* 2026-10-12: 3 句 (見る・読む・描く) になり mobile で折り返すため、
-              句の途中では折らず区切り記号の直後だけで折る。split の奇数番は
-              区切り直後の空白 (ja は空・en は半角スペース)。 */}
-          <h1 className="text-xl font-bold text-text-primary md:text-2xl">
-            {copy.masthead.title
-              .split(/(?<=[・·])(\s*)/)
-              .map((part, index) =>
-                index % 2 === 0 ? (
-                  <span key={index} className="whitespace-nowrap">
-                    {part}
-                  </span>
-                ) : (
-                  <Fragment key={index}>
-                    {part}
-                    <wbr />
-                  </Fragment>
-                ),
-              )}
-          </h1>
-          <p className="mt-1 text-[11px] text-text-tertiary">
-            {copy.masthead.subtitle}
-          </p>
+        <div className="mx-auto max-w-[1760px] px-4 pt-6 md:px-8 xl:flex xl:items-center xl:justify-between xl:gap-8">
+          <div className="min-w-0">
+            {/* 2026-10-12: 3 句 (見る・読む・描く) になり mobile で折り返すため、
+                句の途中では折らず区切り記号の直後だけで折る。split の奇数番は
+                区切り直後の空白 (ja は空・en は半角スペース)。 */}
+            <h1 className="text-xl font-bold text-text-primary md:text-2xl">
+              {copy.masthead.title
+                .split(/(?<=[・·])(\s*)/)
+                .map((part, index) =>
+                  index % 2 === 0 ? (
+                    <span key={index} className="whitespace-nowrap">
+                      {part}
+                    </span>
+                  ) : (
+                    <Fragment key={index}>
+                      {part}
+                      <wbr />
+                    </Fragment>
+                  ),
+                )}
+            </h1>
+            <p className="mt-1 text-[11px] text-text-tertiary">
+              {copy.masthead.subtitle}
+            </p>
+          </div>
+          {featurePromo ? (
+            <div className="mt-3 xl:mt-0 xl:w-[440px] xl:shrink-0">
+              <FeatureMastheadCard promo={featurePromo} />
+            </div>
+          ) : null}
         </div>
       </header>
       <HomeComposition

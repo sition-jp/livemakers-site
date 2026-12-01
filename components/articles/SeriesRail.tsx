@@ -7,6 +7,8 @@ import { mergeLatestEntries } from "@/lib/articles/latest-articles";
 import { buildAtlasEntry } from "@/lib/home/atlas-entry";
 import { restartStageSummary } from "@/lib/restart-map/stages";
 import { VideoRailCard, type VideoRailCardProps } from "@/components/videos/VideoRailCard";
+import { FeatureRailCard } from "@/components/features/FeatureCards";
+import type { FeaturePromo } from "@/lib/features/promo";
 
 /**
  * 記事詳細のカテゴリ索引レール (G44 D9・2026-10-29 から 10 カテゴリ)。並び順は spec §4 で固定し、現在記事の
@@ -114,6 +116,7 @@ export function SeriesRail({
   relatedVideo = null,
   latestVideo = null,
   latestVideoRows = null,
+  feature = null,
 }: {
   articles: ArticleMeta[];
   /** 閲覧中の記事。記事でないページ (動画の記事など) は null — 先頭へ移す枠も除外もしない */
@@ -123,6 +126,8 @@ export function SeriesRail({
   relatedVideo?: Omit<VideoRailCardProps, "placement"> | null;
   latestVideo?: Omit<VideoRailCardProps, "placement"> | null;
   latestVideoRows?: LatestVideoRows | null;
+  /** 右の列の一番上の特集のカード (2026-12-01 田平氏 GO) */
+  feature?: FeaturePromo | null;
 }) {
   const byNewest = (left: ArticleMeta, right: ArticleMeta): number =>
     right.publishedAtJst.localeCompare(left.publishedAtJst);
@@ -153,6 +158,11 @@ export function SeriesRail({
       className="mt-12 min-w-0 border-t border-border-primary pt-6 lg:mt-0 lg:border-t-0 lg:pt-0"
       aria-label={copy.railTitle}
     >
+      {feature ? (
+        <div className="mb-6">
+          <FeatureRailCard promo={feature} />
+        </div>
+      ) : null}
       {relatedVideo ? (
         <div className="mb-6">
           <VideoRailCard {...relatedVideo} placement="related" />

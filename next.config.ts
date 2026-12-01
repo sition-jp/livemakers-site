@@ -49,6 +49,7 @@ const UNPREFIXED_PUBLIC_SECTIONS = [
   "brief",
   "contact",
   "editorial-policy",
+  "features",
   "future-atlas",
   "privacy",
   "sessions",
@@ -80,6 +81,9 @@ const nextConfig = {
     "/[locale]/articles/series/[series]": ["./content/videos/**/*"],
     "/[locale]/articles/series/[series]/page/[page]": ["./content/videos/**/*"],
     "/[locale]/videos": ["./content/videos/**/*"],
+    // 特集の一覧とページ (2026-12-01) も右の列で動画の記事を混ぜる
+    "/[locale]/features": ["./content/videos/**/*"],
+    "/[locale]/features/[feature]": ["./content/videos/**/*"],
     "/[locale]/videos/[slug]": ["./content/videos/**/*"],
   },
   async redirects() {

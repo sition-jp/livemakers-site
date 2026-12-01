@@ -342,6 +342,7 @@ export default async function ArticleDetailPage({
             : null
         }
         latestVideoRows={{ items: getPostedVideoCards(), label: tVideos("rowLabel") }}
+        showFeature={language === "ja"}
       />
     </div>
   );

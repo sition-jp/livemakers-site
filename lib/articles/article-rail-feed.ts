@@ -1,4 +1,5 @@
 import type { ArticleMeta } from "@/lib/articles/article-model";
+import type { FeaturePromo } from "@/lib/features/promo";
 
 /**
  * 記事ページの右レーン (カテゴリ索引) と関連記事を、ブラウザが
@@ -17,6 +18,8 @@ export type ArticleRailFeed = {
   articles: ArticleMeta[];
   /** 未来アトラスを公開面に出しているか (レーンの見出しと入口が変わる) */
   surfacePublished: boolean;
+  /** 右の列の一番上の特集のカード (2026-12-01 田平氏 GO)。日本語の記事のページだけで出す */
+  feature?: FeaturePromo | null;
 };
 
 /** 全体の新しい順で残す本数 (最新の記事 20 本 + 開いている記事の除外 + 関連記事の余裕)。 */

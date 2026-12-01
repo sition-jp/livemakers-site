@@ -84,6 +84,9 @@ export const ARTICLE_LISTING_ROUTES = [
   "/[locale]/topics/[topic]",
   "/[locale]/topics/[topic]/page/[page]",
   "/[locale]/videos",
+  // 特集の一覧とページ (2026-12-01): 記事の題から回を拾うので記事の公開で作り直す
+  "/[locale]/features",
+  "/[locale]/features/[feature]",
 ] as const;
 
 /** 記事カタログから作る RSS・sitemap (記事の合図で一緒に作り直す)。 */

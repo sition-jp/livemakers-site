@@ -9,6 +9,7 @@ import type { VideoRailCardProps } from "@/components/videos/VideoRailCard";
 import type { ArticleFamily, ArticleMeta } from "@/lib/articles/article-model";
 import { isArticleRailFeed, type ArticleRailFeed } from "@/lib/articles/article-rail-feed";
 import { getRelatedArticles } from "@/lib/articles/related";
+import type { FeaturePromo } from "@/lib/features/promo";
 
 export const ARTICLE_RAIL_ENDPOINT = "/api/article-rail";
 
@@ -58,9 +59,12 @@ export function ArticleSeriesRailClient({
   relatedVideo = null,
   latestVideo = null,
   latestVideoRows = null,
+  showFeature = false,
 }: {
   current: ArticleMeta;
   copy: SeriesRailCopy;
+  /** 特集のカードを出すか (日本語の記事のページだけ・2026-12-01) */
+  showFeature?: boolean;
   relatedVideo?: Omit<VideoRailCardProps, "placement"> | null;
   latestVideo?: Omit<VideoRailCardProps, "placement"> | null;
   latestVideoRows?: LatestVideoRows | null;
@@ -91,7 +95,24 @@ export function ArticleSeriesRailClient({
       relatedVideo={relatedVideo}
       latestVideo={latestVideo}
       latestVideoRows={latestVideoRows}
+      feature={showFeature && isFeaturePromo(feed.feature) ? feed.feature : null}
     />
+  );
+}
+
+/** /api/article-rail の特集のカード (古い応答には無い・形が違えば出さない) */
+function isFeaturePromo(value: unknown): value is FeaturePromo {
+  if (!value || typeof value !== "object") return false;
+  const promo = value as Record<string, unknown>;
+  return (
+    typeof promo.slug === "string" &&
+    typeof promo.href === "string" &&
+    promo.href.startsWith("/features/") &&
+    typeof promo.titleJa === "string" &&
+    typeof promo.taglineJa === "string" &&
+    typeof promo.totalEpisodes === "number" &&
+    typeof promo.publishedCount === "number" &&
+    typeof promo.latestPublishedN === "number"
   );
 }
 

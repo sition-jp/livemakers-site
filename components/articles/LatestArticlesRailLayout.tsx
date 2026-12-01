@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { FeatureRailCard } from "@/components/features/FeatureCards";
 import { LatestArticlesCard } from "@/components/home/LatestArticlesCard";
 import type { LatestArticlesRailData } from "@/lib/articles/latest-articles-rail";
 
@@ -27,6 +28,11 @@ export function LatestArticlesRailLayout({
         aria-label={rail.copy.title}
         className="mt-12 min-w-0 lg:mt-0"
       >
+        {rail.feature ? (
+          <div className="mb-6">
+            <FeatureRailCard promo={rail.feature} />
+          </div>
+        ) : null}
         <LatestArticlesCard articles={rail.articles} copy={rail.copy} videos={rail.videos} />
       </aside>
     </div>

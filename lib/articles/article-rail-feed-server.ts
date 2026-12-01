@@ -4,6 +4,7 @@ import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-fe
 import { isArticleInflowV2Enabled } from "@/lib/articles/article-inflow-v2";
 import { loadRailContext } from "@/lib/articles/article-detail-context";
 import { trimRailArticles, type ArticleRailFeed } from "@/lib/articles/article-rail-feed";
+import { buildFeaturePromo } from "@/lib/features/promo";
 import { loadFutureAtlas } from "@/lib/future-atlas/load";
 import { loadEffectiveSurfacePublished } from "@/lib/future-atlas/surface";
 
@@ -16,11 +17,19 @@ export async function loadArticleRailFeed(): Promise<ArticleRailFeed> {
   const futureAtlas = await loadFutureAtlas();
   if (isArticleInflowV2Enabled()) {
     const { railArticles, surfacePublished } = await loadRailContext(futureAtlas.config);
-    return { articles: trimRailArticles(railArticles), surfacePublished };
+    return {
+      articles: trimRailArticles(railArticles),
+      surfacePublished,
+      feature: buildFeaturePromo({ articles: railArticles, locale: "ja" }),
+    };
   }
   const [catalog, surfacePublished] = await Promise.all([
     loadPublicArticleInflowCatalog(),
     loadEffectiveSurfacePublished(futureAtlas),
   ]);
-  return { articles: trimRailArticles(catalog.articles), surfacePublished };
+  return {
+    articles: trimRailArticles(catalog.articles),
+    surfacePublished,
+    feature: buildFeaturePromo({ articles: catalog.articles, locale: "ja" }),
+  };
 }

@@ -1,0 +1,137 @@
+/* @vitest-environment jsdom */
+import { render } from "@testing-library/react";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { describe, expect, it, vi } from "vitest";
+
+import { SeriesRail, buildTestSeriesRailCopy } from "@/components/articles/SeriesRail";
+import { FeatureMastheadCard, FeatureRailCard } from "@/components/features/FeatureCards";
+import { buildFeaturePromo, featureProgressLabelJa, type FeaturePromo } from "@/lib/features/promo";
+import { isAllowedChromeRoute } from "@/lib/livemakers-terminal-preview/public-topology";
+
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({
+    href,
+    children,
+    ...props
+  }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; children: ReactNode }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}));
+
+const IN_WINDOW = new Date("2026-12-05T00:00:00Z");
+const ARTICLES = [
+  {
+    titleJa: "🔬 Deep Dive｜特集「2027年の予言＃1」日銀、国債の買い入れを再び増やす年に",
+    href: "/articles/deep-dive-20261201-5672f88f",
+    publishedAtJst: "2026-12-01T06:29:48+09:00",
+  },
+  {
+    titleJa: "🔬 Deep Dive｜特集「2027年の予言＃3」三つ目",
+    href: "/articles/deep-dive-20261203-cccc",
+    publishedAtJst: "2026-12-03T06:20:00+09:00",
+  },
+];
+
+function promo(): FeaturePromo {
+  const built = buildFeaturePromo({ articles: ARTICLES, locale: "ja", now: IN_WINDOW });
+  if (!built) throw new Error("expected a promo in the window");
+  return built;
+}
+
+describe("buildFeaturePromo", () => {
+  it("期間の中・日本語なら特集のカードの中身を組む", () => {
+    expect(promo()).toEqual({
+      slug: "2027-prophecy",
+      href: "/features/2027-prophecy",
+      titleJa: "特集 2027年の予言",
+      taglineJa: "2026 年の出来事から、2027 年を言い切る 20 の予言",
+      hero: {
+        src: "/features/2027-prophecy/hero.jpg",
+        width: 1456,
+        height: 816,
+        alt: expect.stringContaining("望遠鏡"),
+      },
+      thumb: {
+        src: "/features/2027-prophecy/thumb.jpg",
+        width: 400,
+        height: 225,
+        alt: expect.stringContaining("望遠鏡"),
+      },
+      totalEpisodes: 20,
+      publishedCount: 2,
+      latestPublishedN: 3,
+    });
+  });
+
+  it("英語・期間の外・特集のページ自身では出さない", () => {
+    expect(buildFeaturePromo({ articles: ARTICLES, locale: "en", now: IN_WINDOW })).toBeNull();
+    expect(
+      buildFeaturePromo({ articles: ARTICLES, locale: "ja", now: new Date("2027-02-01T00:00:00Z") }),
+    ).toBeNull();
+    expect(
+      buildFeaturePromo({
+        articles: ARTICLES,
+        locale: "ja",
+        now: IN_WINDOW,
+        exceptSlug: "2027-prophecy",
+      }),
+    ).toBeNull();
+  });
+
+  it("進み具合の 1 行", () => {
+    expect(featureProgressLabelJa(promo())).toBe("#3 まで公開中・全 20 本");
+    expect(featureProgressLabelJa({ ...promo(), publishedCount: 0, latestPublishedN: 0 })).toBe(
+      "全 20 本・まもなく",
+    );
+    expect(featureProgressLabelJa({ ...promo(), publishedCount: 20, latestPublishedN: 20 })).toBe(
+      "全 20 本",
+    );
+  });
+});
+
+describe("特集の入口のカード", () => {
+  it("右の列のカードは特集のページへ飛び、絵が無いときは藍の地に題を出す", () => {
+    const { container } = render(<FeatureRailCard promo={{ ...promo(), hero: null, thumb: null }} />);
+    const card = container.querySelector("[data-feature-rail='2027-prophecy']");
+    expect(card).not.toBeNull();
+    expect(card?.hasAttribute("data-index-nav")).toBe(true);
+    const link = card?.querySelector("a");
+    expect(link?.getAttribute("href")).toBe("/features/2027-prophecy");
+    expect(isAllowedChromeRoute(link!.getAttribute("href")!)).toBe(true);
+    expect(card?.querySelector("[data-feature-art-fallback]")?.textContent).toBe("2027年の予言");
+    expect(card?.textContent).toContain("#3 まで公開中");
+  });
+
+  it("絵があれば絵を出す", () => {
+    const hero = { src: "/features/2027-prophecy/hero.jpg", width: 1600, height: 900, alt: "望遠鏡" };
+    const { container } = render(<FeatureRailCard promo={{ ...promo(), hero }} />);
+    expect(container.querySelector("img")?.getAttribute("src")).toBe(hero.src);
+    expect(container.querySelector("[data-feature-art-fallback]")).toBeNull();
+  });
+
+  it("トップの見出しの横の札は小さな切り抜きの絵を使う", () => {
+    const { container } = render(<FeatureMastheadCard promo={promo()} />);
+    expect(container.querySelector("img")?.getAttribute("src")).toBe(
+      "/features/2027-prophecy/thumb.jpg",
+    );
+    const link = container.querySelector("a[data-feature-masthead='2027-prophecy']");
+    expect(link?.getAttribute("href")).toBe("/features/2027-prophecy");
+    expect(link?.textContent).toContain("2027年の予言");
+    expect(link?.textContent).toContain("#3 まで公開中");
+  });
+
+  it("記事の右の列 (SeriesRail) の一番上に出る・無ければ出ない", () => {
+    const copy = buildTestSeriesRailCopy();
+    const withFeature = render(
+      <SeriesRail articles={[]} current={null} surfacePublished={false} copy={copy} feature={promo()} />,
+    );
+    const aside = withFeature.container.querySelector("[data-article-rail]");
+    expect(aside?.firstElementChild?.querySelector("[data-feature-rail]")).not.toBeNull();
+    const without = render(
+      <SeriesRail articles={[]} current={null} surfacePublished={false} copy={copy} />,
+    );
+    expect(without.container.querySelector("[data-feature-rail]")).toBeNull();
+  });
+});

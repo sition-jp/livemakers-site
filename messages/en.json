@@ -24,7 +24,8 @@
     "landmark": "LANDMARK",
     "restartMap": "RESTART MAP",
     "cycleForecast": "CYCLE FORECAST",
-    "videos": "VIDEOS"
+    "videos": "VIDEOS",
+    "features": "FEATURES"
   },
   "assets": {
     "dashboard": {
@@ -1583,5 +1584,20 @@
     "seriesHeading": "Browse by series",
     "bodyTier": "Body matches",
     "fulltextUnavailable": "Full-text search is temporarily unavailable; showing title and excerpt matches."
+  },
+  "features": {
+    "title": "Features",
+    "intro": "Features that follow one theme across articles and videos (in Japanese).",
+    "listHeading": "Features",
+    "episodesHeading": "20 prophecies",
+    "videosHeading": "Videos",
+    "summaryLabel": "Summary",
+    "readArticle": "Read",
+    "upcoming": "Out {date}",
+    "pending": "Coming soon",
+    "playlist": "Shorts playlist (YouTube)",
+    "answerHeading": "Scoring",
+    "answerBody": "At the end of 2027, each prophecy will be scored. The scoring article will be added here.",
+    "toFeature": "Open the feature"
   }
 }

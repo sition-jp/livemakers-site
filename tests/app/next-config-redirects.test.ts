@@ -24,7 +24,7 @@ describe("next.config redirects", () => {
     expect(index).toBeGreaterThan(-1);
     expect(redirects[index]).toEqual({
       source:
-        "/:section(about|articles|brief|contact|editorial-policy|future-atlas|privacy|sessions|topics|turning-points|videos)/:path([^/.]+)+",
+        "/:section(about|articles|brief|contact|editorial-policy|features|future-atlas|privacy|sessions|topics|turning-points|videos)/:path([^/.]+)+",
       destination: "/ja/:section/:path*",
       permanent: true,
     });
