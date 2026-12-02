@@ -1,0 +1,104 @@
+{
+  "sessionId": "2026-12-02-europe-bridge",
+  "date": "2026-12-02",
+  "sessionSlug": "europe-bridge",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-02-europe-bridge",
+  "canonicalArticleUrl": "/sessions/2026-12-02-europe-bridge",
+  "publishedAt": "2026-12-03T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261202_1203_b8fce410",
+  "asOfJst": "2026-12-02T12:37:11+09:00",
+  "focusInstruments": [
+    "eur_usd",
+    "us10y"
+  ],
+  "titleJa": "Europe Bridge Terminal — 12月2日 12:03 JST（読み解きのみ）",
+  "bullets": [
+    "バフェット氏が 96 歳で死去、生前と死後の寄付が富裕層の基準を引き上げた",
+    "円が再び 1 ドル＝160 円台、FRB の会合を控え東京が試される",
+    "片山財務相「必要なら大胆な為替の措置を取る」"
+  ],
+  "editorial": {
+    "digestId": "dig_20261202_1237_8f3e92e0",
+    "crawlAnchorJst": "2026-12-02T12:03:00+09:00",
+    "writtenAtJst": "2026-12-02T12:37:11+09:00",
+    "lead": "バフェット氏の死去が伝わる中、市場の軸は FRB の利上げ観測に移った。米国債の売りが日本の国債と円に波及し、円は再び 1 ドル＝160 円台に入った。片山財務相は大胆な措置に言及し、介入の線引きが試されている。ワシントンではエヌビディアの対中半導体をめぐり、司法省の召喚状と商務長官の証言が重なった。",
+    "items": [
+      {
+        "headline": "バフェット氏が 96 歳で死去、生前と死後の寄付が富裕層の基準を引き上げた",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/warren-buffetts-philanthropy-set-a-new-bar-for-the-ultrawealthy-in-life-and-in-death",
+        "note": "バークシャー・ハサウェイを率いた投資家の死去。市場の関心は後継体制と保有株の行方に移る。"
+      },
+      {
+        "headline": "円が再び 1 ドル＝160 円台、FRB の会合を控え東京が試される",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-02/yen-s-slide-past-160-tests-tokyo-as-traders-eye-fed-decision"
+      },
+      {
+        "headline": "片山財務相「必要なら大胆な為替の措置を取る」",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-02/japan-s-katayama-says-will-take-bold-action-on-fx-if-necessary",
+        "note": "円安への口先の牽制。介入の有無は 160 円台の定着度で測られる。"
+      },
+      {
+        "headline": "FRB の利上げ観測で米国債が売られ、日本の国債も下落",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-02/japanese-bonds-drop-as-fed-rate-hike-bets-drive-treasury-selloff"
+      },
+      {
+        "headline": "米雇用の強さで利上げ観測、金は下げ幅を広げる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-02/gold-holds-drop-as-strong-us-jobs-data-keeps-rate-hike-bets-high"
+      },
+      {
+        "headline": "FRB、銀行と信用組合が仲介機関を通じて即時送金網を使える範囲を広げる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-01/fed-expands-bank-credit-union-use-of-payment-network-system"
+      },
+      {
+        "headline": "米司法省、半導体密輸の捜査でエヌビディアに召喚状",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes"
+      },
+      {
+        "headline": "ホワイトハウス、ラトニック商務長官がエヌビディアをめぐり上院で証言すると表明",
+        "sourceUrl": "https://www.politico.com/live-updates/2026/12/01/congress/white-house-says-lutnick-will-testify-on-nvidia-after-gop-outrage-01188114",
+        "note": "一度は証言を見送るとされ、上院銀行委員長が召喚も辞さない姿勢を示していた。"
+      },
+      {
+        "headline": "議会が許認可制度の改革を含むエネルギー・雇用法案を可決",
+        "sourceUrl": "https://www.foxnews.com/politics/trump-scores-major-bipartisan-win-congress-passes-sweeping-energy-jobs-bill"
+      },
+      {
+        "headline": "シューマー氏が上院の多数党院内総務に選出",
+        "sourceUrl": "https://www.nbcnews.com/nightly-news/video/chuck-schumer-elected-senate-majority-leader-274463301793"
+      },
+      {
+        "headline": "上院委員会、トランプ氏の SEC 委員候補を承認 本会議の採決へ",
+        "sourceUrl": "https://www.coindesk.com/policy/2026/12/01/u-s-senate-committee-signs-off-on-trump-s-sec-picks-on-way-to-final-confirmation"
+      },
+      {
+        "headline": "米国防総省、中国が最近地球の軌道上で宇宙兵器を試験したと発表",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/02/china-space-weapons-test-pentagon-trump"
+      },
+      {
+        "headline": "アマゾン、1.1 兆パラメータの公開モデル「Ergo」を商用利用可で公開",
+        "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/02/2000003627/"
+      },
+      {
+        "headline": "Uphold が DLT Finance を買収、銀行や証券会社が資産をオンチェーンに載せる規制下の経路に",
+        "sourceUrl": "https://thedefiant.io/news/tradfi-and-fintech/uphold-acquires-dlt-finance-regulated-path-bring-any-asset-onchain"
+      },
+      {
+        "headline": "韓国、半導体好況で過去最大の予算をさらに増額し国債発行を減らす",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-02/south-korea-to-boost-record-budget-cut-bond-sales-on-chip-boom"
+      },
+      {
+        "headline": "金融庁、あいち銀行に信託業務の兼営を認可",
+        "sourceUrl": "https://www.fsa.go.jp/news/r8/ginkou/202612kenei.html"
+      }
+    ],
+    "watch": [
+      "FRB の会合を前に、160 円台の円安が定着するか、政府が実際に動くか",
+      "ラトニック商務長官の上院証言で、エヌビディアの対中輸出の線引きがどう語られるか",
+      "バークシャー・ハサウェイの後継体制と保有株の扱いをめぐる続報"
+    ]
+  },
+  "observationStatus": "absent"
+}
