@@ -43,4 +43,15 @@ describe("locked LiveMakers logo mark", () => {
       fs.statSync(path.join(process.cwd(), "app/apple-icon.png")).size,
     ).toBeGreaterThan(1_000);
   });
+
+  it("draws the lime tile with a black mark when tile is set", () => {
+    const { container } = render(<LogoMark tile />);
+    const svg = container.querySelector("svg")!;
+    expect(svg).toHaveAttribute("data-logo-tile");
+    expect(svg.querySelector("rect")).toHaveAttribute("rx", "10");
+    expect(svg.querySelector("rect")).toHaveAttribute("fill", "#8AE617");
+    expect(
+      [...svg.querySelectorAll("path, circle")].map((el) => el.getAttribute("fill")),
+    ).toEqual(["#000000", "#000000", "#000000", "#000000"]);
+  });
 });
