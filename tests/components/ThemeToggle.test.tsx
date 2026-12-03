@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { ThemeToggle, THEME_STORAGE_KEY } from "@/components/ui/ThemeToggle";
 
 beforeEach(() => {
@@ -40,6 +40,24 @@ describe("ThemeToggle", () => {
 
     expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+  });
+
+  it("follows data-theme changes made outside the toggle (device switch)", async () => {
+    render(<ThemeToggle />);
+    await act(async () => {
+      document.documentElement.setAttribute("data-theme", "dark");
+    });
+    expect(screen.getByRole("button", { name: "Dark" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await act(async () => {
+      document.documentElement.removeAttribute("data-theme");
+    });
+    expect(screen.getByRole("button", { name: "Light" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 
   it("syncs its pressed state from a pre-paint dark attribute on mount", () => {

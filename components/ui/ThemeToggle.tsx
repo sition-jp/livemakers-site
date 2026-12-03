@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-export type ThemeName = "light" | "dark";
+import { THEME_STORAGE_KEY, type ThemeName } from "@/lib/theme/theme-init";
 
-export const THEME_STORAGE_KEY = "lmk-theme";
+export { THEME_STORAGE_KEY, type ThemeName };
 
 function applyTheme(theme: ThemeName) {
   // Light is the default: it is expressed as the *absence* of the attribute
@@ -17,15 +17,22 @@ function applyTheme(theme: ThemeName) {
 }
 
 export function ThemeToggle() {
-  // The server render assumes the light default. The real preference is
-  // synced from the DOM after mount (set pre-paint by the inline init script
-  // in the locale layout), so hydration never mismatches.
+  // The server render assumes the light default. The real theme is synced
+  // from the DOM after mount (set pre-paint by the inline init script in the
+  // locale layout — stored choice, else the device setting), so hydration
+  // never mismatches.
   const [theme, setTheme] = useState<ThemeName>("light");
 
   useEffect(() => {
-    if (document.documentElement.getAttribute("data-theme") === "dark") {
-      setTheme("dark");
-    }
+    const root = document.documentElement;
+    const sync = () =>
+      setTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+    sync();
+    // 押したことがない人は端末の設定に従う。ページを開いたまま端末が
+    // 切り替わると初期化スクリプトが data-theme を書き換えるので、それに合わせる
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
   }, []);
 
   function select(next: ThemeName) {

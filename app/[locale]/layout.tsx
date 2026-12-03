@@ -10,6 +10,7 @@ import { pickClientMessages } from "@/lib/i18n/client-messages";
 import { localeDefaultMetadata } from "@/lib/seo/locale-default-metadata";
 import { RSS_FEED_URL, SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
+import { THEME_INIT_SCRIPT } from "@/lib/theme/theme-init";
 
 // Self-hosted via next/font so the design typeface renders identically on
 // every device (2026-07-04 review: system fallbacks drifted to serif when
@@ -71,10 +72,11 @@ export default async function LocaleLayout({
   const futureAtlas = await loadFutureAtlas();
   const surfacePublished = futureAtlas.config.surfacePublished;
 
-  // Applies a stored dark preference before first paint so there is no
-  // light-flash for returning dark users. Light is the default and needs no
-  // attribute; suppressHydrationWarning covers the client-set data-theme.
-  const themeInitScript = `try{if(localStorage.getItem("lmk-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}`;
+  // Applies the theme before first paint so there is no light-flash: a stored
+  // choice wins, otherwise the device setting (2026-12-03 田平氏 GO・A 案).
+  // Light is the default and needs no attribute; suppressHydrationWarning
+  // covers the client-set data-theme. See lib/theme/theme-init.ts.
+  const themeInitScript = THEME_INIT_SCRIPT;
 
   return (
     <html
