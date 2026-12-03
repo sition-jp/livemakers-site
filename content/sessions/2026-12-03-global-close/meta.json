@@ -1,0 +1,103 @@
+{
+  "sessionId": "2026-12-03-global-close",
+  "date": "2026-12-03",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-03-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-03-global-close",
+  "publishedAt": "2026-12-04T02:30:07+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261203_2303_9061b3d2",
+  "asOfJst": "2026-12-04T00:01:32+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月3日 23:03 JST（読み解きのみ）",
+  "bullets": [
+    "米政府が耐量子暗号への移行を急ぐよう求め、ビットコインは 5.2 万ドル台へ急落",
+    "ビットコインは 1 日で約 15% 下げ、清算は 20 億ドルを超えた",
+    "Glassnode: 平均的な保有者の取得価格 (実現価格) まで下落し、損益ゼロの水準に戻った"
+  ],
+  "editorial": {
+    "digestId": "dig_20261203_0001_b689e518",
+    "crawlAnchorJst": "2026-12-03T23:03:00+09:00",
+    "writtenAtJst": "2026-12-04T00:01:32+09:00",
+    "lead": "米政府が耐量子暗号への移行を急ぐよう求めた一日は、暗号資産市場にとって「将来の弱点」が今日の売りに変わった日になった。ビットコインは 5.2 万ドル台まで下げ、保有者の平均取得価格に並んだ。資金の逃げ場は債券に向かい、各チェーンは耐量子化の期限と設計を相次いで示した。",
+    "items": [
+      {
+        "headline": "米政府が耐量子暗号への移行を急ぐよう求め、ビットコインは 5.2 万ドル台へ急落",
+        "sourceUrl": "https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000",
+        "note": "暗号の将来の弱点への懸念が、そのまま売りの理由になった一日だった。"
+      },
+      {
+        "headline": "ビットコインは 1 日で約 15% 下げ、清算は 20 億ドルを超えた",
+        "sourceUrl": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627"
+      },
+      {
+        "headline": "Glassnode: 平均的な保有者の取得価格 (実現価格) まで下落し、損益ゼロの水準に戻った",
+        "sourceUrl": "https://x.com/glassnode/status/2128451661924376901"
+      },
+      {
+        "headline": "ストラテジーとコインベースの株も急落 実現価格への到達は 2023 年以来",
+        "sourceUrl": "https://www.theblock.co/news/markets/2026-12-03-strategy-coinbase-shares-plunge-bitcoin-hits-realized-price-first-time-since-2023-449656"
+      },
+      {
+        "headline": "ビットコインの急落で世界の債券に買い 逃避先の需要が強まった",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-03/global-bonds-rally-as-bitcoin-plunge-spurs-demand-for-havens"
+      },
+      {
+        "headline": "約 17 年動かなかった初期の採掘アドレスが動いた",
+        "sourceUrl": "https://www.theblock.co/news/defi/2026-12-03-bitcoin-og-miners-wake-up-from-17-year-dormancy-ai-quantum-449608"
+      },
+      {
+        "headline": "Zcash、透明プール向けの耐量子署名「Bonsai」を提案",
+        "sourceUrl": "https://x.com/Zcash/status/2128435273877049768",
+        "note": "ハードウェアウォレット上で 24 秒で署名できる設計。まだ提案の段階。"
+      },
+      {
+        "headline": "イーサリアムの研究掲示板: 量子の攻撃者は Tornado Cash の匿名性を 7 分の 1 に縮めうる",
+        "sourceUrl": "https://ethresear.ch/t/a-quantum-adversary-shrinks-tornado-cash-anonymity-set-by-7x/26329"
+      },
+      {
+        "headline": "Lido が貸し借りの市場を開始 盗まれた資金の担保を照合して弾く",
+        "sourceUrl": "https://www.theblock.co/news/defi/2026-12-03-lido-lend-checks-stolen-crypto-collateral-449643"
+      },
+      {
+        "headline": "トランプ・メディア、暗号資産業界の大口献金者から計 4.5 億ドルを借り入れ",
+        "sourceUrl": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html"
+      },
+      {
+        "headline": "IMF、中央銀行に「財政支配」への警告を改めて出した",
+        "sourceUrl": "https://www.bloomberg.com/news/newsletters/2026-12-03/imf-renews-warning-to-central-banks-over-fiscal-dominance"
+      },
+      {
+        "headline": "ECB のストゥルナラス氏、12 月の利上げは「可能性が高い」 2027 年の道筋は不透明",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-03/ecb-s-stournaras-says-december-hike-likely-2027-path-unsure"
+      },
+      {
+        "headline": "CNBC: エヌビディアの半導体が中国の衛星の AI の学習に使われ、その衛星をイランが対米攻撃に使った",
+        "sourceUrl": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html"
+      },
+      {
+        "headline": "アンソロピック、インド政府と組む AI の研究拠点を開設へ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-03/anthropic-to-open-ai-lab-in-india-to-work-with-government"
+      },
+      {
+        "headline": "サークルとケニアの証券取引所、ステーブルコインとブロックチェーンの活用を検討",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-03/circle-kenya-s-bourse-to-explore-stablecoin-blockchain-use"
+      },
+      {
+        "headline": "Cardano の開発道具 Mesh SDK 2.0 が公開 取引を組み立てる仕組みを作り直した",
+        "sourceUrl": "https://x.com/meshsdk/status/2128448857642062326"
+      }
+    ],
+    "watch": [
+      "ビットコインが実現価格の水準を保てるか。割り込めば保有者の多くが含み損に変わる",
+      "各チェーンの耐量子化の期限と、ビットコインでの BIP の議論がどこまで具体になるか",
+      "12 月の ECB 理事会で利上げが決まるか"
+    ]
+  },
+  "observationStatus": "absent"
+}
