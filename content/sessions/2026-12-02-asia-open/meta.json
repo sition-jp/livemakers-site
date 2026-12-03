@@ -1,0 +1,140 @@
+{
+  "sessionId": "2026-12-02-asia-open",
+  "date": "2026-12-02",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-02-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-02-asia-open",
+  "publishedAt": "2026-12-03T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261202_0503_6dcbc53d",
+  "asOfJst": "2026-12-02T06:11:44+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月2日 05:03 JST（読み解きのみ）",
+  "bullets": [
+    "イラン、ホルムズ海峡で自国の機雷にタンカー3隻が触れたと主張",
+    "米10年国債の利回りが5%を超えた",
+    "円が一時1ドル160円台に下落"
+  ],
+  "editorial": {
+    "digestId": "dig_20261202_0611_d565dc79",
+    "crawlAnchorJst": "2026-12-02T05:03:00+09:00",
+    "writtenAtJst": "2026-12-02T06:11:44+09:00",
+    "lead": "トランプ大統領がイランとの合意をもう求めないと述べ、原油は1日で約5%上がった。原油高は利上げの観測を通じて米10年国債の利回りを5%の上へ押し上げ、円は一時160円台まで下がった。暗号資産では、日本が解禁予定の暗号資産のETFをNISAの外に置く方向となる一方、米国ではフィデリティがHyperliquidのファンドの届け出を認め、受け皿の整い方に国ごとの差が出ている。",
+    "items": [
+      {
+        "headline": "イラン、ホルムズ海峡で自国の機雷にタンカー3隻が触れたと主張",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/1/iran-says-mines-hit-3-oil-tankers-strait-hormuz/",
+        "note": "トランプ大統領がイランとの合意を求めないと述べた日に、海峡の通航の危うさが表に出た。"
+      },
+      {
+        "headline": "米10年国債の利回りが5%を超えた",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-01/us-10-year-yield-rises-past-5-as-risk-assets-recover-oil-gains",
+        "note": "原油高と強い景気指標で、FRB の利上げを見込む動きが広がった。"
+      },
+      {
+        "headline": "円が一時1ドル160円台に下落",
+        "sourceUrl": "https://x.com/nikkei/status/2127789880587485266",
+        "note": "米国の利上げの織り込みが進んだ。日銀の12月の利上げ観測が出ると円は持ち直した。"
+      },
+      {
+        "headline": "資金調達の費用が下がらず、FRBの短期国債の買い入れ再開の見方が強まる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-01/stubborn-funding-costs-boost-odds-fed-will-resume-bill-purchases"
+      },
+      {
+        "headline": "2028年に解禁する暗号資産ETF、NISAの対象から外す方向",
+        "sourceUrl": "https://x.com/nikkei/status/2127709852612821063",
+        "note": "値動きが大きく長期の資産形成になじまないとして、金融庁が除外を求めていた。"
+      },
+      {
+        "headline": "フィデリティ、Hyperliquidのファンドの信託の届け出を認める",
+        "sourceUrl": "https://www.theblock.co/news/markets/2026-12-01-fidelity-confirms-hyperliquid-fund-trust-filing-quiet-spot-hype-etf-plans-448272",
+        "note": "現物のETFの計画には触れていない。"
+      },
+      {
+        "headline": "ルミス議員、財務長官の調停条項を削っても民主党は反対と批判",
+        "sourceUrl": "https://x.com/SenLummis/status/2127779763737554990",
+        "note": "上院の市場構造法案をめぐる党派の溝が続く。"
+      },
+      {
+        "headline": "上院銀行委員会、SECの委員2人の人事を前に進める",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2127847425624690959"
+      },
+      {
+        "headline": "Fireblocks、OCCに国法信託銀行の免許を申請",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2127832672449806359"
+      },
+      {
+        "headline": "リップルのRLUSD、発行額でトランプ一家系のUSD1を上回る",
+        "sourceUrl": "https://www.coindesk.com/markets/2026/12/01/ripple-s-dollar-stablecoin-overtakes-trump-linked-equivalent-builds-a-usd280-million-lead",
+        "note": "差は2億8,000万ドルに広がった。USD1の一時的な連動の崩れは下院の公聴会でも取り上げられた。"
+      },
+      {
+        "headline": "バイナンス、64億ドル規模のハッキングに関わる裁判所の命令を数千のアドレスに送付",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-01-binance-dusts-thousands-bitcoin-addresses-court-orders-tied-6-4-billion-hack-448314",
+        "note": "少額のビットコインの送金に命令を載せた。"
+      },
+      {
+        "headline": "プーチン大統領、ロシア人の暗号資産への投資は推計3.7兆ルーブルと発言",
+        "sourceUrl": "https://x.com/Cointelegraph/status/2127754878537859289"
+      },
+      {
+        "headline": "カナダ政府、AIを使ったとみられる攻撃でデータが盗まれたと公表",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/1/carney-says-data-compromised-canada-cyberattack-warns-growing-ai/",
+        "note": "カーニー首相は、AIが国の安全への脅威になりつつあると警告した。"
+      },
+      {
+        "headline": "OpenAIの今年の資金の流出は450億ドルに達すると報道",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-01/openai-s-cash-burn-to-hit-45-billion-in-2026-information-says",
+        "note": "評価額を下げても調達をまとめられずにいると伝えられている。"
+      },
+      {
+        "headline": "アマゾン、1.1兆パラメーターの公開モデルErgoを発表",
+        "sourceUrl": "https://x.com/JeffBezos/status/2127828099622695164",
+        "note": "追加の学習や改造をして自分の製品に組み込めるとしている。"
+      },
+      {
+        "headline": "ルビオ国務長官、エヌビディアの半導体の迂回の疑いを調べるべきと発言",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-01/rubio-says-possible-nvidia-chips-diversion-should-be-probed"
+      },
+      {
+        "headline": "米国の新しい半導体の管理は中国のAI産業に大きく効くと英エコノミスト誌",
+        "sourceUrl": "https://www.economist.com/business/2026/12/01/americas-new-chip-controls-will-hit-chinas-ai-industry-hard"
+      },
+      {
+        "headline": "Hut 8、最先端のAI研究機関と18年・72億ドルのデータセンターのリース",
+        "sourceUrl": "https://www.theblock.co/news/business/2026-12-01-bitcoin-miner-hut-8-signs-7-2-billion-data-center-lease-frontier-lab-18-years-448243",
+        "note": "ビットコインの採掘の会社がAIの計算資源の貸し手に変わりつつある。"
+      },
+      {
+        "headline": "米国のデータセンターの建設支出、年率1,000億ドルを超える",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-01/us-construction-spending-on-data-centers-eclipses-100-billion"
+      },
+      {
+        "headline": "グーグル、検索を個人のAIエージェントに変える計画と報道",
+        "sourceUrl": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",
+        "note": "メールや買い物、店への電話までこなすとされる。"
+      },
+      {
+        "headline": "シューマー氏、上院民主党のトップに再選",
+        "sourceUrl": "https://x.com/axios/status/2127792802650005741"
+      },
+      {
+        "headline": "陸上自衛隊の定員、10年で1万人減らす方針",
+        "sourceUrl": "https://x.com/kyodo_official/status/2127734625594495234",
+        "note": "東北と東部の方面隊を統合する。"
+      }
+    ],
+    "watch": [
+      "ホルムズ海峡の通航と原油の上げが続くか。イランが合意を求めない宣言にどう応じるか",
+      "FRBの来週の会合と日銀の12月の会合に向けた金利と円の動き",
+      "エヌビディアのフアンCEOの証言の後、半導体の迂回輸出の調査と政府の出資案がどう扱われるか"
+    ]
+  },
+  "observationStatus": "absent"
+}
