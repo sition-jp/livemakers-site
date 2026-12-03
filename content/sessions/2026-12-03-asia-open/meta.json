@@ -1,0 +1,222 @@
+{
+  "sessionId": "2026-12-03-asia-open",
+  "date": "2026-12-03",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-03-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-03-asia-open",
+  "publishedAt": "2026-12-04T02:30:07+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261203_0503_94f538f5",
+  "asOfJst": "2026-12-03T06:02:08+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月3日 05:03 JST（読み解きのみ）",
+  "bullets": [
+    "ウォール・ストリート・ジャーナルによると、テスラと SpaceX は株式交換による合併の協議を進めており、早ければ今月にも発表される可能性がある",
+    "米上院は全会一致で「エプスタイン文書の透明化法 第 2 弾」を可決し、法案はトランプ大統領のもとに送られた",
+    "12 月 2 日に伝えた、ホワイトハウスが成立を求めていた許認可の改革法案 BAAJA は、下院で可決されてトランプ大統領の署名に回った"
+  ],
+  "editorial": {
+    "digestId": "dig_20261203_0602_68f01609",
+    "crawlAnchorJst": "2026-12-03T05:03:00+09:00",
+    "writtenAtJst": "2026-12-03T06:02:08+09:00",
+    "lead": "AI 半導体の行き先が、議会と司法の場で問われ始めた。エヌビディアのフアン CEO が中国への流出を宣誓の上で認め、司法省は密輸の捜査で同社に召喚状を送った。同じ日にバフェット氏の死去が伝わり、米財務省は対イラン制裁の作戦の 100 日を迎えた。ステーブルコインの USD1 は残高の縮小が続き、監督当局が調べに入る。",
+    "items": [
+      {
+        "headline": "ウォール・ストリート・ジャーナルによると、テスラと SpaceX は株式交換による合併の協議を進めており、早ければ今月にも発表される可能性がある",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2128168160855474657",
+        "note": "予測市場の Polymarket では、1 月末までに発表される確率が 69% まで上がった。"
+      },
+      {
+        "headline": "米上院は全会一致で「エプスタイン文書の透明化法 第 2 弾」を可決し、法案はトランプ大統領のもとに送られた",
+        "sourceUrl": "https://x.com/Polymarket/status/2128170835621872020",
+        "note": "下院は先に可決している。"
+      },
+      {
+        "headline": "12 月 2 日に伝えた、ホワイトハウスが成立を求めていた許認可の改革法案 BAAJA は、下院で可決されてトランプ大統領の署名に回った",
+        "sourceUrl": "https://x.com/Kalshi/status/2128146242739863602",
+        "note": "ホワイトハウスは「数十年で最大の超党派の勝利」とし、大統領は署名する考えを示した。データセンターや送電網の整備を後押しする。"
+      },
+      {
+        "headline": "米国家安全保障局（NSA）は、国家安全保障のシステムで耐量子暗号への即時の移行を求めた",
+        "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-02-nsa-urges-faster-post-quantum-shift-as-crypto-weighs-anthropics-lattice-research-449534",
+        "note": "アンソロピックの格子暗号の研究を受けた動きとされる。イーサリアム財団は、2027 年末までに耐量子の安全性を実現する取り組みに全力を挙げると表明し、Zcash の開発者も新しいシールドプールには耐量子の設計を求める考えを示した。"
+      },
+      {
+        "headline": "OpenAI は、サイバーセキュリティに特化した新モデル「GPT-6.2 Cyber」を出し、重要インフラの分野の防御に最大 2,500 万ドル分の AWS …",
+        "sourceUrl": "https://x.com/OpenAI/status/2128193948124619259",
+        "note": "顧客が自社のデータセンターで OpenAI のモデルを動かせる AWS AI Factories の提供も始めた。"
+      },
+      {
+        "headline": "グーグルは「Gemini 4 Live」と「Gemini 4 Live Translate」を出した",
+        "sourceUrl": "https://x.com/Polymarket/status/2128184672060613108",
+        "note": "音声の応答が 3 倍超速くなり、70 以上の言語でその場で翻訳できる。ChatGPT の有料の利用者は 1 億人に達したと伝えられ、OpenAI は個人の AI エージェント「Dots」を全世界の有料プランに広げた。"
+      },
+      {
+        "headline": "メタプラネットはスーパーリーグへの出資を終え、2,100 BTC と 250 万ドルで経済的な持ち分の約 92.2% を得た",
+        "sourceUrl": "https://x.com/ICODrops/status/2128194408998998485",
+        "note": "会社は「Superplanet」に名を変え、2,155 BTC を持ってナスダックで SUPA として取引を始める。"
+      },
+      {
+        "headline": "米財務省の作戦の 100 日に合わせ、ベッセント財務長官はイランの資金の網を「全容まで把握した」と述べた",
+        "sourceUrl": "https://x.com/SecScottBessent/status/2128156559423271108",
+        "note": "上院の民主党は、イランへの攻撃的な軍事作戦への予算を止める法案を用意している。"
+      },
+      {
+        "headline": "ルミス上院議員は、市場構造法案（CLARITY 法）が NFT の売買を CFTC の監督下に置くことに民主党が反対したと批判した",
+        "sourceUrl": "https://x.com/SenLummis/status/2128157247351984396",
+        "note": "下院の民主党の一部は、修正した法案の再始動に道があるとの見方を示している。SEC の委員の候補のジョンソン氏は、ウォーレン上院議員への書面の回答で、SEC のイノベーションの適用除外の見直しに触れた。"
+      },
+      {
+        "headline": "日本の最高裁は、スマートフォンのロックを解除させて捜査機関がデータを抜き取る手法を「違法」とし、令状を取り消した",
+        "sourceUrl": "https://x.com/47news_official/status/2128069925311058259",
+        "note": "5 月に施行した電磁的記録の提供命令そのものは合憲とした。警察庁は令状の請求を見合わせるよう全国に連絡した。"
+      },
+      {
+        "headline": "バフェット氏の投資の手法を振り返る記事が相次ぎ、BYD も追悼の言葉を出した（日経・ブルームバーグ・Coin Bureau）",
+        "sourceUrl": "https://x.com/coinbureau/status/2128142142271029753"
+      },
+      {
+        "headline": "アックマン氏は、バフェット氏を人生で 2 番目に大切な人だったと追悼した",
+        "sourceUrl": "https://x.com/BillAckman/status/2127933961632452863"
+      },
+      {
+        "headline": "エアビーアンドビーのチェスキー氏も、2014 年のバフェット氏との昼食を振り返った",
+        "sourceUrl": "https://x.com/bchesky/status/2127956794337366041"
+      },
+      {
+        "headline": "FinCEN は、ユナイテッド銀行の UAE の支店を米国のコルレス口座から切り離す手続きに入った",
+        "sourceUrl": "https://x.com/USTreasury/status/2128156198516015494"
+      },
+      {
+        "headline": "米国の戦略石油備蓄は 1982 年以来の低さに減った",
+        "sourceUrl": "https://x.com/Polymarket/status/2128191938801344652"
+      },
+      {
+        "headline": "バイナンスは BitGo から資金を受け取り、凍結資産の回収を始めた",
+        "sourceUrl": "https://x.com/Cointelegraph/status/2128123645838901318"
+      },
+      {
+        "headline": "XRP Ledger の貸し出しの仕組みは、最終の数学的な検証で問題が見つかり、立ち上げ前に取り下げられた（CoinDesk）",
+        "sourceUrl": "https://x.com/CoinDesk/status/2128082427700707814"
+      },
+      {
+        "headline": "Kaia は、日本のマイナウォレットと覚書を結んだ",
+        "sourceUrl": "https://x.com/PRTIMES_STUP/status/2127948464407576595",
+        "note": "デジタル庁はステーブルコインでの給付の海外事例を調べている。"
+      },
+      {
+        "headline": "Aave V4 の Avalanche のハブは、USDT の預け入れが 1 億ドルを超えた",
+        "sourceUrl": "https://x.com/aave/status/2128206351415300176"
+      },
+      {
+        "headline": "Jupiter Lend は v2.5 を出し、Solana 最大の貸し借りの市場を使いやすくした",
+        "sourceUrl": "https://x.com/JupiterExchange/status/2128148935327797544"
+      },
+      {
+        "headline": "Pyth は個人とその AI エージェント向けに、市場データの有料プランを始めた",
+        "sourceUrl": "https://x.com/PythNetwork/status/2128129798400520355"
+      },
+      {
+        "headline": "トークン化株を持つアドレスは、年初から 3,800% 増えて 630 万になった",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2128208848460849199"
+      },
+      {
+        "headline": "マーシャル諸島のオンチェーン国債 USDM1 は、SEC に登録された初の例として Stellar で使われ始めた",
+        "sourceUrl": "https://x.com/StellarOrg/status/2128151006118543860"
+      },
+      {
+        "headline": "Polymarket は、上場前の Databricks を売買できる市場を始めた",
+        "sourceUrl": "https://x.com/WatcherGuru/status/2128167061092548765"
+      },
+      {
+        "headline": "Kalshi は、州には連邦の規制下にある取引所を規制する権限がないと主張した",
+        "sourceUrl": "https://x.com/YaakovRoth/status/2128208447577719128",
+        "note": "ニューヨークでは 21 歳未満のスポーツの取引をやめる。"
+      },
+      {
+        "headline": "トランプ大統領は、米国の金融と雇用の数字が「史上最高」だと述べ、中国を理由に 1.5 兆ドルの軍事費を求めた",
+        "sourceUrl": "https://x.com/Polymarket/status/2128133710503715190"
+      },
+      {
+        "headline": "AI の開発の最前線の人たちが、自分たちで制御できる自信が無いと語っている（Axios）",
+        "sourceUrl": "https://x.com/axios/status/2128141174305116213"
+      },
+      {
+        "headline": "アンソロピックは、Claude の利用者約 2,000 人への調査で、AI の使い方と幸福感の関係を調べた",
+        "sourceUrl": "https://x.com/AnthropicAI/status/2128191064435802542"
+      },
+      {
+        "headline": "インスタグラムは、AI で作ったと明かさない投稿の表示を大きく減らす",
+        "sourceUrl": "https://x.com/WatcherGuru/status/2128175313637273710"
+      },
+      {
+        "headline": "GitHub で大規模な障害が起きた",
+        "sourceUrl": "https://x.com/Polymarket/status/2128198219532234964"
+      },
+      {
+        "headline": "ウェルズ・ファーゴで広い範囲の障害が起き、口座にアクセスできない利用者が出た",
+        "sourceUrl": "https://x.com/Polymarket/status/2128203043338621249"
+      },
+      {
+        "headline": "カナダは、AI を使ったとみられるサイバー攻撃で、政府の文書最大 12 万 5,000 件が漏れたと明らかにした",
+        "sourceUrl": "https://x.com/Kalshi/status/2128197458320580685"
+      },
+      {
+        "headline": "鴻海がサイバー攻撃を受け、攻撃者は 24 億円の身代金を求めた（日経）",
+        "sourceUrl": "https://x.com/nikkei/status/2128138174253719607"
+      },
+      {
+        "headline": "グーグルは、ジョージア州に 170 億ドルを投じてデータセンターを作る",
+        "sourceUrl": "https://x.com/business/status/2128207625586164161"
+      },
+      {
+        "headline": "Terafab は ASML の先端の製造装置を発注したが、納入は 2027 年にずれ込む",
+        "sourceUrl": "https://x.com/Kalshi/status/2128132076171891119"
+      },
+      {
+        "headline": "中国の銅の輸入のプレミアムは、1 トン 500 ドルと過去最高に達した",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2128180279600877896"
+      },
+      {
+        "headline": "ゴールドマン・サックスは、AI が米国の雇用を奪い始めた「最初の兆し」を見ている",
+        "sourceUrl": "https://x.com/business/status/2128132124641235051"
+      },
+      {
+        "headline": "銀の価格は 1 日で 4% 上がり、金は 1 オンス 3,700 ドルに迫った",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2128125336286347715"
+      },
+      {
+        "headline": "ユーロ圏の失業率は 6.6% と、3 年ぶりの高さに上がった",
+        "sourceUrl": "https://x.com/Polymarket/status/2128137750578643395"
+      },
+      {
+        "headline": "ブラジルの 7〜9 月期の GDP は 0.4% 減り、2021 年以来初めてのマイナスになった",
+        "sourceUrl": "https://x.com/Polymarket/status/2128163919751491656"
+      },
+      {
+        "headline": "カナダの通商交渉の責任者は、トランプ氏の 50% の関税の脅しを「真剣に受け止めるべきだ」と述べた",
+        "sourceUrl": "https://x.com/Kalshi/status/2128130718278500670"
+      },
+      {
+        "headline": "米国内の自動運転では、ウーバーがラスベガスで安全担当の運転手を外し、テスラの Cybercab は 12 月 10 日にマイアミで始まると伝えられた",
+        "sourceUrl": "https://x.com/Kalshi/status/2128164793869910031"
+      },
+      {
+        "headline": "フォードは、一酸化炭素の中毒で 2 人が亡くなったことを受け、米国で 70 万台超をリコールする",
+        "sourceUrl": "https://x.com/Polymarket/status/2128147507527946623"
+      }
+    ],
+    "watch": [
+      "12 月 17 日のラトニック商務長官の上院での聞き取りと、エヌビディアの輸出の許可の扱い",
+      "トランプ大統領とフアン氏のフェニックスでの共同の登場が実現するか",
+      "WTI が 87 ドル台を保つか、USD1 の残高の減少が止まるか"
+    ]
+  },
+  "observationStatus": "absent"
+}
