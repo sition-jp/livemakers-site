@@ -19,6 +19,7 @@ import { X_HANDLE, X_PROFILE_URL } from "@/lib/site";
  * 田平氏指示で同クラスタ (LIGHT/DARK の前) へ移設 → 2026-09-21 田平氏指示で
  * 非表示 (日本語版のみ稼働中、EN 導線は読者を迷わせるため)。
  * ロゴ横の段階バッジは 2026-09-21 田平氏指示で ALPHA → ベータ版 (nav.stage)。
+ * ロゴは 2026-12-03 田平氏指示でライムの四角 + 黒いマーク (正式版の 1/1 を待たずに先行)。
  * ナビ順の正本 = buildFlatNav。
  * 検索 (2026-10-02 田平氏 GO): 🔍 ボタンは nav の外・右端 (スマホは ☰ の左)。
  * 押すか `/` キーでヘッダー直下に検索バーを開く。☰ パネルとは同時に開かない。
@@ -64,7 +65,7 @@ export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
           aria-label="LIVEMAKERS"
           className="flex items-center gap-2.5 text-text-primary"
         >
-          <LogoMark className="h-7 w-7 shrink-0 text-text-primary" />
+          <LogoMark tile className="h-7 w-7 shrink-0" />
           <span className="flex items-center gap-2">
             <span className="text-sm font-bold tracking-logo">LIVEMAKERS</span>
             <span className="hidden rounded border border-border-primary px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-label text-text-secondary sm:inline-block">

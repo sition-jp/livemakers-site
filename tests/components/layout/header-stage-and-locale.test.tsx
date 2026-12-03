@@ -97,3 +97,17 @@ describe("Release stage badge", () => {
     expect(screen.queryByText("ALPHA")).toBeNull();
   });
 });
+
+/**
+ * ロゴ (2026-12-03 田平氏指示): 正式版 (1/1) を待たずに、ライムの四角 + 黒いマーク
+ * (X のアイコン・タブのアイコンと同じ形) へ先に切り替える。ベータ版の表示は 1/1 まで残す。
+ */
+describe("Header logo tile", () => {
+  it("renders the logo as the lime tile in the header", () => {
+    usePathnameMock.mockReturnValue("/");
+    const { container } = renderChrome();
+    const svg = container.querySelector("header svg[data-logo-tile]");
+    expect(svg).not.toBeNull();
+    expect(svg!.querySelector("rect")).toHaveAttribute("fill", "#8AE617");
+  });
+});
