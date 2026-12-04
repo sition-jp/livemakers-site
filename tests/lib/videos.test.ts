@@ -256,6 +256,26 @@ describe("content/videos (repo の実データ)", () => {
     expect(getLatestPostedVideo()?.slug).toBe("ep021-data-leak-identity-proof");
   });
 
+  it("ep023 は第 22 回・7 章・YouTube 概要欄と同じ時刻・出典 21 件を持ち、投稿前は動画の窓に出ない", () => {
+    const video = getVideoBySlug("ep023-ai-robot-2050-entry");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("ep023");
+    expect(video!.episodeNumber).toBe(22);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "02:50",
+      "04:52",
+      "07:27",
+      "10:46",
+      "13:37",
+      "16:42",
+    ]);
+    expect(video!.durationSeconds).toBe(19 * 60 + 13);
+    expect(video!.youtubeVideoId).toBeUndefined();
+    expect(video!.sources).toHaveLength(21);
+    expect(getLatestPostedVideo()?.slug).toBe("ep021-data-leak-identity-proof");
+  });
+
   it("ep014 は第 13 回・5 章・YouTube 概要欄と同じ時刻・出典 7 件を持つ", () => {
     const video = getVideoBySlug("ep014-gdp-minus-boj-hike");
     expect(video).not.toBeNull();

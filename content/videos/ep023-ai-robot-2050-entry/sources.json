@@ -1,0 +1,152 @@
+{
+  "episodeId": "ep023",
+  "sources": [
+    {
+      "key": "sutherland",
+      "title": "Andrew Sutherland (MIT) — 一般化リーマン予想の Lean 証明の検証のページ (2026-11-25 にすべての検査が終了・11-27 更新・ディリクレの L 関数まで・Mathlib の定義に依る)",
+      "url": "https://math.mit.edu/~drew/grh/",
+      "accessed": "2026-11-29",
+      "chapter": 2
+    },
+    {
+      "key": "clay_rh",
+      "title": "クレイ数学研究所 — リーマン予想 (1859 年の論文・2026-11-29 時点で未解決の扱い)",
+      "url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+      "accessed": "2026-11-29",
+      "chapter": 2
+    },
+    {
+      "key": "deepmind_gr25",
+      "title": "Google DeepMind — Gemini Robotics 2.5 (2026-11-10・ズボンをたたむ 0% → 40%・ちり取りに掃く 52%)",
+      "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+      "accessed": "2026-11-29",
+      "chapter": 2
+    },
+    {
+      "key": "metr_q4",
+      "title": "METR — Q4 2026 capability update (2026-11-20・時間幅 約 40 時間・倍増 約 3.61 か月 / 確かめられる課題 1.65 か月・判断の課題 15 分)",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "accessed": "2026-11-29",
+      "chapter": 2
+    },
+    {
+      "key": "aifutures_q35",
+      "title": "AI Futures Project — Q3.5 timelines update (2026-11-10・超人的な AI 研究者は 2027 年のどこかで、と著者全員)",
+      "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+      "accessed": "2026-11-29",
+      "chapter": 3
+    },
+    {
+      "key": "espai2024",
+      "title": "AI Impacts — 2024 Expert Survey on Progress in AI (2024 年 12 月・研究者 1,580 人・39 課題・平均の集計予測で HLMI の 10% の点 2027 年・五分五分 2042 年・懸賞級の数学を人の入力なしで 2053 年)",
+      "url": "https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf",
+      "accessed": "2026-11-30",
+      "chapter": 1
+    },
+    {
+      "key": "anthropic_labor",
+      "title": "Anthropic — Labor market impacts of AI (2026-03-05・プログラマー 約 75%・データ入力 約 67%・重なりがない働き手 約 30%・失業率に系統的な上昇なし・22〜25 歳の就職率は 2022 年より約 14% 低い)",
+      "url": "https://www.anthropic.com/research/labor-market-impacts",
+      "accessed": "2026-11-30",
+      "chapter": 1
+    },
+    {
+      "key": "stanford_canaries",
+      "title": "Stanford Digital Economy Lab — Canaries in the Coal Mine の更新 (2026-08-12・22〜25 歳の雇用 約 19% 低い・2025 年 7 月時点は 15%・経験者に同じ差なし)",
+      "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+      "accessed": "2026-11-29",
+      "chapter": 1
+    },
+    {
+      "key": "jilpt",
+      "title": "JILPT — 労働経済白書の要約 (ビジネス・レーバー・トレンド 2026 年 11 月号・2022〜25 年に管理・専門職 +0.8 ポイント / 生産工程 −0.6 ポイント・企業の AI 利用 9.2% / OECD 20.2%)",
+      "url": "https://www.jil.go.jp/kokunai/blt/backnumber/2026/11/special_01.html",
+      "accessed": "2026-11-29",
+      "chapter": 4
+    },
+    {
+      "key": "alphabet_q3",
+      "title": "Alphabet — 2026 年 第 3 四半期 決算説明会 (2026 年の設備投資 1,950〜2,050 億ドル)",
+      "url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+      "accessed": "2026-11-29",
+      "chapter": 5
+    },
+    {
+      "key": "boe_fsr",
+      "title": "Bank of England — Financial Stability Report, November 2026 (2026-11-26・大手クラウドの社債 3,050 億ドル超の見込み・複雑で循環的で見えにくい)",
+      "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+      "accessed": "2026-11-29",
+      "chapter": 5
+    },
+    {
+      "key": "iea_2026",
+      "title": "IEA — データセンターの電力のニュース (2026-04-16・2025 年の需要 +17% (世界全体 +3%)・2030 年までに倍・AI に特化したものは 3 倍)",
+      "url": "https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions",
+      "accessed": "2026-11-30",
+      "chapter": 5
+    },
+    {
+      "key": "gs_pwm",
+      "title": "Goldman Sachs — AI の GDP・生産性・雇用への影響 (2026-09-08・いまの成長への寄与 約 0.1 ポイント)",
+      "url": "https://pwm.gs.com/nam/en-us/insights/markets-and-investing/investment-strategy/ai-impact-gdp-productivity-jobs",
+      "accessed": "2026-11-29",
+      "chapter": 5
+    },
+    {
+      "key": "anthropic_econ",
+      "title": "Anthropic — Economic Scenario Explorer (2030 年の米国の GDP Modest +1.6% / Substantial +8.3% / Extreme +32.4%・いまの労働の取り分 約 60 セント・2030 年 59.4% / 56.1% / 45.2%)",
+      "url": "https://www.anthropic.com/institute/econ-scenarios",
+      "accessed": "2026-11-29",
+      "chapter": 1
+    },
+    {
+      "key": "keynes1930",
+      "title": "Keynes — Economic Possibilities for our Grandchildren (1930・100 年後の暮らしの水準は 4〜8 倍・3 時間の交代、つまり週 15 時間・イェール大学の公開 PDF の Internet Archive の写し)",
+      "url": "https://web.archive.org/web/20261203151718/http://www.econ.yale.edu/smith/econ116a/keynes1.pdf",
+      "accessed": "2026-11-30",
+      "chapter": 6
+    },
+    {
+      "key": "nenkin_2024",
+      "title": "厚生労働省 — 令和 6 年財政検証の結果 (2024-07-03・所得代替率 61.2% → 57.6% (成長型) / 50.4% (過去 30 年投影・2057 年度) / 1 人あたりゼロ成長で 37〜33% 程度)",
+      "url": "https://www.mhlw.go.jp/content/001270476.pdf",
+      "accessed": "2026-11-29",
+      "chapter": 6
+    },
+    {
+      "key": "cao_200",
+      "title": "経済財政諮問会議 資料 4 (2026-10-29・民間議員の参考資料・AI・ロボットと労働の質の向上で 2040 年に向けて約 200 万人分の労働需要を効率化)",
+      "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1029shiryo_04.pdf",
+      "accessed": "2026-11-30",
+      "chapter": 6
+    },
+    {
+      "key": "openai_protein",
+      "title": "OpenAI — GPT-6 models demonstrate intrinsic protein-design capabilities (2026-11-24・プレプリント・査読前・Onava との実験で 322 のうち 35 が結合・候補の絞り込みに専用のモデルも使用)",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+      "accessed": "2026-11-30",
+      "chapter": 3
+    },
+    {
+      "key": "sap_cuts",
+      "title": "Bloomberg — SAP Weighs Cutting at Least 10,000 Positions in AI Restructuring (2026-11-26・関係者の話・SAP は追加の措置を決めていないと回答)",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-26/sap-weighs-cutting-at-least-10-000-positions-in-ai-restructuring",
+      "accessed": "2026-11-30",
+      "chapter": 4
+    },
+    {
+      "key": "openai_openworks",
+      "title": "OpenAI — OpenWorks (町の小さな店への無料の AI の手ほどき・パートナーに月最大 8,000 ドル・試験の地図に 20 の町)",
+      "url": "https://openai.com/openworks/",
+      "accessed": "2026-11-30",
+      "chapter": 4
+    },
+    {
+      "key": "fcc_starmind",
+      "title": "FCC — FCC Authorizes 1 Million Satellites for Data Centers in Space (2026-11-25・SpaceX の Starmind・宇宙で計算をする衛星 100 万基)",
+      "url": "https://docs.fcc.gov/public/attachments/DOC-427572A1.txt",
+      "accessed": "2026-11-30",
+      "chapter": 5
+    }
+  ]
+}
