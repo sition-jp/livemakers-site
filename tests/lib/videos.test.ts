@@ -267,10 +267,10 @@ describe("content/videos (repo の実データ)", () => {
       "04:52",
       "07:27",
       "10:46",
-      "13:37",
-      "16:42",
+      "13:35",
+      "16:40",
     ]);
-    expect(video!.durationSeconds).toBe(19 * 60 + 13);
+    expect(video!.durationSeconds).toBe(19 * 60 + 11);
     expect(video!.youtubeVideoId).toBeUndefined();
     expect(video!.sources).toHaveLength(21);
     expect(getLatestPostedVideo()?.slug).toBe("ep021-data-leak-identity-proof");
