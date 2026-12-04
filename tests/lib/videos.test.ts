@@ -236,7 +236,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(34);
   });
 
-  it("ep021 は第 21 回・7 章・YouTube 概要欄と同じ時刻・出典 33 件を持ち、最新の投稿になる", () => {
+  it("ep021 は第 21 回・7 章・YouTube 概要欄と同じ時刻・出典 33 件を持つ", () => {
     const video = getVideoBySlug("ep021-data-leak-identity-proof");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("ep021");
@@ -253,10 +253,9 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(19 * 60 + 40);
     expect(video!.youtubeVideoId).toBe("0OPq0Lv9I0s");
     expect(video!.sources).toHaveLength(33);
-    expect(getLatestPostedVideo()?.slug).toBe("ep021-data-leak-identity-proof");
   });
 
-  it("ep023 は第 22 回・7 章・YouTube 概要欄と同じ時刻・出典 21 件を持ち、投稿前は動画の窓に出ない", () => {
+  it("ep023 は第 22 回・7 章・YouTube 概要欄と同じ時刻・出典 21 件を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("ep023-ai-robot-2050-entry");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("ep023");
@@ -271,9 +270,9 @@ describe("content/videos (repo の実データ)", () => {
       "16:40",
     ]);
     expect(video!.durationSeconds).toBe(19 * 60 + 11);
-    expect(video!.youtubeVideoId).toBeUndefined();
+    expect(video!.youtubeVideoId).toBe("fxLc61s-4c4");
     expect(video!.sources).toHaveLength(21);
-    expect(getLatestPostedVideo()?.slug).toBe("ep021-data-leak-identity-proof");
+    expect(getLatestPostedVideo()?.slug).toBe("ep023-ai-robot-2050-entry");
   });
 
   it("ep014 は第 13 回・5 章・YouTube 概要欄と同じ時刻・出典 7 件を持つ", () => {
