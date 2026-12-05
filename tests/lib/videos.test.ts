@@ -258,7 +258,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(33);
   });
 
-  it("wonder-01 は第 23 回・4 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「未来の驚き #1」を持ち、最新の投稿になる", () => {
+  it("news-01 は第 24 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #1」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-01-bitcoin-crash-three-fears");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-01");
+    expect(video!.episodeNumber).toBe(24);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:55", "03:12", "08:22", "09:34"]);
+    expect(video!.durationSeconds).toBe(12 * 60 + 47);
+    expect(video!.youtubeVideoId).toBe("jczVqgGpJno");
+    expect(video!.sources).toHaveLength(16);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #1");
+    expect(getLatestPostedVideo()?.slug).toBe("news-01-bitcoin-crash-three-fears");
+  });
+
+  it("wonder-01 は第 23 回・4 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「未来の驚き #1」を持つ", () => {
     const video = getVideoBySlug("wonder-01-quantum-bitcoin-keys");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-01");
@@ -268,7 +281,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.youtubeVideoId).toBe("W55NLSkDDu8");
     expect(video!.sources).toHaveLength(15);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の驚き #1");
-    expect(getLatestPostedVideo()?.slug).toBe("wonder-01-quantum-bitcoin-keys");
   });
 
   it("ep023 は第 22 回・7 章・YouTube 概要欄と同じ時刻・出典 21 件・シリーズ「AI とロボットの 2050 年 #1」を持つ", () => {
@@ -582,7 +594,7 @@ describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () 
   it("札の文字はシリーズ名と番号", () => {
     expect(videoSeriesLabel({ id: "future-surprises", number: 1 })).toBe("未来の驚き #1");
     expect(videoSeriesLabel({ id: "ai-robot-2050", number: 2 })).toBe("AI とロボットの 2050 年 #2");
-    expect(VIDEO_SERIES_IDS).toEqual(["future-surprises", "ai-robot-2050"]);
+    expect(VIDEO_SERIES_IDS).toEqual(["future-surprises", "ai-robot-2050", "financial-reboot"]);
   });
 });
 

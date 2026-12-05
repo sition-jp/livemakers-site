@@ -1,0 +1,117 @@
+{
+  "episodeId": "news-01",
+  "sources": [
+    {
+      "key": "coinbase",
+      "title": "Coinbase Exchange — BTC-USD 日足 (協定世界時)",
+      "url": "https://www.coinbase.com/advanced-trade/spot/BTC-USD",
+      "accessed": "2026-12-05",
+      "chapter": 1
+    },
+    {
+      "key": "lvm_dd",
+      "title": "LiveMakers Deep Dive — ビットコイン4年周期、日付は底でも下落率はまだ56% (2026-11-23)",
+      "url": "https://livemakers.com/ja/articles/deep-dive-20261123-db612ed5",
+      "accessed": "2026-12-05",
+      "chapter": 1
+    },
+    {
+      "key": "fng",
+      "title": "Alternative.me — Crypto Fear & Greed Index",
+      "url": "https://alternative.me/crypto/fear-and-greed-index/",
+      "accessed": "2026-12-05",
+      "chapter": 2
+    },
+    {
+      "key": "ep017",
+      "title": "LiveMakers 動画 — ビットコイン、4 年前と同じ日に安値 (2026-11-24)",
+      "url": "https://livemakers.com/ja/videos/ep017-bitcoin-four-year-cycle",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "nsa_joint",
+      "title": "ONCD・NSA・CISA — Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (2026-12-02)",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "nsa",
+      "title": "NSA — NSA Advises Immediate Transition to Post-Quantum Cryptography (2026-12-02)",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "joint8",
+      "title": "8 社の共同声明 — Joint statement on post-quantum cryptography (2026-12-02・Apple・OpenAI ほか)",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "wonder01",
+      "title": "LiveMakers 動画 — もしも量子コンピューターがビットコインの鍵を解けたら (未来の驚き #1)",
+      "url": "https://livemakers.com/ja/videos/wonder-01-quantum-bitcoin-keys",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "mempool",
+      "title": "mempool.space — 2009〜2010 年のコインの送金 (ブロック 978,573 以降)",
+      "url": "https://mempool.space/",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "signers2020",
+      "title": "2020-05 の署名つきの文 (145 アドレス・Internet Archive の写し)",
+      "url": "https://web.archive.org/web/20200525113441/https://paste.debian.net/plain/1148565",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "metaplanet",
+      "title": "メタプラネット — キャピタル・アロケーション・ポリシー（資本配分方針）の一部改定に関するお知らせ (2026-12-04)",
+      "url": "https://metaplanet.jp/disclosure-pdf/140120261204591920.pdf",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "energylaw",
+      "title": "Bipartisan American Affordability and Jobs Act of 2026 (H.R. 2347・2026-12-03 署名)",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "ust",
+      "title": "米財務省 — Daily Treasury Par Yield Curve Rates",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "nikkei",
+      "title": "日経平均プロフィル — 日次の値 (2026-12-04 終値)",
+      "url": "https://indexes.nikkei.co.jp/en/nkave/archives/data?list=daily",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "nvidia",
+      "title": "NVIDIA — Form 12b-25 (NT 10-Q)・2026-12-04 提出",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+      "accessed": "2026-12-05",
+      "chapter": 3
+    },
+    {
+      "key": "coinmetrics",
+      "title": "Coin Metrics Community Network Data — BTC の PriceUSD・CapMVRVCur (実現価格 = 価格 ÷ MVRV)",
+      "url": "https://coinmetrics.io/community-network-data/",
+      "accessed": "2026-12-05",
+      "chapter": 5
+    }
+  ]
+}

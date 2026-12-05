@@ -6,7 +6,7 @@
  * fs を読まないので、ブラウザで描く部品からも使える。
  */
 
-export const VIDEO_SERIES_IDS = ["future-surprises", "ai-robot-2050"] as const;
+export const VIDEO_SERIES_IDS = ["future-surprises", "ai-robot-2050", "financial-reboot"] as const;
 
 export type VideoSeriesId = (typeof VIDEO_SERIES_IDS)[number];
 
@@ -20,6 +20,11 @@ export const VIDEO_SERIES: Record<VideoSeriesId, { nameJa: string; descriptionJa
     nameJa: "AI とロボットの 2050 年",
     descriptionJa:
       "AI とロボットが 2050 年までに、私たちの仕事とお金と暮らしをどう変えるかを、年ごとに読む特集。読みは何年に何が起きるかを言い切り、外れる条件を添える。",
+  },
+  "financial-reboot": {
+    nameJa: "金融再起動 × 世界の転換",
+    descriptionJa:
+      "金融の仕組みが作り替わっていく転換を、その週のニュースから読むシリーズ。何が起きたか、なぜ起きたか、次に何を見るかを、一次の資料で確かめる。",
   },
 };
 
