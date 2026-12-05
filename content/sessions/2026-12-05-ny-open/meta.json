@@ -1,0 +1,83 @@
+{
+  "sessionId": "2026-12-05-ny-open",
+  "date": "2026-12-05",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-05-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-05-ny-open",
+  "publishedAt": "2026-12-06T02:30:06+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261205_1803_2cc611eb",
+  "asOfJst": "2026-12-05T18:03:03+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月5日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,328.50 → 7,283.80（-0.61%）",
+    "変動幅上位: BTC/USD -11.8% / ETH/USD -9.2%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261205_1835_2697ae91",
+    "crawlAnchorJst": "2026-12-05T18:03:00+09:00",
+    "writtenAtJst": "2026-12-05T18:35:34+09:00",
+    "lead": "暗号資産の売りは週末に入っても止まらず、ビットコインは 18 時半の時点で 4 万 4,000 ドル台、イーサは 1,400 ドルを割り込んだ水準にある。焦点は量子計算機への備えで、ソラナ・アプトス・トロンが耐量子の署名への移行を相次いで打ち出した。米国では TSMC のアリゾナ第 5 工場の起工とエヌビディアの経営体制をめぐる調査が並走し、半導体の主導権そのものが政治の議題になっている。",
+    "items": [
+      {
+        "headline": "トランプ氏、ウォルツ国連大使を次のホワイトハウス報道官に起用",
+        "sourceUrl": "https://www.nbcnews.com/politics/politics-news/un-ambassador-michael-waltz-press-secretary-rcna612944",
+        "note": "政権の対外発信の顔が国家安全保障の経験者に替わる。"
+      },
+      {
+        "headline": "TSMC、アリゾナで 5 つ目の半導体工場を起工",
+        "sourceUrl": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
+        "note": "大統領が起工式に出席した。米国内での先端品の量産体制づくりが次の段階に入る。"
+      },
+      {
+        "headline": "トランプ氏、起工式で TSMC の米投資額を 1,000 億ドル上乗せして紹介",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2129085912592052732",
+        "note": "TSMC 側は投資総額は変わらないとの立場を示した。"
+      },
+      {
+        "headline": "フアン氏への追及が続き、エヌビディア株が急落",
+        "sourceUrl": "https://x.com/axios/status/2128978945634664849"
+      },
+      {
+        "headline": "米議会でのフアン氏の証言、中国では同情と反発が交錯",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/sympathy-and-indignation-in-china-after-huangs-grilling-in-congress"
+      },
+      {
+        "headline": "109シネマズ、会員情報 170 万件が新たに漏えいの可能性 8〜9 日は全館休館",
+        "sourceUrl": "https://x.com/nikkei/status/2129138157916488112",
+        "note": "パスワードも対象に含まれると運営会社が公表した。"
+      },
+      {
+        "headline": "ソラナ、耐量子の署名への移行の道筋を公表",
+        "sourceUrl": "https://x.com/solana/status/2129096568611672422"
+      },
+      {
+        "headline": "アプトス、口座を移さずに耐量子の署名を使える仕組みを用意したと表明",
+        "sourceUrl": "https://x.com/Aptos/status/2129078555422400636"
+      },
+      {
+        "headline": "トロンも耐量子の署名への備えを表明 主要チェーンの対応が出そろい始める",
+        "sourceUrl": "https://x.com/trondao/status/2129108509564322264"
+      },
+      {
+        "headline": "スペースX、Starship 43 でエンジン 1 基の燃焼による軌道離脱の試験",
+        "sourceUrl": "https://x.com/SpaceX/status/2129052493070123304"
+      },
+      {
+        "headline": "数学専攻の大学院生ら 8 割が「進路変更を検討」 AI の発展で、MIT 調べ",
+        "sourceUrl": "https://x.com/nikkei/status/2128955454009028857"
+      }
+    ],
+    "watch": [
+      "ビットコインが週末の薄い商いの中で 4 万ドル台を保てるか",
+      "12 月 10 日の米下院情報委でのフアン氏の証言と、エヌビディア取締役会の判断",
+      "ビットコイン本体の耐量子の署名の提案が、他のチェーンの動きにどこまで追いつくか"
+    ]
+  }
+}
