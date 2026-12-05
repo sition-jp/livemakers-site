@@ -1,0 +1,110 @@
+{
+  "episodeId": "wonder-01",
+  "sources": [
+    {
+      "key": "roetteler2017",
+      "title": "Roetteler, Naehrig, Svore, Lauter — Quantum resource estimates for computing elliptic curve discrete logarithms (arXiv 1706.06752・ASIACRYPT 2017)",
+      "url": "https://arxiv.org/abs/1706.06752",
+      "accessed": "2026-12-04",
+      "chapter": 2
+    },
+    {
+      "key": "google2026",
+      "title": "Babbush ほか — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities (arXiv 2603.28846 v2・2026-04-15)",
+      "url": "https://arxiv.org/abs/2603.28846",
+      "accessed": "2026-12-04",
+      "chapter": 2
+    },
+    {
+      "key": "google_blog2026",
+      "title": "Google Research のブログ — Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly (2026-03-31)",
+      "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
+      "accessed": "2026-12-04",
+      "chapter": 3
+    },
+    {
+      "key": "gidney2025",
+      "title": "Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits (arXiv 2505.15917・2025-05-21)",
+      "url": "https://arxiv.org/abs/2505.15917",
+      "accessed": "2026-12-04",
+      "chapter": 3
+    },
+    {
+      "key": "google_pqc2026",
+      "title": "Google のブログ — Quantum frontiers may be closer than they appear (2026-03-25)",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/",
+      "accessed": "2026-12-04",
+      "chapter": 4
+    },
+    {
+      "key": "webber2022",
+      "title": "Webber ほか — The impact of hardware specifications on reaching quantum advantage in the fault tolerant regime (AVS Quantum Science 4, 013801・2022-01-25)",
+      "url": "https://arxiv.org/abs/2108.12371",
+      "accessed": "2026-12-04",
+      "chapter": 3
+    },
+    {
+      "key": "chaincode2025",
+      "title": "Chaincode Labs — Bitcoin and Quantum Computing — Current Status and Future Directions (2025-05)",
+      "url": "https://chaincode.com/bitcoin-post-quantum.pdf",
+      "accessed": "2026-12-04",
+      "chapter": 2
+    },
+    {
+      "key": "willow2024",
+      "title": "Google — Meet Willow, our state-of-the-art quantum chip (2024-12-09)",
+      "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
+      "accessed": "2026-12-04",
+      "chapter": 3
+    },
+    {
+      "key": "helios2025",
+      "title": "Quantinuum — Introducing Helios (2025-11-05)・Ransford ほか arXiv 2511.05465",
+      "url": "https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world",
+      "accessed": "2026-12-04",
+      "chapter": 3
+    },
+    {
+      "key": "ibm_starling2025",
+      "title": "IBM ニュースルーム — IBM Sets the Course to Build World's First Large-Scale, Fault-Tolerant Quantum Computer (2025-06-10)",
+      "url": "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+      "accessed": "2026-12-04",
+      "chapter": 3
+    },
+    {
+      "key": "ibm_qdc2026",
+      "title": "IBM Quantum ブログ — QDC 2026 (2026-11-11)",
+      "url": "https://www.ibm.com/quantum/blog/qdc-2026",
+      "accessed": "2026-12-04",
+      "chapter": 3
+    },
+    {
+      "key": "nist_fips2024",
+      "title": "NIST — NIST Releases First 3 Finalized Post-Quantum Encryption Standards (2024-08-13)",
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+      "accessed": "2026-12-04",
+      "chapter": 4
+    },
+    {
+      "key": "nist_ir8547",
+      "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards (確定版・2026-10-27)",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "accessed": "2026-12-04",
+      "chapter": 4
+    },
+    {
+      "key": "bip360",
+      "title": "BIP-360 — Pay-to-Merkle-Root (P2MR)・Status Draft (0.12.1・2026-07-24)",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+      "accessed": "2026-12-04",
+      "chapter": 4
+    },
+    {
+      "key": "bip361",
+      "title": "BIP-361 — Post Quantum Migration and Legacy Signature Sunset・Status Draft",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+      "accessed": "2026-12-04",
+      "chapter": 4
+    }
+  ]
+}

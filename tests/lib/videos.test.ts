@@ -258,7 +258,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(33);
   });
 
-  it("ep023 は第 22 回・7 章・YouTube 概要欄と同じ時刻・出典 21 件を持ち、最新の投稿になる", () => {
+  it("wonder-01 は第 23 回・4 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「未来の驚き #1」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("wonder-01-quantum-bitcoin-keys");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("wonder-01");
+    expect(video!.episodeNumber).toBe(23);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:54", "03:25", "06:09"]);
+    expect(video!.durationSeconds).toBe(8 * 60 + 27);
+    expect(video!.youtubeVideoId).toBe("W55NLSkDDu8");
+    expect(video!.sources).toHaveLength(15);
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の驚き #1");
+    expect(getLatestPostedVideo()?.slug).toBe("wonder-01-quantum-bitcoin-keys");
+  });
+
+  it("ep023 は第 22 回・7 章・YouTube 概要欄と同じ時刻・出典 21 件・シリーズ「AI とロボットの 2050 年 #1」を持つ", () => {
     const video = getVideoBySlug("ep023-ai-robot-2050-entry");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("ep023");
@@ -275,7 +288,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(19 * 60 + 11);
     expect(video!.youtubeVideoId).toBe("fxLc61s-4c4");
     expect(video!.sources).toHaveLength(21);
-    expect(getLatestPostedVideo()?.slug).toBe("ep023-ai-robot-2050-entry");
+    expect(videoSeriesLabel(video!.series!)).toBe("AI とロボットの 2050 年 #1");
   });
 
   it("ep014 は第 13 回・5 章・YouTube 概要欄と同じ時刻・出典 7 件を持つ", () => {
