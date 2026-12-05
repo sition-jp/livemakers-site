@@ -10,10 +10,13 @@ import {
   getLatestPostedVideo,
   getPostedVideoForArticle,
   getVideoBySlug,
+  getVideosInSeries,
   groupSourcesByChapter,
+  seriesWithVideos,
   timestampToSeconds,
   youtubeWatchUrl,
 } from "@/lib/videos";
+import { VIDEO_SERIES_IDS, videoSeriesLabel } from "@/lib/video-series";
 
 const EP001 = "ep001-finance-reboot";
 
@@ -503,6 +506,70 @@ describe("lib/videos の検証", () => {
     expect(() => loadMutated((meta) => (meta.slug = "other-slug"))()).toThrow(/directory name/);
     expect(getVideoBySlug("../etc")).toBeNull();
     expect(getVideoBySlug("no-such-video")).toBeNull();
+  });
+});
+
+/** ep001 を slug を変えて何本も写した contentDir (シリーズの検証用) */
+function seriesDir(entries: Array<{ slug: string; episodeNumber: number; series?: unknown }>): string {
+  const contentDir = fs.mkdtempSync(path.join(os.tmpdir(), "videos-"));
+  tempDirs.push(contentDir);
+  for (const entry of entries) {
+    const to = path.join(contentDir, entry.slug);
+    fs.cpSync(path.join(process.cwd(), "content", "videos", EP001), to, { recursive: true });
+    const meta = JSON.parse(fs.readFileSync(path.join(to, "video.json"), "utf8"));
+    meta.slug = entry.slug;
+    meta.episodeNumber = entry.episodeNumber;
+    if (entry.series) meta.series = entry.series;
+    fs.writeFileSync(path.join(to, "video.json"), JSON.stringify(meta));
+  }
+  return contentDir;
+}
+
+describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () => {
+  it("回の名前は ep + 3 桁のほか、英小文字 + 2 桁 (wonder-01) も通す", () => {
+    const load = loadMutated((meta, sources) => {
+      meta.episodeId = "wonder-01";
+      sources.episodeId = "wonder-01";
+    });
+    expect(load()[0].episodeId).toBe("wonder-01");
+    expect(() =>
+      loadMutated((meta, sources) => {
+        meta.episodeId = "wonder01";
+        sources.episodeId = "wonder01";
+      })(),
+    ).toThrow();
+  });
+
+  it("シリーズは決まった id だけ・番号は正の整数", () => {
+    const video = loadMutated((meta) => (meta.series = { id: "future-surprises", number: 1 }))()[0];
+    expect(video.series).toEqual({ id: "future-surprises", number: 1 });
+    expect(() => loadMutated((meta) => (meta.series = { id: "no-such-series", number: 1 }))()).toThrow();
+    expect(() => loadMutated((meta) => (meta.series = { id: "future-surprises", number: 0 }))()).toThrow();
+  });
+
+  it("同じシリーズで同じ番号の回が 2 本あれば落とす", () => {
+    const contentDir = seriesDir([
+      { slug: "a-1", episodeNumber: 1, series: { id: "future-surprises", number: 1 } },
+      { slug: "b-2", episodeNumber: 2, series: { id: "future-surprises", number: 1 } },
+    ]);
+    expect(() => getAllVideos({ contentDir })).toThrow(/duplicate series number/);
+  });
+
+  it("シリーズの回だけを #1 から順に返し、ほかのシリーズとシリーズなしを混ぜない", () => {
+    const contentDir = seriesDir([
+      { slug: "s-2", episodeNumber: 5, series: { id: "future-surprises", number: 2 } },
+      { slug: "s-1", episodeNumber: 3, series: { id: "future-surprises", number: 1 } },
+      { slug: "other", episodeNumber: 4, series: { id: "ai-robot-2050", number: 1 } },
+      { slug: "plain", episodeNumber: 6 },
+    ]);
+    expect(getVideosInSeries("future-surprises", { contentDir }).map((video) => video.slug)).toEqual(["s-1", "s-2"]);
+    expect(seriesWithVideos({ contentDir })).toEqual(["future-surprises", "ai-robot-2050"]);
+  });
+
+  it("札の文字はシリーズ名と番号", () => {
+    expect(videoSeriesLabel({ id: "future-surprises", number: 1 })).toBe("未来の驚き #1");
+    expect(videoSeriesLabel({ id: "ai-robot-2050", number: 2 })).toBe("AI とロボットの 2050 年 #2");
+    expect(VIDEO_SERIES_IDS).toEqual(["future-surprises", "ai-robot-2050"]);
   });
 });
 

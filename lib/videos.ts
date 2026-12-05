@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import type { ArticleFamily } from "@/lib/articles/article-model";
 import { FAMILY_MARK } from "@/lib/articles/family-mark";
+import { VIDEO_SERIES_IDS, type VideoSeriesId } from "@/lib/video-series";
 
 // 記事の右レーン (ブラウザで描く) からも使うので、fs を読まないモジュールに置く
 export { formatDurationJa } from "@/lib/videos-format";
@@ -35,6 +36,9 @@ const RELATED_ARTICLE_FAMILIES = Object.keys(FAMILY_MARK) as [ArticleFamily, ...
 
 const TIMESTAMP = /^(?:(\d+):)?([0-5]?\d):([0-5]\d)$/;
 
+/** 回の名前: ep + 3 桁 (ep023) か、シリーズの回の 英小文字 + 2 桁 (wonder-01・2026-12-05) */
+const EPISODE_ID = /^(ep\d{3}|[a-z]+-\d{2})$/;
+
 export const VideoChapterSchema = z.strictObject({
   start: z.string().regex(TIMESTAMP),
   title: z.string().min(1),
@@ -44,8 +48,15 @@ export const VideoChapterSchema = z.strictObject({
 export const VideoMetaSchema = z
   .strictObject({
     slug: z.string().regex(/^[a-z0-9-]+$/),
-    episodeId: z.string().regex(/^ep\d{3}$/),
+    episodeId: z.string().regex(EPISODE_ID),
     episodeNumber: z.number().int().positive(),
+    /** シリーズの回だけ: どのシリーズの何本目か (名前と説明は lib/video-series.ts) */
+    series: z
+      .strictObject({
+        id: z.enum(VIDEO_SERIES_IDS),
+        number: z.number().int().positive(),
+      })
+      .optional(),
     titleJa: z.string().min(1),
     subtitleJa: z.string().min(1).optional(),
     excerptJa: z.string().min(1),
@@ -114,7 +125,7 @@ export const VideoSourceSchema = z.strictObject({
 });
 
 export const VideoSourcesFileSchema = z.strictObject({
-  episodeId: z.string().regex(/^ep\d{3}$/),
+  episodeId: z.string().regex(EPISODE_ID),
   sources: z.array(VideoSourceSchema).min(1),
 });
 
@@ -171,12 +182,33 @@ function loadVideo(contentDir: string, directory: string): Video {
 export function getAllVideos(options: VideoLoadOptions = {}): Video[] {
   const contentDir = options.contentDir ?? DEFAULT_CONTENT_DIR;
   if (!fs.existsSync(contentDir)) return [];
-  return fs
+  const videos = fs
     .readdirSync(contentDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .filter((entry) => fs.existsSync(path.join(contentDir, entry.name, "video.json")))
     .map((entry) => loadVideo(contentDir, entry.name))
     .sort((left, right) => right.episodeNumber - left.episodeNumber);
+  const seriesNumbers = new Set<string>();
+  for (const video of videos) {
+    if (!video.series) continue;
+    const key = `${video.series.id}#${video.series.number}`;
+    if (seriesNumbers.has(key)) throw new Error(`duplicate series number: ${key}`);
+    seriesNumbers.add(key);
+  }
+  return videos;
+}
+
+/** シリーズの回だけ、#1 から順 */
+export function getVideosInSeries(id: VideoSeriesId, options: VideoLoadOptions = {}): Video[] {
+  return getAllVideos(options)
+    .filter((video) => video.series?.id === id)
+    .sort((left, right) => left.series!.number - right.series!.number);
+}
+
+/** 回が 1 本以上あるシリーズ (VIDEO_SERIES_IDS の順) */
+export function seriesWithVideos(options: VideoLoadOptions = {}): VideoSeriesId[] {
+  const present = new Set(getAllVideos(options).flatMap((video) => (video.series ? [video.series.id] : [])));
+  return VIDEO_SERIES_IDS.filter((id) => present.has(id));
 }
 
 export function getVideoBySlug(slug: string, options: VideoLoadOptions = {}): Video | null {
