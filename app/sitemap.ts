@@ -5,7 +5,8 @@ import { fetchArticleTopicIndex } from "@/lib/articles/article-inflow-v2";
 import { SERIES_SLUGS } from "@/lib/articles/article-model";
 import { isSearchIndexableArticle, isSearchIndexableFamily } from "@/lib/articles/search-visibility";
 import { SITE_URL } from "@/lib/site";
-import { getAllVideos } from "@/lib/videos";
+import { videoSeriesHref } from "@/lib/video-series";
+import { getAllVideos, seriesWithVideos } from "@/lib/videos";
 
 /**
  * G3 (2026-09-11 田平氏 GO): sitemap.xml が 404 だった穴を塞ぐ。
@@ -54,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     videos.length > 0
       ? [
           { url: `${SITE_URL}/ja/videos` },
+          // シリーズの回の一覧 (2026-12-05): 回のあるシリーズだけ
+          ...seriesWithVideos().map((series) => ({ url: `${SITE_URL}/ja${videoSeriesHref(series)}` })),
           ...videos.map((video) => ({
             url: `${SITE_URL}/ja${video.href}`,
             ...(video.publishedAtJst ? { lastModified: video.publishedAtJst } : {}),

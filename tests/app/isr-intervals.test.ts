@@ -32,6 +32,8 @@ const SIX_HOURS = [
   "app/[locale]/topics/[topic]/page.tsx",
   "app/[locale]/topics/[topic]/page/[page]/page.tsx",
   "app/[locale]/videos/page.tsx",
+  // シリーズの回の一覧 (2026-12-05): 動画の一覧と同じ
+  "app/[locale]/videos/series/[series]/page.tsx",
   // 特集の一覧とページ (2026-12-01): 記事の公開の合図で作り直す・時間は保険
   "app/[locale]/features/page.tsx",
   "app/[locale]/features/[feature]/page.tsx",
