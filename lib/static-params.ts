@@ -16,7 +16,7 @@
  * request-time rendering yields identical content for a given deployment.
  */
 import { getAllBriefs } from "@/lib/briefs";
-import { getAllVideos } from "@/lib/videos";
+import { getAllVideos, seriesWithVideos } from "@/lib/videos";
 import { readAndParseIntents, resolveIntentsPath } from "@/lib/intents-reader";
 import { readAndParseSignals, resolveSignalsPath } from "@/lib/signals-reader";
 import { TerminalAsset } from "@/lib/terminal/asset-summary";
@@ -28,6 +28,11 @@ export function briefSlugParams(): Array<{ slug: string }> {
 
 export function videoSlugParams(): Array<{ slug: string }> {
   return getAllVideos().map((v) => ({ slug: v.slug }));
+}
+
+/** /videos/series/<id> — 回が 1 本以上あるシリーズだけ (一覧の札から辿れるものと同じ) */
+export function videoSeriesParams(): Array<{ series: string }> {
+  return seriesWithVideos().map((series) => ({ series }));
 }
 
 export function signalIdParams(): Array<{ id: string }> {

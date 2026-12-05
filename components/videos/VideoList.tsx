@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { FamilyBadge } from "@/components/articles/FamilyBadge";
 import { FAMILY_COLORS } from "@/components/home/ArticleRow";
 import { TagLabel } from "@/components/ui/TagLabel";
+import { VideoSeriesTag } from "@/components/videos/VideoSeriesTag";
 import { X_HANDLE, YOUTUBE_CHANNEL_URL } from "@/lib/site";
 import { formatDurationJa, type Video } from "@/lib/videos";
 
@@ -12,14 +13,23 @@ import { formatDurationJa, type Video } from "@/lib/videos";
  * 2026-10-31 田平氏 GO: シリーズ一覧と同じく右に「最新の記事」のレールを置く
  * (page 側の LatestArticlesRailLayout)。本体は左カラムの main。
  */
-export function VideoList({ videos }: { videos: Video[] }) {
+export function VideoList({
+  videos,
+  heading,
+  intro,
+}: {
+  videos: Video[];
+  /** シリーズの一覧で、見出しと説明を差し替える (無ければ動画の一覧の文言) */
+  heading?: string;
+  intro?: string;
+}) {
   const t = useTranslations("videos");
   const tArticles = useTranslations("articles");
 
   return (
     <main className="min-w-0">
-      <h1 className="mb-6 text-3xl font-bold text-text-primary">{t("title")}</h1>
-      <p className="mb-4 max-w-3xl text-sm leading-relaxed text-text-secondary">{t("intro")}</p>
+      <h1 className="mb-6 text-3xl font-bold text-text-primary">{heading ?? t("title")}</h1>
+      <p className="mb-4 max-w-3xl text-sm leading-relaxed text-text-secondary">{intro ?? t("intro")}</p>
       <p className="mb-12 text-sm">
         <a
           href={YOUTUBE_CHANNEL_URL}
@@ -41,24 +51,28 @@ export function VideoList({ videos }: { videos: Video[] }) {
               data-video-card={video.slug}
               className="flex flex-col overflow-hidden border border-border-primary bg-bg-secondary transition-colors hover:border-border-hover"
             >
+              {/* アイキャッチ → 札の行 → 題・要約。札はシリーズの一覧へのリンクなので、
+                  記事へのリンクの外に置く (a を入れ子にしない・2026-12-05)。アイキャッチの
+                  リンクは題のリンクと同じ行き先なので、キーボードと読み上げから外す */}
+              {video.eyecatch ? (
+                <Link href={video.href} tabIndex={-1} aria-hidden="true" className="block aspect-[16/9] overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={video.eyecatch.src}
+                    alt={video.eyecatch.alt}
+                    width={video.eyecatch.width}
+                    height={video.eyecatch.height}
+                    className="h-full w-full object-cover"
+                  />
+                </Link>
+              ) : null}
+              <div className="flex flex-wrap items-center gap-2 px-6 pt-6">
+                <TagLabel>{t("episodeLabel", { number: String(video.episodeNumber) })}</TagLabel>
+                {video.series ? <VideoSeriesTag series={video.series} /> : null}
+                {video.youtubeVideoId ? null : <TagLabel>{t("comingSoon")}</TagLabel>}
+              </div>
               <Link href={video.href} data-video-card-link className="group block">
-                {video.eyecatch ? (
-                  <div className="aspect-[16/9] overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={video.eyecatch.src}
-                      alt={video.eyecatch.alt}
-                      width={video.eyecatch.width}
-                      height={video.eyecatch.height}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                ) : null}
-                <div className="p-6">
-                  <div className="mb-4 flex flex-wrap items-center gap-2">
-                    <TagLabel>{t("episodeLabel", { number: String(video.episodeNumber) })}</TagLabel>
-                    {video.youtubeVideoId ? null : <TagLabel>{t("comingSoon")}</TagLabel>}
-                  </div>
+                <div className="px-6 pb-6 pt-4">
                   <h2 className="mb-2 text-lg font-bold leading-snug text-text-primary group-hover:text-pillar-overview">
                     {video.titleJa}
                   </h2>

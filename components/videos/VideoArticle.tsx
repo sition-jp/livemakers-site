@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { FamilyBadge } from "@/components/articles/FamilyBadge";
 import { FAMILY_COLORS } from "@/components/home/ArticleRow";
 import { VideoEmbed } from "@/components/articles/VideoEmbed";
+import { VideoSeriesTag } from "@/components/videos/VideoSeriesTag";
 import { X_HANDLE, YOUTUBE_CHANNEL_URL } from "@/lib/site";
 import {
   formatDurationJa,
@@ -49,6 +50,7 @@ export function VideoArticle({ video }: { video: Video }) {
           <span>{t("episodeLabel", { number: String(video.episodeNumber) })}</span>
           <span>{formatDurationJa(video.durationSeconds)}</span>
           <span>{t("asOf", { date: video.asOfDate })}</span>
+          {video.series ? <VideoSeriesTag series={video.series} /> : null}
         </div>
         <h1 className="mb-4 text-3xl font-light leading-snug tracking-title sm:text-4xl md:text-5xl md:leading-[1.35]">
           {video.titleJa}
