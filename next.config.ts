@@ -85,6 +85,9 @@ const nextConfig = {
     "/[locale]/features": ["./content/videos/**/*"],
     "/[locale]/features/[feature]": ["./content/videos/**/*"],
     "/[locale]/videos/[slug]": ["./content/videos/**/*"],
+    // 動画のシリーズの一覧 (2026-12-05) は 6 時間ごと・記事の公開で作り直す。
+    // 同梱しないと作り直しで動画が 0 本になり 404 になる
+    "/[locale]/videos/series/[series]": ["./content/videos/**/*"],
   },
   async redirects() {
     // 2026-11-09 到達の第 0 段: "/" → "/ja" を恒久 (308) にする。proxy (next-intl)
