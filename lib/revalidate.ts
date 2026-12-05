@@ -84,6 +84,8 @@ export const ARTICLE_LISTING_ROUTES = [
   "/[locale]/topics/[topic]",
   "/[locale]/topics/[topic]/page/[page]",
   "/[locale]/videos",
+  // シリーズの回の一覧 (2026-12-05): 動画の一覧と同じく「最新の記事」の欄を持つ
+  "/[locale]/videos/series/[series]",
   // 特集の一覧とページ (2026-12-01): 記事の題から回を拾うので記事の公開で作り直す
   "/[locale]/features",
   "/[locale]/features/[feature]",

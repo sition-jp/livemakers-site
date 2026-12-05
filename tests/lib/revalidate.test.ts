@@ -78,6 +78,7 @@ describe("on-demand revalidation decision (GO#2 追補・GO#3 まで inert)", ()
       "/[locale]/topics/[topic]",
       "/[locale]/topics/[topic]/page/[page]",
       "/[locale]/videos",
+      "/[locale]/videos/series/[series]",
       "/[locale]/features",
       "/[locale]/features/[feature]",
     ]);

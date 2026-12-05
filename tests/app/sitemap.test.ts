@@ -70,3 +70,15 @@ describe("app/sitemap.ts search_index", () => {
     expect(list).not.toContain("https://livemakers.com/ja/articles/signal-b");
   });
 });
+
+// 2026-12-05 (田平氏「B で進めて」): 回のあるシリーズの一覧を載せる
+describe("app/sitemap.ts video series", () => {
+  it("lists the series pages that have videos", async () => {
+    mocks.topic.mockResolvedValue(null);
+    const all = await urls();
+    expect(all).toContain("https://livemakers.com/ja/videos/series/ai-robot-2050");
+    expect(all.filter((url) => url.includes("/videos/series/"))).toHaveLength(
+      (await import("@/lib/videos")).seriesWithVideos().length,
+    );
+  });
+});

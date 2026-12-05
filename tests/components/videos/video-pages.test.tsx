@@ -146,6 +146,22 @@ describe("動画の記事 (投稿後 — youtubeVideoId が入った状態)", ()
   });
 });
 
+describe("動画の記事のシリーズの札", () => {
+  it("見出しの上の行に札を出し、シリーズの一覧へリンクする", () => {
+    const { container } = renderJa(<VideoArticle video={{ ...POSTED, series: { id: "ai-robot-2050", number: 2 } }} />);
+    const header = within(container.querySelector("header") as HTMLElement);
+    expect(header.getByRole("link", { name: "AI とロボットの 2050 年 #2" })).toHaveAttribute(
+      "href",
+      "/videos/series/ai-robot-2050",
+    );
+  });
+
+  it("シリーズの無い回には札を出さない", () => {
+    const { container } = renderJa(<VideoArticle video={POSTED} />);
+    expect(container.querySelector("[data-video-series-tag]")).toBeNull();
+  });
+});
+
 describe("動画の一覧", () => {
   it("回ごとのカードが記事へ飛び、投稿前の回に近日公開を付ける", () => {
     const { container } = renderJa(<VideoList videos={[POSTED, { ...UNPOSTED, slug: "ep000-x", href: "/videos/ep000-x" }]} />);
@@ -164,6 +180,24 @@ describe("動画の一覧", () => {
     expect(cards[0].querySelector("a a")).toBeNull();
     expect(cards[0].textContent).not.toContain("近日公開");
     expect(cards[1].textContent).toContain("近日公開");
+  });
+
+  it("シリーズの回のカードに札を出し、札はシリーズの一覧へ・題のリンクとは入れ子にしない", () => {
+    const inSeries: Video = { ...POSTED, series: { id: "future-surprises", number: 1 } };
+    const { container } = renderJa(<VideoList videos={[inSeries, { ...POSTED, slug: "plain", href: "/videos/plain" }]} />);
+    const cards = container.querySelectorAll("[data-video-card]");
+    const tag = within(cards[0] as HTMLElement).getByRole("link", { name: "未来の驚き #1" });
+    expect(tag).toHaveAttribute("href", "/videos/series/future-surprises");
+    expect(cards[0].querySelector("a a")).toBeNull();
+    expect(cards[0].querySelector("[data-video-card-link]")).toHaveAttribute("href", "/videos/ep001-finance-reboot");
+    expect(cards[0].querySelector("[data-video-card-link]")!.textContent).toContain(EP001.titleJa);
+    expect(cards[1].querySelector("[data-video-series-tag]")).toBeNull();
+  });
+
+  it("見出しと説明を渡すと、それを出す (シリーズの一覧)", () => {
+    renderJa(<VideoList videos={[POSTED]} heading="未来の驚き" intro="シリーズの説明" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("未来の驚き");
+    expect(screen.getByText("シリーズの説明")).toBeInTheDocument();
   });
 
   it("動画が無ければ空の案内を出す", () => {
