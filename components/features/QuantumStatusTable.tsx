@@ -7,13 +7,18 @@ import type { ChainStatus, QuantumStatus } from "@/lib/features/quantum-status";
  * 量子耐性化の特集の状況表。事実だけを並べる (点数・色分け・順位の強調なし。段階は文字のラベルだけ)。
  * 並びは時価総額の順 (基準日は表の上)。全セルに一次ソースのリンクと確かめた日 (M/D 時点)。
  * 狭い画面では CSS だけでチェーンごとのカードに切り替える (列の見出しは各セルの小見出しに回す)。
- * ロゴは全チェーン同じ大きさ。ファイルの無いチェーンは同じ大きさの空きと名前。
+ * ロゴは全チェーン同じ外寸の下地 (高さ 24・幅 60 の箱の中に収める)。ファイルの無いチェーンは同じ外寸の空きと名前。
+ * 広い画面では表を 1200px 以上にして横に動かし、チェーンの列は左に固定する。
  */
 const LOGO_SIZE = 24;
 
 /** 表の文言 (messages の features から。{capDate} {updated} {date} は置き換え済みの関数で渡す) */
 export interface QuantumStatusCopy {
   heading: string;
+  /** 広い画面で表が横に動くことを伝える 1 行 */
+  scrollHint: string;
+  /** 横に動く領域の読み上げの名前 */
+  scrollLabel: string;
   meta: (capDate: string, updated: string) => string;
   checkedAt: (date: string) => string;
   chain: string;
@@ -50,11 +55,22 @@ export function QuantumStatusTable({
       <p data-quantum-meta="" className="mt-1 text-[11px] text-text-tertiary">
         {copy.meta(formatMonthDayJa(status.marketCapAsOfJst), formatMonthDayJa(status.updatedJst))}
       </p>
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full border-collapse text-left max-md:block">
+      <p data-quantum-scroll-hint="" className="mt-1 text-[11px] text-text-tertiary max-md:hidden">
+        {copy.scrollHint}
+      </p>
+      {/* 広い画面では表を 1200px 以上にして横に動かす (本文の幅では 7 列が細くなりすぎる)。
+          チェーンの列は左に固定 (背景は不透明・ライト/ダークとも) */}
+      <div
+        data-quantum-scroll=""
+        role="region"
+        tabIndex={0}
+        aria-label={copy.scrollLabel}
+        className="mt-3 overflow-x-auto"
+      >
+        <table className="w-full border-collapse text-left max-md:block md:min-w-[1200px]">
           <thead className="max-md:hidden">
             <tr className="border-y border-border-primary text-[11px] text-text-tertiary">
-              <th className="px-3 py-2 font-bold">{copy.chain}</th>
+              <th className="bg-bg-primary px-3 py-2 font-bold md:sticky md:left-0 md:z-10">{copy.chain}</th>
               {COLUMN_KEYS.map((column) => (
                 <th key={column} className="px-3 py-2 font-bold">
                   {copy.columns[column]}
@@ -70,7 +86,10 @@ export function QuantumStatusTable({
                 data-quantum-row=""
                 className="border-b border-border-primary max-md:mb-4 max-md:block max-md:rounded-lg max-md:border max-md:bg-bg-secondary max-md:p-3"
               >
-                <th scope="row" className="px-3 py-3 align-top max-md:block max-md:px-0 max-md:py-1">
+                <th
+                  scope="row"
+                  className="bg-bg-primary px-3 py-3 align-top md:sticky md:left-0 md:z-10 max-md:block max-md:bg-transparent max-md:px-0 max-md:py-1"
+                >
                   <Link
                     href={`/features/${featureSlug}/${chain.key}`}
                     data-quantum-chain-link=""

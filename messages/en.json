@@ -1600,6 +1600,8 @@
     "playlist": "Shorts playlist (YouTube)",
     "toFeature": "Open the feature",
     "statusHeading": "Status by chain",
+    "statusScrollHint": "Scroll sideways to see every column",
+    "statusScrollLabel": "Status table by chain (scrolls sideways)",
     "chainArticlesHeading": "Articles about this chain",
     "toStatusRow": "Back to this chain's row in the table",
     "relatedHeading": "Related articles",

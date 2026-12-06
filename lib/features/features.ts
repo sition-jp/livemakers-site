@@ -149,7 +149,55 @@ export const QUANTUM_CRYPTO: FeatureDef = {
   videoNoteJa: null,
   answerSection: null,
   statusTable: "quantum",
-  relatedArticleHrefs: [],
+  // 量子と暗号資産を扱った公開済みの Signal / Deep Dive (新しい順・2026-12-06 時点)。
+  // カタログに無い href は出さない。チェーンのページの記事も、ここと特集の回から拾う
+  relatedArticleHrefs: [
+    "/articles/deep-dive-20261206-91ca6075",
+    "/articles/signal-20261206-892bfcfe",
+    "/articles/signal-20261206-582ec09e",
+    "/articles/signal-20261206-bd75d1bd",
+    "/articles/signal-20261205-c271fe89",
+    "/articles/signal-20261205-1962ceb4",
+    "/articles/deep-dive-20261205-3a81b7a0",
+    "/articles/signal-20261205-3d5c0752",
+    "/articles/deep-dive-20261205-5119998f",
+    "/articles/signal-20261205-2e47e599",
+    "/articles/signal-20261205-fc1b2a36",
+    "/articles/signal-20261204-7e255fd6",
+    "/articles/signal-20261204-a75d03d7",
+    "/articles/signal-20261204-b50b6907",
+    "/articles/signal-20261204-f860b22e",
+    "/articles/signal-20261204-789f64aa",
+    "/articles/signal-20261204-d48ad374",
+    "/articles/signal-20261204-97a19c16",
+    "/articles/signal-20261204-8b4b18c4",
+    "/articles/signal-20261203-35e7c9fa",
+    "/articles/signal-20261203-210c4f2d",
+    "/articles/deep-dive-20261201-775569d4",
+    "/articles/signal-20261129-21e1f7b8",
+    "/articles/signal-20261125-ab1ac86b",
+    "/articles/signal-20261124-642bed3e",
+    "/articles/signal-20261116-465a5d64",
+    "/articles/signal-20261112-bc813141",
+    "/articles/signal-20261112-a6f8e427",
+    "/articles/signal-20261110-286f8a1f",
+    "/articles/deep-dive-20261109-5795a10d",
+    "/articles/signal-20261107-ba3a9300",
+    "/articles/signal-20261101-405882fe",
+    "/articles/signal-20261022-cade8055",
+    "/articles/deep-dive-20261019-cfda29a0",
+    "/articles/deep-dive-20261019-8c2e310d",
+    "/articles/signal-20261018-02e81f4f",
+    "/articles/signal-20261017-54143649",
+    "/articles/signal-20261017-79be71f7",
+    "/articles/deep-dive-20261012-3381fa7a",
+    "/articles/signal-20261012-c6891e49",
+    "/articles/signal-20261011-f43deb74",
+    "/articles/signal-20261011-537a4a26",
+    "/articles/signal-20261010-20cccc76",
+    "/articles/signal-20260825-85ea446b",
+    "/articles/signal-quantum-eo-pqc-2026-06-23",
+  ],
   noteJa:
     "表と記事は、それぞれに書いた確認日の時点の内容。各チェーンの計画は変わりうる。投資の助言ではない。",
 };
@@ -189,6 +237,13 @@ export interface FeatureIndex {
    * totalEpisodes と公開済みの一番大きい番号の大きい方 (回を足しても定義を直さずに済む)
    */
   totalEpisodes: number;
+}
+
+/** 記事の題の先頭のラベル (「📡 Signal｜」「🔬 Deep Dive｜」など。｜の前の短い語) を外した見出し */
+export function stripTypeLabel(title: string): string {
+  const match = /^([^｜\n]{1,30})｜(.+)$/s.exec(title);
+  if (!match || /[、。]/.test(match[1]!)) return title;
+  return match[2]!.trim() || title;
 }
 
 /** 記事の題の先頭のラベル (「🔬 Deep Dive｜」など) を外した見出し */

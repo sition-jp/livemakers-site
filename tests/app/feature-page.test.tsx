@@ -147,7 +147,7 @@ describe("特集のページ", () => {
       expect(related.querySelector("h2")?.textContent).toBe("関連記事");
       const links = Array.from(related.querySelectorAll("a"));
       expect(links.map((a) => a.getAttribute("href"))).toEqual(["/articles/rel1"]);
-      expect(links[0]?.textContent).toBe("📡 Signal｜量子の前置きの記事");
+      expect(links[0]?.textContent).toBe("量子の前置きの記事");
       const table = container.querySelector("[data-quantum-status]")!;
       const note = container.querySelector("article > p:last-child")!;
       expect(table.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -155,6 +155,49 @@ describe("特集のページ", () => {
     } finally {
       (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = original;
     }
+  });
+
+  it("量子の特集の並び: 回の一覧 → 状況表 → 関連記事 → 注記。動画の節は動画も注も再生リストも無いので見出しごと出さない", async () => {
+    const feature = getFeature("quantum-crypto")!;
+    const original = feature.relatedArticleHrefs;
+    (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = ["/articles/rel1"];
+    try {
+      const { container } = await renderFeature("quantum-crypto");
+      const episodes = container.querySelector("[data-feature-episodes]")!;
+      const table = container.querySelector("[data-quantum-status]")!;
+      const related = container.querySelector("[data-feature-related]")!;
+      const note = container.querySelector("article > p:last-child")!;
+      const follows = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      expect(follows(episodes, table)).toBe(true);
+      expect(follows(table, related)).toBe(true);
+      expect(follows(related, note)).toBe(true);
+      // 回の一覧の直後の節が状況表 (間に別の節が入らない)
+      expect(episodes.closest("section")!.nextElementSibling).toBe(table);
+      expect(Array.from(container.querySelectorAll("h2")).map((h) => h.textContent)).not.toContain("動画");
+      expect(container.querySelector("[data-feature-playlist]")).toBeNull();
+    } finally {
+      (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = original;
+    }
+  });
+
+  it("予言の特集の並びと中身はこれまでどおり: 回の一覧 → 動画の節 (注・再生リスト) → 答え合わせ → 注記", async () => {
+    const { container } = await renderFeature("2027-prophecy");
+    const headings = Array.from(container.querySelectorAll("h2")).map((h) => h.textContent);
+    expect(headings).toEqual(["20 の予言", "動画", "答え合わせ"]);
+    const videoSection = Array.from(container.querySelectorAll("section")).find(
+      (el) => el.querySelector("h2")?.textContent === "動画",
+    )!;
+    expect(videoSection.textContent).toContain("本編の動画は、前編 (#1〜#10) を 12 月 12 日、後編 (#11〜#20) を 12 月 26 日に公開する予定。");
+    expect(videoSection.querySelector("[data-feature-playlist]")?.getAttribute("href")).toBe(
+      "https://www.youtube.com/playlist?list=PLZLPaVCHCNio",
+    );
+    const answer = container.querySelector("[data-feature-answer]")!;
+    expect(videoSection.nextElementSibling).toBe(answer);
+    expect(container.querySelector("[data-feature-episodes]")!.closest("section")!.nextElementSibling).toBe(videoSection);
+    expect(container.querySelector("article > p:last-child")?.textContent).toBe(
+      "価格・金利・為替・指数の水準は予言しない。予言は構造・政策・技術・普及について書いている。投資の助言ではない。",
+    );
+    expect(container.querySelector("[data-quantum-status]")).toBeNull();
   });
 
   it("ロゴのあるチェーンだけ img・他は同じ大きさの空きの箱", async () => {

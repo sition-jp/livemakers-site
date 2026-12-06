@@ -103,6 +103,9 @@ vi.mock("@/lib/features/quantum-status", async (importActual) => {
       chain("bitcoin", "ビットコイン", 1, ["BTC"]),
       chain("cardano", "カルダノ", 19, ["ADA"]),
       chain("toncoin", "TON", 35, ["TON"], false),
+      chain("solana", "ソラナ", 7, ["SOL"]),
+      chain("stellar", "ステラ", 21, ["XLM"]),
+      chain("midnight", "ミッドナイト", 75, ["NIGHT"]),
     ],
   });
   return { ...actual, loadQuantumStatus: () => fixture };
@@ -122,9 +125,11 @@ async function renderChain(chain: string, locale = "ja") {
 describe("チェーンのページ: 静的パラメータ", () => {
   it("static params cover every chain in status.json and nothing else", () => {
     const keys = loadQuantumStatus().chains.map((chain) => chain.key);
-    const expected = ["en", "ja"].flatMap((locale) => keys.map((chain) => ({ locale, feature: slug, chain })));
+    // locale は親の [locale]/layout.tsx が渡す (特集のページ [feature] と同じ作り)
+    const expected = keys.map((chain) => ({ feature: slug, chain }));
     expect(generateStaticParams()).toEqual(expect.arrayContaining(expected));
     expect(generateStaticParams()).toHaveLength(expected.length);
+    expect(generateStaticParams().every((p) => !("locale" in p))).toBe(true);
   });
 });
 
@@ -189,7 +194,7 @@ describe("チェーンのページ: 中身", () => {
     const missing = await renderChain("bitcoin");
     expect(missing.container.querySelector("img")).toBeNull();
     const box = missing.container.querySelector("[data-quantum-logo-empty]");
-    expect(box?.getAttribute("data-size")).toBe("66x66");
+    expect(box?.getAttribute("data-size")).toBe("138x66");
     missing.unmount();
     logoKeys.current = new Set(["bitcoin"]);
     try {
@@ -198,28 +203,42 @@ describe("チェーンのページ: 中身", () => {
       expect(img?.getAttribute("src")).toBe(`/features/${slug}/logos/bitcoin.png`);
       expect(img?.getAttribute("alt")).toBe("");
       expect(img?.getAttribute("height")).toBe("48");
-      expect((img as HTMLImageElement).style.maxWidth).toBe("240px");
+      expect(img?.className).toContain("object-contain");
     } finally {
       logoKeys.current = new Set();
     }
   });
 
-  it("横長のロゴのチェーンも同じ高さ・同じ最大幅", async () => {
-    logoKeys.current = new Set(["bitcoin", "cardano", "toncoin"]);
+  it("全チェーンでロゴの下地の外寸が同じ (横長の solana・midnight・stellar も)", async () => {
+    const keys = ["bitcoin", "cardano", "toncoin", "solana", "midnight", "stellar"];
+    logoKeys.current = new Set(keys);
     try {
-      const sizes = new Set<string>();
-      for (const key of ["bitcoin", "cardano", "toncoin"]) {
+      const boxes = new Set<string>();
+      const inners = new Set<string>();
+      for (const key of keys) {
         const r = await renderChain(key);
         const img = r.container.querySelector("h1 img") as HTMLImageElement;
-        const plate = img.parentElement as HTMLElement;
-        expect(plate.hasAttribute("data-quantum-logo-plate")).toBe(true);
-        sizes.add(`${img.style.height}|${img.style.width}|${img.style.maxWidth}|${plate.className}|${plate.style.padding}`);
+        const plate = img.closest("[data-quantum-logo-plate]") as HTMLElement;
+        boxes.add(`${plate.className}|${plate.style.width}|${plate.style.height}|${plate.style.padding}|${plate.style.boxSizing}`);
+        const inner = plate.firstElementChild as HTMLElement;
+        inners.add(`${inner.style.width}|${inner.style.height}|${img.className}`);
         r.unmount();
       }
-      expect(Array.from(sizes)).toEqual([expect.stringMatching(/^48px\|auto\|240px\|.*bg-white.*\|8px$/)]);
+      expect(Array.from(boxes)).toEqual([expect.stringMatching(/bg-white.*\|138px\|66px\|8px\|border-box$/)]);
+      expect(Array.from(inners)).toEqual([expect.stringMatching(/^120px\|48px\|.*object-contain/)]);
     } finally {
       logoKeys.current = new Set();
     }
+  });
+
+  it("特集の注記をナビの下に出す (特集のページと同じ見た目)", async () => {
+    const { container } = await renderChain("bitcoin");
+    const note = container.querySelector("article > p:last-child") as HTMLElement;
+    expect(note.textContent).toBe(QUANTUM_CRYPTO.noteJa);
+    expect(note.className).toContain("text-[11px]");
+    expect(note.className).toContain("border-t");
+    const nav = container.querySelector("[data-quantum-chain-nav]")!;
+    expect(nav.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("記事: 題に名前か別名を含む特集の回と関連記事だけ・無ければ節ごと出さない", async () => {
@@ -238,6 +257,10 @@ describe("チェーンのページ: 中身", () => {
       expect(hrefs).not.toContain("/articles/other");
       expect(hrefs).not.toContain("/articles/ep3");
       expect(hrefs).toContain("/articles/ep2");
+      // 題の先頭の種別のラベル (「📡 Signal｜」「🔬 Deep Dive｜」) は外す (特集の回の一覧と同じ)
+      const titles = Array.from(section?.querySelectorAll("a") ?? []).map((a) => a.textContent);
+      expect(titles).toContain("ビットコインの量子の前置き");
+      expect(titles.some((t) => t?.includes("Signal｜") || t?.includes("Deep Dive｜"))).toBe(false);
       expect(section?.querySelector("h2")?.textContent).toBe("このチェーンを扱った記事");
     } finally {
       (QUANTUM_CRYPTO as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = original;

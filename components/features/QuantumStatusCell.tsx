@@ -63,17 +63,29 @@ export function QuantumCellBody({
   );
 }
 
-/** ロゴの最大の幅 = 高さの 5 倍 (ソラナ 6.7:1 が読める幅・ミッドナイト 4.6:1 とステラ 3.8:1 は高さいっぱいで出る) */
-export const LOGO_MAX_WIDTH_RATIO = 5;
+/** ロゴの箱の幅 = 高さの 2.5 倍 (全チェーン同じ。正方形も横長の文字ロゴも同じ箱の中に収める) */
+export const LOGO_BOX_WIDTH_RATIO = 2.5;
 
 /** ロゴの下地 (全チェーン同じ・明るい色。暗いテーマでも黒いロゴが消えないように) */
 const PLATE_CLASS = "inline-flex shrink-0 items-center justify-center rounded-md border border-black/10 bg-white";
 const PLATE_BORDER = 1;
 
+/** 下地の外寸 (全チェーン同じ)。ロゴの高さ size から決まる */
+export function logoPlateSize(size: number): { width: number; height: number; pad: number; innerWidth: number } {
+  const pad = size >= 40 ? 8 : 4;
+  const innerWidth = size * LOGO_BOX_WIDTH_RATIO;
+  return {
+    pad,
+    innerWidth,
+    width: innerWidth + pad * 2 + PLATE_BORDER * 2,
+    height: size + pad * 2 + PLATE_BORDER * 2,
+  };
+}
+
 /**
- * チェーンのロゴ。全チェーン同じ高さ (size)・幅は自動で、最大 size × 5 まで (横長のロゴも読める)。
- * 全チェーン同じ白い下地 (余白 size/6 ほど・細い枠) の上に置く。ファイルの無いチェーンは
- * 正方形のロゴを置いたときと同じ外寸の空きの箱
+ * チェーンのロゴ。下地の外寸は全チェーン同じ (ロゴ用の箱 = 高さ size × 幅 size の 2.5 倍の中に、
+ * 縦横比を保って中央に収める。どのチェーンのロゴも大きく見せない)。下地は全チェーン同じ白い色。
+ * ファイルの無いチェーンも同じ外寸の空きの箱
  */
 export function ChainLogo({
   featureSlug,
@@ -84,33 +96,35 @@ export function ChainLogo({
   featureSlug: string;
   chainKey: string;
   available: boolean;
-  /** ロゴの高さ (px) */
+  /** ロゴの箱の高さ (px) */
   size: number;
 }) {
-  const pad = size >= 40 ? 8 : 4;
-  const outer = size + pad * 2 + PLATE_BORDER * 2;
+  const plate = logoPlateSize(size);
+  const outer = { width: plate.width, height: plate.height };
   return available ? (
     <span
       data-quantum-logo-plate=""
+      data-size={`${plate.width}x${plate.height}`}
       className={PLATE_CLASS}
-      style={{ padding: pad, boxSizing: "border-box", height: outer }}
+      style={{ ...outer, padding: plate.pad, boxSizing: "border-box" }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`/features/${featureSlug}/logos/${chainKey}.png`}
-        alt=""
-        height={size}
-        className="object-contain"
-        style={{ height: size, width: "auto", maxWidth: size * LOGO_MAX_WIDTH_RATIO }}
-      />
+      <span className="block" style={{ width: plate.innerWidth, height: size }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/features/${featureSlug}/logos/${chainKey}.png`}
+          alt=""
+          height={size}
+          className="block h-full w-full object-contain"
+        />
+      </span>
     </span>
   ) : (
     <span
       data-quantum-logo-empty=""
-      data-size={`${outer}x${outer}`}
+      data-size={`${plate.width}x${plate.height}`}
       aria-hidden="true"
       className="inline-block shrink-0"
-      style={{ width: outer, height: outer }}
+      style={outer}
     />
   );
 }

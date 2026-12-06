@@ -10,7 +10,6 @@ import {
   QuantumCellBody,
 } from "@/components/features/QuantumStatusCell";
 import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { loadLatestArticlesRail } from "@/lib/articles/latest-articles-rail";
 import { matchesChain } from "@/lib/features/chain-article-match";
@@ -20,6 +19,7 @@ import {
   buildFeatureIndex,
   featureHref,
   getFeature,
+  stripTypeLabel,
   type FeatureDef,
 } from "@/lib/features/features";
 import {
@@ -51,12 +51,11 @@ function resolve(
   return chain ? { feature, status, chain } : null;
 }
 
+// locale は親の [locale]/layout.tsx が渡す (特集のページと同じ)
 export function generateStaticParams() {
   const status = loadQuantumStatus();
-  return routing.locales.flatMap((locale) =>
-    FEATURES.filter((feature) => feature.statusTable === "quantum").flatMap((feature) =>
-      status.chains.map((chain) => ({ locale, feature: feature.slug, chain: chain.key })),
-    ),
+  return FEATURES.filter((feature) => feature.statusTable === "quantum").flatMap((feature) =>
+    status.chains.map((chain) => ({ feature: feature.slug, chain: chain.key })),
   );
 }
 
@@ -120,7 +119,7 @@ export default async function ChainPage({ params }: { params: Promise<Params> })
   const articles = catalog.articles
     .filter((article) => candidateHrefs.has(article.href))
     .filter((article) => matchesChain(article.titleJa, chain))
-    .map((article) => ({ href: article.href, titleJa: article.titleJa }));
+    .map((article) => ({ href: article.href, titleJa: stripTypeLabel(article.titleJa) }));
 
   const logoAvailable = listLogoKeys(feature.slug).has(chain.key);
   const copy = { checkedAt: (date: string) => t("checkedAt", { date }) };
@@ -188,6 +187,10 @@ export default async function ChainPage({ params }: { params: Promise<Params> })
             {t("toStatusRow")}
           </Link>
         </nav>
+
+        <p className="mt-10 border-t border-border-primary pt-4 text-[11px] leading-relaxed text-text-tertiary">
+          {feature.noteJa}
+        </p>
       </article>
     </LatestArticlesRailLayout>
   );

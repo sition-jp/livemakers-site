@@ -10,6 +10,7 @@ import {
   formatMonthDayJa,
   getFeature,
   isFeaturePromoActive,
+  stripTypeLabel,
 } from "@/lib/features/features";
 import { QUANTUM_FEATURE_SLUG } from "@/lib/features/quantum-status";
 
@@ -219,7 +220,44 @@ describe("回数・日付の決まっていない特集 (量子耐性化の特�
     expect(buildFeatureIndex(QUANTUM_CRYPTO, []).totalEpisodes).toBe(4);
     expect(QUANTUM_CRYPTO.answerSection ?? null).toBeNull();
     expect(QUANTUM_CRYPTO.statusTable).toBe("quantum");
-    expect(QUANTUM_CRYPTO.relatedArticleHrefs).toEqual([]);
+    expect(QUANTUM_CRYPTO.relatedArticleHrefs?.length).toBeGreaterThan(0);
     expect(QUANTUM_CRYPTO.noteJa).toContain("投資の助言ではない");
+  });
+});
+
+describe("記事の題の先頭の種別のラベル", () => {
+  it("「📡 Signal｜」「🔬 Deep Dive｜」を外す・ラベルの無い題はそのまま", () => {
+    expect(stripTypeLabel("📡 Signal｜Hedera、耐量子の署名に Falcon を採用する計画")).toBe("Hedera、耐量子の署名に Falcon を採用する計画");
+    expect(stripTypeLabel("🔬 Deep Dive｜Cardano の耐量子化、いまどこまで来たか")).toBe("Cardano の耐量子化、いまどこまで来たか");
+    expect(stripTypeLabel("量子は「いつ来るか」より「いつ守りに入るか」で見る")).toBe("量子は「いつ来るか」より「いつ守りに入るか」で見る");
+    // ｜より前が文 (読点・句点を含む) のときはラベルと見なさない
+    expect(stripTypeLabel("緊張は続く、しかし｜原油は巻き戻る")).toBe("緊張は続く、しかし｜原油は巻き戻る");
+  });
+});
+
+describe("特集「量子と暗号資産」の関連記事の一覧", () => {
+  const hrefs = QUANTUM_CRYPTO.relatedArticleHrefs ?? [];
+
+  it("記事の href の形で・重複せず・新しい順 (記事 ID の日付が下がる順)", () => {
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    expect(hrefs.every((href) => /^\/articles\/[a-z0-9-]+$/.test(href))).toBe(true);
+    const dates = hrefs.map((href) => /-(20\d{6})-/.exec(href)?.[1] ?? /-(20\d{2}-\d{2}-\d{2})$/.exec(href)?.[1]?.replaceAll("-", "") ?? "");
+    expect(dates.every((d) => d.length === 8)).toBe(true);
+    expect([...dates].sort().reverse()).toEqual(dates);
+  });
+
+  // 公開のカタログは本番の feed (ネットワーク) から読むので、テストでは href が解決することまでは確かめられない。
+  // 解決しない href はページ側が出さない (feature-page.test.tsx の「関連記事: カタログにある href だけ」)
+  it("リポジトリの記事 (content/articles) にある href は実在する", async () => {
+    const { existsSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    for (const href of hrefs) {
+      const id = href.replace("/articles/", "");
+      const dir = join(process.cwd(), "content/articles", id);
+      // 本番 feed だけにある記事 (YYYYMMDD-8桁の ID) は対象外。リポジトリに置いてある ID だけ確かめる
+      if (/-20\d{6}-[0-9a-f]{8}$/.test(id)) continue;
+      expect(existsSync(join(dir, "meta.json"))).toBe(true);
+    }
   });
 });

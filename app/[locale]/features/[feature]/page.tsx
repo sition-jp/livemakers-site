@@ -16,6 +16,7 @@ import {
   formatMonthDayJa,
   getFeature,
   jstDate,
+  stripTypeLabel,
 } from "@/lib/features/features";
 import { listLogoKeys } from "@/lib/features/feature-logos";
 import { loadQuantumStatus } from "@/lib/features/quantum-status";
@@ -88,6 +89,9 @@ export default async function FeaturePage({
   const videos = getPostedVideoCards().filter((video) =>
     feature.videoSlugs.some((videoSlug) => video.href === `/videos/${videoSlug}`),
   );
+  // 動画の節は、動画・動画の注・再生リストのどれかがあるときだけ (量子の特集のように無いときは見出しも出さない)
+  const hasVideoSection =
+    videos.length > 0 || Boolean(feature.videoNoteJa && videos.length < 2) || Boolean(feature.playlistUrl);
   // 答え合わせの節は特集の定義にあるときだけ (英語のページは英語の文があればそれ)
   const answer = feature.answerSection ?? null;
   // 状況表 (量子耐性化の特集)。ロゴのファイルはサーバー側で数える
@@ -96,7 +100,7 @@ export default async function FeaturePage({
   // 関連記事は、カタログに載っている href だけを題つきで出す (載っていないものは出さない)
   const relatedArticles = (feature.relatedArticleHrefs ?? []).flatMap((href) => {
     const article = catalog.articles.find((candidate) => candidate.href === href);
-    return article ? [{ href, titleJa: article.titleJa }] : [];
+    return article ? [{ href, titleJa: stripTypeLabel(article.titleJa) }] : [];
   });
 
   return (
@@ -170,39 +174,6 @@ export default async function FeaturePage({
           ) : null}
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-sm font-bold text-text-primary">{t("videosHeading")}</h2>
-          {videos.length > 0 ? (
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              {videos.map((video) => (
-                <VideoRailCard
-                  key={video.href}
-                  video={video}
-                  heading={video.titleJa}
-                  watchLabel={tVideos("railWatch")}
-                  placement="latest"
-                />
-              ))}
-            </div>
-          ) : null}
-          {feature.videoNoteJa && videos.length < 2 ? (
-            <p className="mt-3 text-sm text-text-secondary">{feature.videoNoteJa}</p>
-          ) : null}
-          {feature.playlistUrl ? (
-            <p className="mt-3 text-sm">
-              <a
-                href={feature.playlistUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-feature-playlist=""
-                className="font-bold text-accent hover:underline"
-              >
-                ▶ {t("playlist")}
-              </a>
-            </p>
-          ) : null}
-        </section>
-
         {quantumStatus ? (
           <QuantumStatusTable
             status={quantumStatus}
@@ -210,6 +181,8 @@ export default async function FeaturePage({
             availableLogoKeys={logoKeys}
             copy={{
               heading: t("statusHeading"),
+              scrollHint: t("statusScrollHint"),
+              scrollLabel: t("statusScrollLabel"),
               meta: (capDate, updated) => t("statusMeta", { capDate, updated }),
               checkedAt: (date) => t("checkedAt", { date }),
               chain: t("colChain"),
@@ -223,6 +196,41 @@ export default async function FeaturePage({
               },
             }}
           />
+        ) : null}
+
+        {hasVideoSection ? (
+          <section className="mt-10">
+            <h2 className="text-sm font-bold text-text-primary">{t("videosHeading")}</h2>
+            {videos.length > 0 ? (
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                {videos.map((video) => (
+                  <VideoRailCard
+                    key={video.href}
+                    video={video}
+                    heading={video.titleJa}
+                    watchLabel={tVideos("railWatch")}
+                    placement="latest"
+                  />
+                ))}
+              </div>
+            ) : null}
+            {feature.videoNoteJa && videos.length < 2 ? (
+              <p className="mt-3 text-sm text-text-secondary">{feature.videoNoteJa}</p>
+            ) : null}
+            {feature.playlistUrl ? (
+              <p className="mt-3 text-sm">
+                <a
+                  href={feature.playlistUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-feature-playlist=""
+                  className="font-bold text-accent hover:underline"
+                >
+                  ▶ {t("playlist")}
+                </a>
+              </p>
+            ) : null}
+          </section>
         ) : null}
 
         {answer ? (
