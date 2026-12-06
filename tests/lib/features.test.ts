@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   FEATURES,
   PROPHECY_2027,
+  QUANTUM_CRYPTO,
   activePromoFeature,
   buildFeatureIndex,
   featureHref,
@@ -10,6 +11,7 @@ import {
   getFeature,
   isFeaturePromoActive,
 } from "@/lib/features/features";
+import { QUANTUM_FEATURE_SLUG } from "@/lib/features/quantum-status";
 
 const article = (titleJa: string, href: string, publishedAtJst: string) => ({
   titleJa,
@@ -111,5 +113,94 @@ describe("特集の定義", () => {
   it("題・リード・注記は予言の水準を言わない決まりを守る (水準を予言しないと注記する)", () => {
     expect(PROPHECY_2027.noteJa).toContain("水準は予言しない");
     expect(PROPHECY_2027.plannedDates).toHaveLength(PROPHECY_2027.totalEpisodes);
+  });
+});
+
+describe("回数・日付の決まっていない特集 (量子耐性化の特集で足した任意の項目)", () => {
+  it("prophecy feature index unchanged", () => {
+    expect(PROPHECY_2027.totalEpisodes).toBe(20);
+    expect(PROPHECY_2027.plannedDates?.[0]).toBe("2026-12-01");
+    expect(PROPHECY_2027.plannedDates?.[19]).toBe("2026-12-20");
+    expect(PROPHECY_2027.answerSection).toEqual({
+      headingJa: "答え合わせ",
+      bodyJa: "2027 年の年末に、20 本の予言を 1 本ずつ採点する。採点の記事が出たら、ここに足す。",
+      headingEn: "Scoring",
+      bodyEn: "At the end of 2027, each prophecy will be scored. The scoring article will be added here.",
+    });
+    const index = buildFeatureIndex(PROPHECY_2027, [
+      article("特集「2027年の予言＃2」二つ目", "/articles/two", "2026-12-02T06:20:00+09:00"),
+    ]);
+    // 予定日のある特集は、まだの回も含めて 20 行を並べる
+    expect(index.episodes).toHaveLength(20);
+    expect(index.episodes.map((row) => row.plannedDateJst)).toEqual(
+      Array.from({ length: 20 }, (_, i) => `2026-12-${String(i + 1).padStart(2, "0")}`),
+    );
+    expect(index.episodes[0]).toEqual({ n: 1, plannedDateJst: "2026-12-01", article: null });
+    expect(index.episodes[1]?.article?.href).toBe("/articles/two");
+    expect(index.publishedCount).toBe(1);
+    expect(index.latestPublishedN).toBe(2);
+  });
+
+  it("feature without plannedDates lists only published episodes", () => {
+    expect(QUANTUM_CRYPTO.plannedDates).toBeUndefined();
+    const index = buildFeatureIndex(QUANTUM_CRYPTO, [
+      article("🔬 Deep Dive｜特集「量子と暗号資産＃3」三つ目", "/articles/q3", "2027-01-10T06:20:00+09:00"),
+      article("🔬 Deep Dive｜特集「量子と暗号資産＃1」一つ目", "/articles/q1", "2026-12-20T06:20:00+09:00"),
+      article("特集「2027年の予言＃1」別の特集", "/articles/p1", "2026-12-01T06:20:00+09:00"),
+    ]);
+    expect(index.episodes).toEqual([
+      {
+        n: 1,
+        plannedDateJst: "",
+        article: { href: "/articles/q1", headline: "一つ目", publishedAtJst: "2026-12-20T06:20:00+09:00" },
+      },
+      {
+        n: 3,
+        plannedDateJst: "",
+        article: { href: "/articles/q3", headline: "三つ目", publishedAtJst: "2027-01-10T06:20:00+09:00" },
+      },
+    ]);
+    expect(index.publishedCount).toBe(2);
+    expect(index.latestPublishedN).toBe(3);
+    expect(buildFeatureIndex(QUANTUM_CRYPTO, []).episodes).toEqual([]);
+  });
+
+  it("feature without promo dates is never active promo", () => {
+    expect(QUANTUM_CRYPTO.promoFromJst).toBeUndefined();
+    expect(QUANTUM_CRYPTO.promoUntilJst).toBeUndefined();
+    for (const iso of [
+      "2026-12-06T00:00:00Z",
+      "2027-01-31T14:59:00Z",
+      "2027-02-01T00:00:00Z",
+      "2030-06-01T00:00:00Z",
+    ]) {
+      expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date(iso))).toBe(false);
+    }
+    // 1/31 まではトップの札も右の列も予言のまま (量子の特集が一覧の先頭に来ても)
+    expect(FEATURES[0]).toBe(QUANTUM_CRYPTO);
+    expect(activePromoFeature(new Date("2026-12-10T00:00:00Z"))).toBe(PROPHECY_2027);
+    expect(activePromoFeature(new Date("2027-01-31T14:59:00Z"))).toBe(PROPHECY_2027);
+    expect(activePromoFeature(new Date("2027-01-31T15:00:00Z"))).toBeNull();
+  });
+
+  it("quantum episode title matches full and half width hash", () => {
+    expect(QUANTUM_CRYPTO.slug).toBe(QUANTUM_FEATURE_SLUG);
+    expect(getFeature(QUANTUM_FEATURE_SLUG)).toBe(QUANTUM_CRYPTO);
+    expect(FEATURES).toEqual([QUANTUM_CRYPTO, PROPHECY_2027]);
+    const index = buildFeatureIndex(QUANTUM_CRYPTO, [
+      article("特集「量子と暗号資産＃1」全角", "/articles/full", "2026-12-20T06:20:00+09:00"),
+      article("📡 Signal｜特集「量子と暗号資産#2」半角", "/articles/half", "2026-12-21T06:20:00+09:00"),
+      article("特集「量子と暗号資産＃12」二桁", "/articles/two-digit", "2026-12-22T06:20:00+09:00"),
+    ]);
+    expect(index.episodes.map((row) => [row.n, row.article?.headline])).toEqual([
+      [1, "全角"],
+      [2, "半角"],
+    ]);
+    expect(QUANTUM_CRYPTO.episodeTitlePattern.exec("特集「量子と暗号資産＃12」二桁")?.[1]).toBe("12");
+    expect(QUANTUM_CRYPTO.totalEpisodes).toBe(4);
+    expect(QUANTUM_CRYPTO.answerSection ?? null).toBeNull();
+    expect(QUANTUM_CRYPTO.statusTable).toBe("quantum");
+    expect(QUANTUM_CRYPTO.relatedArticleHrefs).toEqual([]);
+    expect(QUANTUM_CRYPTO.noteJa).toContain("投資の助言ではない");
   });
 });

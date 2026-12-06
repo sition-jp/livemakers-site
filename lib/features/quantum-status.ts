@@ -7,8 +7,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
-/** 特集の slug。名前が決まったらここ 1 か所を直す。 */
-export const QUANTUM_FEATURE_SLUG = "quantum-crypto";
+import { QUANTUM_FEATURE_SLUG } from "./quantum-slug";
+
+/** 特集の slug (正本 = quantum-slug.ts・fs を読まないファイル)。 */
+export { QUANTUM_FEATURE_SLUG };
 
 export type PlanStage = "none" | "discussion" | "proposed" | "approved" | "implementing" | "live";
 export interface SourceLink {

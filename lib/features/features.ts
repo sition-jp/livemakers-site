@@ -8,11 +8,21 @@
  */
 import type { ArticleMeta } from "@/lib/articles/article-model";
 
+import { QUANTUM_FEATURE_SLUG } from "./quantum-slug";
+
 export interface FeatureImage {
   src: string;
   width: number;
   height: number;
   alt: string;
+}
+
+/** ページの下の方に出す節 (予言の特集の「答え合わせ」など)。英語のページの文は任意 (無ければ日本語) */
+export interface FeatureAnswerSection {
+  headingJa: string;
+  bodyJa: string;
+  headingEn?: string;
+  bodyEn?: string;
 }
 
 export interface FeatureDef {
@@ -28,21 +38,33 @@ export interface FeatureDef {
   ogImage: FeatureImage | null;
   /** トップの見出しの横の札の小さな絵 (象徴に寄せた切り抜き)。null なら hero を使う */
   thumb: FeatureImage | null;
+  /** 回の数 (回数の決まっていない特集は、いまの見込みの数。回を足すときはここを増やす) */
   totalEpisodes: number;
-  /** #N の公開予定日 (JST・YYYY-MM-DD) */
-  plannedDates: readonly string[];
+  /**
+   * #N の公開予定日 (JST・YYYY-MM-DD)。無い特集 (日付の決まっていない特集) は、
+   * 公開済みの回だけを並べる
+   */
+  plannedDates?: readonly string[];
+  /** 回の一覧の見出し。無ければ messages の features.episodesHeading (予言の「20 の予言」) */
+  episodesHeadingJa?: string;
   /** 題から回の番号を拾う照合 (1 つ目の捕獲 = 番号・2 つ目 = 見出し) */
   episodeTitlePattern: RegExp;
   /** まとめの記事の照合 (1 つ目の捕獲 = 見出し) */
   summaryTitlePattern: RegExp;
-  /** トップの札・右の列のカードを出す期間 (JST・両端を含む) */
-  promoFromJst: string;
-  promoUntilJst: string;
+  /** トップの札・右の列のカードを出す期間 (JST・両端を含む)。どちらか無ければ札を出さない */
+  promoFromJst?: string;
+  promoUntilJst?: string;
   playlistUrl: string | null;
   /** 本編の動画 (content/videos/<slug>) */
   videoSlugs: readonly string[];
   /** 本編がまだの間に動画の節へ出す 1 行 (null なら出さない) */
   videoNoteJa: string | null;
+  /** 答え合わせの節。無い特集 (null / 未設定) はこの節を出さない */
+  answerSection?: FeatureAnswerSection | null;
+  /** チェーン別の状況表 (量子耐性化の特集)。ページへの表示は別の部品が受け持つ */
+  statusTable?: "quantum";
+  /** 特集を始める前に出た、同じテーマの関連記事の href */
+  relatedArticleHrefs?: readonly string[];
   /** ページ下の注記 */
   noteJa: string;
 }
@@ -88,12 +110,49 @@ export const PROPHECY_2027: FeatureDef = {
   playlistUrl: "https://www.youtube.com/playlist?list=PLZLPaVCHCNio",
   videoSlugs: [],
   videoNoteJa: "本編の動画は、前編 (#1〜#10) を 12 月 12 日、後編 (#11〜#20) を 12 月 26 日に公開する予定。",
+  answerSection: {
+    headingJa: "答え合わせ",
+    bodyJa: "2027 年の年末に、20 本の予言を 1 本ずつ採点する。採点の記事が出たら、ここに足す。",
+    headingEn: "Scoring",
+    bodyEn: "At the end of 2027, each prophecy will be scored. The scoring article will be added here.",
+  },
   noteJa:
     "価格・金利・為替・指数の水準は予言しない。予言は構造・政策・技術・普及について書いている。投資の助言ではない。",
 };
 
+/**
+ * 特集「量子耐性化」(2026-12-06 田平氏 GO)。チェーンごとに量子計算への備えの進み具合を追う。
+ * 回数・日付は決めない (公開済みの回だけ並べる)・答え合わせの節なし・札は出さない
+ * (トップの札と右の列は 2027-01-31 まで予言の特集のまま)。
+ * 題・リード・1 行の説明は仮。名前が決まったら titleJa・episodeTitlePattern・
+ * summaryTitlePattern と slug (quantum-slug.ts) を合わせて直す。
+ */
+export const QUANTUM_CRYPTO: FeatureDef = {
+  slug: QUANTUM_FEATURE_SLUG,
+  titleJa: "特集 量子と暗号資産",
+  leadJa:
+    "量子コンピュータが今の署名の仕組みを破れるようになる前に、各チェーンはどう備えるのか。署名の方式・計画の段階・決める人を、チェーンごとに一次の情報で追う。",
+  taglineJa: "量子計算への備えを、チェーンごとに追う",
+  // 絵はまだ届いていない (届くまでは藍の地に題の文字で出す)
+  hero: null,
+  ogImage: null,
+  thumb: null,
+  totalEpisodes: 4,
+  episodeTitlePattern: /特集「量子と暗号資産[＃#](\d{1,2})」\s*(.*)$/,
+  summaryTitlePattern: /特集「量子と暗号資産」まとめ\s*(.*)$/,
+  episodesHeadingJa: "特集の記事",
+  playlistUrl: null,
+  videoSlugs: [],
+  videoNoteJa: null,
+  answerSection: null,
+  statusTable: "quantum",
+  relatedArticleHrefs: [],
+  noteJa:
+    "表と記事は、それぞれに書いた確認日の時点の内容。各チェーンの計画は変わりうる。投資の助言ではない。",
+};
+
 /** 公開中の特集 (一覧の並び順 = 新しい順) */
-export const FEATURES: readonly FeatureDef[] = [PROPHECY_2027];
+export const FEATURES: readonly FeatureDef[] = [QUANTUM_CRYPTO, PROPHECY_2027];
 
 export function getFeature(slug: string): FeatureDef | null {
   return FEATURES.find((feature) => feature.slug === slug) ?? null;
@@ -130,8 +189,9 @@ function cleanHeadline(text: string): string {
 }
 
 /**
- * カタログの記事から特集の 20 回を組む。同じ番号の記事が 2 本あれば先に公開された方を採る
- * (後から出た訂正版などで行が入れ替わらないように)。
+ * カタログの記事から特集の回を組む。同じ番号の記事が 2 本あれば先に公開された方を採る
+ * (後から出た訂正版などで行が入れ替わらないように)。予定日のある特集はまだの回も含めて
+ * totalEpisodes 行・予定日の無い特集は公開済みの回だけ (番号順)。
  */
 export function buildFeatureIndex(
   feature: FeatureDef,
@@ -163,14 +223,16 @@ export function buildFeatureIndex(
       };
     }
   }
-  const episodes = Array.from({ length: feature.totalEpisodes }, (_, index) => {
+  const plannedDates = feature.plannedDates;
+  const allEpisodes: FeatureEpisodeRow[] = Array.from({ length: feature.totalEpisodes }, (_, index) => {
     const n = index + 1;
     return {
       n,
-      plannedDateJst: feature.plannedDates[index] ?? "",
+      plannedDateJst: plannedDates?.[index] ?? "",
       article: byN.get(n) ?? null,
     };
   });
+  const episodes = plannedDates ? allEpisodes : allEpisodes.filter((row) => row.article !== null);
   const published = episodes.filter((row) => row.article !== null);
   return {
     episodes,
@@ -187,8 +249,11 @@ export function jstDate(now: Date = new Date()): string {
 
 /** トップの札・右の列のカードを出す期間の中か (JST の日付で両端を含む) */
 export function isFeaturePromoActive(feature: FeatureDef, now: Date = new Date()): boolean {
+  const { promoFromJst, promoUntilJst } = feature;
+  // 期間の無い特集は札を出さない
+  if (!promoFromJst || !promoUntilJst) return false;
   const today = jstDate(now);
-  return today >= feature.promoFromJst && today <= feature.promoUntilJst;
+  return today >= promoFromJst && today <= promoUntilJst;
 }
 
 /** 札・カードに出す「いま出しているもの」1 つ (期間外なら null) */

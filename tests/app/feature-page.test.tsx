@@ -1,0 +1,113 @@
+/* @vitest-environment jsdom */
+import { render } from "@testing-library/react";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { describe, expect, it, vi } from "vitest";
+
+import type { ArticleMeta } from "@/lib/articles/article-model";
+import en from "@/messages/en.json";
+import ja from "@/messages/ja.json";
+
+const { catalogArticles } = vi.hoisted(() => {
+  const article = (articleId: string, titleJa: string, publishedAtJst: string): ArticleMeta => ({
+    articleId,
+    family: "deep-dive",
+    titleJa,
+    publishedAtJst,
+    publishedLabel: publishedAtJst.slice(5, 16),
+    lanes: [],
+    href: `/articles/${articleId}`,
+  });
+  return {
+    catalogArticles: [
+      article("p1", "🔬 Deep Dive｜特集「2027年の予言＃1」一つ目の予言", "2026-12-01T06:20:00+09:00"),
+      article("q2", "🔬 Deep Dive｜特集「量子と暗号資産＃2」二つ目の回", "2026-12-20T06:20:00+09:00"),
+    ],
+  };
+});
+
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw new Error("notFound");
+  },
+}));
+
+// 実際の文言で描く (ja / en の messages の features の節)
+vi.mock("next-intl/server", () => ({
+  setRequestLocale: vi.fn(),
+  getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) => {
+    const messages = (locale === "en" ? en : ja) as unknown as Record<string, Record<string, string>>;
+    return (key: string, values?: Record<string, string>) => {
+      let text = messages[namespace]?.[key] ?? `${namespace}.${key}`;
+      for (const [name, value] of Object.entries(values ?? {})) text = text.replace(`{${name}}`, value);
+      return text;
+    };
+  },
+}));
+
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({
+    href,
+    children,
+    ...props
+  }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; children: ReactNode }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}));
+
+vi.mock("@/lib/articles/article-inflow-feed", () => ({
+  loadPublicArticleInflowCatalog: vi.fn(async () => ({ articles: catalogArticles, feedChecksum: null })),
+}));
+
+vi.mock("@/lib/articles/latest-articles-rail", () => ({
+  loadLatestArticlesRail: vi.fn(async () => ({ feature: null })),
+}));
+
+vi.mock("@/components/articles/LatestArticlesRailLayout", () => ({
+  LatestArticlesRailLayout: ({ children }: { children: ReactNode }) => <main>{children}</main>,
+}));
+
+vi.mock("@/lib/videos", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/videos")>()),
+  getPostedVideoCards: () => [],
+}));
+
+import FeaturePage from "@/app/[locale]/features/[feature]/page";
+
+async function renderFeature(feature: string, locale = "ja") {
+  const page = await FeaturePage({ params: Promise.resolve({ locale, feature }) });
+  return render(page);
+}
+
+describe("特集のページ", () => {
+  it("予言の特集は 20 行・答え合わせの節を出す (日本語)", async () => {
+    const { container } = await renderFeature("2027-prophecy");
+    expect(container.querySelectorAll("[data-feature-episode]")).toHaveLength(20);
+    const answer = container.querySelector("[data-feature-answer]");
+    expect(answer?.querySelector("h2")?.textContent).toBe("答え合わせ");
+    expect(answer?.querySelector("p")?.textContent).toBe(
+      "2027 年の年末に、20 本の予言を 1 本ずつ採点する。採点の記事が出たら、ここに足す。",
+    );
+    expect(container.textContent).toContain("20 の予言");
+  });
+
+  it("予言の特集の英語のページも答え合わせの文はそのまま", async () => {
+    const { container } = await renderFeature("2027-prophecy", "en");
+    const answer = container.querySelector("[data-feature-answer]");
+    expect(answer?.querySelector("h2")?.textContent).toBe("Scoring");
+    expect(answer?.querySelector("p")?.textContent).toBe(
+      "At the end of 2027, each prophecy will be scored. The scoring article will be added here.",
+    );
+  });
+
+  it("量子の特集は公開済みの回だけ・答え合わせの節なし・予言の見出しを出さない", async () => {
+    const { container } = await renderFeature("quantum-crypto");
+    const rows = Array.from(container.querySelectorAll("[data-feature-episode]"));
+    expect(rows.map((row) => row.getAttribute("data-feature-episode"))).toEqual(["2"]);
+    expect(rows[0]?.getAttribute("data-state")).toBe("published");
+    expect(container.querySelector("[data-feature-answer]")).toBeNull();
+    expect(container.textContent).not.toContain("答え合わせ");
+    expect(container.textContent).not.toContain("20 の予言");
+  });
+});

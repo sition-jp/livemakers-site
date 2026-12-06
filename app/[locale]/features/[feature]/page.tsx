@@ -85,6 +85,8 @@ export default async function FeaturePage({
   const videos = getPostedVideoCards().filter((video) =>
     feature.videoSlugs.some((videoSlug) => video.href === `/videos/${videoSlug}`),
   );
+  // 答え合わせの節は特集の定義にあるときだけ (英語のページは英語の文があればそれ)
+  const answer = feature.answerSection ?? null;
 
   return (
     <LatestArticlesRailLayout rail={rail}>
@@ -118,7 +120,9 @@ export default async function FeaturePage({
         ) : null}
 
         <section className="mt-8">
-          <h2 className="text-sm font-bold text-text-primary">{t("episodesHeading")}</h2>
+          <h2 className="text-sm font-bold text-text-primary">
+            {feature.episodesHeadingJa ?? t("episodesHeading")}
+          </h2>
           <ol data-feature-episodes="" className="mt-3 divide-y divide-border-primary border-y border-border-primary">
             {index.episodes.map((row) => (
               <li
@@ -147,6 +151,12 @@ export default async function FeaturePage({
               </li>
             ))}
           </ol>
+          {index.episodes.length === 0 ? (
+            // 予定日の無い特集で、まだ 1 回も公開していないとき
+            <p data-feature-episodes-empty="" className="mt-3 text-sm text-text-tertiary">
+              {t("pending")}
+            </p>
+          ) : null}
         </section>
 
         <section className="mt-10">
@@ -182,10 +192,16 @@ export default async function FeaturePage({
           ) : null}
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-sm font-bold text-text-primary">{t("answerHeading")}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-text-secondary">{t("answerBody")}</p>
-        </section>
+        {answer ? (
+          <section data-feature-answer="" className="mt-10">
+            <h2 className="text-sm font-bold text-text-primary">
+              {locale === "en" ? (answer.headingEn ?? answer.headingJa) : answer.headingJa}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              {locale === "en" ? (answer.bodyEn ?? answer.bodyJa) : answer.bodyJa}
+            </p>
+          </section>
+        ) : null}
 
         <p className="mt-10 border-t border-border-primary pt-4 text-[11px] leading-relaxed text-text-tertiary">
           {feature.noteJa}

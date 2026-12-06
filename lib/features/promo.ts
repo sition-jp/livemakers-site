@@ -9,7 +9,8 @@ import {
 
 /**
  * トップの見出しの横の札・右の列の一番上のカードに出す特集 (2026-12-01 田平氏 GO)。
- * 期間 (promoFromJst〜promoUntilJst) の外・日本語以外では null。特集のページ自身では
+ * 期間 (promoFromJst〜promoUntilJst) の外・日本語以外では null。期間を持たない特集
+ * (量子耐性化の特集など) は札を出さない (activePromoFeature が拾わない)。特集のページ自身では
  * 同じ特集を重ねて出さない (exceptSlug)。
  */
 export interface FeaturePromo {
