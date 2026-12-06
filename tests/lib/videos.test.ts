@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   formatDurationJa,
   getAllVideos,
+  getEarlierVideosForSeries,
   getLatestPostedVideo,
   getPostedVideoForArticle,
   getVideoBySlug,
@@ -16,7 +17,7 @@ import {
   timestampToSeconds,
   youtubeWatchUrl,
 } from "@/lib/videos";
-import { VIDEO_SERIES_IDS, videoSeriesLabel } from "@/lib/video-series";
+import { EARLIER_EPISODES, VIDEO_SERIES_IDS, videoSeriesLabel } from "@/lib/video-series";
 
 const EP001 = "ep001-finance-reboot";
 
@@ -595,6 +596,41 @@ describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () 
     expect(videoSeriesLabel({ id: "future-mysteries", number: 1 })).toBe("未来の謎解き #1");
     expect(videoSeriesLabel({ id: "ai-robot-2050", number: 2 })).toBe("AI とロボットの 2050 年 #2");
     expect(VIDEO_SERIES_IDS).toEqual(["future-mysteries", "ai-robot-2050", "financial-reboot"]);
+  });
+});
+
+describe("シリーズを始める前の、同じテーマの回 (2026-12-06 田平氏「(a)」)", () => {
+  it("札の無い回は、どれか 1 つのシリーズの下に必ず 1 回だけ添える (これからの回はシリーズか特集に入れる)", () => {
+    const listed = Object.values(EARLIER_EPISODES).flat();
+    expect(new Set(listed).size).toBe(listed.length);
+    const plain = getAllVideos().filter((video) => !video.series).map((video) => video.episodeId);
+    expect([...plain].sort()).toEqual([...listed].sort());
+  });
+
+  it("添えるのは旧回 21 本 (数学・AI の 4 本 = 未来の謎解き・ほか 17 本 = 金融再起動)", () => {
+    expect(getEarlierVideosForSeries("future-mysteries").map((video) => video.episodeId)).toEqual([
+      "ep018",
+      "ep016",
+      "ep008",
+      "ep003",
+    ]);
+    const finance = getEarlierVideosForSeries("financial-reboot");
+    expect(finance).toHaveLength(17);
+    expect(finance.map((video) => video.episodeNumber)).toEqual(
+      [...finance.map((video) => video.episodeNumber)].sort((left, right) => right - left),
+    );
+    expect(finance.map((video) => video.episodeId)).toContain("ep021");
+    expect(getEarlierVideosForSeries("ai-robot-2050")).toEqual([]);
+  });
+
+  it("札の付いた回は、id が表にあっても添えない", () => {
+    const contentDir = seriesDir([
+      { slug: "in-series", episodeNumber: 30, series: { id: "financial-reboot", number: 1 } },
+      { slug: "earlier", episodeNumber: 1 },
+    ]);
+    expect(getEarlierVideosForSeries("financial-reboot", { contentDir }).map((video) => video.slug)).toEqual([
+      "earlier",
+    ]);
   });
 });
 

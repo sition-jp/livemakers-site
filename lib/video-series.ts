@@ -30,6 +30,37 @@ export const VIDEO_SERIES: Record<VideoSeriesId, { nameJa: string; descriptionJa
   },
 };
 
+/**
+ * シリーズを始める前の、同じテーマの回 (2026-12-06 田平氏「(a)」)。旧回 (第 1〜21 回) は札も
+ * #N も付けず、近いテーマのシリーズの一覧の下に添える。値は回の id (video.json の episodeId)。
+ * 置き場所は見る人の興味の近さで決めた (数学・AI の 4 本 = 未来の謎解き・ほか = 金融再起動・
+ * ep021 は「口座の本人確認」の面で金融再起動に寄せた)。札の無い回は、どれか 1 つに必ず入れる
+ * (tests/lib/videos.test.ts が確かめる)。これからの回は必ずシリーズか特集に入れるので、ここは増えない。
+ */
+export const EARLIER_EPISODES: Record<VideoSeriesId, readonly string[]> = {
+  "future-mysteries": ["ep003", "ep008", "ep016", "ep018"],
+  "ai-robot-2050": [],
+  "financial-reboot": [
+    "ep001",
+    "ep002",
+    "ep004",
+    "ep005",
+    "ep006",
+    "ep007",
+    "ep009",
+    "ep010",
+    "ep011",
+    "ep012",
+    "ep013",
+    "ep014",
+    "ep015",
+    "ep017",
+    "ep019",
+    "ep020",
+    "ep021",
+  ],
+};
+
 export interface VideoSeriesRef {
   id: VideoSeriesId;
   number: number;

@@ -7,10 +7,11 @@ import { loadLatestArticlesRail } from "@/lib/articles/latest-articles-rail";
 import { localeAlternates } from "@/lib/seo/locale-alternates";
 import { videoSeriesParams } from "@/lib/static-params";
 import { isVideoSeriesId, VIDEO_SERIES, videoSeriesHref } from "@/lib/video-series";
-import { getVideosInSeries } from "@/lib/videos";
+import { getEarlierVideosForSeries, getVideosInSeries } from "@/lib/videos";
 
 // シリーズの回の一覧 (2026-12-05 田平氏「B で進めて」)。動画の一覧と同じ間隔・同じ右レール。
 // 回が 1 本以上あるシリーズだけをビルド時に作り、知らない id は 404 (ISR cost doctrine)。
+// 下に「シリーズを始める前の、同じテーマの回」を添える (2026-12-06 田平氏「(a)」)。
 export const dynamicParams = false;
 export const revalidate = 21600;
 
@@ -50,6 +51,7 @@ export default async function VideoSeriesPage({
         videos={videos}
         heading={VIDEO_SERIES[series].nameJa}
         intro={VIDEO_SERIES[series].descriptionJa}
+        earlierVideos={getEarlierVideosForSeries(series)}
       />
     </LatestArticlesRailLayout>
   );

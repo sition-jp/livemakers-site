@@ -247,6 +247,8 @@
     "sourcesNoteWithDate": "Every source used in the video, grouped by the chapter that first cites it. All accessed on {date}.",
     "accessed": "accessed {date}",
     "relatedHeading": "Related articles",
+    "earlierHeading": "Earlier episodes on the same theme",
+    "earlierIntro": "Episodes on a related theme, made before this series began. The voice and the look differ from the episodes in the series.",
     "railLatestHeading": "Latest video",
     "railRelatedHeading": "Video for this article",
     "railWatch": "Watch the video",
