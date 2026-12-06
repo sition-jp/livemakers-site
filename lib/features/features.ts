@@ -127,8 +127,8 @@ export const PROPHECY_2027: FeatureDef = {
  * 特集「量子耐性化」(2026-12-06 田平氏 GO)。チェーンごとに量子計算への備えの進み具合を追う。
  * 回数・日付は決めない (公開済みの回だけ並べる)・答え合わせの節なし・札は出さない
  * (トップの札と右の列は 2027-01-31 まで予言の特集のまま)。
- * 題・リード・1 行の説明は仮。名前が決まったら titleJa・episodeTitlePattern・
- * summaryTitlePattern と slug (quantum-slug.ts) を合わせて直す。
+ * 題「量子と暗号資産」と slug `quantum-crypto` は 2026-12-06 田平氏が確定。題を変えるときは
+ * titleJa・episodeTitlePattern・summaryTitlePattern を合わせて直す (slug は URL なので変えない)。
  */
 export const QUANTUM_CRYPTO: FeatureDef = {
   slug: QUANTUM_FEATURE_SLUG,
