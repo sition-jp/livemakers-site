@@ -76,6 +76,38 @@ vi.mock("@/lib/features/feature-logos", () => ({
   listLogoKeys: () => logoKeys.current,
 }));
 
+// 状況表の中身は実データに頼らない (データの更新でこのテストが壊れないよう fixture を使う)
+vi.mock("@/lib/features/quantum-status", async (importActual) => {
+  const actual = await importActual<typeof import("@/lib/features/quantum-status")>();
+  const cell = (text: string) => ({
+    text,
+    sources: [{ url: "https://example.org/src", labelJa: "出典" }],
+    checkedJst: "2026-12-06",
+  });
+  const chain = (key: string, nameJa: string, rank: number, aliases: string[], withDate = true) => ({
+    key,
+    nameJa,
+    aliases,
+    marketCapRank: rank,
+    signature: cell(`${key}-sig`),
+    keyExposure: cell(`${key}-exp`),
+    plan: { ...cell(`${key}-plan`), stage: "none" },
+    targetYear: cell(`${key}-year`),
+    decider: cell(`${key}-decider`),
+    latest: { ...cell(`${key}-latest`), ...(withDate ? { dateJst: "2026-11-20" } : {}) },
+  });
+  const fixture = actual.parseQuantumStatus({
+    marketCapAsOfJst: "2026-12-06",
+    updatedJst: "2026-12-06",
+    chains: [
+      chain("bitcoin", "ビットコイン", 1, ["BTC"]),
+      chain("cardano", "カルダノ", 19, ["ADA"]),
+      chain("toncoin", "TON", 35, ["TON"], false),
+    ],
+  });
+  return { ...actual, loadQuantumStatus: () => fixture };
+});
+
 import ChainPage, { generateMetadata, generateStaticParams } from "@/app/[locale]/features/[feature]/[chain]/page";
 import { getFeature, QUANTUM_CRYPTO } from "@/lib/features/features";
 import { loadQuantumStatus } from "@/lib/features/quantum-status";
@@ -181,7 +213,7 @@ describe("チェーンのページ: 中身", () => {
       const section = container.querySelector("[data-quantum-chain-articles]");
       const hrefs = Array.from(section?.querySelectorAll("a") ?? []).map((a) => a.getAttribute("href"));
       // 名前の一致 (ep1・rel1) と別名 (BTC → ep2) が入る。特集外の記事・他チェーンの回は入らない
-      expect(bitcoin.aliases).toEqual(["BTC"]);
+      expect(bitcoin.aliases).toContain("BTC");
       expect(hrefs).toContain("/articles/ep1");
       expect(hrefs).toContain("/articles/rel1");
       expect(hrefs).not.toContain("/articles/other");
@@ -202,6 +234,16 @@ describe("チェーンのページ: 中身", () => {
     if (chains.length === 0) return;
     const { container } = await renderChain(chains[0]!.key);
     expect(container.querySelector("[data-quantum-chain-articles]")).toBeNull();
+  });
+
+  it("出来事の日が無いチェーン (TON) は日付を出さず、確認日だけ出す", async () => {
+    const { container } = await renderChain("toncoin");
+    const latest = container.querySelector("[data-quantum-cell='latest']")!;
+    expect(latest.textContent).toContain("toncoin-latest");
+    expect(latest.textContent).toContain("12/6 時点");
+    expect(latest.querySelector("[data-quantum-event-date]")).toBeNull();
+    const dated = await renderChain("bitcoin");
+    expect(dated.container.querySelector("[data-quantum-event-date]")?.textContent).toBe("11/20");
   });
 
   it("特集のページと表の行へのリンク", async () => {

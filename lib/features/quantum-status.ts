@@ -33,7 +33,8 @@ export interface ChainStatus {
   plan: StatusCell & { stage: PlanStage };
   targetYear: StatusCell;
   decider: StatusCell;
-  latest: StatusCell & { dateJst: string };
+  /** dateJst = 出来事の日。日付のある出来事が無いチェーンは無い (確認日を出来事の日として出さない) */
+  latest: StatusCell & { dateJst?: string };
 }
 export interface QuantumStatus {
   marketCapAsOfJst: string;
@@ -126,7 +127,10 @@ function chain(v: unknown, i: number): ChainStatus {
     plan: { ...plan.cell, stage: stage as PlanStage },
     targetYear: cell(o.targetYear, `${where}.targetYear`).cell,
     decider: cell(o.decider, `${where}.decider`).cell,
-    latest: { ...latest.cell, dateJst: date(latest.o, "dateJst", `${where}.latest`) },
+    latest: {
+      ...latest.cell,
+      ...(latest.o.dateJst === undefined ? {} : { dateJst: date(latest.o, "dateJst", `${where}.latest`) }),
+    },
   };
 }
 

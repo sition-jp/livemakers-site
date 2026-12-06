@@ -40,8 +40,9 @@ export function QuantumCellBody({
           {PLAN_STAGE_LABEL_JA[chain.plan.stage]}
         </span>
       ) : null}
-      {column === "latest" ? (
-        <span className="block text-[11px] text-text-tertiary">{formatMonthDayJa(chain.latest.dateJst)}</span>
+      {column === "latest" && chain.latest.dateJst ? (
+        <span data-quantum-event-date="" className="block text-[11px] text-text-tertiary">
+          {formatMonthDayJa(chain.latest.dateJst)}</span>
       ) : null}
       <span className="block">{cell.text}</span>
       <span className="mt-1 block text-[11px] text-text-tertiary">

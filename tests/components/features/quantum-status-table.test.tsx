@@ -103,7 +103,21 @@ describe("QuantumStatusTable", () => {
       expect(c.textContent).toMatch(/\d+\/\d+ 時点/);
     }
     expect(row.querySelector("[data-quantum-cell='plan']")?.textContent).toContain("議論中");
-    expect(row.querySelector("[data-quantum-cell='latest']")?.textContent).toContain("11/20");
+    expect(row.querySelector("[data-quantum-cell='latest'] [data-quantum-event-date]")?.textContent).toBe("11/20");
+  });
+
+  it("latest.dateJst が無いチェーンは出来事の日を出さず、確認日 (M/D 時点) だけ出す", () => {
+    const noDate = chain("toncoin", 4, "TON");
+    delete (noDate.latest as { dateJst?: string }).dateJst;
+    const st = parseQuantumStatus({ marketCapAsOfJst: "2026-12-05", updatedJst: "2026-12-06", chains: [noDate] });
+    const { container } = render(
+      <QuantumStatusTable status={st} featureSlug="quantum-crypto" availableLogoKeys={new Set()} copy={copy} />,
+    );
+    const latest = container.querySelector("[data-quantum-cell='latest']")!;
+    expect(latest.textContent).toContain("toncoin-latest");
+    expect(latest.textContent).toContain("12/6 時点");
+    expect(latest.textContent).not.toContain("11/20");
+    expect(latest.querySelector("[data-quantum-event-date]")).toBeNull();
   });
 
   it("renders name without logo when logo file missing", () => {

@@ -109,3 +109,19 @@ describe("aliases", () => {
     expect(() => parseQuantumStatus(doc([{ ...chain("a", 1), aliases: "BTC" }]))).toThrow(/aliases/);
   });
 });
+
+describe("latest.dateJst は任意", () => {
+  it("無くても通り、dateJst は undefined", () => {
+    const c = chain("toncoin", 1);
+    const latest = c.latest as Record<string, unknown>;
+    delete latest.dateJst;
+    const s = parseQuantumStatus(doc([c]));
+    expect(s.chains[0]!.latest.dateJst).toBeUndefined();
+  });
+  it("あれば実在の日付だけ通す", () => {
+    const c = chain("a", 1);
+    (c.latest as Record<string, unknown>).dateJst = "2026-02-30";
+    expect(() => parseQuantumStatus(doc([c]))).toThrow(/date/);
+    expect(parseQuantumStatus(doc([chain("b", 1)])).chains[0]!.latest.dateJst).toBe("2026-12-01");
+  });
+});

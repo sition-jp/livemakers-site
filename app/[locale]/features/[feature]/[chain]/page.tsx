@@ -13,6 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { loadLatestArticlesRail } from "@/lib/articles/latest-articles-rail";
+import { matchesChain } from "@/lib/features/chain-article-match";
 import { listLogoKeys } from "@/lib/features/feature-logos";
 import {
   FEATURES,
@@ -116,10 +117,9 @@ export default async function ChainPage({ params }: { params: Promise<Params> })
     ...index.episodes.flatMap((row) => (row.article ? [row.article.href] : [])),
     ...(feature.relatedArticleHrefs ?? []),
   ]);
-  const needles = [chain.nameJa, ...chain.aliases];
   const articles = catalog.articles
     .filter((article) => candidateHrefs.has(article.href))
-    .filter((article) => needles.some((needle) => article.titleJa.includes(needle)))
+    .filter((article) => matchesChain(article.titleJa, chain))
     .map((article) => ({ href: article.href, titleJa: article.titleJa }));
 
   const logoAvailable = listLogoKeys(feature.slug).has(chain.key);
