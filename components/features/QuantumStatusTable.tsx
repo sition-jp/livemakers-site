@@ -9,6 +9,7 @@ import type { ChainStatus, QuantumStatus } from "@/lib/features/quantum-status";
  * 狭い画面では CSS だけでチェーンごとのカードに切り替える (列の見出しは各セルの小見出しに回す)。
  * ロゴは全チェーン同じ外寸の下地 (高さ 24・幅 60 の箱の中に収める)。ファイルの無いチェーンは同じ外寸の空きと名前。
  * 広い画面では表を 1200px 以上にして横に動かし、チェーンの列は左に固定する。
+ * チェーンの列は広い画面ではロゴの下に名前 (日本語・英語と通貨の記号) を置き、名前が途中で折れないようにする。
  */
 const LOGO_SIZE = 24;
 
@@ -90,12 +91,12 @@ export function QuantumStatusTable({
               >
                 <th
                   scope="row"
-                  className="bg-bg-primary px-3 py-3 align-top md:sticky md:left-0 md:z-10 max-md:block max-md:bg-transparent max-md:px-0 max-md:py-1"
+                  className="bg-bg-primary px-3 py-3 align-top md:sticky md:left-0 md:z-10 md:w-44 md:min-w-44 max-md:block max-md:bg-transparent max-md:px-0 max-md:py-1"
                 >
                   <Link
                     href={`/features/${featureSlug}/${chain.key}`}
                     data-quantum-chain-link=""
-                    className="flex items-center gap-2 text-sm font-bold text-text-primary hover:text-accent"
+                    className="flex items-center gap-2 text-sm font-bold text-text-primary hover:text-accent md:flex-col md:items-start"
                   >
                     <ChainLogo
                       featureSlug={featureSlug}
