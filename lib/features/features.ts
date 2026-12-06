@@ -161,7 +161,6 @@ export const QUANTUM_CRYPTO: FeatureDef = {
     "/articles/deep-dive-20261205-3a81b7a0",
     "/articles/signal-20261205-3d5c0752",
     "/articles/deep-dive-20261205-5119998f",
-    "/articles/signal-20261205-2e47e599",
     "/articles/signal-20261205-fc1b2a36",
     "/articles/signal-20261204-7e255fd6",
     "/articles/signal-20261204-a75d03d7",
