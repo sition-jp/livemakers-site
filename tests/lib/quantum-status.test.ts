@@ -5,6 +5,7 @@ import {
   QUANTUM_FEATURE_SLUG,
   loadQuantumStatus,
   parseQuantumStatus,
+  planStageLabelJa,
 } from "@/lib/features/quantum-status";
 
 const cell = () => ({
@@ -123,5 +124,41 @@ describe("latest.dateJst は任意", () => {
     (c.latest as Record<string, unknown>).dateJst = "2026-02-30";
     expect(() => parseQuantumStatus(doc([c]))).toThrow(/date/);
     expect(parseQuantumStatus(doc([chain("b", 1)])).chains[0]!.latest.dateJst).toBe("2026-12-01");
+  });
+});
+
+describe("plan.stageScopeJa (段階の範囲・2026-12-06 田平氏「範囲を書き足す」)", () => {
+  it("parses optional stageScopeJa and adds it to the stage label", () => {
+    const c = chain("stellar", 1);
+    c.plan = { ...cell(), stage: "live", stageScopeJa: "コントラクトの口座だけ" };
+    const s = parseQuantumStatus(doc([c]));
+    expect(s.chains[0]?.plan.stageScopeJa).toBe("コントラクトの口座だけ");
+    expect(planStageLabelJa(s.chains[0]!.plan)).toBe("稼働中 (コントラクトの口座だけ)");
+  });
+
+  it("label is the plain stage when there is no scope", () => {
+    const s = parseQuantumStatus(doc([chain("bitcoin", 1)]));
+    expect(s.chains[0]?.plan.stageScopeJa).toBeUndefined();
+    expect(planStageLabelJa(s.chains[0]!.plan)).toBe(PLAN_STAGE_LABEL_JA.none);
+  });
+
+  it("rejects empty or long stageScopeJa", () => {
+    const empty = chain("a", 1);
+    empty.plan = { ...cell(), stage: "live", stageScopeJa: " " };
+    expect(() => parseQuantumStatus(doc([empty]))).toThrow();
+    const long = chain("b", 1);
+    long.plan = { ...cell(), stage: "live", stageScopeJa: "あ".repeat(21) };
+    expect(() => parseQuantumStatus(doc([long]))).toThrow();
+  });
+
+  it("real data: the live chains that cover only some accounts say so", () => {
+    const s = loadQuantumStatus();
+    const scope = Object.fromEntries(s.chains.map((c) => [c.key, c.plan.stageScopeJa]));
+    for (const key of ["stellar", "near", "algorand"]) {
+      expect(s.chains.find((c) => c.key === key)?.plan.stage).toBe("live");
+      expect(scope[key]).toBeTruthy();
+    }
+    // QRL はチェーン全体が量子耐性の署名で動いているので範囲を書かない
+    expect(scope.qrl).toBeUndefined();
   });
 });

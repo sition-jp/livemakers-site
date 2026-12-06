@@ -42,7 +42,11 @@ const status = parseQuantumStatus({
   marketCapAsOfJst: "2026-12-05",
   updatedJst: "2026-12-06",
   // 順不同で渡す (parse が時価総額の順に並べる)
-  chains: [chain("ethereum", 2, "イーサリアム"), chain("bitcoin", 1, "ビットコイン"), chain("solana", 3, "ソラナ")],
+  chains: [
+    chain("ethereum", 2, "イーサリアム"),
+    chain("bitcoin", 1, "ビットコイン"),
+    { ...chain("solana", 3, "ソラナ"), plan: { ...cell("solana-plan"), stage: "live", stageScopeJa: "希望した口座だけ" } },
+  ],
 });
 
 const copy = {
@@ -204,5 +208,13 @@ describe("QuantumStatusTable", () => {
     expect(meta.textContent).toContain("12/6");
     const table = container.querySelector("table")!;
     expect(meta.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("shows the stage scope next to the stage label", () => {
+    const { container } = renderTable(["bitcoin", "ethereum", "solana"]);
+    const row = container.querySelector("tr#solana") ?? container.querySelector("#solana");
+    expect(row?.textContent).toContain("稼働中 (希望した口座だけ)");
+    expect(container.querySelector("#bitcoin")?.textContent).toContain("議論中");
+    expect(container.querySelector("#bitcoin")?.textContent).not.toContain("議論中 (");
   });
 });

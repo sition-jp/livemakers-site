@@ -632,7 +632,8 @@
           }
         ],
         "checkedJst": "2026-12-06",
-        "stage": "live"
+        "stage": "live",
+        "stageScopeJa": "コントラクトの口座だけ"
       },
       "targetYear": {
         "text": "コントラクトへの署名検証の追加は 2026 年、通常口座への量子耐性署名者の追加は 2027 年末までが目標。Ed25519 を受け付けなくす時期は「量子の進展しだい」で年の公表なし。",
@@ -723,7 +724,8 @@
           }
         ],
         "checkedJst": "2026-12-06",
-        "stage": "live"
+        "stage": "live",
+        "stageScopeJa": "希望した口座だけ"
       },
       "targetYear": {
         "text": "コンセンサスの量子耐性化は 2027 年末までを目標とする (NEAR One チームの公表)。共通の約束ではなく目標と明記されている。",
@@ -1260,7 +1262,8 @@
           }
         ],
         "checkedJst": "2026-12-06",
-        "stage": "live"
+        "stage": "live",
+        "stageScopeJa": "新しく作る専用の口座だけ"
       },
       "targetYear": {
         "text": "公表なし",

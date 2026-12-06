@@ -30,7 +30,11 @@ export interface ChainStatus {
   marketCapRank: number;
   signature: StatusCell;
   keyExposure: StatusCell;
-  plan: StatusCell & { stage: PlanStage };
+  /**
+   * stageScopeJa = 段階がチェーンの一部だけに当てはまるときの範囲 (例:「コントラクトの口座だけ」)。
+   * 「稼働中」がチェーン全体のことと読まれないように書く (2026-12-06 田平氏)。全体なら無い
+   */
+  plan: StatusCell & { stage: PlanStage; stageScopeJa?: string };
   targetYear: StatusCell;
   decider: StatusCell;
   /** dateJst = 出来事の日。日付のある出来事が無いチェーンは無い (確認日を出来事の日として出さない) */
@@ -52,6 +56,14 @@ export const PLAN_STAGE_LABEL_JA: Record<PlanStage, string> = {
 };
 
 const STAGES = Object.keys(PLAN_STAGE_LABEL_JA) as PlanStage[];
+/** 範囲の書き添えは短く (欄の頭の 1 行に収める) */
+const STAGE_SCOPE_MAX = 20;
+
+/** 段階の表示: 範囲があれば「稼働中 (コントラクトの口座だけ)」 */
+export function planStageLabelJa(plan: { stage: PlanStage; stageScopeJa?: string }): string {
+  const label = PLAN_STAGE_LABEL_JA[plan.stage];
+  return plan.stageScopeJa ? `${label} (${plan.stageScopeJa})` : label;
+}
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const KEY_RE = /^[a-z0-9-]+$/;
 
@@ -113,9 +125,14 @@ function chain(v: unknown, i: number): ChainStatus {
   if (!Array.isArray(rawAliases) || rawAliases.some((a) => typeof a !== "string" || a.trim() === "")) {
     fail(`${where}.aliases`, "array of non-empty strings expected");
   }
-  const plan = cell(o.plan, `${where}.plan`, ["stage"]);
+  const plan = cell(o.plan, `${where}.plan`, ["stage", "stageScopeJa"]);
   const stage = plan.o.stage;
   if (typeof stage !== "string" || !STAGES.includes(stage as PlanStage)) fail(`${where}.plan.stage`, "unknown stage");
+  let stageScopeJa: string | undefined;
+  if (plan.o.stageScopeJa !== undefined) {
+    stageScopeJa = str(plan.o, "stageScopeJa", `${where}.plan`);
+    if ([...stageScopeJa].length > STAGE_SCOPE_MAX) fail(`${where}.plan.stageScopeJa`, `at most ${STAGE_SCOPE_MAX} characters`);
+  }
   const latest = cell(o.latest, `${where}.latest`, ["dateJst"]);
   return {
     key,
@@ -124,7 +141,7 @@ function chain(v: unknown, i: number): ChainStatus {
     marketCapRank: rank,
     signature: cell(o.signature, `${where}.signature`).cell,
     keyExposure: cell(o.keyExposure, `${where}.keyExposure`).cell,
-    plan: { ...plan.cell, stage: stage as PlanStage },
+    plan: { ...plan.cell, stage: stage as PlanStage, ...(stageScopeJa === undefined ? {} : { stageScopeJa }) },
     targetYear: cell(o.targetYear, `${where}.targetYear`).cell,
     decider: cell(o.decider, `${where}.decider`).cell,
     latest: {

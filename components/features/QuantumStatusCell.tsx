@@ -1,6 +1,6 @@
 import { formatMonthDayJa } from "@/lib/features/features";
 import {
-  PLAN_STAGE_LABEL_JA,
+  planStageLabelJa,
   type ChainStatus,
   type StatusCell,
 } from "@/lib/features/quantum-status";
@@ -37,7 +37,7 @@ export function QuantumCellBody({
     <>
       {column === "plan" ? (
         <span className="block text-[11px] font-bold text-text-primary">
-          {PLAN_STAGE_LABEL_JA[chain.plan.stage]}
+          {planStageLabelJa(chain.plan)}
         </span>
       ) : null}
       {column === "latest" && chain.latest.dateJst ? (
