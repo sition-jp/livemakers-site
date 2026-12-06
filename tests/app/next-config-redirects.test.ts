@@ -34,6 +34,25 @@ describe("next.config redirects", () => {
     expect(specific).toBeLessThan(index);
   });
 
+  // 2026-12-06: 動画のシリーズ「未来の驚き」→「未来の謎解き」の改名で id が変わった。
+  // 12/5 に公開した旧 URL は、locale 付きも locale なしも 1 回で新しい一覧へ送る
+  it("sends the renamed video series' old URL to the new one permanently", async () => {
+    const redirects = await loadRedirects();
+    expect(redirects).toContainEqual({
+      source: "/:locale(ja|en)/videos/series/future-surprises",
+      destination: "/:locale/videos/series/future-mysteries",
+      permanent: true,
+    });
+    expect(redirects).toContainEqual({
+      source: "/videos/series/future-surprises",
+      destination: "/ja/videos/series/future-mysteries",
+      permanent: true,
+    });
+    const general = redirects.findIndex((rule) => rule.destination === "/ja/:section/:path*");
+    const old = redirects.findIndex((rule) => rule.source === "/videos/series/future-surprises");
+    expect(old).toBeLessThan(general);
+  });
+
   it("keeps the root redirect permanent", async () => {
     const redirects = await loadRedirects();
     expect(redirects[0]).toEqual({ source: "/", destination: "/ja", permanent: true });

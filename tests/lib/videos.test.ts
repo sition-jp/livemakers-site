@@ -271,7 +271,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(getLatestPostedVideo()?.slug).toBe("news-01-bitcoin-crash-three-fears");
   });
 
-  it("wonder-01 は第 23 回・4 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「未来の驚き #1」を持つ", () => {
+  it("wonder-01 は第 23 回・4 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「未来の謎解き #1」を持つ", () => {
     const video = getVideoBySlug("wonder-01-quantum-bitcoin-keys");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-01");
@@ -280,7 +280,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(8 * 60 + 27);
     expect(video!.youtubeVideoId).toBe("W55NLSkDDu8");
     expect(video!.sources).toHaveLength(15);
-    expect(videoSeriesLabel(video!.series!)).toBe("未来の驚き #1");
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #1");
   });
 
   it("ep023 は第 22 回・7 章・YouTube 概要欄と同じ時刻・出典 21 件・シリーズ「AI とロボットの 2050 年 #1」を持つ", () => {
@@ -566,35 +566,35 @@ describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () 
   });
 
   it("シリーズは決まった id だけ・番号は正の整数", () => {
-    const video = loadMutated((meta) => (meta.series = { id: "future-surprises", number: 1 }))()[0];
-    expect(video.series).toEqual({ id: "future-surprises", number: 1 });
+    const video = loadMutated((meta) => (meta.series = { id: "future-mysteries", number: 1 }))()[0];
+    expect(video.series).toEqual({ id: "future-mysteries", number: 1 });
     expect(() => loadMutated((meta) => (meta.series = { id: "no-such-series", number: 1 }))()).toThrow();
-    expect(() => loadMutated((meta) => (meta.series = { id: "future-surprises", number: 0 }))()).toThrow();
+    expect(() => loadMutated((meta) => (meta.series = { id: "future-mysteries", number: 0 }))()).toThrow();
   });
 
   it("同じシリーズで同じ番号の回が 2 本あれば落とす", () => {
     const contentDir = seriesDir([
-      { slug: "a-1", episodeNumber: 1, series: { id: "future-surprises", number: 1 } },
-      { slug: "b-2", episodeNumber: 2, series: { id: "future-surprises", number: 1 } },
+      { slug: "a-1", episodeNumber: 1, series: { id: "future-mysteries", number: 1 } },
+      { slug: "b-2", episodeNumber: 2, series: { id: "future-mysteries", number: 1 } },
     ]);
     expect(() => getAllVideos({ contentDir })).toThrow(/duplicate series number/);
   });
 
   it("シリーズの回だけを #1 から順に返し、ほかのシリーズとシリーズなしを混ぜない", () => {
     const contentDir = seriesDir([
-      { slug: "s-2", episodeNumber: 5, series: { id: "future-surprises", number: 2 } },
-      { slug: "s-1", episodeNumber: 3, series: { id: "future-surprises", number: 1 } },
+      { slug: "s-2", episodeNumber: 5, series: { id: "future-mysteries", number: 2 } },
+      { slug: "s-1", episodeNumber: 3, series: { id: "future-mysteries", number: 1 } },
       { slug: "other", episodeNumber: 4, series: { id: "ai-robot-2050", number: 1 } },
       { slug: "plain", episodeNumber: 6 },
     ]);
-    expect(getVideosInSeries("future-surprises", { contentDir }).map((video) => video.slug)).toEqual(["s-1", "s-2"]);
-    expect(seriesWithVideos({ contentDir })).toEqual(["future-surprises", "ai-robot-2050"]);
+    expect(getVideosInSeries("future-mysteries", { contentDir }).map((video) => video.slug)).toEqual(["s-1", "s-2"]);
+    expect(seriesWithVideos({ contentDir })).toEqual(["future-mysteries", "ai-robot-2050"]);
   });
 
   it("札の文字はシリーズ名と番号", () => {
-    expect(videoSeriesLabel({ id: "future-surprises", number: 1 })).toBe("未来の驚き #1");
+    expect(videoSeriesLabel({ id: "future-mysteries", number: 1 })).toBe("未来の謎解き #1");
     expect(videoSeriesLabel({ id: "ai-robot-2050", number: 2 })).toBe("AI とロボットの 2050 年 #2");
-    expect(VIDEO_SERIES_IDS).toEqual(["future-surprises", "ai-robot-2050", "financial-reboot"]);
+    expect(VIDEO_SERIES_IDS).toEqual(["future-mysteries", "ai-robot-2050", "financial-reboot"]);
   });
 });
 

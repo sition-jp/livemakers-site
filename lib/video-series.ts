@@ -1,20 +1,22 @@
 /**
  * 動画のシリーズ (2026-12-05 田平氏「B で進めて」・設計 docs/superpowers/specs/2026-12-05-video-series-tag-design.md)。
+ * 2026-12-06 田平氏: 「未来の驚き」(仮の名前) を「未来の謎解き」に改名。id も
+ * future-surprises → future-mysteries に変え、旧 URL は next.config.ts で恒久に送る。
  *
  * シリーズの名前と説明はここ 1 か所に置く。video.json は `series: { id, number }`
  * だけを持つ (回ごとに名前がずれないように)。ふつうの回はシリーズなし。
  * fs を読まないので、ブラウザで描く部品からも使える。
  */
 
-export const VIDEO_SERIES_IDS = ["future-surprises", "ai-robot-2050", "financial-reboot"] as const;
+export const VIDEO_SERIES_IDS = ["future-mysteries", "ai-robot-2050", "financial-reboot"] as const;
 
 export type VideoSeriesId = (typeof VIDEO_SERIES_IDS)[number];
 
 export const VIDEO_SERIES: Record<VideoSeriesId, { nameJa: string; descriptionJa: string }> = {
-  "future-surprises": {
-    nameJa: "未来の驚き",
+  "future-mysteries": {
+    nameJa: "未来の謎解き",
     descriptionJa:
-      "まだ来ていない未来を、一つの「もしも」から確かめるシリーズ。量子コンピューターがビットコインの鍵を解けたら、のような問いを、論文と、各社や国の機関の公式の発表で一歩ずつ確かめる。",
+      "まだ来ていない未来の謎を、一つの問いから解いていくシリーズ。量子コンピューターがビットコインの鍵を解けたら、のような問いを、論文と、各社や国の機関の公式の発表で一歩ずつ確かめる。",
   },
   "ai-robot-2050": {
     nameJa: "AI とロボットの 2050 年",
@@ -33,7 +35,7 @@ export interface VideoSeriesRef {
   number: number;
 }
 
-/** 札の文字: "未来の驚き #1" */
+/** 札の文字: "未来の謎解き #1" */
 export function videoSeriesLabel(series: VideoSeriesRef): string {
   return `${VIDEO_SERIES[series.id].nameJa} #${series.number}`;
 }

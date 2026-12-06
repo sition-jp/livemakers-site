@@ -40,6 +40,12 @@ const ARTICLE_LANE_REDIRECTS = [
     from: "/brief/2026-W35-brief",
     to: "/articles/weekly-brief-20260829-4741307c",
   },
+  // 動画のシリーズ「未来の驚き」(仮の名前) を 2026-12-06 に「未来の謎解き」へ
+  // 改名し、id も変えた (田平氏)。12/5 に公開した旧 URL を新しい一覧へ送る。
+  {
+    from: "/videos/series/future-surprises",
+    to: "/videos/series/future-mysteries",
+  },
 ] as const;
 
 // 接頭辞なしで来たら `/ja/…` へ恒久で送る区分 (app/[locale] の下の、公開している区分)
