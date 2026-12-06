@@ -1,0 +1,140 @@
+{
+  "marketCapAsOfJst": "2026-12-06",
+  "updatedJst": "2026-12-06",
+  "chains": [
+    {
+      "key": "bitcoin",
+      "nameJa": "ビットコイン",
+      "marketCapRank": 1,
+      "signature": {
+        "text": "（見本）署名の方式",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06"
+      },
+      "keyExposure": {
+        "text": "（見本）公開鍵が見える場面",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06"
+      },
+      "plan": {
+        "text": "（見本）移行の計画",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06",
+        "stage": "none"
+      },
+      "targetYear": {
+        "text": "（見本）公表なし",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06"
+      },
+      "decider": {
+        "text": "（見本）決める主体",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06"
+      },
+      "latest": {
+        "text": "（見本）最近の動き",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06",
+        "dateJst": "2026-12-01"
+      }
+    },
+    {
+      "key": "cardano",
+      "nameJa": "カルダノ",
+      "marketCapRank": 10,
+      "signature": {
+        "text": "（見本）署名の方式",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06"
+      },
+      "keyExposure": {
+        "text": "（見本）公開鍵が見える場面",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06"
+      },
+      "plan": {
+        "text": "（見本）移行の計画",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06",
+        "stage": "none"
+      },
+      "targetYear": {
+        "text": "（見本）公表なし",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06"
+      },
+      "decider": {
+        "text": "（見本）決める主体",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06"
+      },
+      "latest": {
+        "text": "（見本）最近の動き",
+        "sources": [
+          {
+            "url": "https://example.com/sample",
+            "labelJa": "見本の出典"
+          }
+        ],
+        "checkedJst": "2026-12-06",
+        "dateJst": "2026-12-01"
+      }
+    }
+  ]
+}
