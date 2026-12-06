@@ -30,3 +30,20 @@ describe("matchesChain", () => {
     expect(matchesChain("Washington", chain("TON", []))).toBe(false);
   });
 });
+
+describe("matchesChain: 英語の名前・通貨の記号・短い日本語の名前", () => {
+  it("英語の名前と通貨の記号でも拾う (語の境界・大文字小文字を区別)", () => {
+    const sui = { nameJa: "スイ", nameEn: "Sui", symbol: "SUI", aliases: [] };
+    expect(matchesChain("Sui の新しい署名", sui)).toBe(true);
+    expect(matchesChain("SUI が上がる", sui)).toBe(true);
+    const ton = { nameJa: "トン", nameEn: "TON", symbol: "GRAM", aliases: [] };
+    expect(matchesChain("GRAM の移行", ton)).toBe(true);
+    expect(matchesChain("Telegram の話", ton)).toBe(false);
+  });
+  it("2 文字以下の日本語の名前では拾わない (シニア・スイス・ワシントンに当たるため)", () => {
+    expect(matchesChain("シニア向けの話", { nameJa: "ニア", aliases: [] })).toBe(false);
+    expect(matchesChain("スイスの銀行", { nameJa: "スイ", aliases: [] })).toBe(false);
+    expect(matchesChain("ワシントンの規制", { nameJa: "トン", aliases: [] })).toBe(false);
+    expect(matchesChain("ソラナの署名", { nameJa: "ソラナ", aliases: [] })).toBe(true);
+  });
+});

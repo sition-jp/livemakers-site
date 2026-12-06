@@ -1607,6 +1607,7 @@
     "relatedHeading": "Related articles",
     "statusMeta": "By market cap (as of {capDate}) · table updated {updated}",
     "checkedAt": "as of {date}",
+    "currency": "Currency {symbol}",
     "colChain": "Chain",
     "colSignature": "Signature scheme",
     "colKeyExposure": "Where public keys are exposed",

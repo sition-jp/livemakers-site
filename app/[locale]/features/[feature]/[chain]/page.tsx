@@ -7,6 +7,7 @@ import { FeatureBadge } from "@/components/features/FeatureCards";
 import {
   COLUMN_KEYS,
   ChainLogo,
+  ChainNames,
   QuantumCellBody,
 } from "@/components/features/QuantumStatusCell";
 import { Link } from "@/i18n/navigation";
@@ -23,6 +24,7 @@ import {
   type FeatureDef,
 } from "@/lib/features/features";
 import {
+  chainDisplayName,
   loadQuantumStatus,
   type ChainStatus,
   type QuantumStatus,
@@ -59,8 +61,11 @@ export function generateStaticParams() {
   );
 }
 
-function chainPageTitle(chain: Pick<ChainStatus, "nameJa">, feature: Pick<FeatureDef, "titleJa">): string {
-  return `${chain.nameJa}の量子耐性化｜${feature.titleJa}`;
+function chainPageTitle(
+  chain: Pick<ChainStatus, "nameJa" | "nameEn" | "symbol">,
+  feature: Pick<FeatureDef, "titleJa">,
+): string {
+  return `${chainDisplayName(chain)} の量子耐性化｜${feature.titleJa}`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -69,12 +74,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!found) notFound();
   const { feature, chain } = found;
   const title = chainPageTitle(chain, feature);
-  const description = `${chain.nameJa}は量子計算にどう備えているか。署名の方式・計画の段階・決める人・最近の動きを、一次の情報とともにまとめる。`;
+  const description = `${chainDisplayName(chain)} は量子計算にどう備えているか。署名の方式・計画の段階・決める人・最近の動きを、一次の情報とともにまとめる。`;
   const image = {
     url: `/features/${feature.slug}/chains/${chain.key}-og.jpg`,
     width: 1200,
     height: 630,
-    alt: `${chain.nameJa} ${feature.titleJa}`,
+    alt: `${chainDisplayName(chain)} ${feature.titleJa}`,
   };
   return {
     title,
@@ -122,7 +127,10 @@ export default async function ChainPage({ params }: { params: Promise<Params> })
     .map((article) => ({ href: article.href, titleJa: stripTypeLabel(article.titleJa) }));
 
   const logoAvailable = listLogoKeys(feature.slug).has(chain.key);
-  const copy = { checkedAt: (date: string) => t("checkedAt", { date }) };
+  const copy = {
+    checkedAt: (date: string) => t("checkedAt", { date }),
+    currency: (symbol: string) => t("currency", { symbol }),
+  };
   const columnLabels = {
     signature: t("colSignature"),
     keyExposure: t("colKeyExposure"),
@@ -151,6 +159,9 @@ export default async function ChainPage({ params }: { params: Promise<Params> })
             />
             <span>{chain.nameJa}</span>
           </h1>
+          <p className="mt-1 text-sm text-text-tertiary">
+            <ChainNames chain={chain} copy={copy} className="inline" />
+          </p>
         </header>
 
         <dl data-quantum-chain-fields="" className="mt-8 divide-y divide-border-primary border-y border-border-primary">

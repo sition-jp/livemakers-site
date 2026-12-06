@@ -87,6 +87,8 @@ vi.mock("@/lib/features/quantum-status", async (importActual) => {
   const chain = (key: string, nameJa: string, rank: number, aliases: string[], withDate = true) => ({
     key,
     nameJa,
+    nameEn: `${key[0]!.toUpperCase()}${key.slice(1)}`,
+    symbol: key.slice(0, 3).toUpperCase(),
     aliases,
     marketCapRank: rank,
     signature: cell(`${key}-sig`),
@@ -137,15 +139,15 @@ describe("チェーンのページ: metadata", () => {
   it("title and og image (1200x630 jpg)", async () => {
     const chain = loadQuantumStatus().chains[0]!;
     const meta = await generateMetadata({ params: params(slug, chain.key) });
-    expect(meta.title).toBe(`${chain.nameJa}の量子耐性化｜${getFeature(slug)!.titleJa}`);
-    expect(meta.title).toBe(`${chain.nameJa}の量子耐性化｜特集 量子と暗号資産`);
+    expect(meta.title).toBe(`${chain.nameJa} (${chain.nameEn}・${chain.symbol}) の量子耐性化｜${getFeature(slug)!.titleJa}`);
+    expect(meta.title).toBe("ビットコイン (Bitcoin・BIT) の量子耐性化｜特集 量子と暗号資産");
     const images = (meta.openGraph as { images: Array<{ url: string; width: number; height: number; alt: string }> }).images;
     expect(images).toEqual([
       {
         url: `/features/${slug}/chains/${chain.key}-og.jpg`,
         width: 1200,
         height: 630,
-        alt: `${chain.nameJa} 特集 量子と暗号資産`,
+        alt: "ビットコイン (Bitcoin・BIT) 特集 量子と暗号資産",
       },
     ]);
     expect((meta.twitter as { images: string[] }).images).toEqual([`/features/${slug}/chains/${chain.key}-og.jpg`]);
@@ -164,6 +166,7 @@ describe("チェーンのページ: 中身", () => {
     const chain = loadQuantumStatus().chains.find((c) => c.key === "bitcoin")!;
     const { container } = await renderChain("bitcoin");
     expect(container.querySelector("h1")?.textContent).toBe(chain.nameJa);
+    expect(container.querySelector("[data-quantum-chain-names]")?.textContent).toBe("Bitcoin · 通貨 BIT");
     const cells = Array.from(container.querySelectorAll("[data-quantum-cell]"));
     expect(cells.map((c) => c.getAttribute("data-quantum-cell"))).toEqual([
       "signature", "keyExposure", "plan", "targetYear", "decider", "latest",

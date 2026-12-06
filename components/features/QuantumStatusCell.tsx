@@ -17,9 +17,21 @@ export const COLUMN_KEYS: readonly ColumnKey[] = [
   "latest",
 ];
 
-/** 欄の文言 (messages の features から。{date} は置き換え済みの関数で渡す) */
+/** 欄の文言 (messages の features から。{date} {symbol} は置き換え済みの関数で渡す) */
 export interface QuantumCellCopy {
   checkedAt: (date: string) => string;
+  currency: (symbol: string) => string;
+}
+
+/** 日本語の名前の下に添える 1 行:「Bitcoin · 通貨 BTC」(表・カード・チェーンのページで同じ形) */
+export function ChainNames({ chain, copy, className }: { chain: ChainStatus; copy: QuantumCellCopy; className?: string }) {
+  return (
+    <span data-quantum-chain-names="" className={className ?? "block text-[11px] font-normal text-text-tertiary"}>
+      <span lang="en">{chain.nameEn}</span>
+      {" · "}
+      {copy.currency(chain.symbol)}
+    </span>
+  );
 }
 
 /** 1 欄の中身: (計画は段階・最新の動きは日付) → 本文 → 一次ソースのリンクと「M/D 時点」 */

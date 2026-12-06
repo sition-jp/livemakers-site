@@ -1607,6 +1607,7 @@
     "relatedHeading": "関連記事",
     "statusMeta": "時価総額の順 ({capDate} 時点)・表の更新 {updated}",
     "checkedAt": "{date} 時点",
+    "currency": "通貨 {symbol}",
     "colChain": "チェーン",
     "colSignature": "署名の方式",
     "colKeyExposure": "公開鍵が見える場面",

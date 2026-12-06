@@ -189,6 +189,7 @@ export default async function FeaturePage({
               scrollLabel: t("statusScrollLabel"),
               meta: (capDate, updated) => t("statusMeta", { capDate, updated }),
               checkedAt: (date) => t("checkedAt", { date }),
+              currency: (symbol) => t("currency", { symbol }),
               chain: t("colChain"),
               columns: {
                 signature: t("colSignature"),

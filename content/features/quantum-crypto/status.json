@@ -5,6 +5,8 @@
     {
       "key": "bitcoin",
       "nameJa": "ビットコイン",
+      "nameEn": "Bitcoin",
+      "symbol": "BTC",
       "marketCapRank": 1,
       "aliases": [
         "BTC",
@@ -88,6 +90,8 @@
     {
       "key": "ethereum",
       "nameJa": "イーサリアム",
+      "nameEn": "Ethereum",
+      "symbol": "ETH",
       "marketCapRank": 3,
       "aliases": [
         "ETH",
@@ -175,6 +179,8 @@
     {
       "key": "bnb",
       "nameJa": "BNB チェーン",
+      "nameEn": "BNB Chain",
+      "symbol": "BNB",
       "marketCapRank": 5,
       "aliases": [
         "BNB",
@@ -258,6 +264,8 @@
     {
       "key": "xrp",
       "nameJa": "XRP レジャー",
+      "nameEn": "XRP Ledger",
+      "symbol": "XRP",
       "marketCapRank": 6,
       "aliases": [
         "XRP",
@@ -337,6 +345,8 @@
     {
       "key": "solana",
       "nameJa": "ソラナ",
+      "nameEn": "Solana",
+      "symbol": "SOL",
       "marketCapRank": 7,
       "aliases": [
         "SOL",
@@ -420,6 +430,8 @@
     {
       "key": "tron",
       "nameJa": "トロン",
+      "nameEn": "TRON",
+      "symbol": "TRX",
       "marketCapRank": 9,
       "aliases": [
         "TRX",
@@ -503,6 +515,8 @@
     {
       "key": "cardano",
       "nameJa": "カルダノ",
+      "nameEn": "Cardano",
+      "symbol": "ADA",
       "marketCapRank": 19,
       "aliases": [
         "ADA",
@@ -586,6 +600,8 @@
     {
       "key": "stellar",
       "nameJa": "ステラ",
+      "nameEn": "Stellar",
+      "symbol": "XLM",
       "marketCapRank": 21,
       "aliases": [
         "XLM",
@@ -677,7 +693,9 @@
     },
     {
       "key": "near",
-      "nameJa": "NEAR",
+      "nameJa": "ニア",
+      "nameEn": "NEAR Protocol",
+      "symbol": "NEAR",
       "marketCapRank": 22,
       "aliases": [
         "NEAR",
@@ -766,6 +784,8 @@
     {
       "key": "litecoin",
       "nameJa": "ライトコイン",
+      "nameEn": "Litecoin",
+      "symbol": "LTC",
       "marketCapRank": 28,
       "aliases": [
         "LTC",
@@ -853,6 +873,8 @@
     {
       "key": "avalanche",
       "nameJa": "アバランチ",
+      "nameEn": "Avalanche",
+      "symbol": "AVAX",
       "marketCapRank": 30,
       "aliases": [
         "AVAX",
@@ -939,7 +961,9 @@
     },
     {
       "key": "sui",
-      "nameJa": "Sui",
+      "nameJa": "スイ",
+      "nameEn": "Sui",
+      "symbol": "SUI",
       "marketCapRank": 32,
       "aliases": [
         "SUI",
@@ -1038,11 +1062,15 @@
     },
     {
       "key": "toncoin",
-      "nameJa": "TON",
+      "nameJa": "トン",
+      "nameEn": "TON",
+      "symbol": "GRAM",
       "marketCapRank": 35,
       "aliases": [
         "TON",
-        "Toncoin"
+        "Toncoin",
+        "GRAM",
+        "Gram"
       ],
       "signature": {
         "text": "Ed25519 署名 (ウォレット v5 の外部メッセージは 512 ビットの Ed25519 署名)。",
@@ -1125,6 +1153,8 @@
     {
       "key": "hedera",
       "nameJa": "ヘデラ",
+      "nameEn": "Hedera",
+      "symbol": "HBAR",
       "marketCapRank": 38,
       "aliases": [
         "HBAR",
@@ -1216,6 +1246,8 @@
     {
       "key": "algorand",
       "nameJa": "アルゴランド",
+      "nameEn": "Algorand",
+      "symbol": "ALGO",
       "marketCapRank": 59,
       "aliases": [
         "ALGO",
@@ -1308,6 +1340,8 @@
     {
       "key": "polkadot",
       "nameJa": "ポルカドット",
+      "nameEn": "Polkadot",
+      "symbol": "DOT",
       "marketCapRank": 67,
       "aliases": [
         "DOT",
@@ -1387,6 +1421,8 @@
     {
       "key": "midnight",
       "nameJa": "ミッドナイト",
+      "nameEn": "Midnight",
+      "symbol": "NIGHT",
       "marketCapRank": 75,
       "aliases": [
         "NIGHT",
@@ -1477,7 +1513,9 @@
     },
     {
       "key": "aptos",
-      "nameJa": "Aptos",
+      "nameJa": "アプトス",
+      "nameEn": "Aptos",
+      "symbol": "APT",
       "marketCapRank": 118,
       "aliases": [
         "APT",
@@ -1561,6 +1599,8 @@
     {
       "key": "qrl",
       "nameJa": "QRL",
+      "nameEn": "Quantum Resistant Ledger",
+      "symbol": "QRL",
       "marketCapRank": 190,
       "aliases": [
         "QRL",

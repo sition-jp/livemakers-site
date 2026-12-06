@@ -1,4 +1,4 @@
-import { QuantumCellBody, ChainLogo, COLUMN_KEYS, type ColumnKey } from "@/components/features/QuantumStatusCell";
+import { QuantumCellBody, ChainLogo, ChainNames, COLUMN_KEYS, type ColumnKey } from "@/components/features/QuantumStatusCell";
 import { Link } from "@/i18n/navigation";
 import { formatMonthDayJa } from "@/lib/features/features";
 import type { ChainStatus, QuantumStatus } from "@/lib/features/quantum-status";
@@ -21,6 +21,8 @@ export interface QuantumStatusCopy {
   scrollLabel: string;
   meta: (capDate: string, updated: string) => string;
   checkedAt: (date: string) => string;
+  /** 通貨の記号の前置き (例:「通貨 BTC」) */
+  currency: (symbol: string) => string;
   chain: string;
   columns: Record<ColumnKey, string>;
 }
@@ -101,7 +103,10 @@ export function QuantumStatusTable({
                       available={availableLogoKeys.has(chain.key)}
                       size={LOGO_SIZE}
                     />
-                    <span>{chain.nameJa}</span>
+                    <span>
+                      <span className="block">{chain.nameJa}</span>
+                      <ChainNames chain={chain} copy={copy} />
+                    </span>
                   </Link>
                 </th>
                 {COLUMN_KEYS.map((column) => (

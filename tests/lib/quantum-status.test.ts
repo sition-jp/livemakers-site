@@ -5,6 +5,7 @@ import {
   QUANTUM_FEATURE_SLUG,
   loadQuantumStatus,
   parseQuantumStatus,
+  chainDisplayName,
   planStageLabelJa,
 } from "@/lib/features/quantum-status";
 
@@ -18,6 +19,8 @@ function chain(key: string, rank: number): Record<string, unknown> {
   return {
     key,
     nameJa: key,
+    nameEn: "Example",
+    symbol: "EXM",
     marketCapRank: rank,
     signature: cell(),
     keyExposure: cell(),
@@ -160,5 +163,52 @@ describe("plan.stageScopeJa (段階の範囲・2026-12-06 田平氏「範囲を�
     }
     // QRL はチェーン全体が量子耐性の署名で動いているので範囲を書かない
     expect(scope.qrl).toBeUndefined();
+  });
+});
+
+describe("英語の名前と通貨の記号 (2026-12-06 田平氏「英語も併記・通貨も表示」)", () => {
+  it("requires nameEn (ASCII) and symbol (A-Z 0-9, 2-6 chars)", () => {
+    const noEn = chain("a", 1);
+    delete noEn.nameEn;
+    expect(() => parseQuantumStatus(doc([noEn]))).toThrow();
+    const jaEn = chain("b", 1);
+    jaEn.nameEn = "ビットコイン";
+    expect(() => parseQuantumStatus(doc([jaEn]))).toThrow();
+    for (const bad of ["btc", "B", "BITCOIN", "B-C"]) {
+      const c = chain("c", 1);
+      c.symbol = bad;
+      expect(() => parseQuantumStatus(doc([c]))).toThrow();
+    }
+  });
+
+  it("chainDisplayName = 日本語 (English・記号)", () => {
+    expect(chainDisplayName({ nameJa: "ビットコイン", nameEn: "Bitcoin", symbol: "BTC" })).toBe("ビットコイン (Bitcoin・BTC)");
+  });
+
+  it("real data: English names and currency symbols of the 19 chains", () => {
+    const s = loadQuantumStatus();
+    const got = Object.fromEntries(s.chains.map((c) => [c.key, `${c.nameJa}|${c.nameEn}|${c.symbol}`]));
+    expect(got).toEqual({
+      bitcoin: "ビットコイン|Bitcoin|BTC",
+      ethereum: "イーサリアム|Ethereum|ETH",
+      bnb: "BNB チェーン|BNB Chain|BNB",
+      xrp: "XRP レジャー|XRP Ledger|XRP",
+      solana: "ソラナ|Solana|SOL",
+      tron: "トロン|TRON|TRX",
+      cardano: "カルダノ|Cardano|ADA",
+      stellar: "ステラ|Stellar|XLM",
+      near: "ニア|NEAR Protocol|NEAR",
+      litecoin: "ライトコイン|Litecoin|LTC",
+      avalanche: "アバランチ|Avalanche|AVAX",
+      sui: "スイ|Sui|SUI",
+      // 通貨は 2026-06-15 に Toncoin (TON) → Gram (GRAM) へ改名。チェーンの名前は TON のまま
+      toncoin: "トン|TON|GRAM",
+      hedera: "ヘデラ|Hedera|HBAR",
+      algorand: "アルゴランド|Algorand|ALGO",
+      polkadot: "ポルカドット|Polkadot|DOT",
+      midnight: "ミッドナイト|Midnight|NIGHT",
+      aptos: "アプトス|Aptos|APT",
+      qrl: "QRL|Quantum Resistant Ledger|QRL",
+    });
   });
 });

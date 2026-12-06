@@ -29,6 +29,8 @@ function chain(key: string, rank: number, name: string) {
   return {
     key,
     nameJa: name,
+    nameEn: `${key[0]!.toUpperCase()}${key.slice(1)}`,
+    symbol: key.slice(0, 3).toUpperCase(),
     marketCapRank: rank,
     signature: cell(`${key}-sig`, "2026-12-03"),
     keyExposure: cell(`${key}-exp`),
@@ -55,6 +57,7 @@ const copy = {
   scrollLabel: "チェーン別の状況の表 (横にスクロールできます)",
   meta: (capDate: string, updated: string) => `時価総額の順 (${capDate} 時点)・表の更新 ${updated}`,
   checkedAt: (date: string) => `${date} 時点`,
+  currency: (symbol: string) => `通貨 ${symbol}`,
   chain: "チェーン",
   columns: {
     signature: "署名の方式",
@@ -216,5 +219,14 @@ describe("QuantumStatusTable", () => {
     expect(row?.textContent).toContain("稼働中 (希望した口座だけ)");
     expect(container.querySelector("#bitcoin")?.textContent).toContain("議論中");
     expect(container.querySelector("#bitcoin")?.textContent).not.toContain("議論中 (");
+  });
+
+  it("shows the English name and the currency symbol under the Japanese name", () => {
+    const { container } = renderTable(["bitcoin", "ethereum", "solana"]);
+    const head = container.querySelector("#bitcoin th");
+    expect(head?.textContent).toContain("ビットコイン");
+    const names = head?.querySelector("[data-quantum-chain-names]");
+    expect(names?.textContent).toBe("Bitcoin · 通貨 BIT");
+    expect(names?.querySelector("[lang='en']")?.textContent).toBe("Bitcoin");
   });
 });
