@@ -9,7 +9,7 @@ import type { ChainStatus, QuantumStatus } from "@/lib/features/quantum-status";
  * 狭い画面では CSS だけでチェーンごとのカードに切り替える (列の見出しは各セルの小見出しに回す)。
  * ロゴは全チェーン同じ大きさ。ファイルの無いチェーンは同じ大きさの空きと名前。
  */
-const LOGO_SIZE = 32;
+const LOGO_SIZE = 24;
 
 /** 表の文言 (messages の features から。{capDate} {updated} {date} は置き換え済みの関数で渡す) */
 export interface QuantumStatusCopy {

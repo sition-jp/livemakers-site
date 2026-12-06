@@ -63,7 +63,13 @@ export function QuantumCellBody({
   );
 }
 
-/** チェーンのロゴ。全チェーン同じ大きさ (size)・ファイルの無いチェーンは同じ大きさの空きの箱 */
+/** ロゴの最大の幅 = 高さの 4 倍 (ソラナなどの横長の文字ロゴが読める幅・これを超えたら箱の中で縮む) */
+export const LOGO_MAX_WIDTH_RATIO = 4;
+
+/**
+ * チェーンのロゴ。全チェーン同じ高さ (height)・幅は自動で、最大 height × 4 まで (横長のロゴも読める)。
+ * ファイルの無いチェーンは同じ高さの正方形の空きの箱
+ */
 export function ChainLogo({
   featureSlug,
   chainKey,
@@ -73,6 +79,7 @@ export function ChainLogo({
   featureSlug: string;
   chainKey: string;
   available: boolean;
+  /** ロゴの高さ (px) */
   size: number;
 }) {
   return available ? (
@@ -80,10 +87,9 @@ export function ChainLogo({
     <img
       src={`/features/${featureSlug}/logos/${chainKey}.png`}
       alt=""
-      width={size}
       height={size}
       className="shrink-0 object-contain"
-      style={{ width: size, height: size }}
+      style={{ height: size, width: "auto", maxWidth: size * LOGO_MAX_WIDTH_RATIO }}
     />
   ) : (
     <span

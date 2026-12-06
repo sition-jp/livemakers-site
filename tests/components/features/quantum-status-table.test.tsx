@@ -73,7 +73,7 @@ describe("QuantumStatusTable", () => {
     expect(rows.map((r) => r.id)).toEqual(["bitcoin", "ethereum", "solana"]);
     const imgs = Array.from(container.querySelectorAll("img"));
     expect(imgs).toHaveLength(3);
-    expect(new Set(imgs.map((i) => `${i.getAttribute("width")}x${i.getAttribute("height")}`)).size).toBe(1);
+    expect(new Set(imgs.map((i) => `${i.getAttribute("height")}|${i.style.height}|${i.style.maxWidth}`)).size).toBe(1);
     expect(imgs[0]?.getAttribute("src")).toBe("/features/quantum-crypto/logos/bitcoin.png");
     // 名前が隣に文字で出るので、ロゴは飾り (読み上げで名前が 2 回にならないように)
     expect(imgs.every((i) => i.getAttribute("alt") === "")).toBe(true);
@@ -120,13 +120,31 @@ describe("QuantumStatusTable", () => {
     expect(latest.querySelector("[data-quantum-event-date]")).toBeNull();
   });
 
+  it("横長のロゴ (solana・stellar・midnight) も bitcoin と同じ高さ・同じ最大幅", () => {
+    const wide = parseQuantumStatus({
+      marketCapAsOfJst: "2026-12-05",
+      updatedJst: "2026-12-06",
+      chains: [chain("bitcoin", 1, "ビットコイン"), chain("solana", 3, "ソラナ"), chain("stellar", 21, "ステラ"), chain("midnight", 75, "ミッドナイト")],
+    });
+    const { container } = render(
+      <QuantumStatusTable status={wide} featureSlug="quantum-crypto" availableLogoKeys={new Set(["bitcoin", "solana", "stellar", "midnight"])} copy={copy} />,
+    );
+    const imgs = Array.from(container.querySelectorAll("img")) as HTMLImageElement[];
+    expect(imgs).toHaveLength(4);
+    for (const img of imgs) {
+      expect(img.style.height).toBe("24px");
+      expect(img.style.width).toBe("auto");
+      expect(img.style.maxWidth).toBe("96px");
+    }
+  });
+
   it("renders name without logo when logo file missing", () => {
     const { container } = renderTable(["bitcoin"]);
     const eth = container.querySelector("#ethereum")!;
     expect(eth.querySelector("img")).toBeNull();
     const placeholder = eth.querySelector("[data-quantum-logo-empty]") as HTMLElement;
     const logo = container.querySelector("#bitcoin img") as HTMLImageElement;
-    expect(placeholder.getAttribute("data-size")).toBe(`${logo.getAttribute("width")}x${logo.getAttribute("height")}`);
+    expect(placeholder.getAttribute("data-size")).toBe(`${logo.getAttribute("height")}x${logo.getAttribute("height")}`);
     expect(eth.textContent).toContain("イーサリアム");
   });
 

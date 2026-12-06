@@ -35,7 +35,7 @@ import { SITE_NAME, X_SITE_HANDLE } from "@/lib/site";
 export const revalidate = 21600;
 export const dynamicParams = false;
 
-const LOGO_SIZE = 64;
+const LOGO_SIZE = 48;
 
 type Params = { locale: string; feature: string; chain: string };
 
