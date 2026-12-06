@@ -225,6 +225,20 @@ export default async function FeaturePage({
             status={quantumStatus}
             featureSlug={feature.slug}
             availableLogoKeys={logoKeys}
+            copy={{
+              heading: t("statusHeading"),
+              meta: (capDate, updated) => t("statusMeta", { capDate, updated }),
+              checkedAt: (date) => t("checkedAt", { date }),
+              chain: t("colChain"),
+              columns: {
+                signature: t("colSignature"),
+                keyExposure: t("colKeyExposure"),
+                plan: t("colPlan"),
+                targetYear: t("colTargetYear"),
+                decider: t("colDecider"),
+                latest: t("colLatest"),
+              },
+            }}
           />
         ) : null}
 
@@ -241,7 +255,7 @@ export default async function FeaturePage({
 
         {relatedArticles.length > 0 ? (
           <section data-feature-related="" className="mt-10">
-            <h2 className="text-sm font-bold text-text-primary">関連記事</h2>
+            <h2 className="text-sm font-bold text-text-primary">{t("relatedHeading")}</h2>
             <ul className="mt-3 divide-y divide-border-primary border-y border-border-primary">
               {relatedArticles.map((article) => (
                 <li key={article.href} className="py-3">

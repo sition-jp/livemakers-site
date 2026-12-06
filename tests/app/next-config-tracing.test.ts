@@ -37,4 +37,14 @@ describe("next.config の outputFileTracingIncludes", () => {
     const missing = needing.filter((route) => !(includes[route] ?? []).includes("./content/videos/**/*"));
     expect(missing).toEqual([]);
   });
+
+  it("特集のページは状況表とロゴを同梱する", () => {
+    const includes = (nextConfig as { outputFileTracingIncludes?: Record<string, string[]> })
+      .outputFileTracingIncludes ?? {};
+    for (const route of ["/[locale]/features/[feature]", "/[locale]/features/[feature]/[chain]"]) {
+      expect(includes[route]).toEqual(
+        expect.arrayContaining(["./content/features/**/*", "./public/features/*/logos/*"]),
+      );
+    }
+  });
 });

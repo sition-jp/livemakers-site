@@ -45,9 +45,24 @@ const status = parseQuantumStatus({
   chains: [chain("ethereum", 2, "イーサリアム"), chain("bitcoin", 1, "ビットコイン"), chain("solana", 3, "ソラナ")],
 });
 
+const copy = {
+  heading: "チェーン別の状況",
+  meta: (capDate: string, updated: string) => `時価総額の順 (${capDate} 時点)・表の更新 ${updated}`,
+  checkedAt: (date: string) => `${date} 時点`,
+  chain: "チェーン",
+  columns: {
+    signature: "署名の方式",
+    keyExposure: "公開鍵が見える場面",
+    plan: "移行の計画",
+    targetYear: "目標の年",
+    decider: "決める人",
+    latest: "最新の動き",
+  },
+};
+
 function renderTable(keys: string[]) {
   return render(
-    <QuantumStatusTable status={status} featureSlug="quantum-crypto" availableLogoKeys={new Set(keys)} />,
+    <QuantumStatusTable status={status} featureSlug="quantum-crypto" availableLogoKeys={new Set(keys)} copy={copy} />,
   );
 }
 
@@ -60,7 +75,8 @@ describe("QuantumStatusTable", () => {
     expect(imgs).toHaveLength(3);
     expect(new Set(imgs.map((i) => `${i.getAttribute("width")}x${i.getAttribute("height")}`)).size).toBe(1);
     expect(imgs[0]?.getAttribute("src")).toBe("/features/quantum-crypto/logos/bitcoin.png");
-    expect(imgs[0]?.getAttribute("alt")).toBe("ビットコイン");
+    // 名前が隣に文字で出るので、ロゴは飾り (読み上げで名前が 2 回にならないように)
+    expect(imgs.every((i) => i.getAttribute("alt") === "")).toBe(true);
   });
 
   it("each row links to chain page and has anchor id", () => {

@@ -89,7 +89,18 @@ const nextConfig = {
     "/[locale]/videos": ["./content/videos/**/*"],
     // 特集の一覧とページ (2026-12-01) も右の列で動画の記事を混ぜる
     "/[locale]/features": ["./content/videos/**/*"],
-    "/[locale]/features/[feature]": ["./content/videos/**/*"],
+    // 量子耐性化の特集は状況表 (content/features) とロゴ (public/features/*/logos) も
+    // 作り直しのたびに実行時に読む。同梱しないと表が落ち、ロゴが全部空きの箱になる
+    "/[locale]/features/[feature]": [
+      "./content/videos/**/*",
+      "./content/features/**/*",
+      "./public/features/*/logos/*",
+    ],
+    "/[locale]/features/[feature]/[chain]": [
+      "./content/videos/**/*",
+      "./content/features/**/*",
+      "./public/features/*/logos/*",
+    ],
     "/[locale]/videos/[slug]": ["./content/videos/**/*"],
     // 動画のシリーズの一覧 (2026-12-05) は 6 時間ごと・記事の公開で作り直す。
     // 同梱しないと作り直しで動画が 0 本になり 404 になる

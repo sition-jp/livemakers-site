@@ -20,6 +20,7 @@ const { catalogArticles } = vi.hoisted(() => {
   return {
     catalogArticles: [
       article("p1", "🔬 Deep Dive｜特集「2027年の予言＃1」一つ目の予言", "2026-12-01T06:20:00+09:00"),
+      article("rel1", "📡 Signal｜量子の前置きの記事", "2026-11-30T06:20:00+09:00"),
       article("q2", "🔬 Deep Dive｜特集「量子と暗号資産＃2」二つ目の回", "2026-12-20T06:20:00+09:00"),
     ],
   };
@@ -73,6 +74,7 @@ vi.mock("@/lib/videos", async (importOriginal) => ({
   getPostedVideoCards: () => [],
 }));
 
+import { getFeature } from "@/lib/features/features";
 import FeaturePage from "@/app/[locale]/features/[feature]/page";
 
 async function renderFeature(feature: string, locale = "ja") {
@@ -116,9 +118,36 @@ describe("特集のページ", () => {
     expect(quantum.container.querySelector("[data-quantum-status]")).not.toBeNull();
     expect(quantum.container.querySelectorAll("[data-quantum-row]").length).toBeGreaterThan(0);
     expect(quantum.container.querySelector("[data-feature-related]")).toBeNull();
+    // ロゴのディレクトリが無くても落ちず、画像なしの空きの箱になる
+    expect(quantum.container.querySelector("[data-quantum-row] img")).toBeNull();
+    expect(quantum.container.querySelectorAll("[data-quantum-logo-empty]").length).toBeGreaterThan(0);
+    expect(quantum.container.querySelector("[data-quantum-status] h2")?.textContent).toBe("チェーン別の状況");
     quantum.unmount();
     const prophecy = await renderFeature("2027-prophecy");
     expect(prophecy.container.querySelector("[data-quantum-status]")).toBeNull();
     expect(prophecy.container.querySelector("[data-feature-related]")).toBeNull();
+  });
+
+  it("関連記事: カタログにある href だけを表と注記の間に出す", async () => {
+    const feature = getFeature("quantum-crypto")!;
+    const original = feature.relatedArticleHrefs;
+    (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = [
+      "/articles/rel1",
+      "/articles/not-in-catalog",
+    ];
+    try {
+      const { container } = await renderFeature("quantum-crypto");
+      const related = container.querySelector("[data-feature-related]")!;
+      expect(related.querySelector("h2")?.textContent).toBe("関連記事");
+      const links = Array.from(related.querySelectorAll("a"));
+      expect(links.map((a) => a.getAttribute("href"))).toEqual(["/articles/rel1"]);
+      expect(links[0]?.textContent).toBe("📡 Signal｜量子の前置きの記事");
+      const table = container.querySelector("[data-quantum-status]")!;
+      const note = container.querySelector("article > p:last-child")!;
+      expect(table.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(related.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    } finally {
+      (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = original;
+    }
   });
 });

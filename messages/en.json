@@ -1598,6 +1598,17 @@
     "upcoming": "Out {date}",
     "pending": "Coming soon",
     "playlist": "Shorts playlist (YouTube)",
-    "toFeature": "Open the feature"
+    "toFeature": "Open the feature",
+    "statusHeading": "Status by chain",
+    "relatedHeading": "Related articles",
+    "statusMeta": "By market cap (as of {capDate}) · table updated {updated}",
+    "checkedAt": "as of {date}",
+    "colChain": "Chain",
+    "colSignature": "Signature scheme",
+    "colKeyExposure": "Where public keys are exposed",
+    "colPlan": "Migration plan",
+    "colTargetYear": "Target year",
+    "colDecider": "Who decides",
+    "colLatest": "Latest move"
   }
 }
