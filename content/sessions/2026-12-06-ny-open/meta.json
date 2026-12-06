@@ -1,0 +1,102 @@
+{
+  "sessionId": "2026-12-06-ny-open",
+  "date": "2026-12-06",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-06-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-06-ny-open",
+  "publishedAt": "2026-12-07T02:30:02+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261206_1803_46d8f485",
+  "asOfJst": "2026-12-06T18:03:04+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月6日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,285.20 → 7,264.60（-0.28%）",
+    "変動幅上位: BTC/USD -3.2% / Coinbase（perp） -2.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261206_1844_97741193",
+    "crawlAnchorJst": "2026-12-06T18:03:00+09:00",
+    "writtenAtJst": "2026-12-06T18:44:31+09:00",
+    "lead": "週末の材料は金利と耐量子暗号の二つに集まった。日銀が今月の利上げ方針を政府に伝えたと共同通信が報じ、米FRBも8〜9日の会合で利上げに向かうと時事通信が伝えた。耐量子暗号では、X Money・Zcash・Cardanoが相次いで対応を示し、置き換えの動きが取引所やチェーンから決済サービスにまで広がった。安全保障では米国防長官が日本に防衛費の上積みを求めた。",
+    "items": [
+      {
+        "headline": "日銀、今月の利上げ方針を政府に伝達と共同通信が速報",
+        "sourceUrl": "https://x.com/47news_official/status/2129459082780352528"
+      },
+      {
+        "headline": "米FRB、8〜9日の会合で2会合ぶりの利上げへと時事通信",
+        "sourceUrl": "https://x.com/jijicom/status/2129338391208816754"
+      },
+      {
+        "headline": "日銀が保有するETFの分配金、累計10兆円を超える",
+        "sourceUrl": "https://x.com/nikkei/status/2129396373850054930"
+      },
+      {
+        "headline": "ビッグテック、2027年はAI投資向けの米社債発行を縮小へ 資金の調達先を広げる",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2129455864310345799",
+        "note": "ブルームバーグの報道。"
+      },
+      {
+        "headline": "X Money、ブラウザとの通信をTLS 1.3に限定し耐量子の鍵交換に対応",
+        "sourceUrl": "https://x.com/XMoney/status/2129282497926283285",
+        "note": "本人の投稿。対象は通信の鍵交換で、口座の署名や保管の暗号ではない。"
+      },
+      {
+        "headline": "Zcash、透明な取引の耐量子署名を数週間内に出すと表明",
+        "sourceUrl": "https://x.com/Zcash/status/2129349378637021186"
+      },
+      {
+        "headline": "Stacks、先月メインネットで耐量子署名によるsBTCの移動を実施と説明",
+        "sourceUrl": "https://x.com/Stacks/status/2129285179265159547"
+      },
+      {
+        "headline": "チャールズ・ホスキンソン氏、Cardanoの耐量子化を伝える動画を公開",
+        "sourceUrl": "https://x.com/IOHK_Charles/status/2129450589142786293"
+      },
+      {
+        "headline": "ビットコインの開発者は耐量子のソフトフォーク案を検討中、と開発者側が整理",
+        "sourceUrl": "https://x.com/bitschmidty/status/2129209742333779982"
+      },
+      {
+        "headline": "ヘグセス米国防長官、日本に防衛費の上積みを求める",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/us-defence-chief-hegseth-urges-japan-to-ramp-up-defence-spending"
+      },
+      {
+        "headline": "米海軍大将、中国の宇宙兵器の試験を「大胆な警告」と表現",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/6/admiral-chinas-test-space-weapon-surprising-brazen-warning/"
+      },
+      {
+        "headline": "CIA長官、プーチン氏は少なくとも冬の終わりまで和平案を検討しないとの見方",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/06/putin-unlikely-to-consider-ukraine-peace-deal-until-at-least-end-of-winter-says-cia-chief"
+      },
+      {
+        "headline": "中国の公安、検査した企業の6割超でAIのデータの問題を確認",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-06/china-police-find-ai-data-issues-at-over-60-of-firms-inspected"
+      },
+      {
+        "headline": "台湾でエヌビディア製品を日本経由で中国へ密輸した疑い、社員を起訴と産経",
+        "sourceUrl": "https://x.com/Sankei_news/status/2129412366928654687"
+      },
+      {
+        "headline": "109シネマズ、8・9日に全館休館 新たに約170万件の漏えいの可能性",
+        "sourceUrl": "https://x.com/livedoornews/status/2129416954712936910",
+        "note": "運営会社が5日に発表。"
+      },
+      {
+        "headline": "SpaceX、米国家偵察局の衛星をカリフォルニアから打ち上げ（NROL-132）",
+        "sourceUrl": "https://x.com/SpaceX/status/2129398710664823259"
+      }
+    ],
+    "watch": [
+      "米FRBの8〜9日の会合と、日銀の12月会合での利上げの判断",
+      "109シネマズの8・9日の全館休館と、運営会社の追加の公表",
+      "Zcashの透明な取引の耐量子署名が実際に出る時期"
+    ]
+  }
+}

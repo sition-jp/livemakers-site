@@ -1,0 +1,92 @@
+{
+  "sessionId": "2026-12-06-europe-bridge",
+  "date": "2026-12-06",
+  "sessionSlug": "europe-bridge",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-06-europe-bridge",
+  "canonicalArticleUrl": "/sessions/2026-12-06-europe-bridge",
+  "publishedAt": "2026-12-07T02:30:02+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261206_1203_4d32c59a",
+  "asOfJst": "2026-12-06T12:03:02+09:00",
+  "focusInstruments": [
+    "eur_usd",
+    "us10y"
+  ],
+  "titleJa": "Europe Bridge Terminal — 12月6日 12:03 JST",
+  "bullets": [
+    "EUR/USD（perp） 1.0871 → 1.0797（-0.68%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +2.5% / 米10年金利 -1.4%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261206_1225_cc38cf16",
+    "crawlAnchorJst": "2026-12-06T12:03:00+09:00",
+    "writtenAtJst": "2026-12-06T12:25:09+09:00",
+    "lead": "昼の焦点は、暗号の弱点をめぐる共同声明への各チェーンの応答と、中東の原油の行方だ。Hedera・Kaspa・Dash・モネロが相次いで耐量子への工程を示し、対応は「いつ・どう移るか」の比較に移った。CIA 長官はイランの石油収入が年内に尽きるとの見方を示し、来週の FOMC と CPI を前に市場は守りの姿勢を崩していない。",
+    "items": [
+      {
+        "headline": "CIA 長官、年末までにイランの石油収入はなくなると発言",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-06/iran-to-lose-all-oil-revenue-by-end-of-year-cia-chief-says",
+        "note": "NBC も同じ発言を報じた。ホルムズ周辺の攻撃とリアル安が続くなかでの見通しで、収入ゼロは長官の見立てとして読む。"
+      },
+      {
+        "headline": "NBC：CIA 長官「月末までにイランの石油収入はなくなる」",
+        "sourceUrl": "https://www.nbcnews.com/politics/national-security/cia-director-end-month-iran-will-no-oil-revenue-rcna613046"
+      },
+      {
+        "headline": "FRB とカナダ銀行、年末の利上げの順番が来週から始まる見通し",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes",
+        "note": "来週は FOMC と CPI が重なり、暗号資産の急落後の地合いを左右する。"
+      },
+      {
+        "headline": "OpenAI とアンソロピック、暗号の数学的な弱点についての共同声明を公表",
+        "sourceUrl": "https://x.com/OpenAI/status/2129265016436334731",
+        "note": "両社は差し迫った脅威ではないとしつつ、自社の耐量子暗号への移行を前倒しする。"
+      },
+      {
+        "headline": "Hedera、署名は標準の確定後に Falcon へ 移行は鍵の交換で済むと説明",
+        "sourceUrl": "https://x.com/hedera/status/2129395961038282883",
+        "note": "ハッシュと暗号化はすでに耐量子だという。"
+      },
+      {
+        "headline": "モネロ、完全な耐量子化の工程表を公表",
+        "sourceUrl": "https://x.com/monero/status/2129301798209122661"
+      },
+      {
+        "headline": "Kaspa、1 月末までに耐量子への備えを終える方針",
+        "sourceUrl": "https://x.com/kaspaunchained/status/2129404535064162356"
+      },
+      {
+        "headline": "Dash、量子と AI による攻撃の両方に備えて暗号を作り直すと表明",
+        "sourceUrl": "https://x.com/Dashpay/status/2129310080336359620"
+      },
+      {
+        "headline": "イーサリアムの研究フォーラムに、口座ごとに耐量子の予備鍵を眠らせておく案",
+        "sourceUrl": "https://ethresear.ch/t/a-standalone-slh-dsa-verifier-and-a-dormant-post-quantum-reserve-for-ethereum-accounts/26347"
+      },
+      {
+        "headline": "Avalanche、NYSE 系のトークン化証券の清算会社に台帳技術を提供へ",
+        "sourceUrl": "https://x.com/AvalancheFDN/status/2128863247642038319",
+        "note": "財団が自ら発表した。清算会社とプラットフォームの名前は投稿に出ていない。"
+      },
+      {
+        "headline": "ホワイトハウス、TSMC のアリゾナの新工場の起工式を発信",
+        "sourceUrl": "https://x.com/WhiteHouse/status/2129315045175701751"
+      },
+      {
+        "headline": "中国の大手ファンド、AI 一本足から運用先を広げる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-06/china-s-top-fund-managers-pivot-beyond-ai-after-painful-reversal"
+      },
+      {
+        "headline": "中国の新型高速鉄道、時速 400 キロの試験を通過",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-05/china-s-new-high-speed-train-clears-tests-at-400-km-per-hour"
+      }
+    ],
+    "watch": [
+      "来週の FOMC と米 CPI — 急落後の暗号資産と金利の見通し",
+      "各チェーンの耐量子の工程 — 署名の方式と移行の期限の差",
+      "ホルムズ周辺とイランの原油輸出 — 制裁と攻撃の続報"
+    ]
+  }
+}

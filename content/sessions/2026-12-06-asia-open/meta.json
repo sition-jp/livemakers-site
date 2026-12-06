@@ -1,0 +1,114 @@
+{
+  "sessionId": "2026-12-06-asia-open",
+  "date": "2026-12-06",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-06-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-06-asia-open",
+  "publishedAt": "2026-12-07T02:30:02+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261206_0730_9f40d3be",
+  "asOfJst": "2026-12-06T07:30:07+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月6日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 60,197 → 59,784（-0.69%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +12.2% / ETH/USD -10.4%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261206_0555_27d693e8",
+    "crawlAnchorJst": "2026-12-06T05:03:00+09:00",
+    "writtenAtJst": "2026-12-06T05:55:15+09:00",
+    "lead": "暗号の前提が揺れた 2 日間だった。アンソロピックと OpenAI が AI による古典暗号の弱点の発見を共同で公表し、耐量子への移行を前倒しすると表明した。同じ窓でビットコインは 4 万 2 千ドルを割り、古いウォレットの移動と先物の投げが下げを増幅した。NEAR とモネロは鍵の交換と工程表で応え、問いは「量子はいつ来るか」から「各チェーンが移行をいつ終えられるか」へ移った。",
+    "items": [
+      {
+        "headline": "アンソロピックと OpenAI、AI が古典暗号の数学的な弱点を見つけたと共同声明",
+        "sourceUrl": "https://www.anthropic.com/news/joint-statement-cryptography",
+        "note": "一般の利用者へのすぐの脅威ではないとしつつ、耐量子暗号への移行を 2027 年前半へ前倒しすると表明した。"
+      },
+      {
+        "headline": "The Verge、両社の声明を「インターネットの暗号の弱点」として報道",
+        "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
+      },
+      {
+        "headline": "Axios、米政府と AI 各社が暗号への不安を抑えるため連携と報道",
+        "sourceUrl": "https://x.com/axios/status/2129267077311529200"
+      },
+      {
+        "headline": "ビットコインが 4 万 1,888 ドルを付ける",
+        "sourceUrl": "https://x.com/Bitcoin/status/2129210378416525626",
+        "note": "2024 年 1 月以来の安値圏。量子の騒ぎと先物の投げが重なった。"
+      },
+      {
+        "headline": "Axios、暗号資産の時価総額が 1 日で 2,000 億ドル消えたと報道",
+        "sourceUrl": "https://x.com/axios/status/2129190810608447500"
+      },
+      {
+        "headline": "ブルームバーグ、古いビットコインのウォレットから計 12 億ドル分が動き市場を揺らしたと報道",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-05/old-bitcoin-wallets-move-1-2-billion-rattling-crypto-market"
+      },
+      {
+        "headline": "最初期に採掘されたビットコイン 4 億 1,400 万ドル分が今週初めて動いた（The Block）",
+        "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781"
+      },
+      {
+        "headline": "クラーケン親会社 Payward、全米信託銀行の OCC 条件付き承認を得たと The Block が報道",
+        "sourceUrl": "https://www.theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777"
+      },
+      {
+        "headline": "エヌビディア、財務報告の内部統制に重大な不備・四半期報告書を期限内に出せず（読売新聞）",
+        "sourceUrl": "https://x.com/Yomiuri_Online/status/2129141150208721146"
+      },
+      {
+        "headline": "ホルムズ海峡で米軍の F-16 が墜落、イランの地対空ミサイルの可能性も（毎日新聞）",
+        "sourceUrl": "https://x.com/mainichi/status/2129191559090622481"
+      },
+      {
+        "headline": "NEAR、全アカウントで耐量子の鍵（ML-DSA）への切り替えを提供開始",
+        "sourceUrl": "https://x.com/NEARProtocol/status/2129243187617165360"
+      },
+      {
+        "headline": "モネロ、完全な耐量子化の工程表を公表",
+        "sourceUrl": "https://x.com/monero/status/2129301798209122661"
+      },
+      {
+        "headline": "Midnight、耐量子への道筋をブログで説明",
+        "sourceUrl": "https://midnight.network/blog/the-post-quantum-clock-and-midnights-path"
+      },
+      {
+        "headline": "Intersect 週報 #140、Cardano の耐量子の現在地を整理",
+        "sourceUrl": "https://x.com/IntersectMBO/status/2129163029283844493"
+      },
+      {
+        "headline": "a16z、AI 時代の暗号の総点検を呼びかける論考「Patch the planet」",
+        "sourceUrl": "https://a16zfrontier.com/posts/article/patch-the-planet-ai-cryptography/"
+      },
+      {
+        "headline": "トランプ・メディアのビットコイン担保ローンに追加証拠金の要求とロイター報道（glassnode が引用）",
+        "sourceUrl": "https://x.com/glassnode/status/2129251654587367558"
+      },
+      {
+        "headline": "情報漏洩の楽天証券、顧客の他社への移管が億円単位に（日経）",
+        "sourceUrl": "https://x.com/nikkei/status/2129184467453403368"
+      },
+      {
+        "headline": "Axios、ウォルツ氏の報道官への転出を分析",
+        "sourceUrl": "https://x.com/axios/status/2129285936450072893"
+      },
+      {
+        "headline": "ロシアの無人機がザポリージャのクリスマスツリー周辺を攻撃（ガーディアン）",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia"
+      }
+    ],
+    "watch": [
+      "各チェーンの耐量子の工程表と、鍵の交換が実際にどれだけ進むか",
+      "エヌビディアの 10-Q 提出と 12/10 の下院情報委員会での非公開証言",
+      "ビットコインの先物の建玉と現物 ETF のフローが下げ止まるか"
+    ]
+  }
+}
