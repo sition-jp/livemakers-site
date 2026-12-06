@@ -110,4 +110,15 @@ describe("特集のページ", () => {
     expect(container.textContent).not.toContain("答え合わせ");
     expect(container.textContent).not.toContain("20 の予言");
   });
+
+  it("状況表は量子の特集だけ・予言の特集には出さない", async () => {
+    const quantum = await renderFeature("quantum-crypto");
+    expect(quantum.container.querySelector("[data-quantum-status]")).not.toBeNull();
+    expect(quantum.container.querySelectorAll("[data-quantum-row]").length).toBeGreaterThan(0);
+    expect(quantum.container.querySelector("[data-feature-related]")).toBeNull();
+    quantum.unmount();
+    const prophecy = await renderFeature("2027-prophecy");
+    expect(prophecy.container.querySelector("[data-quantum-status]")).toBeNull();
+    expect(prophecy.container.querySelector("[data-feature-related]")).toBeNull();
+  });
 });

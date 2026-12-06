@@ -1,9 +1,13 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { LatestArticlesRailLayout } from "@/components/articles/LatestArticlesRailLayout";
 import { FeatureArt, FeatureBadge } from "@/components/features/FeatureCards";
+import { QuantumStatusTable } from "@/components/features/QuantumStatusTable";
 import { VideoRailCard } from "@/components/videos/VideoRailCard";
 import { Link } from "@/i18n/navigation";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
@@ -16,6 +20,7 @@ import {
   getFeature,
   jstDate,
 } from "@/lib/features/features";
+import { loadQuantumStatus } from "@/lib/features/quantum-status";
 import { localeAlternates } from "@/lib/seo/locale-alternates";
 import { SITE_NAME, X_SITE_HANDLE } from "@/lib/site";
 import { getPostedVideoCards } from "@/lib/videos";
@@ -61,6 +66,21 @@ export async function generateMetadata({
   };
 }
 
+/** public/features/<slug>/logos/ にあるロゴのキー (<key>.png)。ディレクトリが無ければ空 */
+function listLogoKeys(slug: string): Set<string> {
+  try {
+    const dir = path.join(process.cwd(), "public", "features", slug, "logos");
+    return new Set(
+      fs
+        .readdirSync(dir)
+        .filter((name) => name.endsWith(".png"))
+        .map((name) => name.slice(0, -".png".length)),
+    );
+  } catch {
+    return new Set();
+  }
+}
+
 export default async function FeaturePage({
   params,
 }: {
@@ -87,6 +107,14 @@ export default async function FeaturePage({
   );
   // 答え合わせの節は特集の定義にあるときだけ (英語のページは英語の文があればそれ)
   const answer = feature.answerSection ?? null;
+  // 状況表 (量子耐性化の特集)。ロゴのファイルはサーバー側で数える
+  const quantumStatus = feature.statusTable === "quantum" ? loadQuantumStatus() : null;
+  const logoKeys = quantumStatus ? listLogoKeys(feature.slug) : new Set<string>();
+  // 関連記事は、カタログに載っている href だけを題つきで出す (載っていないものは出さない)
+  const relatedArticles = (feature.relatedArticleHrefs ?? []).flatMap((href) => {
+    const article = catalog.articles.find((candidate) => candidate.href === href);
+    return article ? [{ href, titleJa: article.titleJa }] : [];
+  });
 
   return (
     <LatestArticlesRailLayout rail={rail}>
@@ -192,6 +220,14 @@ export default async function FeaturePage({
           ) : null}
         </section>
 
+        {quantumStatus ? (
+          <QuantumStatusTable
+            status={quantumStatus}
+            featureSlug={feature.slug}
+            availableLogoKeys={logoKeys}
+          />
+        ) : null}
+
         {answer ? (
           <section data-feature-answer="" className="mt-10">
             <h2 className="text-sm font-bold text-text-primary">
@@ -200,6 +236,21 @@ export default async function FeaturePage({
             <p className="mt-2 text-sm leading-relaxed text-text-secondary">
               {locale === "en" ? (answer.bodyEn ?? answer.bodyJa) : answer.bodyJa}
             </p>
+          </section>
+        ) : null}
+
+        {relatedArticles.length > 0 ? (
+          <section data-feature-related="" className="mt-10">
+            <h2 className="text-sm font-bold text-text-primary">関連記事</h2>
+            <ul className="mt-3 divide-y divide-border-primary border-y border-border-primary">
+              {relatedArticles.map((article) => (
+                <li key={article.href} className="py-3">
+                  <Link href={article.href} className="text-sm font-bold text-text-primary hover:text-accent">
+                    {article.titleJa}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
 

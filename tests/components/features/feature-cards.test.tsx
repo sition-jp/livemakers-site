@@ -94,6 +94,13 @@ describe("buildFeaturePromo", () => {
       "全 20 本",
     );
   });
+
+  it("予定日の無い特集は本数を約束しない", () => {
+    const undated = { ...promo(), undated: true as const, totalEpisodes: 4 };
+    expect(featureProgressLabelJa({ ...undated, publishedCount: 0, latestPublishedN: 0 })).toBe("まもなく");
+    expect(featureProgressLabelJa({ ...undated, publishedCount: 2, latestPublishedN: 2 })).toBe("#2 まで公開");
+    expect(featureProgressLabelJa({ ...undated, publishedCount: 4, latestPublishedN: 4 })).toBe("#4 まで公開");
+  });
 });
 
 describe("特集の入口のカード", () => {

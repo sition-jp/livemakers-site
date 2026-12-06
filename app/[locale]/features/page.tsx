@@ -52,6 +52,7 @@ export default async function FeaturesIndexPage({
         totalEpisodes: index.totalEpisodes,
         publishedCount: index.publishedCount,
         latestPublishedN: index.latestPublishedN,
+        ...(feature.plannedDates ? {} : { undated: true as const }),
       }),
     };
   });
