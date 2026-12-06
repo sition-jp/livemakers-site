@@ -63,12 +63,17 @@ export function QuantumCellBody({
   );
 }
 
-/** ロゴの最大の幅 = 高さの 4 倍 (ソラナなどの横長の文字ロゴが読める幅・これを超えたら箱の中で縮む) */
-export const LOGO_MAX_WIDTH_RATIO = 4;
+/** ロゴの最大の幅 = 高さの 5 倍 (ソラナ 6.7:1 が読める幅・ミッドナイト 4.6:1 とステラ 3.8:1 は高さいっぱいで出る) */
+export const LOGO_MAX_WIDTH_RATIO = 5;
+
+/** ロゴの下地 (全チェーン同じ・明るい色。暗いテーマでも黒いロゴが消えないように) */
+const PLATE_CLASS = "inline-flex shrink-0 items-center justify-center rounded-md border border-black/10 bg-white";
+const PLATE_BORDER = 1;
 
 /**
- * チェーンのロゴ。全チェーン同じ高さ (height)・幅は自動で、最大 height × 4 まで (横長のロゴも読める)。
- * ファイルの無いチェーンは同じ高さの正方形の空きの箱
+ * チェーンのロゴ。全チェーン同じ高さ (size)・幅は自動で、最大 size × 5 まで (横長のロゴも読める)。
+ * 全チェーン同じ白い下地 (余白 size/6 ほど・細い枠) の上に置く。ファイルの無いチェーンは
+ * 正方形のロゴを置いたときと同じ外寸の空きの箱
  */
 export function ChainLogo({
   featureSlug,
@@ -82,22 +87,30 @@ export function ChainLogo({
   /** ロゴの高さ (px) */
   size: number;
 }) {
+  const pad = size >= 40 ? 8 : 4;
+  const outer = size + pad * 2 + PLATE_BORDER * 2;
   return available ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/features/${featureSlug}/logos/${chainKey}.png`}
-      alt=""
-      height={size}
-      className="shrink-0 object-contain"
-      style={{ height: size, width: "auto", maxWidth: size * LOGO_MAX_WIDTH_RATIO }}
-    />
+    <span
+      data-quantum-logo-plate=""
+      className={PLATE_CLASS}
+      style={{ padding: pad, boxSizing: "border-box", height: outer }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/features/${featureSlug}/logos/${chainKey}.png`}
+        alt=""
+        height={size}
+        className="object-contain"
+        style={{ height: size, width: "auto", maxWidth: size * LOGO_MAX_WIDTH_RATIO }}
+      />
+    </span>
   ) : (
     <span
       data-quantum-logo-empty=""
-      data-size={`${size}x${size}`}
+      data-size={`${outer}x${outer}`}
       aria-hidden="true"
       className="inline-block shrink-0"
-      style={{ width: size, height: size }}
+      style={{ width: outer, height: outer }}
     />
   );
 }

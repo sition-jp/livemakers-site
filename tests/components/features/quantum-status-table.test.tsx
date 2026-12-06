@@ -131,10 +131,16 @@ describe("QuantumStatusTable", () => {
     );
     const imgs = Array.from(container.querySelectorAll("img")) as HTMLImageElement[];
     expect(imgs).toHaveLength(4);
+    // 全チェーン同じ下地 (同じ class・同じ余白)
+    const plates = Array.from(container.querySelectorAll("[data-quantum-logo-plate]")) as HTMLElement[];
+    expect(plates).toHaveLength(4);
+    expect(new Set(plates.map((el) => `${el.className}|${el.style.padding}|${el.style.height}`)).size).toBe(1);
+    expect(plates[0]!.className).toContain("bg-white");
+    expect(imgs.every((img) => img.parentElement?.hasAttribute("data-quantum-logo-plate"))).toBe(true);
     for (const img of imgs) {
       expect(img.style.height).toBe("24px");
       expect(img.style.width).toBe("auto");
-      expect(img.style.maxWidth).toBe("96px");
+      expect(img.style.maxWidth).toBe("120px");
     }
   });
 
@@ -144,7 +150,7 @@ describe("QuantumStatusTable", () => {
     expect(eth.querySelector("img")).toBeNull();
     const placeholder = eth.querySelector("[data-quantum-logo-empty]") as HTMLElement;
     const logo = container.querySelector("#bitcoin img") as HTMLImageElement;
-    expect(placeholder.getAttribute("data-size")).toBe(`${logo.getAttribute("height")}x${logo.getAttribute("height")}`);
+    expect(placeholder.getAttribute("data-size")).toBe("34x34");
     expect(eth.textContent).toContain("イーサリアム");
   });
 

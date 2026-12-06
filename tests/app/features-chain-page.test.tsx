@@ -189,7 +189,7 @@ describe("チェーンのページ: 中身", () => {
     const missing = await renderChain("bitcoin");
     expect(missing.container.querySelector("img")).toBeNull();
     const box = missing.container.querySelector("[data-quantum-logo-empty]");
-    expect(box?.getAttribute("data-size")).toBe("48x48");
+    expect(box?.getAttribute("data-size")).toBe("66x66");
     missing.unmount();
     logoKeys.current = new Set(["bitcoin"]);
     try {
@@ -198,7 +198,7 @@ describe("チェーンのページ: 中身", () => {
       expect(img?.getAttribute("src")).toBe(`/features/${slug}/logos/bitcoin.png`);
       expect(img?.getAttribute("alt")).toBe("");
       expect(img?.getAttribute("height")).toBe("48");
-      expect((img as HTMLImageElement).style.maxWidth).toBe("192px");
+      expect((img as HTMLImageElement).style.maxWidth).toBe("240px");
     } finally {
       logoKeys.current = new Set();
     }
@@ -211,10 +211,12 @@ describe("チェーンのページ: 中身", () => {
       for (const key of ["bitcoin", "cardano", "toncoin"]) {
         const r = await renderChain(key);
         const img = r.container.querySelector("h1 img") as HTMLImageElement;
-        sizes.add(`${img.style.height}|${img.style.width}|${img.style.maxWidth}`);
+        const plate = img.parentElement as HTMLElement;
+        expect(plate.hasAttribute("data-quantum-logo-plate")).toBe(true);
+        sizes.add(`${img.style.height}|${img.style.width}|${img.style.maxWidth}|${plate.className}|${plate.style.padding}`);
         r.unmount();
       }
-      expect(Array.from(sizes)).toEqual(["48px|auto|192px"]);
+      expect(Array.from(sizes)).toEqual([expect.stringMatching(/^48px\|auto\|240px\|.*bg-white.*\|8px$/)]);
     } finally {
       logoKeys.current = new Set();
     }
