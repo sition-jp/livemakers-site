@@ -25,6 +25,8 @@ export interface StatusCell {
 export interface ChainStatus {
   key: string;
   nameJa: string;
+  /** 記事の題でこのチェーンを拾う別名 (例: ビットコイン → "BTC")。無ければ空 */
+  aliases: string[];
   marketCapRank: number;
   signature: StatusCell;
   keyExposure: StatusCell;
@@ -100,12 +102,16 @@ function cell(v: unknown, where: string, extra: readonly string[] = []): { o: Ob
 function chain(v: unknown, i: number): ChainStatus {
   const where = `chains[${i}]`;
   const o = obj(v, where, [
-    "key", "nameJa", "marketCapRank", "signature", "keyExposure", "plan", "targetYear", "decider", "latest",
+    "key", "nameJa", "aliases", "marketCapRank", "signature", "keyExposure", "plan", "targetYear", "decider", "latest",
   ]);
   const key = str(o, "key", where);
   if (!KEY_RE.test(key)) fail(`${where}.key`, "lowercase letters, digits, hyphen only");
   const rank = o.marketCapRank;
   if (typeof rank !== "number" || !Number.isInteger(rank) || rank < 1) fail(`${where}.marketCapRank`, "positive integer expected");
+  const rawAliases = o.aliases ?? [];
+  if (!Array.isArray(rawAliases) || rawAliases.some((a) => typeof a !== "string" || a.trim() === "")) {
+    fail(`${where}.aliases`, "array of non-empty strings expected");
+  }
   const plan = cell(o.plan, `${where}.plan`, ["stage"]);
   const stage = plan.o.stage;
   if (typeof stage !== "string" || !STAGES.includes(stage as PlanStage)) fail(`${where}.plan.stage`, "unknown stage");
@@ -113,6 +119,7 @@ function chain(v: unknown, i: number): ChainStatus {
   return {
     key,
     nameJa: str(o, "nameJa", where),
+    aliases: rawAliases as string[],
     marketCapRank: rank,
     signature: cell(o.signature, `${where}.signature`).cell,
     keyExposure: cell(o.keyExposure, `${where}.keyExposure`).cell,

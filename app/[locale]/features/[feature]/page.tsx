@@ -1,6 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
-
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,6 +17,7 @@ import {
   getFeature,
   jstDate,
 } from "@/lib/features/features";
+import { listLogoKeys } from "@/lib/features/feature-logos";
 import { loadQuantumStatus } from "@/lib/features/quantum-status";
 import { localeAlternates } from "@/lib/seo/locale-alternates";
 import { SITE_NAME, X_SITE_HANDLE } from "@/lib/site";
@@ -64,21 +62,6 @@ export async function generateMetadata({
       ...(image ? { images: [image.src] } : {}),
     },
   };
-}
-
-/** public/features/<slug>/logos/ にあるロゴのキー (<key>.png)。ディレクトリが無ければ空 */
-function listLogoKeys(slug: string): Set<string> {
-  try {
-    const dir = path.join(process.cwd(), "public", "features", slug, "logos");
-    return new Set(
-      fs
-        .readdirSync(dir)
-        .filter((name) => name.endsWith(".png"))
-        .map((name) => name.slice(0, -".png".length)),
-    );
-  } catch {
-    return new Set();
-  }
 }
 
 export default async function FeaturePage({

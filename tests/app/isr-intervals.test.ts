@@ -37,6 +37,7 @@ const SIX_HOURS = [
   // 特集の一覧とページ (2026-12-01): 記事の公開の合図で作り直す・時間は保険
   "app/[locale]/features/page.tsx",
   "app/[locale]/features/[feature]/page.tsx",
+  "app/[locale]/features/[feature]/[chain]/page.tsx",
   "app/sitemap-news.xml/route.ts",
 ];
 const ONE_DAY = [

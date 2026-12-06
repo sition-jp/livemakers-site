@@ -5,6 +5,7 @@
     {
       "key": "bitcoin",
       "nameJa": "ビットコイン",
+      "aliases": ["BTC"],
       "marketCapRank": 1,
       "signature": {
         "text": "（見本）署名の方式",

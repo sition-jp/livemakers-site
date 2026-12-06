@@ -1600,6 +1600,8 @@
     "playlist": "ショート動画の再生リスト (YouTube)",
     "toFeature": "特集のページへ",
     "statusHeading": "チェーン別の状況",
+    "chainArticlesHeading": "このチェーンを扱った記事",
+    "toStatusRow": "表のこのチェーンの行へ",
     "relatedHeading": "関連記事",
     "statusMeta": "時価総額の順 ({capDate} 時点)・表の更新 {updated}",
     "checkedAt": "{date} 時点",

@@ -97,3 +97,15 @@ describe("loadQuantumStatus", () => {
     expect(PLAN_STAGE_LABEL_JA.approved).toBe("承認済み");
   });
 });
+
+describe("aliases", () => {
+  it("defaults to empty and accepts non-empty strings", () => {
+    expect(parseQuantumStatus(doc([chain("a", 1)])).chains[0]!.aliases).toEqual([]);
+    const withAlias = { ...chain("a", 1), aliases: ["BTC"] };
+    expect(parseQuantumStatus(doc([withAlias])).chains[0]!.aliases).toEqual(["BTC"]);
+  });
+  it("rejects blank or non-array aliases", () => {
+    expect(() => parseQuantumStatus(doc([{ ...chain("a", 1), aliases: [""] }]))).toThrow(/aliases/);
+    expect(() => parseQuantumStatus(doc([{ ...chain("a", 1), aliases: "BTC" }]))).toThrow(/aliases/);
+  });
+});

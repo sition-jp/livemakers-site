@@ -7,7 +7,7 @@ import type { ArticleMeta } from "@/lib/articles/article-model";
 import en from "@/messages/en.json";
 import ja from "@/messages/ja.json";
 
-const { catalogArticles } = vi.hoisted(() => {
+const { catalogArticles, logoKeys } = vi.hoisted(() => {
   const article = (articleId: string, titleJa: string, publishedAtJst: string): ArticleMeta => ({
     articleId,
     family: "deep-dive",
@@ -18,6 +18,8 @@ const { catalogArticles } = vi.hoisted(() => {
     href: `/articles/${articleId}`,
   });
   return {
+    // ロゴのディレクトリは実物 (public/features/.../logos) に頼らない (ロゴを作っても壊れないように)
+    logoKeys: { current: new Set<string>() },
     catalogArticles: [
       article("p1", "🔬 Deep Dive｜特集「2027年の予言＃1」一つ目の予言", "2026-12-01T06:20:00+09:00"),
       article("rel1", "📡 Signal｜量子の前置きの記事", "2026-11-30T06:20:00+09:00"),
@@ -69,6 +71,10 @@ vi.mock("@/components/articles/LatestArticlesRailLayout", () => ({
   LatestArticlesRailLayout: ({ children }: { children: ReactNode }) => <main>{children}</main>,
 }));
 
+vi.mock("@/lib/features/feature-logos", () => ({
+  listLogoKeys: () => logoKeys.current,
+}));
+
 vi.mock("@/lib/videos", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/videos")>()),
   getPostedVideoCards: () => [],
@@ -118,7 +124,7 @@ describe("特集のページ", () => {
     expect(quantum.container.querySelector("[data-quantum-status]")).not.toBeNull();
     expect(quantum.container.querySelectorAll("[data-quantum-row]").length).toBeGreaterThan(0);
     expect(quantum.container.querySelector("[data-feature-related]")).toBeNull();
-    // ロゴのディレクトリが無くても落ちず、画像なしの空きの箱になる
+    // ロゴのディレクトリが無くても (モックで空) 落ちず、画像なしの空きの箱になる
     expect(quantum.container.querySelector("[data-quantum-row] img")).toBeNull();
     expect(quantum.container.querySelectorAll("[data-quantum-logo-empty]").length).toBeGreaterThan(0);
     expect(quantum.container.querySelector("[data-quantum-status] h2")?.textContent).toBe("チェーン別の状況");
@@ -148,6 +154,18 @@ describe("特集のページ", () => {
       expect(related.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     } finally {
       (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = original;
+    }
+  });
+
+  it("ロゴのあるチェーンだけ img・他は同じ大きさの空きの箱", async () => {
+    logoKeys.current = new Set(["bitcoin"]);
+    try {
+      const { container } = await renderFeature("quantum-crypto");
+      const imgs = container.querySelectorAll("[data-quantum-row] img");
+      expect(imgs).toHaveLength(1);
+      expect(imgs[0]?.getAttribute("src")).toBe("/features/quantum-crypto/logos/bitcoin.png");
+    } finally {
+      logoKeys.current = new Set();
     }
   });
 });

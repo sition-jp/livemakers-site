@@ -1,11 +1,7 @@
+import { QuantumCellBody, ChainLogo, COLUMN_KEYS, type ColumnKey } from "@/components/features/QuantumStatusCell";
 import { Link } from "@/i18n/navigation";
 import { formatMonthDayJa } from "@/lib/features/features";
-import {
-  PLAN_STAGE_LABEL_JA,
-  type ChainStatus,
-  type QuantumStatus,
-  type StatusCell,
-} from "@/lib/features/quantum-status";
+import type { ChainStatus, QuantumStatus } from "@/lib/features/quantum-status";
 
 /**
  * 量子耐性化の特集の状況表。事実だけを並べる (点数・色分け・順位の強調なし。段階は文字のラベルだけ)。
@@ -14,17 +10,6 @@ import {
  * ロゴは全チェーン同じ大きさ。ファイルの無いチェーンは同じ大きさの空きと名前。
  */
 const LOGO_SIZE = 32;
-
-type ColumnKey = "signature" | "keyExposure" | "plan" | "targetYear" | "decider" | "latest";
-
-const COLUMN_KEYS: readonly ColumnKey[] = [
-  "signature",
-  "keyExposure",
-  "plan",
-  "targetYear",
-  "decider",
-  "latest",
-];
 
 /** 表の文言 (messages の features から。{capDate} {updated} {date} は置き換え済みの関数で渡す) */
 export interface QuantumStatusCopy {
@@ -36,36 +21,13 @@ export interface QuantumStatusCopy {
 }
 
 function Cell({ chain, column, label, copy }: { chain: ChainStatus; column: ColumnKey; label: string; copy: QuantumStatusCopy }) {
-  const cell: StatusCell = chain[column];
   return (
     <td
       data-quantum-cell={column}
       className="px-3 py-3 align-top text-sm leading-relaxed text-text-secondary max-md:block max-md:px-0 max-md:py-2"
     >
       <span className="mb-0.5 block text-[11px] font-bold text-text-tertiary md:hidden">{label}</span>
-      {column === "plan" ? (
-        <span className="block text-[11px] font-bold text-text-primary">
-          {PLAN_STAGE_LABEL_JA[chain.plan.stage]}
-        </span>
-      ) : null}
-      {column === "latest" ? (
-        <span className="block text-[11px] text-text-tertiary">{formatMonthDayJa(chain.latest.dateJst)}</span>
-      ) : null}
-      <span className="block">{cell.text}</span>
-      <span className="mt-1 block text-[11px] text-text-tertiary">
-        {cell.sources.map((source) => (
-          <a
-            key={source.url}
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mr-2 underline hover:text-accent"
-          >
-            {source.labelJa}
-          </a>
-        ))}
-        <span>{copy.checkedAt(formatMonthDayJa(cell.checkedJst))}</span>
-      </span>
+      <QuantumCellBody chain={chain} column={column} copy={copy} />
     </td>
   );
 }
@@ -114,25 +76,12 @@ export function QuantumStatusTable({
                     data-quantum-chain-link=""
                     className="flex items-center gap-2 text-sm font-bold text-text-primary hover:text-accent"
                   >
-                    {availableLogoKeys.has(chain.key) ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={`/features/${featureSlug}/logos/${chain.key}.png`}
-                        alt=""
-                        width={LOGO_SIZE}
-                        height={LOGO_SIZE}
-                        className="shrink-0 object-contain"
-                        style={{ width: LOGO_SIZE, height: LOGO_SIZE }}
-                      />
-                    ) : (
-                      <span
-                        data-quantum-logo-empty=""
-                        data-size={`${LOGO_SIZE}x${LOGO_SIZE}`}
-                        aria-hidden="true"
-                        className="inline-block shrink-0"
-                        style={{ width: LOGO_SIZE, height: LOGO_SIZE }}
-                      />
-                    )}
+                    <ChainLogo
+                      featureSlug={featureSlug}
+                      chainKey={chain.key}
+                      available={availableLogoKeys.has(chain.key)}
+                      size={LOGO_SIZE}
+                    />
                     <span>{chain.nameJa}</span>
                   </Link>
                 </th>
