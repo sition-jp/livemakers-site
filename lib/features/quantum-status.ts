@@ -73,7 +73,10 @@ function str(o: Obj, k: string, where: string): string {
 
 function date(o: Obj, k: string, where: string): string {
   const v = str(o, k, where);
-  if (!DATE_RE.test(v) || Number.isNaN(Date.parse(v))) fail(`${where}.${k}`, "YYYY-MM-DD expected");
+  // Date.parse は 2026-02-30 を 3 月へ繰り上げるので、往復一致で実在の日付かを確かめる。
+  if (!DATE_RE.test(v) || Number.isNaN(Date.parse(v)) || new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) !== v) {
+    fail(`${where}.${k}`, "valid date (YYYY-MM-DD) expected");
+  }
   return v;
 }
 

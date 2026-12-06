@@ -80,6 +80,15 @@ describe("parseQuantumStatus", () => {
   });
 });
 
+describe("date validation", () => {
+  it.each(["2026-02-30", "2026-02-31", "2026-04-31"])("rejects nonexistent date %s", (d) => {
+    const c = chain("bitcoin", 1);
+    (c.signature as Record<string, unknown>).checkedJst = d;
+    expect(() => parseQuantumStatus(doc([c]))).toThrow(/date/);
+    expect(() => parseQuantumStatus({ ...doc([chain("bitcoin", 1)]), updatedJst: d })).toThrow(/date/);
+  });
+});
+
 describe("loadQuantumStatus", () => {
   it("loads the sample file", () => {
     const s = loadQuantumStatus();
