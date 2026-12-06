@@ -80,7 +80,7 @@ vi.mock("@/lib/videos", async (importOriginal) => ({
   getPostedVideoCards: () => [],
 }));
 
-import { getFeature } from "@/lib/features/features";
+import { FEATURE_PAGE_RELATED_LIMIT, getFeature } from "@/lib/features/features";
 import FeaturePage from "@/app/[locale]/features/[feature]/page";
 
 async function renderFeature(feature: string, locale = "ja") {
@@ -198,6 +198,27 @@ describe("特集のページ", () => {
       "価格・金利・為替・指数の水準は予言しない。予言は構造・政策・技術・普及について書いている。投資の助言ではない。",
     );
     expect(container.querySelector("[data-quantum-status]")).toBeNull();
+  });
+
+  it("関連記事は新しい順の先頭 12 本まで (定義の全部は残る)", async () => {
+    expect(FEATURE_PAGE_RELATED_LIMIT).toBe(12);
+    const feature = getFeature("quantum-crypto")!;
+    const original = feature.relatedArticleHrefs;
+    const many = Array.from({ length: 20 }, (_, i) => `/articles/many${i}`);
+    catalogArticles.push(...many.map((href, i) => ({
+      articleId: `many${i}`, family: "signal" as const, titleJa: `📡 Signal｜量子の記事 ${i}`,
+      publishedAtJst: "2026-12-01T06:20:00+09:00", publishedLabel: "12-01", lanes: [], href,
+    })));
+    (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = many;
+    try {
+      const { container } = await renderFeature("quantum-crypto");
+      const hrefs = Array.from(container.querySelectorAll("[data-feature-related] a")).map((a) => a.getAttribute("href"));
+      expect(hrefs).toEqual(many.slice(0, 12));
+      expect(feature.relatedArticleHrefs).toHaveLength(20);
+    } finally {
+      (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = original;
+      catalogArticles.splice(catalogArticles.length - many.length, many.length);
+    }
   });
 
   it("ロゴのあるチェーンだけ img・他は同じ大きさの空きの箱", async () => {

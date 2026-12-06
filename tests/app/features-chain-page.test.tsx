@@ -271,6 +271,27 @@ describe("チェーンのページ: 中身", () => {
     cardano.unmount();
   });
 
+  it("特集のページの 12 本より古い関連記事も、チェーンのページは全部の中から拾う", async () => {
+    const original = QUANTUM_CRYPTO.relatedArticleHrefs;
+    const fillers = Array.from({ length: 12 }, (_, i) => `/articles/fill${i}`);
+    catalogArticles.push(
+      ...fillers.map((href, i) => ({
+        articleId: `fill${i}`, family: "signal" as const, titleJa: `📡 Signal｜関係ない記事 ${i}`,
+        publishedAtJst: "2026-12-05T06:20:00+09:00", publishedLabel: "12-05", lanes: [], href,
+      })),
+      { articleId: "oldsol", family: "signal" as const, titleJa: "📡 Signal｜ソラナの古い耐量子の記事", publishedAtJst: "2026-10-01T06:20:00+09:00", publishedLabel: "10-01", lanes: [], href: "/articles/oldsol" },
+    );
+    (QUANTUM_CRYPTO as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = [...fillers, "/articles/oldsol"];
+    try {
+      const { container } = await renderChain("solana");
+      const hrefs = Array.from(container.querySelectorAll("[data-quantum-chain-articles] a")).map((a) => a.getAttribute("href"));
+      expect(hrefs).toEqual(["/articles/oldsol"]);
+    } finally {
+      (QUANTUM_CRYPTO as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = original;
+      catalogArticles.splice(catalogArticles.length - 13, 13);
+    }
+  });
+
   it("記事が無ければ節も見出しも出さない", async () => {
     const chains = loadQuantumStatus().chains.filter((c) => c.key !== "bitcoin" && c.key !== "cardano");
     if (chains.length === 0) return;

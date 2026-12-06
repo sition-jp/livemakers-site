@@ -239,6 +239,9 @@ export interface FeatureIndex {
   totalEpisodes: number;
 }
 
+/** 特集のページに出す関連記事の本数 (新しい順に先頭から)。チェーンのページは relatedArticleHrefs の全部から拾う */
+export const FEATURE_PAGE_RELATED_LIMIT = 12;
+
 /** 記事の題の先頭のラベル (「📡 Signal｜」「🔬 Deep Dive｜」など。｜の前の短い語) を外した見出し */
 export function stripTypeLabel(title: string): string {
   const match = /^([^｜\n]{1,30})｜(.+)$/s.exec(title);

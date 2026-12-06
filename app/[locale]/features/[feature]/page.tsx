@@ -15,6 +15,7 @@ import {
   featureHref,
   formatMonthDayJa,
   getFeature,
+  FEATURE_PAGE_RELATED_LIMIT,
   jstDate,
   stripTypeLabel,
 } from "@/lib/features/features";
@@ -98,10 +99,13 @@ export default async function FeaturePage({
   const quantumStatus = feature.statusTable === "quantum" ? loadQuantumStatus() : null;
   const logoKeys = quantumStatus ? listLogoKeys(feature.slug) : new Set<string>();
   // 関連記事は、カタログに載っている href だけを題つきで出す (載っていないものは出さない)
-  const relatedArticles = (feature.relatedArticleHrefs ?? []).flatMap((href) => {
-    const article = catalog.articles.find((candidate) => candidate.href === href);
-    return article ? [{ href, titleJa: stripTypeLabel(article.titleJa) }] : [];
-  });
+  // (新しい順に並べた先頭の FEATURE_PAGE_RELATED_LIMIT 本まで。全部はチェーンのページが使う)
+  const relatedArticles = (feature.relatedArticleHrefs ?? [])
+    .flatMap((href) => {
+      const article = catalog.articles.find((candidate) => candidate.href === href);
+      return article ? [{ href, titleJa: stripTypeLabel(article.titleJa) }] : [];
+    })
+    .slice(0, FEATURE_PAGE_RELATED_LIMIT);
 
   return (
     <LatestArticlesRailLayout rail={rail}>
