@@ -49,7 +49,7 @@ export default async function FeaturesIndexPage({
         taglineJa: feature.taglineJa,
         hero: feature.hero,
         thumb: feature.thumb ?? feature.hero,
-        totalEpisodes: feature.totalEpisodes,
+        totalEpisodes: index.totalEpisodes,
         publishedCount: index.publishedCount,
         latestPublishedN: index.latestPublishedN,
       }),

@@ -139,6 +139,13 @@ describe("回数・日付の決まっていない特集 (量子耐性化の特�
     expect(index.episodes[1]?.article?.href).toBe("/articles/two");
     expect(index.publishedCount).toBe(1);
     expect(index.latestPublishedN).toBe(2);
+    expect(index.totalEpisodes).toBe(20);
+    // 予定日のある特集は従来どおり 20 で打ち切る
+    expect(
+      buildFeatureIndex(PROPHECY_2027, [
+        article("特集「2027年の予言＃21」範囲外", "/articles/p21", "2026-12-21T06:20:00+09:00"),
+      ]).publishedCount,
+    ).toBe(0);
   });
 
   it("feature without plannedDates lists only published episodes", () => {
@@ -192,12 +199,24 @@ describe("回数・日付の決まっていない特集 (量子耐性化の特�
       article("📡 Signal｜特集「量子と暗号資産#2」半角", "/articles/half", "2026-12-21T06:20:00+09:00"),
       article("特集「量子と暗号資産＃12」二桁", "/articles/two-digit", "2026-12-22T06:20:00+09:00"),
     ]);
+    // 日付の無い特集は totalEpisodes (いまの見込み 4) で打ち切らない — #12 も並ぶ
     expect(index.episodes.map((row) => [row.n, row.article?.headline])).toEqual([
       [1, "全角"],
       [2, "半角"],
+      [12, "二桁"],
     ]);
+    expect(index.latestPublishedN).toBe(12);
+    expect(index.publishedCount).toBe(3);
+    expect(index.totalEpisodes).toBe(12);
     expect(QUANTUM_CRYPTO.episodeTitlePattern.exec("特集「量子と暗号資産＃12」二桁")?.[1]).toBe("12");
+    // #0 は回の番号として採らない
+    expect(
+      buildFeatureIndex(QUANTUM_CRYPTO, [
+        article("特集「量子と暗号資産＃0」範囲外", "/articles/zero", "2026-12-22T06:20:00+09:00"),
+      ]).episodes,
+    ).toEqual([]);
     expect(QUANTUM_CRYPTO.totalEpisodes).toBe(4);
+    expect(buildFeatureIndex(QUANTUM_CRYPTO, []).totalEpisodes).toBe(4);
     expect(QUANTUM_CRYPTO.answerSection ?? null).toBeNull();
     expect(QUANTUM_CRYPTO.statusTable).toBe("quantum");
     expect(QUANTUM_CRYPTO.relatedArticleHrefs).toEqual([]);

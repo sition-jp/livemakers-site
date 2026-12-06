@@ -38,7 +38,10 @@ export interface FeatureDef {
   ogImage: FeatureImage | null;
   /** トップの見出しの横の札の小さな絵 (象徴に寄せた切り抜き)。null なら hero を使う */
   thumb: FeatureImage | null;
-  /** 回の数 (回数の決まっていない特集は、いまの見込みの数。回を足すときはここを増やす) */
+  /**
+   * 回の数。予定日のある特集はこの数で打ち切る。予定日の無い特集では、いまの見込みの数
+   * (表示の「全 N 本」の下限) にすぎず、これを超える番号の回も公開されればそのまま並ぶ
+   */
   totalEpisodes: number;
   /**
    * #N の公開予定日 (JST・YYYY-MM-DD)。無い特集 (日付の決まっていない特集) は、
@@ -181,6 +184,11 @@ export interface FeatureIndex {
   publishedCount: number;
   /** 公開済みの回のうち一番大きい番号 (0 = まだ無い) */
   latestPublishedN: number;
+  /**
+   * 表示に使う全体の本数。予定日のある特集 = totalEpisodes。予定日の無い特集 =
+   * totalEpisodes と公開済みの一番大きい番号の大きい方 (回を足しても定義を直さずに済む)
+   */
+  totalEpisodes: number;
 }
 
 /** 記事の題の先頭のラベル (「🔬 Deep Dive｜」など) を外した見出し */
@@ -191,19 +199,21 @@ function cleanHeadline(text: string): string {
 /**
  * カタログの記事から特集の回を組む。同じ番号の記事が 2 本あれば先に公開された方を採る
  * (後から出た訂正版などで行が入れ替わらないように)。予定日のある特集はまだの回も含めて
- * totalEpisodes 行・予定日の無い特集は公開済みの回だけ (番号順)。
+ * totalEpisodes 行 (それを超える番号は捨てる)・予定日の無い特集は公開済みの回をすべて番号順に
+ * (totalEpisodes で打ち切らない。番号の上限は題の照合の 2 桁まで)。
  */
 export function buildFeatureIndex(
   feature: FeatureDef,
   articles: readonly Pick<ArticleMeta, "titleJa" | "href" | "publishedAtJst">[],
 ): FeatureIndex {
+  const plannedDates = feature.plannedDates;
   const byN = new Map<number, FeatureEpisodeRow["article"]>();
   let summary: FeatureSummary | null = null;
   for (const article of articles) {
     const episode = feature.episodeTitlePattern.exec(article.titleJa);
     if (episode) {
       const n = Number(episode[1]);
-      if (n < 1 || n > feature.totalEpisodes) continue;
+      if (n < 1 || (plannedDates && n > feature.totalEpisodes)) continue;
       const current = byN.get(n);
       if (!current || article.publishedAtJst < current.publishedAtJst) {
         byN.set(n, {
@@ -223,22 +233,22 @@ export function buildFeatureIndex(
       };
     }
   }
-  const plannedDates = feature.plannedDates;
-  const allEpisodes: FeatureEpisodeRow[] = Array.from({ length: feature.totalEpisodes }, (_, index) => {
-    const n = index + 1;
-    return {
-      n,
-      plannedDateJst: plannedDates?.[index] ?? "",
-      article: byN.get(n) ?? null,
-    };
-  });
-  const episodes = plannedDates ? allEpisodes : allEpisodes.filter((row) => row.article !== null);
+  const episodes: FeatureEpisodeRow[] = plannedDates
+    ? Array.from({ length: feature.totalEpisodes }, (_, index) => {
+        const n = index + 1;
+        return { n, plannedDateJst: plannedDates[index] ?? "", article: byN.get(n) ?? null };
+      })
+    : Array.from(byN.keys())
+        .sort((a, b) => a - b)
+        .map((n) => ({ n, plannedDateJst: "", article: byN.get(n) ?? null }));
   const published = episodes.filter((row) => row.article !== null);
+  const latestPublishedN = published.reduce((max, row) => Math.max(max, row.n), 0);
   return {
     episodes,
     summary,
     publishedCount: published.length,
-    latestPublishedN: published.reduce((max, row) => Math.max(max, row.n), 0),
+    latestPublishedN,
+    totalEpisodes: plannedDates ? feature.totalEpisodes : Math.max(feature.totalEpisodes, latestPublishedN),
   };
 }
 
