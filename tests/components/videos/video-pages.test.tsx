@@ -183,11 +183,11 @@ describe("動画の一覧", () => {
   });
 
   it("シリーズの回のカードに札を出し、札はシリーズの一覧へ・題のリンクとは入れ子にしない", () => {
-    const inSeries: Video = { ...POSTED, series: { id: "future-surprises", number: 1 } };
+    const inSeries: Video = { ...POSTED, series: { id: "future-mysteries", number: 1 } };
     const { container } = renderJa(<VideoList videos={[inSeries, { ...POSTED, slug: "plain", href: "/videos/plain" }]} />);
     const cards = container.querySelectorAll("[data-video-card]");
-    const tag = within(cards[0] as HTMLElement).getByRole("link", { name: "未来の驚き #1" });
-    expect(tag).toHaveAttribute("href", "/videos/series/future-surprises");
+    const tag = within(cards[0] as HTMLElement).getByRole("link", { name: "未来の謎解き #1" });
+    expect(tag).toHaveAttribute("href", "/videos/series/future-mysteries");
     expect(cards[0].querySelector("a a")).toBeNull();
     expect(cards[0].querySelector("[data-video-card-link]")).toHaveAttribute("href", "/videos/ep001-finance-reboot");
     expect(cards[0].querySelector("[data-video-card-link]")!.textContent).toContain(EP001.titleJa);
@@ -195,9 +195,29 @@ describe("動画の一覧", () => {
   });
 
   it("見出しと説明を渡すと、それを出す (シリーズの一覧)", () => {
-    renderJa(<VideoList videos={[POSTED]} heading="未来の驚き" intro="シリーズの説明" />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("未来の驚き");
+    renderJa(<VideoList videos={[POSTED]} heading="未来の謎解き" intro="シリーズの説明" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("未来の謎解き");
     expect(screen.getByText("シリーズの説明")).toBeInTheDocument();
+  });
+
+  it("シリーズの一覧の下に、シリーズを始める前の回の節を出す (2026-12-06)", () => {
+    const inSeries: Video = { ...POSTED, slug: "in-series", series: { id: "financial-reboot", number: 1 } };
+    const earlier: Video = { ...POSTED, slug: "earlier" };
+    const { container } = renderJa(
+      <VideoList videos={[inSeries]} heading="金融再起動 × 世界の転換" intro="説明" earlierVideos={[earlier]} />,
+    );
+    const section = container.querySelector("[data-video-earlier]") as HTMLElement;
+    expect(section).not.toBeNull();
+    expect(within(section).getByRole("heading", { level: 2 })).toHaveTextContent("シリーズを始める前の、同じテーマの回");
+    // 節の中のカードの題は h3 (節の見出しの下)
+    expect(within(section).getByRole("heading", { level: 3 })).toHaveTextContent(earlier.titleJa);
+    expect(section.querySelector('[data-video-card="earlier"]')).not.toBeNull();
+    expect(section.querySelector('[data-video-card="in-series"]')).toBeNull();
+  });
+
+  it("シリーズを始める前の回が無ければ節を出さない", () => {
+    const { container } = renderJa(<VideoList videos={[POSTED]} />);
+    expect(container.querySelector("[data-video-earlier]")).toBeNull();
   });
 
   it("動画が無ければ空の案内を出す", () => {

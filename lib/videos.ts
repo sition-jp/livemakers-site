@@ -5,7 +5,7 @@ import { z } from "zod";
 
 import type { ArticleFamily } from "@/lib/articles/article-model";
 import { FAMILY_MARK } from "@/lib/articles/family-mark";
-import { VIDEO_SERIES_IDS, type VideoSeriesId } from "@/lib/video-series";
+import { EARLIER_EPISODES, VIDEO_SERIES_IDS, type VideoSeriesId } from "@/lib/video-series";
 
 // 記事の右レーン (ブラウザで描く) からも使うので、fs を読まないモジュールに置く
 export { formatDurationJa } from "@/lib/videos-format";
@@ -203,6 +203,12 @@ export function getVideosInSeries(id: VideoSeriesId, options: VideoLoadOptions =
   return getAllVideos(options)
     .filter((video) => video.series?.id === id)
     .sort((left, right) => left.series!.number - right.series!.number);
+}
+
+/** シリーズを始める前の、同じテーマの回 (EARLIER_EPISODES)。新しい回が先 (動画の一覧と同じ) */
+export function getEarlierVideosForSeries(id: VideoSeriesId, options: VideoLoadOptions = {}): Video[] {
+  const ids = new Set(EARLIER_EPISODES[id]);
+  return getAllVideos(options).filter((video) => !video.series && ids.has(video.episodeId));
 }
 
 /** 回が 1 本以上あるシリーズ (VIDEO_SERIES_IDS の順) */

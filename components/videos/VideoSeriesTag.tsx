@@ -2,7 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { videoSeriesHref, videoSeriesLabel, type VideoSeriesRef } from "@/lib/video-series";
 
 /**
- * シリーズの札 (「未来の驚き #1」)。押すとそのシリーズの回の一覧へ
+ * シリーズの札 (「未来の謎解き #1」)。押すとそのシリーズの回の一覧へ
  * (2026-12-05 田平氏「B で進めて」)。見た目は TagLabel と同じ枠で、色だけ強める。
  */
 export function VideoSeriesTag({ series }: { series: VideoSeriesRef }) {
