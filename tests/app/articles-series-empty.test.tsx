@@ -47,10 +47,12 @@ vi.mock("@/lib/articles/article-inflow-feed", () => ({
   })),
 }));
 
-// 在庫ゼロの前提: 右レールに混ぜる動画の記事 (content/videos の実データ) も無しにする
+// 在庫ゼロの前提: 右レールの動画 (content/videos の実データ) も無しにする
 vi.mock("@/lib/videos", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/videos")>()),
   getPostedVideoCards: () => [],
+  // 右の列の一番上の「最新の動画」の囲み (2026-12-07〜) も無し
+  getLatestPostedVideo: () => null,
 }));
 
 vi.mock("@/lib/future-atlas/surface", () => ({

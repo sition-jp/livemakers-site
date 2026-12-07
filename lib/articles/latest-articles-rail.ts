@@ -13,7 +13,8 @@ import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-fe
 import { selectLatestArticles } from "@/lib/articles/latest-articles";
 import { resolveTodayJst } from "@/lib/home/resolve-today";
 import { buildFeaturePromos, type FeaturePromo } from "@/lib/features/promo";
-import { getPostedVideoCards } from "@/lib/videos";
+import { getLatestPostedVideo, getPostedVideoCards } from "@/lib/videos";
+import type { VideoRailCardProps } from "@/components/videos/VideoRailCard";
 
 export interface LatestArticlesRailData {
   articles: ArticleMeta[];
@@ -22,6 +23,11 @@ export interface LatestArticlesRailData {
   videos: LatestVideoRows;
   /** 右の列の上の特集のカード (2026-12-01 田平氏 GO・12/7 から 2 つまで・期間の外・日本語以外では空) */
   features?: FeaturePromo[];
+  /**
+   * 右の列の一番上の「最新の動画」(2026-12-07 田平氏 GO・記事のページと同じ位置)。
+   * YouTube に上がった回が無いとき・動画の一覧のページでは null
+   */
+  video?: Omit<VideoRailCardProps, "placement"> | null;
 }
 
 /**
@@ -34,11 +40,14 @@ export async function loadLatestArticlesRail({
   locale,
   articles,
   exceptFeatureSlug = null,
+  showVideo = true,
 }: {
   locale: string;
   articles?: readonly ArticleMeta[];
   /** 特集のページ自身では同じ特集のカードを出さない */
   exceptFeatureSlug?: string | null;
+  /** 動画の一覧のページでは「最新の動画」の囲みを出さない (一覧そのものが動画) */
+  showVideo?: boolean;
 }): Promise<LatestArticlesRailData> {
   const catalogArticles =
     articles ?? (await loadPublicArticleInflowCatalog()).articles;
@@ -49,12 +58,21 @@ export async function loadLatestArticlesRail({
     ARTICLE_FAMILIES.map((family) => [family, tArticles(`family.${family}`)]),
   ) as Record<ArticleFamily, string>;
 
+  const latestVideo = showVideo ? getLatestPostedVideo() : null;
+
   return {
     articles: selectLatestArticles(
       catalogArticles,
       resolveTodayJst(new Date()),
     ),
     videos: { items: getPostedVideoCards(), label: tVideos("rowLabel") },
+    video: latestVideo
+      ? {
+          video: latestVideo,
+          heading: tVideos("railLatestHeading"),
+          watchLabel: tVideos("railWatch"),
+        }
+      : null,
     features: buildFeaturePromos({ articles: catalogArticles, locale, exceptSlug: exceptFeatureSlug }),
     copy: {
       title: tHome("gradient.latestTitle"),

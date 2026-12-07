@@ -44,7 +44,7 @@ export default async function VideoSeriesPage({
   if (!isVideoSeriesId(series)) notFound();
   const videos = getVideosInSeries(series);
   if (videos.length === 0) notFound();
-  const rail = await loadLatestArticlesRail({ locale });
+  const rail = await loadLatestArticlesRail({ locale, showVideo: false });
   return (
     <LatestArticlesRailLayout rail={rail}>
       <VideoList
