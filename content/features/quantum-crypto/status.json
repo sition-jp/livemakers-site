@@ -1,6 +1,6 @@
 {
   "marketCapAsOfJst": "2026-12-06",
-  "updatedJst": "2026-12-06",
+  "updatedJst": "2026-12-07",
   "chains": [
     {
       "key": "bitcoin",
@@ -76,15 +76,15 @@
         "checkedJst": "2026-12-06"
       },
       "latest": {
-        "text": "BIP-360 が 2026-07-24 に版 0.12.1 へ更新 (Python の実装例を追加)。12 月にも文面の修正が入ったが、内容の変更ではない。",
+        "text": "開発者 9 人 (Pieter Wuille・Matt Corallo ら) が 2026-12-04 に共同声明を出し、耐量子署名を最優先にすると表明した。2027 年 1 月末までに、耐量子署名の方式・Script への組み込み・新しい出力の形式 (1 つ以上) の提案をまとめる。個人としての署名で、組織を代表するものではない。",
         "sources": [
           {
-            "url": "https://github.com/bitcoin/bips/commits/master/bip-0360.mediawiki",
-            "labelJa": "BIP-360 の更新履歴"
+            "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+            "labelJa": "Delving Bitcoin: 耐量子署名を優先する共同声明 (2026-12-04)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-07-24"
+        "checkedJst": "2026-12-07",
+        "dateJst": "2026-12-04"
       }
     },
     {
