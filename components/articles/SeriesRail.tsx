@@ -116,7 +116,7 @@ export function SeriesRail({
   relatedVideo = null,
   latestVideo = null,
   latestVideoRows = null,
-  feature = null,
+  features = [],
 }: {
   articles: ArticleMeta[];
   /** 閲覧中の記事。記事でないページ (動画の記事など) は null — 先頭へ移す枠も除外もしない */
@@ -126,8 +126,8 @@ export function SeriesRail({
   relatedVideo?: Omit<VideoRailCardProps, "placement"> | null;
   latestVideo?: Omit<VideoRailCardProps, "placement"> | null;
   latestVideoRows?: LatestVideoRows | null;
-  /** 右の列の一番上の特集のカード (2026-12-01 田平氏 GO) */
-  feature?: FeaturePromo | null;
+  /** 右の列の上の特集のカード (2026-12-01 田平氏 GO・12/7 から 2 つまで) */
+  features?: readonly FeaturePromo[];
 }) {
   const byNewest = (left: ArticleMeta, right: ArticleMeta): number =>
     right.publishedAtJst.localeCompare(left.publishedAtJst);
@@ -158,11 +158,11 @@ export function SeriesRail({
       className="mt-12 min-w-0 border-t border-border-primary pt-6 lg:mt-0 lg:border-t-0 lg:pt-0"
       aria-label={copy.railTitle}
     >
-      {feature ? (
-        <div className="mb-6">
-          <FeatureRailCard promo={feature} />
+      {features.map((promo) => (
+        <div key={promo.slug} className="mb-6">
+          <FeatureRailCard promo={promo} />
         </div>
-      ) : null}
+      ))}
       {relatedVideo ? (
         <div className="mb-6">
           <VideoRailCard {...relatedVideo} placement="related" />

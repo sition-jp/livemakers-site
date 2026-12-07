@@ -12,7 +12,7 @@ import {
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { selectLatestArticles } from "@/lib/articles/latest-articles";
 import { resolveTodayJst } from "@/lib/home/resolve-today";
-import { buildFeaturePromo, type FeaturePromo } from "@/lib/features/promo";
+import { buildFeaturePromos, type FeaturePromo } from "@/lib/features/promo";
 import { getPostedVideoCards } from "@/lib/videos";
 
 export interface LatestArticlesRailData {
@@ -20,8 +20,8 @@ export interface LatestArticlesRailData {
   copy: LatestArticlesCopy;
   /** YouTube に上がった動画の記事 (2026-10-31 田平氏 GO・公開日時で記事に混ぜる) */
   videos: LatestVideoRows;
-  /** 右の列の一番上の特集のカード (2026-12-01 田平氏 GO・期間の外・日本語以外では null) */
-  feature?: FeaturePromo | null;
+  /** 右の列の上の特集のカード (2026-12-01 田平氏 GO・12/7 から 2 つまで・期間の外・日本語以外では空) */
+  features?: FeaturePromo[];
 }
 
 /**
@@ -55,7 +55,7 @@ export async function loadLatestArticlesRail({
       resolveTodayJst(new Date()),
     ),
     videos: { items: getPostedVideoCards(), label: tVideos("rowLabel") },
-    feature: buildFeaturePromo({ articles: catalogArticles, locale, exceptSlug: exceptFeatureSlug }),
+    features: buildFeaturePromos({ articles: catalogArticles, locale, exceptSlug: exceptFeatureSlug }),
     copy: {
       title: tHome("gradient.latestTitle"),
       familyLabels,

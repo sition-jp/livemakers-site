@@ -42,6 +42,7 @@ import { ARTICLE_MDX_OPTIONS } from "@/lib/articles/article-mdx-options";
 import { applyArticleDisplayTransform } from "@/lib/articles/display-transform";
 import { createSourceCardCollector } from "@/lib/articles/source-links";
 import { extractToc } from "@/lib/articles/toc";
+import { featureSlugForArticle } from "@/lib/features/features";
 import { loadFutureAtlas } from "@/lib/future-atlas/load";
 import { SITE_URL, X_HANDLE } from "@/lib/site";
 import { getLatestPostedVideo, getPostedVideoCards, getPostedVideoForArticle } from "@/lib/videos";
@@ -343,6 +344,7 @@ export default async function ArticleDetailPage({
         }
         latestVideoRows={{ items: getPostedVideoCards(), label: tVideos("rowLabel") }}
         showFeature={language === "ja"}
+        preferFeatureSlug={featureSlugForArticle(article)}
       />
     </div>
   );

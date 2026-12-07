@@ -5,7 +5,7 @@ import { Fragment } from "react";
 import { FeatureMastheadCard } from "@/components/features/FeatureCards";
 import { HomeComposition } from "@/components/home/HomeComposition";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
-import { buildFeaturePromo } from "@/lib/features/promo";
+import { buildFeaturePromos } from "@/lib/features/promo";
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { loadFutureAtlas } from "@/lib/future-atlas/load";
 import { loadEffectiveSurfacePublished } from "@/lib/future-atlas/surface";
@@ -88,10 +88,12 @@ export default async function OverviewPage({
   const latestVideoRows = { items: getPostedVideoCards(), label: tVideos("rowLabel") };
   // 特集の札 (2026-12-01 田平氏の案: 見出しの右の空いた場所)。カタログは
   // loadHomeCompositionProps と同じ呼び方なので、同じ request の中では取りに行き直さない
-  const featurePromo = buildFeaturePromo({
+  // 2026-12-07 田平氏: 右の列は 2 つまで並べる・札は 1 枠のまま (並びの先頭)
+  const featurePromos = buildFeaturePromos({
     articles: (await loadPublicArticleInflowCatalog()).articles,
     locale,
   });
+  const featurePromo = featurePromos[0] ?? null;
 
   return (
     <>
@@ -146,7 +148,7 @@ export default async function OverviewPage({
         surfacePublished={surfacePublished}
         videoCard={videoCard}
         latestVideoRows={latestVideoRows}
-        featurePromo={featurePromo}
+        featurePromos={featurePromos}
       />
     </>
   );
