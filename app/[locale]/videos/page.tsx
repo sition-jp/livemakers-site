@@ -32,7 +32,7 @@ export default async function VideosIndexPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const rail = await loadLatestArticlesRail({ locale });
+  const rail = await loadLatestArticlesRail({ locale, showVideo: false });
   return (
     <LatestArticlesRailLayout rail={rail}>
       <VideoList videos={getAllVideos()} />
