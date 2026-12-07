@@ -8,11 +8,21 @@
  */
 import type { ArticleMeta } from "@/lib/articles/article-model";
 
+import { QUANTUM_FEATURE_SLUG } from "./quantum-slug";
+
 export interface FeatureImage {
   src: string;
   width: number;
   height: number;
   alt: string;
+}
+
+/** ページの下の方に出す節 (予言の特集の「答え合わせ」など)。英語のページの文は任意 (無ければ日本語) */
+export interface FeatureAnswerSection {
+  headingJa: string;
+  bodyJa: string;
+  headingEn?: string;
+  bodyEn?: string;
 }
 
 export interface FeatureDef {
@@ -28,21 +38,36 @@ export interface FeatureDef {
   ogImage: FeatureImage | null;
   /** トップの見出しの横の札の小さな絵 (象徴に寄せた切り抜き)。null なら hero を使う */
   thumb: FeatureImage | null;
+  /**
+   * 回の数。予定日のある特集はこの数で打ち切る。予定日の無い特集では、いまの見込みの数
+   * (表示の「全 N 本」の下限) にすぎず、これを超える番号の回も公開されればそのまま並ぶ
+   */
   totalEpisodes: number;
-  /** #N の公開予定日 (JST・YYYY-MM-DD) */
-  plannedDates: readonly string[];
+  /**
+   * #N の公開予定日 (JST・YYYY-MM-DD)。無い特集 (日付の決まっていない特集) は、
+   * 公開済みの回だけを並べる
+   */
+  plannedDates?: readonly string[];
+  /** 回の一覧の見出し。無ければ messages の features.episodesHeading (予言の「20 の予言」) */
+  episodesHeadingJa?: string;
   /** 題から回の番号を拾う照合 (1 つ目の捕獲 = 番号・2 つ目 = 見出し) */
   episodeTitlePattern: RegExp;
   /** まとめの記事の照合 (1 つ目の捕獲 = 見出し) */
   summaryTitlePattern: RegExp;
-  /** トップの札・右の列のカードを出す期間 (JST・両端を含む) */
-  promoFromJst: string;
-  promoUntilJst: string;
+  /** トップの札・右の列のカードを出す期間 (JST・両端を含む)。どちらか無ければ札を出さない */
+  promoFromJst?: string;
+  promoUntilJst?: string;
   playlistUrl: string | null;
   /** 本編の動画 (content/videos/<slug>) */
   videoSlugs: readonly string[];
   /** 本編がまだの間に動画の節へ出す 1 行 (null なら出さない) */
   videoNoteJa: string | null;
+  /** 答え合わせの節。無い特集 (null / 未設定) はこの節を出さない */
+  answerSection?: FeatureAnswerSection | null;
+  /** チェーン別の状況表 (量子耐性化の特集)。ページへの表示は別の部品が受け持つ */
+  statusTable?: "quantum";
+  /** 特集を始める前に出た、同じテーマの関連記事の href */
+  relatedArticleHrefs?: readonly string[];
   /** ページ下の注記 */
   noteJa: string;
 }
@@ -88,12 +113,111 @@ export const PROPHECY_2027: FeatureDef = {
   playlistUrl: "https://www.youtube.com/playlist?list=PLZLPaVCHCNio",
   videoSlugs: [],
   videoNoteJa: "本編の動画は、前編 (#1〜#10) を 12 月 12 日、後編 (#11〜#20) を 12 月 26 日に公開する予定。",
+  answerSection: {
+    headingJa: "答え合わせ",
+    bodyJa: "2027 年の年末に、20 本の予言を 1 本ずつ採点する。採点の記事が出たら、ここに足す。",
+    headingEn: "Scoring",
+    bodyEn: "At the end of 2027, each prophecy will be scored. The scoring article will be added here.",
+  },
   noteJa:
     "価格・金利・為替・指数の水準は予言しない。予言は構造・政策・技術・普及について書いている。投資の助言ではない。",
 };
 
+/**
+ * 特集「量子耐性化」(2026-12-06 田平氏 GO)。チェーンごとに量子計算への備えの進み具合を追う。
+ * 回数・日付は決めない (公開済みの回だけ並べる)・答え合わせの節なし・札は出さない
+ * (トップの札と右の列は 2027-01-31 まで予言の特集のまま)。
+ * 題「量子と暗号資産」と slug `quantum-crypto` は 2026-12-06 田平氏が確定。題を変えるときは
+ * titleJa・episodeTitlePattern・summaryTitlePattern を合わせて直す (slug は URL なので変えない)。
+ */
+export const QUANTUM_CRYPTO: FeatureDef = {
+  slug: QUANTUM_FEATURE_SLUG,
+  titleJa: "特集 量子と暗号資産",
+  leadJa:
+    "量子コンピュータが今の署名の仕組みを破れるようになる前に、各チェーンはどう備えるのか。署名の方式・計画の段階・決める人を、チェーンごとに一次の情報で追う。",
+  taglineJa: "量子計算への備えを、チェーンごとに追う",
+  // 2026-12-07 田平氏が Midjourney で描いた絵 (プロンプト H-C3「ほどけて組み替わる鍵」)
+  hero: {
+    src: "/features/quantum-crypto/hero.jpg",
+    width: 1456,
+    height: 816,
+    alt: "水色の地に斜めに置かれた銀の古い鍵。鍵の先がシアン・青・琥珀の小さな立方体にほどけ、格子の上で新しい形に組み替わっていく",
+  },
+  ogImage: {
+    src: "/features/quantum-crypto/og.jpg",
+    width: 1200,
+    height: 630,
+    alt: "水色の地に斜めに置かれた銀の古い鍵。鍵の先がシアン・青・琥珀の小さな立方体にほどけ、格子の上で新しい形に組み替わっていく",
+  },
+  thumb: {
+    src: "/features/quantum-crypto/thumb.jpg",
+    width: 400,
+    height: 225,
+    alt: "水色の地に斜めに置かれた銀の古い鍵。鍵の先がシアン・青・琥珀の小さな立方体にほどけ、格子の上で新しい形に組み替わっていく",
+  },
+  totalEpisodes: 4,
+  episodeTitlePattern: /特集「量子と暗号資産[＃#](\d{1,2})」\s*(.*)$/,
+  summaryTitlePattern: /特集「量子と暗号資産」まとめ\s*(.*)$/,
+  episodesHeadingJa: "特集の記事",
+  playlistUrl: null,
+  videoSlugs: [],
+  videoNoteJa: null,
+  answerSection: null,
+  statusTable: "quantum",
+  // 量子と暗号資産を扱った公開済みの Signal / Deep Dive (新しい順・2026-12-06 時点)。
+  // カタログに無い href は出さない。チェーンのページの記事も、ここと特集の回から拾う
+  relatedArticleHrefs: [
+    "/articles/deep-dive-20261206-91ca6075",
+    "/articles/signal-20261206-892bfcfe",
+    "/articles/signal-20261206-582ec09e",
+    "/articles/signal-20261206-bd75d1bd",
+    "/articles/signal-20261205-c271fe89",
+    "/articles/signal-20261205-1962ceb4",
+    "/articles/deep-dive-20261205-3a81b7a0",
+    "/articles/signal-20261205-3d5c0752",
+    "/articles/deep-dive-20261205-5119998f",
+    "/articles/signal-20261205-fc1b2a36",
+    "/articles/signal-20261204-7e255fd6",
+    "/articles/signal-20261204-a75d03d7",
+    "/articles/signal-20261204-b50b6907",
+    "/articles/signal-20261204-f860b22e",
+    "/articles/signal-20261204-789f64aa",
+    "/articles/signal-20261204-d48ad374",
+    "/articles/signal-20261204-97a19c16",
+    "/articles/signal-20261204-8b4b18c4",
+    "/articles/signal-20261203-35e7c9fa",
+    "/articles/signal-20261203-210c4f2d",
+    "/articles/deep-dive-20261201-775569d4",
+    "/articles/signal-20261129-21e1f7b8",
+    "/articles/signal-20261125-ab1ac86b",
+    "/articles/signal-20261124-642bed3e",
+    "/articles/signal-20261116-465a5d64",
+    "/articles/signal-20261112-bc813141",
+    "/articles/signal-20261112-a6f8e427",
+    "/articles/signal-20261110-286f8a1f",
+    "/articles/deep-dive-20261109-5795a10d",
+    "/articles/signal-20261107-ba3a9300",
+    "/articles/signal-20261101-405882fe",
+    "/articles/signal-20261022-cade8055",
+    "/articles/deep-dive-20261019-cfda29a0",
+    "/articles/deep-dive-20261019-8c2e310d",
+    "/articles/signal-20261018-02e81f4f",
+    "/articles/signal-20261017-54143649",
+    "/articles/signal-20261017-79be71f7",
+    "/articles/deep-dive-20261012-3381fa7a",
+    "/articles/signal-20261012-c6891e49",
+    "/articles/signal-20261011-f43deb74",
+    "/articles/signal-20261011-537a4a26",
+    "/articles/signal-20261010-20cccc76",
+    "/articles/signal-20260825-85ea446b",
+    "/articles/signal-quantum-eo-pqc-2026-06-23",
+  ],
+  noteJa:
+    "表と記事は、それぞれに書いた確認日の時点の内容。各チェーンの計画は変わりうる。投資の助言ではない。",
+};
+
 /** 公開中の特集 (一覧の並び順 = 新しい順) */
-export const FEATURES: readonly FeatureDef[] = [PROPHECY_2027];
+export const FEATURES: readonly FeatureDef[] = [QUANTUM_CRYPTO, PROPHECY_2027];
 
 export function getFeature(slug: string): FeatureDef | null {
   return FEATURES.find((feature) => feature.slug === slug) ?? null;
@@ -122,6 +246,21 @@ export interface FeatureIndex {
   publishedCount: number;
   /** 公開済みの回のうち一番大きい番号 (0 = まだ無い) */
   latestPublishedN: number;
+  /**
+   * 表示に使う全体の本数。予定日のある特集 = totalEpisodes。予定日の無い特集 =
+   * totalEpisodes と公開済みの一番大きい番号の大きい方 (回を足しても定義を直さずに済む)
+   */
+  totalEpisodes: number;
+}
+
+/** 特集のページに出す関連記事の本数 (新しい順に先頭から)。チェーンのページは relatedArticleHrefs の全部から拾う */
+export const FEATURE_PAGE_RELATED_LIMIT = 12;
+
+/** 記事の題の先頭のラベル (「📡 Signal｜」「🔬 Deep Dive｜」など。｜の前の短い語) を外した見出し */
+export function stripTypeLabel(title: string): string {
+  const match = /^([^｜\n]{1,30})｜(.+)$/s.exec(title);
+  if (!match || /[、。]/.test(match[1]!)) return title;
+  return match[2]!.trim() || title;
 }
 
 /** 記事の題の先頭のラベル (「🔬 Deep Dive｜」など) を外した見出し */
@@ -130,20 +269,23 @@ function cleanHeadline(text: string): string {
 }
 
 /**
- * カタログの記事から特集の 20 回を組む。同じ番号の記事が 2 本あれば先に公開された方を採る
- * (後から出た訂正版などで行が入れ替わらないように)。
+ * カタログの記事から特集の回を組む。同じ番号の記事が 2 本あれば先に公開された方を採る
+ * (後から出た訂正版などで行が入れ替わらないように)。予定日のある特集はまだの回も含めて
+ * totalEpisodes 行 (それを超える番号は捨てる)・予定日の無い特集は公開済みの回をすべて番号順に
+ * (totalEpisodes で打ち切らない。番号の上限は題の照合の 2 桁まで)。
  */
 export function buildFeatureIndex(
   feature: FeatureDef,
   articles: readonly Pick<ArticleMeta, "titleJa" | "href" | "publishedAtJst">[],
 ): FeatureIndex {
+  const plannedDates = feature.plannedDates;
   const byN = new Map<number, FeatureEpisodeRow["article"]>();
   let summary: FeatureSummary | null = null;
   for (const article of articles) {
     const episode = feature.episodeTitlePattern.exec(article.titleJa);
     if (episode) {
       const n = Number(episode[1]);
-      if (n < 1 || n > feature.totalEpisodes) continue;
+      if (n < 1 || (plannedDates && n > feature.totalEpisodes)) continue;
       const current = byN.get(n);
       if (!current || article.publishedAtJst < current.publishedAtJst) {
         byN.set(n, {
@@ -163,20 +305,22 @@ export function buildFeatureIndex(
       };
     }
   }
-  const episodes = Array.from({ length: feature.totalEpisodes }, (_, index) => {
-    const n = index + 1;
-    return {
-      n,
-      plannedDateJst: feature.plannedDates[index] ?? "",
-      article: byN.get(n) ?? null,
-    };
-  });
+  const episodes: FeatureEpisodeRow[] = plannedDates
+    ? Array.from({ length: feature.totalEpisodes }, (_, index) => {
+        const n = index + 1;
+        return { n, plannedDateJst: plannedDates[index] ?? "", article: byN.get(n) ?? null };
+      })
+    : Array.from(byN.keys())
+        .sort((a, b) => a - b)
+        .map((n) => ({ n, plannedDateJst: "", article: byN.get(n) ?? null }));
   const published = episodes.filter((row) => row.article !== null);
+  const latestPublishedN = published.reduce((max, row) => Math.max(max, row.n), 0);
   return {
     episodes,
     summary,
     publishedCount: published.length,
-    latestPublishedN: published.reduce((max, row) => Math.max(max, row.n), 0),
+    latestPublishedN,
+    totalEpisodes: plannedDates ? feature.totalEpisodes : Math.max(feature.totalEpisodes, latestPublishedN),
   };
 }
 
@@ -187,8 +331,11 @@ export function jstDate(now: Date = new Date()): string {
 
 /** トップの札・右の列のカードを出す期間の中か (JST の日付で両端を含む) */
 export function isFeaturePromoActive(feature: FeatureDef, now: Date = new Date()): boolean {
+  const { promoFromJst, promoUntilJst } = feature;
+  // 期間の無い特集は札を出さない
+  if (!promoFromJst || !promoUntilJst) return false;
   const today = jstDate(now);
-  return today >= feature.promoFromJst && today <= feature.promoUntilJst;
+  return today >= promoFromJst && today <= promoUntilJst;
 }
 
 /** 札・カードに出す「いま出しているもの」1 つ (期間外なら null) */

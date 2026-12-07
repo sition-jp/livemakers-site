@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { LatestArticlesRailLayout } from "@/components/articles/LatestArticlesRailLayout";
 import { FeatureArt, FeatureBadge } from "@/components/features/FeatureCards";
+import { QuantumStatusTable } from "@/components/features/QuantumStatusTable";
 import { VideoRailCard } from "@/components/videos/VideoRailCard";
 import { Link } from "@/i18n/navigation";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
@@ -14,8 +15,12 @@ import {
   featureHref,
   formatMonthDayJa,
   getFeature,
+  FEATURE_PAGE_RELATED_LIMIT,
   jstDate,
+  stripTypeLabel,
 } from "@/lib/features/features";
+import { listLogoKeys } from "@/lib/features/feature-logos";
+import { loadQuantumStatus } from "@/lib/features/quantum-status";
 import { localeAlternates } from "@/lib/seo/locale-alternates";
 import { SITE_NAME, X_SITE_HANDLE } from "@/lib/site";
 import { getPostedVideoCards } from "@/lib/videos";
@@ -85,6 +90,22 @@ export default async function FeaturePage({
   const videos = getPostedVideoCards().filter((video) =>
     feature.videoSlugs.some((videoSlug) => video.href === `/videos/${videoSlug}`),
   );
+  // 動画の節は、動画・動画の注・再生リストのどれかがあるときだけ (量子の特集のように無いときは見出しも出さない)
+  const hasVideoSection =
+    videos.length > 0 || Boolean(feature.videoNoteJa && videos.length < 2) || Boolean(feature.playlistUrl);
+  // 答え合わせの節は特集の定義にあるときだけ (英語のページは英語の文があればそれ)
+  const answer = feature.answerSection ?? null;
+  // 状況表 (量子耐性化の特集)。ロゴのファイルはサーバー側で数える
+  const quantumStatus = feature.statusTable === "quantum" ? loadQuantumStatus() : null;
+  const logoKeys = quantumStatus ? listLogoKeys(feature.slug) : new Set<string>();
+  // 関連記事は、カタログに載っている href だけを題つきで出す (載っていないものは出さない)
+  // (新しい順に並べた先頭の FEATURE_PAGE_RELATED_LIMIT 本まで。全部はチェーンのページが使う)
+  const relatedArticles = (feature.relatedArticleHrefs ?? [])
+    .flatMap((href) => {
+      const article = catalog.articles.find((candidate) => candidate.href === href);
+      return article ? [{ href, titleJa: stripTypeLabel(article.titleJa) }] : [];
+    })
+    .slice(0, FEATURE_PAGE_RELATED_LIMIT);
 
   return (
     <LatestArticlesRailLayout rail={rail}>
@@ -118,7 +139,9 @@ export default async function FeaturePage({
         ) : null}
 
         <section className="mt-8">
-          <h2 className="text-sm font-bold text-text-primary">{t("episodesHeading")}</h2>
+          <h2 className="text-sm font-bold text-text-primary">
+            {feature.episodesHeadingJa ?? t("episodesHeading")}
+          </h2>
           <ol data-feature-episodes="" className="mt-3 divide-y divide-border-primary border-y border-border-primary">
             {index.episodes.map((row) => (
               <li
@@ -147,45 +170,99 @@ export default async function FeaturePage({
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="mt-10">
-          <h2 className="text-sm font-bold text-text-primary">{t("videosHeading")}</h2>
-          {videos.length > 0 ? (
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              {videos.map((video) => (
-                <VideoRailCard
-                  key={video.href}
-                  video={video}
-                  heading={video.titleJa}
-                  watchLabel={tVideos("railWatch")}
-                  placement="latest"
-                />
-              ))}
-            </div>
-          ) : null}
-          {feature.videoNoteJa && videos.length < 2 ? (
-            <p className="mt-3 text-sm text-text-secondary">{feature.videoNoteJa}</p>
-          ) : null}
-          {feature.playlistUrl ? (
-            <p className="mt-3 text-sm">
-              <a
-                href={feature.playlistUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-feature-playlist=""
-                className="font-bold text-accent hover:underline"
-              >
-                ▶ {t("playlist")}
-              </a>
+          {index.episodes.length === 0 ? (
+            // 予定日の無い特集で、まだ 1 回も公開していないとき
+            <p data-feature-episodes-empty="" className="mt-3 text-sm text-text-tertiary">
+              {t("pending")}
             </p>
           ) : null}
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-sm font-bold text-text-primary">{t("answerHeading")}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-text-secondary">{t("answerBody")}</p>
-        </section>
+        {quantumStatus ? (
+          <QuantumStatusTable
+            status={quantumStatus}
+            featureSlug={feature.slug}
+            availableLogoKeys={logoKeys}
+            copy={{
+              heading: t("statusHeading"),
+              scrollHint: t("statusScrollHint"),
+              scrollLabel: t("statusScrollLabel"),
+              meta: (capDate, updated) => t("statusMeta", { capDate, updated }),
+              checkedAt: (date) => t("checkedAt", { date }),
+              currency: (symbol) => t("currency", { symbol }),
+              chain: t("colChain"),
+              columns: {
+                signature: t("colSignature"),
+                keyExposure: t("colKeyExposure"),
+                plan: t("colPlan"),
+                targetYear: t("colTargetYear"),
+                decider: t("colDecider"),
+                latest: t("colLatest"),
+              },
+            }}
+          />
+        ) : null}
+
+        {hasVideoSection ? (
+          <section className="mt-10">
+            <h2 className="text-sm font-bold text-text-primary">{t("videosHeading")}</h2>
+            {videos.length > 0 ? (
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                {videos.map((video) => (
+                  <VideoRailCard
+                    key={video.href}
+                    video={video}
+                    heading={video.titleJa}
+                    watchLabel={tVideos("railWatch")}
+                    placement="latest"
+                  />
+                ))}
+              </div>
+            ) : null}
+            {feature.videoNoteJa && videos.length < 2 ? (
+              <p className="mt-3 text-sm text-text-secondary">{feature.videoNoteJa}</p>
+            ) : null}
+            {feature.playlistUrl ? (
+              <p className="mt-3 text-sm">
+                <a
+                  href={feature.playlistUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-feature-playlist=""
+                  className="font-bold text-accent hover:underline"
+                >
+                  ▶ {t("playlist")}
+                </a>
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+
+        {answer ? (
+          <section data-feature-answer="" className="mt-10">
+            <h2 className="text-sm font-bold text-text-primary">
+              {locale === "en" ? (answer.headingEn ?? answer.headingJa) : answer.headingJa}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              {locale === "en" ? (answer.bodyEn ?? answer.bodyJa) : answer.bodyJa}
+            </p>
+          </section>
+        ) : null}
+
+        {relatedArticles.length > 0 ? (
+          <section data-feature-related="" className="mt-10">
+            <h2 className="text-sm font-bold text-text-primary">{t("relatedHeading")}</h2>
+            <ul className="mt-3 divide-y divide-border-primary border-y border-border-primary">
+              {relatedArticles.map((article) => (
+                <li key={article.href} className="py-3">
+                  <Link href={article.href} className="text-sm font-bold text-text-primary hover:text-accent">
+                    {article.titleJa}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <p className="mt-10 border-t border-border-primary pt-4 text-[11px] leading-relaxed text-text-tertiary">
           {feature.noteJa}

@@ -1598,8 +1598,22 @@
     "upcoming": "Out {date}",
     "pending": "Coming soon",
     "playlist": "Shorts playlist (YouTube)",
-    "answerHeading": "Scoring",
-    "answerBody": "At the end of 2027, each prophecy will be scored. The scoring article will be added here.",
-    "toFeature": "Open the feature"
+    "toFeature": "Open the feature",
+    "statusHeading": "Status by chain",
+    "statusScrollHint": "Scroll sideways to see every column",
+    "statusScrollLabel": "Status table by chain (scrolls sideways)",
+    "chainArticlesHeading": "Articles about this chain",
+    "toStatusRow": "Back to this chain's row in the table",
+    "relatedHeading": "Related articles",
+    "statusMeta": "By market cap (as of {capDate}) · table updated {updated}",
+    "checkedAt": "as of {date}",
+    "currency": "Currency {symbol}",
+    "colChain": "Chain",
+    "colSignature": "Signature scheme",
+    "colKeyExposure": "Where public keys are exposed",
+    "colPlan": "Migration plan",
+    "colTargetYear": "Target year",
+    "colDecider": "Who decides",
+    "colLatest": "Latest move"
   }
 }

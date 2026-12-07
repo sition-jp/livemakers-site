@@ -1598,8 +1598,22 @@
     "upcoming": "{date} 公開",
     "pending": "準備中",
     "playlist": "ショート動画の再生リスト (YouTube)",
-    "answerHeading": "答え合わせ",
-    "answerBody": "2027 年の年末に、20 本の予言を 1 本ずつ採点する。採点の記事が出たら、ここに足す。",
-    "toFeature": "特集のページへ"
+    "toFeature": "特集のページへ",
+    "statusHeading": "チェーン別の状況",
+    "statusScrollHint": "横に動かすと全部の欄が見られます",
+    "statusScrollLabel": "チェーン別の状況の表 (横にスクロールできます)",
+    "chainArticlesHeading": "このチェーンを扱った記事",
+    "toStatusRow": "表のこのチェーンの行へ",
+    "relatedHeading": "関連記事",
+    "statusMeta": "時価総額の順 ({capDate} 時点)・表の更新 {updated}",
+    "checkedAt": "{date} 時点",
+    "currency": "通貨 {symbol}",
+    "colChain": "チェーン",
+    "colSignature": "署名の方式",
+    "colKeyExposure": "公開鍵が見える場面",
+    "colPlan": "移行の計画",
+    "colTargetYear": "目標の年",
+    "colDecider": "決める人",
+    "colLatest": "最新の動き"
   }
 }
