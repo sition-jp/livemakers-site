@@ -9,6 +9,7 @@ import { SeriesRail, buildTestSeriesRailCopy } from "@/components/articles/Serie
 import { HomeComposition } from "@/components/home/HomeComposition";
 import { LatestArticlesCard } from "@/components/home/LatestArticlesCard";
 import { VideoRailCard } from "@/components/videos/VideoRailCard";
+import { buildFeaturePromos } from "@/lib/features/promo";
 import type { ArticleMeta } from "@/lib/articles/article-model";
 import { buildHomeCompositionProps } from "@/lib/home/build-home-props";
 import { buildTestHomeCopy } from "@/lib/home/home-copy";
@@ -86,7 +87,8 @@ describe("記事の右レーンの動画の窓", () => {
     expect(aside.firstElementChild?.querySelector('[data-video-rail="related"]')).not.toBeNull();
   });
 
-  it("関連記事でなければ末尾に「最新の動画」", () => {
+  // 2026-12-07 田平氏 GO: 最新の動画も末尾から一番上へ (特集のカードより上)
+  it("関連記事でなければ一番上に「最新の動画」", () => {
     const { container } = render(
       <SeriesRail
         articles={catalog}
@@ -96,8 +98,35 @@ describe("記事の右レーンの動画の窓", () => {
         latestVideo={LATEST}
       />,
     );
-    const sections = container.querySelector("[data-article-rail] .space-y-4")!;
-    expect(sections.lastElementChild).toHaveAttribute("data-video-rail", "latest");
+    const aside = container.querySelector("[data-article-rail]")!;
+    expect(aside.firstElementChild?.querySelector('[data-video-rail="latest"]')).not.toBeNull();
+    expect(container.querySelector("[data-article-rail] .space-y-4 [data-video-rail]")).toBeNull();
+  });
+
+  it("動画は特集のカードより上 (解説動画・最新の動画とも)", () => {
+    const features = buildFeaturePromos({
+      articles: [],
+      locale: "ja",
+      now: new Date("2026-12-10T00:00:00Z"),
+    });
+    expect(features).toHaveLength(2);
+    for (const videos of [{ relatedVideo: RELATED }, { latestVideo: LATEST }]) {
+      const { container, unmount } = render(
+        <SeriesRail
+          articles={catalog}
+          current={catalog[0]}
+          surfacePublished={false}
+          copy={railCopy}
+          features={features}
+          {...videos}
+        />,
+      );
+      const order = [...container.querySelectorAll("[data-video-rail], [data-feature-rail]")].map(
+        (node) => (node.hasAttribute("data-video-rail") ? "video" : "feature"),
+      );
+      expect(order).toEqual(["video", "feature", "feature"]);
+      unmount();
+    }
   });
 
   it("YouTube に上がった回が無ければ窓を出さない", () => {
