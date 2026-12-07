@@ -136,10 +136,25 @@ export const QUANTUM_CRYPTO: FeatureDef = {
   leadJa:
     "量子コンピュータが今の署名の仕組みを破れるようになる前に、各チェーンはどう備えるのか。署名の方式・計画の段階・決める人を、チェーンごとに一次の情報で追う。",
   taglineJa: "量子計算への備えを、チェーンごとに追う",
-  // 絵はまだ届いていない (届くまでは藍の地に題の文字で出す)
-  hero: null,
-  ogImage: null,
-  thumb: null,
+  // 2026-12-07 田平氏が Midjourney で描いた絵 (プロンプト H-C3「ほどけて組み替わる鍵」)
+  hero: {
+    src: "/features/quantum-crypto/hero.jpg",
+    width: 1456,
+    height: 816,
+    alt: "水色の地に斜めに置かれた銀の古い鍵。鍵の先がシアン・青・琥珀の小さな立方体にほどけ、格子の上で新しい形に組み替わっていく",
+  },
+  ogImage: {
+    src: "/features/quantum-crypto/og.jpg",
+    width: 1200,
+    height: 630,
+    alt: "水色の地に斜めに置かれた銀の古い鍵。鍵の先がシアン・青・琥珀の小さな立方体にほどけ、格子の上で新しい形に組み替わっていく",
+  },
+  thumb: {
+    src: "/features/quantum-crypto/thumb.jpg",
+    width: 400,
+    height: 225,
+    alt: "水色の地に斜めに置かれた銀の古い鍵。鍵の先がシアン・青・琥珀の小さな立方体にほどけ、格子の上で新しい形に組み替わっていく",
+  },
   totalEpisodes: 4,
   episodeTitlePattern: /特集「量子と暗号資産[＃#](\d{1,2})」\s*(.*)$/,
   summaryTitlePattern: /特集「量子と暗号資産」まとめ\s*(.*)$/,
