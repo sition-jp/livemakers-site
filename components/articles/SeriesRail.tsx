@@ -27,7 +27,9 @@ import type { FeaturePromo } from "@/lib/features/promo";
  * - 動画の記事 (/videos/<slug>) にも同じレールを置く (2026-10-31 田平氏 GO)。記事では
  *   ないので current = null (先頭へ移す枠なし・カテゴリは spec §4 の順のまま)。
  * - 動画の窓 (2026-10-31 田平氏 GO・YouTube に上がった回だけ): この記事を関連記事に
- *   挙げている回があれば先頭に「この記事の解説動画」、無ければ末尾に「最新の動画」。
+ *   挙げている回があれば「この記事の解説動画」、無ければ「最新の動画」。
+ *   2026-12-07 田平氏 GO で、どちらも右の列の一番上 (特集のカードより上) に置く
+ *   (動画の更新が増えたため)。🪦 旧「解説動画は特集の下・最新の動画は末尾」。
  */
 
 export const RAIL_SECTIONS = [
@@ -151,6 +153,12 @@ export function SeriesRail({
     ofFamily("future-map", 1, false)[0] ?? null,
   );
 
+  const video = relatedVideo
+    ? <VideoRailCard {...relatedVideo} placement="related" />
+    : latestVideo
+      ? <VideoRailCard {...latestVideo} placement="latest" />
+      : null;
+
   return (
     <aside
       data-article-rail=""
@@ -158,16 +166,12 @@ export function SeriesRail({
       className="mt-12 min-w-0 border-t border-border-primary pt-6 lg:mt-0 lg:border-t-0 lg:pt-0"
       aria-label={copy.railTitle}
     >
+      {video ? <div className="mb-6">{video}</div> : null}
       {features.map((promo) => (
         <div key={promo.slug} className="mb-6">
           <FeatureRailCard promo={promo} />
         </div>
       ))}
-      {relatedVideo ? (
-        <div className="mb-6">
-          <VideoRailCard {...relatedVideo} placement="related" />
-        </div>
-      ) : null}
       <p className="mb-3 text-[11px] font-bold tracking-label text-text-tertiary">
         {copy.railTitle}
       </p>
@@ -264,9 +268,6 @@ export function SeriesRail({
             </section>
           );
         })}
-        {latestVideo && !relatedVideo ? (
-          <VideoRailCard {...latestVideo} placement="latest" />
-        ) : null}
       </div>
     </aside>
   );
