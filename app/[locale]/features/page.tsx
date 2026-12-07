@@ -6,8 +6,8 @@ import { FeatureArt, FeatureBadge } from "@/components/features/FeatureCards";
 import { Link } from "@/i18n/navigation";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { loadLatestArticlesRail } from "@/lib/articles/latest-articles-rail";
-import { FEATURES, buildFeatureIndex, featureHref } from "@/lib/features/features";
-import { featureProgressLabelJa } from "@/lib/features/promo";
+import { FEATURES, featureHref } from "@/lib/features/features";
+import { featureProgressLabelJa, toFeaturePromo } from "@/lib/features/promo";
 import { localeAlternates } from "@/lib/seo/locale-alternates";
 
 // 特集の一覧 (2026-12-01 田平氏 GO・メニュー「特集」の行き先)。記事の公開の合図で作り直し、
@@ -38,28 +38,14 @@ export default async function FeaturesIndexPage({
   const t = await getTranslations({ locale, namespace: "features" });
   const catalog = await loadPublicArticleInflowCatalog();
   const rail = await loadLatestArticlesRail({ locale, articles: catalog.articles });
-  const cards = FEATURES.map((feature) => {
-    const index = buildFeatureIndex(feature, catalog.articles);
-    return {
-      feature,
-      progress: featureProgressLabelJa({
-        slug: feature.slug,
-        href: featureHref(feature),
-        titleJa: feature.titleJa,
-        taglineJa: feature.taglineJa,
-        hero: feature.hero,
-        thumb: feature.thumb ?? feature.hero,
-        totalEpisodes: index.totalEpisodes,
-        publishedCount: index.publishedCount,
-        latestPublishedN: index.latestPublishedN,
-        ...(feature.plannedDates ? {} : { undated: true as const }),
-      }),
-    };
-  });
+  const cards = FEATURES.map((feature) => ({
+    feature,
+    progress: featureProgressLabelJa(toFeaturePromo(feature, catalog.articles)),
+  }));
 
   return (
     // 一覧そのものに特集のカードを重ねない
-    <LatestArticlesRailLayout rail={{ ...rail, feature: null }}>
+    <LatestArticlesRailLayout rail={{ ...rail, features: [] }}>
       <section data-features-index="" className="min-w-0">
         <h1 className="text-2xl font-bold text-text-primary">{t("title")}</h1>
         <p className="mt-2 text-sm text-text-secondary">{t("intro")}</p>

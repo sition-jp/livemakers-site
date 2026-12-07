@@ -10,7 +10,13 @@ import { FeatureMastheadCard, FeatureRailCard } from "@/components/features/Feat
 import { HomeComposition } from "@/components/home/HomeComposition";
 import { buildHomeCompositionProps } from "@/lib/home/build-home-props";
 import { buildTestHomeCopy } from "@/lib/home/home-copy";
-import { buildFeaturePromo, featureProgressLabelJa, type FeaturePromo } from "@/lib/features/promo";
+import {
+  buildFeaturePromo,
+  buildFeaturePromos,
+  featureProgressLabelJa,
+  preferFeaturePromo,
+  type FeaturePromo,
+} from "@/lib/features/promo";
 import { isAllowedChromeRoute } from "@/lib/livemakers-terminal-preview/public-topology";
 
 vi.mock("@/i18n/navigation", () => ({
@@ -73,7 +79,7 @@ describe("buildFeaturePromo", () => {
   it("英語・期間の外・特集のページ自身では出さない", () => {
     expect(buildFeaturePromo({ articles: ARTICLES, locale: "en", now: IN_WINDOW })).toBeNull();
     expect(
-      buildFeaturePromo({ articles: ARTICLES, locale: "ja", now: new Date("2027-02-01T00:00:00Z") }),
+      buildFeaturePromo({ articles: ARTICLES, locale: "ja", now: new Date("2027-04-01T00:00:00Z") }),
     ).toBeNull();
     expect(
       buildFeaturePromo({
@@ -100,6 +106,59 @@ describe("buildFeaturePromo", () => {
     expect(featureProgressLabelJa({ ...undated, publishedCount: 0, latestPublishedN: 0 })).toBe("まもなく");
     expect(featureProgressLabelJa({ ...undated, publishedCount: 2, latestPublishedN: 2 })).toBe("#2 まで公開");
     expect(featureProgressLabelJa({ ...undated, publishedCount: 4, latestPublishedN: 4 })).toBe("#4 まで公開");
+  });
+});
+
+describe("buildFeaturePromos (2026-12-07 田平氏: 2 つまで並べる)", () => {
+  const AFTER_QUANTUM = new Date("2026-12-10T00:00:00Z");
+  const slugs = (promos: FeaturePromo[]) => promos.map((item) => item.slug);
+
+  it("期間の重なる 2 つを並べる・札 (buildFeaturePromo) は先頭", () => {
+    const promos = buildFeaturePromos({ articles: ARTICLES, locale: "ja", now: AFTER_QUANTUM });
+    expect(slugs(promos)).toEqual(["2027-prophecy", "quantum-crypto"]);
+    expect(buildFeaturePromo({ articles: ARTICLES, locale: "ja", now: AFTER_QUANTUM })?.slug).toBe(
+      "2027-prophecy",
+    );
+    expect(buildFeaturePromos({ articles: ARTICLES, locale: "en", now: AFTER_QUANTUM })).toEqual([]);
+  });
+
+  it("特集のページ自身はほかの特集だけを出す・読んでいる記事の特集を先頭にする", () => {
+    expect(
+      slugs(
+        buildFeaturePromos({
+          articles: ARTICLES,
+          locale: "ja",
+          now: AFTER_QUANTUM,
+          exceptSlug: "quantum-crypto",
+        }),
+      ),
+    ).toEqual(["2027-prophecy"]);
+    expect(
+      slugs(
+        buildFeaturePromos({
+          articles: ARTICLES,
+          locale: "ja",
+          now: AFTER_QUANTUM,
+          preferSlug: "quantum-crypto",
+        }),
+      ),
+    ).toEqual(["quantum-crypto", "2027-prophecy"]);
+  });
+
+  it("量子の特集は回が無い間「19 チェーンの状況表を公開中」と出す", () => {
+    const quantum = buildFeaturePromos({ articles: [], locale: "ja", now: AFTER_QUANTUM })[1];
+    expect(quantum.slug).toBe("quantum-crypto");
+    expect(featureProgressLabelJa(quantum)).toBe("19 チェーンの状況表を公開中");
+  });
+
+  it("preferFeaturePromo はその特集だけを先頭へ動かす (無ければそのまま)", () => {
+    const both = buildFeaturePromos({ articles: ARTICLES, locale: "ja", now: AFTER_QUANTUM });
+    expect(slugs(preferFeaturePromo(both, "quantum-crypto"))).toEqual([
+      "quantum-crypto",
+      "2027-prophecy",
+    ]);
+    expect(slugs(preferFeaturePromo(both, null))).toEqual(["2027-prophecy", "quantum-crypto"]);
+    expect(slugs(preferFeaturePromo(both, "none"))).toEqual(["2027-prophecy", "quantum-crypto"]);
   });
 });
 
@@ -137,7 +196,7 @@ describe("特集の入口のカード", () => {
   it("記事の右の列 (SeriesRail) の一番上に出る・無ければ出ない", () => {
     const copy = buildTestSeriesRailCopy();
     const withFeature = render(
-      <SeriesRail articles={[]} current={null} surfacePublished={false} copy={copy} feature={promo()} />,
+      <SeriesRail articles={[]} current={null} surfacePublished={false} copy={copy} features={[promo()]} />,
     );
     const aside = withFeature.container.querySelector("[data-article-rail]");
     expect(aside?.firstElementChild?.querySelector("[data-feature-rail]")).not.toBeNull();
@@ -145,6 +204,24 @@ describe("特集の入口のカード", () => {
       <SeriesRail articles={[]} current={null} surfacePublished={false} copy={copy} />,
     );
     expect(without.container.querySelector("[data-feature-rail]")).toBeNull();
+  });
+
+  it("記事の右の列に 2 つ並べるときは渡した順に上から", () => {
+    const copy = buildTestSeriesRailCopy();
+    const quantum = { ...promo(), slug: "quantum-crypto", href: "/features/quantum-crypto" };
+    const { container } = render(
+      <SeriesRail
+        articles={[]}
+        current={null}
+        surfacePublished={false}
+        copy={copy}
+        features={[quantum, promo()]}
+      />,
+    );
+    const hrefs = [...container.querySelectorAll("[data-feature-rail]")].map((node) =>
+      (node.closest("a") ?? node.querySelector("a"))?.getAttribute("href"),
+    );
+    expect(hrefs).toEqual(["/features/quantum-crypto", "/features/2027-prophecy"]);
   });
 });
 
@@ -158,7 +235,7 @@ describe("トップの右の列 (2026-12-01 田平氏: 広い画面では右の�
 
   it("特集があれば右の列の先頭に xl だけで出す・台帳の枠には数えない", () => {
     const { container } = render(
-      <HomeComposition {...props} surfacePublished={false} copy={copy} featurePromo={promo()} />,
+      <HomeComposition {...props} surfacePublished={false} copy={copy} featurePromos={[promo()]} />,
     );
     const column = container.querySelector('[data-ledger-group="lagging"]')!;
     const first = column.firstElementChild!;
@@ -167,6 +244,23 @@ describe("トップの右の列 (2026-12-01 田平氏: 広い画面では右の�
     expect(first.className).toContain("xl:block");
     expect(first.querySelector("a")?.getAttribute("href")).toBe("/features/2027-prophecy");
     expect(first.hasAttribute("data-column-module")).toBe(false);
+  });
+
+  it("2 つあれば両方を右の列の先頭の枠に並べる", () => {
+    const quantum = { ...promo(), slug: "quantum-crypto", href: "/features/quantum-crypto" };
+    const { container } = render(
+      <HomeComposition
+        {...props}
+        surfacePublished={false}
+        copy={copy}
+        featurePromos={[promo(), quantum]}
+      />,
+    );
+    const slot = container.querySelector("[data-feature-slot='lagging-top']")!;
+    expect([...slot.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([
+      "/features/2027-prophecy",
+      "/features/quantum-crypto",
+    ]);
   });
 
   it("特集が無ければ何も足さない", () => {

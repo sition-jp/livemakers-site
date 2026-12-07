@@ -57,6 +57,13 @@ export interface FeatureDef {
   /** トップの札・右の列のカードを出す期間 (JST・両端を含む)。どちらか無ければ札を出さない */
   promoFromJst?: string;
   promoUntilJst?: string;
+  /**
+   * この日 (JST・含む) までは、並べる特集の先頭に立つ (札もこの特集)。過ぎたら FEATURES の
+   * 並び順に戻る (2026-12-07 田平氏: 予言は毎朝の公開が続く 12/20 まで先頭)
+   */
+  promoLeadUntilJst?: string;
+  /** 回がまだ 1 本も無いときに札・カードへ出す 1 行 (無ければ「まもなく」) */
+  promoIdleLabelJa?: string;
   playlistUrl: string | null;
   /** 本編の動画 (content/videos/<slug>) */
   videoSlugs: readonly string[];
@@ -110,6 +117,7 @@ export const PROPHECY_2027: FeatureDef = {
   summaryTitlePattern: /特集「2027年の予言」まとめ\s*(.*)$/,
   promoFromJst: "2026-12-01",
   promoUntilJst: "2027-01-31",
+  promoLeadUntilJst: "2026-12-20",
   playlistUrl: "https://www.youtube.com/playlist?list=PLZLPaVCHCNio",
   videoSlugs: [],
   videoNoteJa: "本編の動画は、前編 (#1〜#10) を 12 月 12 日、後編 (#11〜#20) を 12 月 26 日に公開する予定。",
@@ -156,6 +164,10 @@ export const QUANTUM_CRYPTO: FeatureDef = {
     alt: "水色の地に斜めに置かれた銀の古い鍵。鍵の先がシアン・青・琥珀の小さな立方体にほどけ、格子の上で新しい形に組み替わっていく",
   },
   totalEpisodes: 4,
+  // 2026-12-07 田平氏: トップ・カテゴリー・記事のページの右の列に出す (3 月末に延ばすか見直す)
+  promoFromJst: "2026-12-07",
+  promoUntilJst: "2027-03-31",
+  promoIdleLabelJa: "19 チェーンの状況表を公開中",
   episodeTitlePattern: /特集「量子と暗号資産[＃#](\d{1,2})」\s*(.*)$/,
   summaryTitlePattern: /特集「量子と暗号資産」まとめ\s*(.*)$/,
   episodesHeadingJa: "特集の記事",
@@ -338,9 +350,47 @@ export function isFeaturePromoActive(feature: FeatureDef, now: Date = new Date()
   return today >= promoFromJst && today <= promoUntilJst;
 }
 
-/** 札・カードに出す「いま出しているもの」1 つ (期間外なら null) */
+/** 右の列に並べる特集の上限 (2026-12-07 田平氏: 1 つ → 2 つまで。多いと「最新の記事」が遠くなる) */
+export const PROMO_LIMIT = 2;
+
+/**
+ * 右の列に並べる特集 (期間中のもの・最大 PROMO_LIMIT)。並びは
+ * 1) preferSlug (読んでいる記事の特集) 2) promoLeadUntilJst の中の特集 3) FEATURES の順。
+ */
+export function activePromoFeatures(
+  now: Date = new Date(),
+  preferSlug: string | null = null,
+): FeatureDef[] {
+  const today = jstDate(now);
+  const rank = (feature: FeatureDef): number => {
+    if (preferSlug && feature.slug === preferSlug) return 0;
+    if (feature.promoLeadUntilJst && today <= feature.promoLeadUntilJst) return 1;
+    return 2;
+  };
+  return FEATURES.filter((feature) => isFeaturePromoActive(feature, now))
+    .map((feature, order) => ({ feature, order }))
+    .toSorted((a, b) => rank(a.feature) - rank(b.feature) || a.order - b.order)
+    .slice(0, PROMO_LIMIT)
+    .map(({ feature }) => feature);
+}
+
+/** 札に出す 1 つ = 並びの先頭 (期間外なら null) */
 export function activePromoFeature(now: Date = new Date()): FeatureDef | null {
-  return FEATURES.find((feature) => isFeaturePromoActive(feature, now)) ?? null;
+  return activePromoFeatures(now)[0] ?? null;
+}
+
+/**
+ * 記事がどの特集の記事か (回の題・まとめの題・関連記事の href)。どれでもなければ null。
+ * 記事のページで、その特集のカードを先頭にするのに使う
+ */
+export function featureSlugForArticle(article: { titleJa: string; href: string }): string | null {
+  const found = FEATURES.find(
+    (feature) =>
+      feature.episodeTitlePattern.test(article.titleJa) ||
+      feature.summaryTitlePattern.test(article.titleJa) ||
+      (feature.relatedArticleHrefs ?? []).includes(article.href),
+  );
+  return found?.slug ?? null;
 }
 
 /** 「12/5」の形 */

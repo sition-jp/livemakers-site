@@ -28,11 +28,11 @@ export function LatestArticlesRailLayout({
         aria-label={rail.copy.title}
         className="mt-12 min-w-0 lg:mt-0"
       >
-        {rail.feature ? (
-          <div className="mb-6">
-            <FeatureRailCard promo={rail.feature} />
+        {(rail.features ?? []).map((promo) => (
+          <div key={promo.slug} className="mb-6">
+            <FeatureRailCard promo={promo} />
           </div>
-        ) : null}
+        ))}
         <LatestArticlesCard articles={rail.articles} copy={rail.copy} videos={rail.videos} />
       </aside>
     </div>

@@ -4,8 +4,11 @@ import {
   FEATURES,
   PROPHECY_2027,
   QUANTUM_CRYPTO,
+  PROMO_LIMIT,
   activePromoFeature,
+  activePromoFeatures,
   buildFeatureIndex,
+  featureSlugForArticle,
   featureHref,
   formatMonthDayJa,
   getFeature,
@@ -97,7 +100,8 @@ describe("札・カードの期間 (JST の日付で両端を含む)", () => {
     // 2026-12-01 00:00 JST = 2026-11-30 15:00 UTC
     expect(isFeaturePromoActive(PROPHECY_2027, new Date("2026-11-30T15:00:00Z"))).toBe(true);
     expect(isFeaturePromoActive(PROPHECY_2027, new Date("2026-11-30T14:59:00Z"))).toBe(false);
-    expect(activePromoFeature(new Date("2027-02-02T00:00:00Z"))).toBeNull();
+    // 2/1 からは予言の期間の外 (量子の特集は 3/31 まで出るので先頭は量子)
+    expect(activePromoFeature(new Date("2027-02-02T00:00:00Z"))?.slug).toBe("quantum-crypto");
     expect(activePromoFeature(new Date("2026-12-10T00:00:00Z"))?.slug).toBe("2027-prophecy");
   });
 });
@@ -173,22 +177,13 @@ describe("回数・日付の決まっていない特集 (量子耐性化の特�
     expect(buildFeatureIndex(QUANTUM_CRYPTO, []).episodes).toEqual([]);
   });
 
-  it("feature without promo dates is never active promo", () => {
-    expect(QUANTUM_CRYPTO.promoFromJst).toBeUndefined();
-    expect(QUANTUM_CRYPTO.promoUntilJst).toBeUndefined();
-    for (const iso of [
-      "2026-12-06T00:00:00Z",
-      "2027-01-31T14:59:00Z",
-      "2027-02-01T00:00:00Z",
-      "2030-06-01T00:00:00Z",
-    ]) {
-      expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date(iso))).toBe(false);
-    }
-    // 1/31 まではトップの札も右の列も予言のまま (量子の特集が一覧の先頭に来ても)
-    expect(FEATURES[0]).toBe(QUANTUM_CRYPTO);
-    expect(activePromoFeature(new Date("2026-12-10T00:00:00Z"))).toBe(PROPHECY_2027);
-    expect(activePromoFeature(new Date("2027-01-31T14:59:00Z"))).toBe(PROPHECY_2027);
-    expect(activePromoFeature(new Date("2027-01-31T15:00:00Z"))).toBeNull();
+  it("量子の特集の入口の期間は 2026-12-07 〜 2027-03-31 (12/7 田平氏)", () => {
+    expect(QUANTUM_CRYPTO.promoFromJst).toBe("2026-12-07");
+    expect(QUANTUM_CRYPTO.promoUntilJst).toBe("2027-03-31");
+    expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2026-12-06T14:59:00Z"))).toBe(false);
+    expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2026-12-06T15:00:00Z"))).toBe(true);
+    expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2027-03-31T14:59:00Z"))).toBe(true);
+    expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2027-03-31T15:00:00Z"))).toBe(false);
   });
 
   it("quantum episode title matches full and half width hash", () => {
@@ -259,5 +254,58 @@ describe("特集「量子と暗号資産」の関連記事の一覧", () => {
       if (/-20\d{6}-[0-9a-f]{8}$/.test(id)) continue;
       expect(existsSync(join(dir, "meta.json"))).toBe(true);
     }
+  });
+});
+
+describe("特集を 2 つまで並べる (2026-12-07 田平氏)", () => {
+  const slugs = (now: string, prefer?: string | null) =>
+    activePromoFeatures(new Date(now), prefer).map((feature) => feature.slug);
+
+  it("12/20 までは予言が先頭・12/21 からは量子が先頭 (札もこの先頭)", () => {
+    expect(PROMO_LIMIT).toBe(2);
+    expect(slugs("2026-12-10T00:00:00Z")).toEqual(["2027-prophecy", "quantum-crypto"]);
+    expect(slugs("2026-12-20T14:59:00Z")).toEqual(["2027-prophecy", "quantum-crypto"]);
+    expect(slugs("2026-12-20T15:00:00Z")).toEqual(["quantum-crypto", "2027-prophecy"]);
+    expect(activePromoFeature(new Date("2026-12-10T00:00:00Z"))).toBe(PROPHECY_2027);
+    expect(activePromoFeature(new Date("2026-12-21T00:00:00Z"))).toBe(QUANTUM_CRYPTO);
+  });
+
+  it("期間の外の特集は落とす (予言は 1/31 まで・量子は 3/31 まで)", () => {
+    expect(slugs("2026-12-06T00:00:00Z")).toEqual(["2027-prophecy"]);
+    expect(slugs("2027-02-01T00:00:00Z")).toEqual(["quantum-crypto"]);
+    expect(slugs("2027-04-01T00:00:00Z")).toEqual([]);
+    expect(activePromoFeature(new Date("2027-04-01T00:00:00Z"))).toBeNull();
+  });
+
+  it("読んでいる記事の特集を先頭にする (期間の外の特集は先頭にしない)", () => {
+    expect(slugs("2026-12-10T00:00:00Z", "quantum-crypto")).toEqual([
+      "quantum-crypto",
+      "2027-prophecy",
+    ]);
+    expect(slugs("2026-12-25T00:00:00Z", "2027-prophecy")).toEqual([
+      "2027-prophecy",
+      "quantum-crypto",
+    ]);
+    expect(slugs("2027-02-01T00:00:00Z", "2027-prophecy")).toEqual(["quantum-crypto"]);
+    expect(slugs("2026-12-10T00:00:00Z", "no-such-feature")).toEqual([
+      "2027-prophecy",
+      "quantum-crypto",
+    ]);
+  });
+
+  it("記事がどの特集の記事か (回の題・まとめの題・関連記事の href)", () => {
+    expect(
+      featureSlugForArticle({ titleJa: "特集「量子と暗号資産＃2」ビットコイン", href: "/articles/x" }),
+    ).toBe("quantum-crypto");
+    expect(
+      featureSlugForArticle({ titleJa: "特集「2027年の予言#3」何か", href: "/articles/y" }),
+    ).toBe("2027-prophecy");
+    expect(
+      featureSlugForArticle({
+        titleJa: "何かの Signal",
+        href: "/articles/signal-quantum-eo-pqc-2026-06-23",
+      }),
+    ).toBe("quantum-crypto");
+    expect(featureSlugForArticle({ titleJa: "関係のない記事", href: "/articles/z" })).toBeNull();
   });
 });

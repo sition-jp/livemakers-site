@@ -30,8 +30,8 @@ export type HomeCompositionProps = ReturnType<
   videoCard?: Omit<VideoRailCardProps, "placement"> | null;
   /** 2026-10-31: 右列⑤「最新の記事」に混ぜる動画の記事 (YouTube に上がった回)。 */
   latestVideoRows?: LatestVideoRows | null;
-  /** 特集のカード (2026-12-01 田平氏 GO)。広い画面 (xl) では右の列の一番上に出す */
-  featurePromo?: FeaturePromo | null;
+  /** 特集のカード (2026-12-01 田平氏 GO・12/7 から 2 つまで)。広い画面 (xl) では右の列の上に出す */
+  featurePromos?: FeaturePromo[];
 };
 
 /**
@@ -67,7 +67,7 @@ export function HomeComposition({
   locale = "ja",
   videoCard = null,
   latestVideoRows = null,
-  featurePromo = null,
+  featurePromos = [],
 }: HomeCompositionProps) {
   return (
     <div
@@ -111,7 +111,7 @@ export function HomeComposition({
           copy={copy}
           videoCard={videoCard}
           latestVideoRows={latestVideoRows}
-          featurePromo={featurePromo}
+          featurePromos={featurePromos}
         />
       </div>
     </div>

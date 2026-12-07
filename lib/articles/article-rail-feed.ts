@@ -18,7 +18,9 @@ export type ArticleRailFeed = {
   articles: ArticleMeta[];
   /** 未来アトラスを公開面に出しているか (レーンの見出しと入口が変わる) */
   surfacePublished: boolean;
-  /** 右の列の一番上の特集のカード (2026-12-01 田平氏 GO)。日本語の記事のページだけで出す */
+  /** 右の列の上の特集のカード (2026-12-07 から 2 つまで)。日本語の記事のページだけで出す */
+  features?: FeaturePromo[];
+  /** 12/7 より前の形 (先頭の 1 つ)。古い記事のページの読み込みのために残す */
   feature?: FeaturePromo | null;
 };
 
