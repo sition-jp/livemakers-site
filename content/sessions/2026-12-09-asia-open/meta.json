@@ -1,0 +1,90 @@
+{
+  "sessionId": "2026-12-09-asia-open",
+  "date": "2026-12-09",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-09-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-09-asia-open",
+  "publishedAt": "2026-12-10T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261209_0730_c08c3356",
+  "asOfJst": "2026-12-09T07:30:07+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月9日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 58,999 → 59,519（+0.88%）",
+    "変動幅上位: BTCボラティリティ（BVIV） -2.9% / ETH/USD -1.4%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261209_0605_c0e97c0a",
+    "crawlAnchorJst": "2026-12-09T05:03:00+09:00",
+    "writtenAtJst": "2026-12-09T06:05:03+09:00",
+    "lead": "AI 企業が楕円曲線暗号の弱点を見つけていたとの報道を受け、アンソロピックは Claude での暗号解読の手法づくりを禁じた。暗号の安全は技術の欠陥の議論から、国家と AI 企業とチェーンの統治の問題へ移った。ビットコインは史上最長の弱気相場の中で、米国では 401(k) の最終規則と SEC の保管の規則案が並んだ。",
+    "items": [
+      {
+        "headline": "アンソロピック、Claude を使った暗号解読の新しい手法づくりを禁止",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2130376974233227404",
+        "note": "AI の悪用への対応とブルームバーグが伝えた。"
+      },
+      {
+        "headline": "ウォール街、暗号資産を AI の脅威から守る取り組みに参入",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-08/wall-street-joins-race-to-save-crypto-from-existential-ai-threat"
+      },
+      {
+        "headline": "米司法省、NVIDIA の AI 半導体を中国へ流した Megaspeed の中国人幹部を起訴",
+        "sourceUrl": "https://www.theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china"
+      },
+      {
+        "headline": "米労働省、401(k) で暗号資産など代替資産を選びやすくする最終規則",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-08-department-of-labor-clears-regulatory-path-for-crypto-in-401ks-despite-volatility-concerns-451607"
+      },
+      {
+        "headline": "ベッセント財務長官、イランへの「経済的追放」作戦の会見",
+        "sourceUrl": "https://x.com/USTreasury/status/2130307875457134657",
+        "note": "イランは今月末までに石油の収入をすべて失うと述べた。"
+      },
+      {
+        "headline": "SEC、ブローカー・ディーラーの暗号資産の保管に向けた規則の改正を提案",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2130334340953387080"
+      },
+      {
+        "headline": "NEAR、耐量子の鍵 ML-DSA をアカウントで使えるように",
+        "sourceUrl": "https://x.com/NEARProtocol/status/2130309420902977598"
+      },
+      {
+        "headline": "NSA、外国の脅威に対して AI 企業と協力していると説明",
+        "sourceUrl": "https://x.com/axios/status/2130339272658125216"
+      },
+      {
+        "headline": "イーサリアム財団、メインネットの耐量子化まで「暗号の戦時体制」",
+        "sourceUrl": "https://x.com/0xfredrik/status/2130328685236691409"
+      },
+      {
+        "headline": "中国人民銀行、11 月に金を 20 トン買い増しと伝えられる",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2130307993749086612"
+      },
+      {
+        "headline": "イーサナ、テザーと組み BTC・ETH・金を担保に USDT を貸し出しへ",
+        "sourceUrl": "https://www.theblock.co/news/business/2026-12-08-ethena-to-lend-usdt-against-bitcoin-ether-and-gold-as-tether-plans-investment-451491"
+      },
+      {
+        "headline": "英国のデジタル証券のサンドボックスで USDC と EURC が決済に",
+        "sourceUrl": "https://x.com/circle/status/2130384140260573548"
+      },
+      {
+        "headline": "米財務長官、トランプ氏と習氏がイランの核とホルムズ海峡で一致と説明",
+        "sourceUrl": "https://x.com/Kalshi/status/2130382769280717273"
+      }
+    ],
+    "watch": [
+      "9 日の FRB の決定と、NVIDIA の遅れていた 10-Q の提出",
+      "アンソロピックと OpenAI が楕円曲線の弱点の中身をどこまで示すか",
+      "12 日の米政府の予算の期限と、ウクライナ支援への影響"
+    ]
+  }
+}

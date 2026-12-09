@@ -1,0 +1,111 @@
+{
+  "sessionId": "2026-12-09-ny-open",
+  "date": "2026-12-09",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-09-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-09-ny-open",
+  "publishedAt": "2026-12-10T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261209_1803_049f62d5",
+  "asOfJst": "2026-12-09T18:03:03+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月9日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,257.30 → 7,223.50（-0.47%）",
+    "変動幅上位: BTC/USD +1.2% / BTCボラティリティ（BVIV） -1.0%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261209_1839_062e1440",
+    "crawlAnchorJst": "2026-12-09T18:03:00+09:00",
+    "writtenAtJst": "2026-12-09T18:39:44+09:00",
+    "lead": "夕方の軸は中東とエネルギーだ。トランプ氏がイランとの暫定合意を「終わった」と述べた後、フーシ派がリヤドを攻撃し、ホルムズ海峡を通るタンカーは細った。暗号資産では、保有者全体が 2023 年以来初めて含み損に沈む一方、現物 ETF には 1 か月ぶりの大きな買いが入った。量子への備えは、イーサリアムの試験網が 6 万 5,000 バリデーターで動き出し、計画から実測の段に進んだ。",
+    "items": [
+      {
+        "headline": "フーシ派がリヤドの高層ビルを攻撃、米国はイラン産原油への制裁を強める",
+        "sourceUrl": "https://www.cnbc.com/2026/12/09/iran-trump-war-oil-hormuz.html",
+        "note": "13 人が負傷。トランプ氏は前日にイランとの暫定合意を「終わった」と述べていた。"
+      },
+      {
+        "headline": "イラン、燃料の節約のため官庁と事業所を閉鎖",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/09/iran-shuts-government-offices-businesses-to-conserve-fuel-as-us-israel-war-strains-energy-supplies",
+        "note": "戦闘が国内のエネルギー供給を圧迫している。"
+      },
+      {
+        "headline": "米ビットコイン現物 ETF に 4 億 1,800 万ドルの流入、1 か月余りで最大",
+        "sourceUrl": "https://www.theblock.co/news/markets/2026-12-09-spot-bitcoin-etfs-418-million-inflow-452566",
+        "note": "急落の後、機関の買いが戻った日になった。"
+      },
+      {
+        "headline": "ビットコインの保有者全体が 2023 年以来初めて含み損に",
+        "sourceUrl": "https://x.com/cryptoquant_com/status/2130581805938168282",
+        "note": "CryptoQuant の NUPL がマイナスに転じた。"
+      },
+      {
+        "headline": "イーサリアムの耐量子の試験網 pq-devnet-2 が稼働",
+        "sourceUrl": "https://x.com/terencechain/status/2130436308229296413",
+        "note": "バリデーターは 1 万から 6 万 5,000 に、ノードは 182 に増えた。"
+      },
+      {
+        "headline": "Cboe、Ondo Finance と組んでトークン化を探る",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-09/cboe-teams-up-with-ondo-finance-to-explore-tokenization-push"
+      },
+      {
+        "headline": "FRB の決定を前に円安が進み、介入の警戒が強まる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-09/yen-weakens-as-fed-decision-looms-raising-intervention-risk"
+      },
+      {
+        "headline": "Megaspeed の幹部に中国の情報機関とのつながりの報道",
+        "sourceUrl": "https://www.cnbc.com/2026/12/09/megaspeed-nvidia-china-spy-chip-diversion.html",
+        "note": "NVIDIA の半導体を中国へ流したとして米司法省が起訴した件の続き。"
+      },
+      {
+        "headline": "中国、CIA が米 AI 企業を支援するとの報道に「重大な懸念」",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-09/china-gravely-concerned-by-report-that-cia-helps-us-ai-firms"
+      },
+      {
+        "headline": "米下院、中国向け半導体の新たな制限を含む国防権限法案を審議へ",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/us-house-set-to-consider-defence-bill-with-new-china-chip-restrictions"
+      },
+      {
+        "headline": "ベトナム、米国との貿易合意がまとまったと表明",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-09/vietnam-says-us-trade-deal-done-days-after-unveiling-trump-tower"
+      },
+      {
+        "headline": "北朝鮮が弾道ミサイルの可能性があるものを発射、高市首相が情報収集を指示",
+        "sourceUrl": "https://www.kantei.go.jp/jp/105/discourse/20261209shiji.html"
+      },
+      {
+        "headline": "国民民主党、サイバー攻撃で党員・サポーターなどの個人情報が漏えい",
+        "sourceUrl": "https://x.com/DPFPnews/status/2130505215841603853",
+        "note": "漏えいの確認は 879 人、おそれは 45 人と玉木代表。"
+      },
+      {
+        "headline": "Intersect、Cardano の Haskell ノードを担う 5 チームを DRep に紹介",
+        "sourceUrl": "https://x.com/IntersectMBO/status/2130267440068112538"
+      },
+      {
+        "headline": "経済学者の 68% が「食品価格は消費減税の分ほど下がらない」と回答",
+        "sourceUrl": "https://x.com/nikkei/status/2130574021636874341",
+        "note": "日経の調査。"
+      },
+      {
+        "headline": "スタンフォード大のデビッド・ツェ氏、ソフトフォークなしでビットコインに複雑な規則を課せる暗号方式を提案",
+        "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-09-david-tse-bitcoin-encryption-scheme-praxis-452558"
+      },
+      {
+        "headline": "アイスランドの気候相、大西洋の海流の崩壊は「存亡の脅威」",
+        "sourceUrl": "https://www.theguardian.com/environment/2026/dec/09/collapse-atlantic-current-amoc-existential-threat-iceland-climate"
+      }
+    ],
+    "watch": [
+      "FOMC の結果と見通しの点図。日本時間 10 日早朝の発表で 2027 年の道筋がどう示されるか",
+      "ホルムズ海峡のタンカーの通過がどこまで戻るか、原油がどう反応するか",
+      "NVIDIA の四半期報告書の提出と、半導体の流出をめぐる説明"
+    ]
+  }
+}
