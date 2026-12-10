@@ -1,0 +1,22 @@
+{
+  "sessionId": "2026-12-10-ny-open",
+  "date": "2026-12-10",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-10-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-10-ny-open",
+  "publishedAt": "2026-12-11T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261210_1803_91c99a71",
+  "asOfJst": "2026-12-10T18:03:03+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月10日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,223.40 → 7,208.50（-0.21%）",
+    "変動幅上位: Coinbase（perp） +3.0% / BTC/USD -2.0%"
+  ]
+}
