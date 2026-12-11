@@ -1,6 +1,6 @@
 {
   "marketCapAsOfJst": "2026-12-06",
-  "updatedJst": "2026-12-11",
+  "updatedJst": "2026-12-12",
   "chains": [
     {
       "key": "bitcoin",
@@ -970,18 +970,18 @@
         "Sui Network"
       ],
       "signature": {
-        "text": "今は Ed25519 (公式ブログが「既存の鍵の種類」とする方式)。ポスト量子の ML-DSA-65 (NIST の標準署名) の口座署名は、開発網とテストネットで有効。",
+        "text": "標準は Ed25519 (公式ブログが「既存の鍵の種類」とする方式)。2026 年 12 月 9 日から、ポスト量子の ML-DSA-65 (NIST の標準署名) の口座署名もメインネットで使える。",
         "sources": [
           {
             "url": "https://www.sui.io/blog/suis-post-quantum-signature-schemes",
             "labelJa": "Sui 公式ブログ (署名方式の解説)"
           },
           {
-            "url": "https://www.sui.io/blog/making-sui-quantum-ready",
-            "labelJa": "Sui 公式ブログ「Making Sui quantum ready」"
+            "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
+            "labelJa": "Sui mainnet-v1.85.3 リリースノート (プロトコル版 145)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-12"
       },
       "keyExposure": {
         "text": "公開鍵は最初の取引で永続的にチェーンへ公開される (公式ブログの説明)。",
@@ -994,30 +994,27 @@
         "checkedJst": "2026-12-06"
       },
       "plan": {
-        "text": "ML-DSA-65 の口座署名を追加し、既存アドレスのまま鍵を差し替えられる。希望者だけが使う追加機能。コードは 12/3 にメインネット向けのプロトコル版 145 としてリリースブランチへ取り込まれたが、12/2 公開の mainnet-v1.85.2 はまだ版 144。高額資産向けの SLH-DSA 金庫は Move コントラクトで提供予定。",
+        "text": "ML-DSA-65 の口座署名を追加し、既存アドレスのまま鍵を差し替えられる。希望者だけが使う追加機能。メインネットは 12/9 (日本時間 9 時台) に始まったエポック 1336 からプロトコル版 145 になり、この署名が有効になった (mainnet-v1.85.3 のリリースノートと、チェーンの設定値 mldsa65_auth を 12/12 に確認)。高額資産向けの SLH-DSA 金庫は Move コントラクトで提供予定。",
         "sources": [
+          {
+            "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
+            "labelJa": "Sui mainnet-v1.85.3 リリースノート (プロトコル版 145)"
+          },
           {
             "url": "https://github.com/MystenLabs/sui/pull/28830",
             "labelJa": "Sui PR #28830 (ML-DSA-65 をメインネットで有効化)"
-          },
-          {
-            "url": "https://github.com/MystenLabs/sui/pull/28843",
-            "labelJa": "Sui PR #28843 (リリースブランチへの取り込み)"
-          },
-          {
-            "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.2",
-            "labelJa": "Sui mainnet-v1.85.2 リリースノート"
           },
           {
             "url": "https://www.sui.io/blog/making-sui-quantum-ready",
             "labelJa": "Sui 公式ブログ「Making Sui quantum ready」"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "stage": "implementing"
+        "checkedJst": "2026-12-12",
+        "stage": "live",
+        "stageScopeJa": "希望した口座だけ"
       },
       "targetYear": {
-        "text": "2027 年第 1 四半期 (メインネットの口座署名)。公式ブログは「期限は審査中は未確定」としている。金庫の時期は同社の 2 つのページで表記が異なる (2026 年内 / 2027 年前半)。",
+        "text": "メインネットの口座署名は、公式ブログの目標 (2027 年第 1 四半期) より早く 2026 年 12 月に有効になった。高額資産向けの金庫の時期は同社の 2 つのページで表記が異なる (2026 年内 / 2027 年前半)。",
         "sources": [
           {
             "url": "https://www.sui.io/blog/making-sui-quantum-ready",
@@ -1026,9 +1023,13 @@
           {
             "url": "https://www.sui.io/blog/suis-post-quantum-signature-schemes",
             "labelJa": "Sui 公式ブログ (署名方式の解説)"
+          },
+          {
+            "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
+            "labelJa": "Sui mainnet-v1.85.3 リリースノート (プロトコル版 145)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-12"
       },
       "decider": {
         "text": "公式ブログは、署名方式の追加を通常のプロトコル機能更新と位置づけている。誰が採否を決めるかの明記は公表なし。コード上はプロトコル版の更新でメインネットに有効化する。",
@@ -1045,19 +1046,19 @@
         "checkedJst": "2026-12-06"
       },
       "latest": {
-        "text": "ML-DSA-65 の口座署名をメインネットで有効にする変更 (プロトコル版 145) が、リリースブランチへ取り込まれた。",
+        "text": "プロトコル版 145 がメインネットで有効になり、ML-DSA-65 の口座署名が使えるようになった (12/9 に始まったエポック 1336 から)。",
         "sources": [
           {
-            "url": "https://github.com/MystenLabs/sui/pull/28843",
-            "labelJa": "Sui PR #28843 (リリースブランチへの取り込み)"
+            "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
+            "labelJa": "Sui mainnet-v1.85.3 リリースノート (プロトコル版 145)"
           },
           {
             "url": "https://github.com/MystenLabs/sui/pull/28830",
             "labelJa": "Sui PR #28830 (ML-DSA-65 をメインネットで有効化)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-04"
+        "checkedJst": "2026-12-12",
+        "dateJst": "2026-12-09"
       }
     },
     {
