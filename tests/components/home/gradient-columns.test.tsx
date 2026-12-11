@@ -359,7 +359,8 @@ describe("CoincidentColumn (gradient coincident, D6)", () => {
     expect(intelLink.closest("[data-index-nav]")).not.toBeNull();
     expect(leadCard.compareDocumentPosition(intelLink) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // 今朝の12指標欄: 見出し + full カード (大きなサムネ) + 下にアーカイブリンク
+    // 今朝の12指標欄: 見出し + Signal と同じ小サムネの行 + 下にアーカイブリンク
+    // 2026-12-12 田平氏 GO: 大きなサムネのカード (Daily Intel と同じ大きさ) をやめる
     // 2026-10-26 田平氏 GO: スマホは左列のカード (mkt12-card-mobile) が担うので PC 専用
     const readingWrapper = container.querySelector('[data-column-module="mkt12-reading"]')!;
     expect(readingWrapper.classList.contains("hidden")).toBe(true);
@@ -368,10 +369,15 @@ describe("CoincidentColumn (gradient coincident, D6)", () => {
     expect(reading.querySelector("h3")?.textContent).toBe(copy.mkt12.articleTitle);
     const card = reading.querySelector('[data-mkt12-role="hero"] a[data-article-id]')!;
     expect(card.getAttribute("data-article-id")).toBe("mkt12-morning-2026-07-10");
-    expect(card.getAttribute("data-lead-variant")).toBe("full");
-    expect(card.querySelector("[data-article-thumbnail]")).not.toBeNull();
+    expect(card.hasAttribute("data-thumb-row")).toBe(true);
+    expect(card.hasAttribute("data-lead-variant")).toBe(false);
+    expect(card.querySelector("[data-article-thumbnail]")).toBeNull();
     expect(card.textContent).toContain(copy.familyLabels["mkt12-morning"]);
-    expect(reading.querySelector("[data-thumb-row]")).toBeNull();
+    // 直近の Signal の行と同じ部品 (同じ大きさ)
+    const signalRow = container.querySelector(
+      '[data-column-module="signal-timeline"] a[data-thumb-row]',
+    )!;
+    expect(card.className).toBe(signalRow.className);
     const archive = reading.querySelector('[data-mkt12-role="archive-link"]')!;
     expect(archive.querySelector('a[href="/articles/series/mkt12-morning"]')).not.toBeNull();
     expect(archive.hasAttribute("data-index-nav")).toBe(true);
