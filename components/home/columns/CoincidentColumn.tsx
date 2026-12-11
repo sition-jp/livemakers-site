@@ -5,6 +5,7 @@ import {
   REGION_MODULES,
   type GradientRegion,
 } from "@/lib/home/gradient-ledger";
+import { ArticleThumbRow } from "../ArticleThumbRow";
 import type { HomeCompositionProps } from "../HomeComposition";
 import { FundingShelf } from "../FundingShelf";
 import { IndicatorTileCard } from "../IndicatorTileCard";
@@ -86,6 +87,11 @@ export function CoincidentColumn({
         // アーカイブ先も週末系へ)。遅行カラムの索引カードとの二重掲載は許容。
         // 2026-10-26 田平氏 GO: 8/23 の帯 (小サムネ行 + 右隣リンク) をやめ、
         // この 8/22 の欄へ戻す (右隣リンクはスマホ幅で行を押し縮めていた)。
+        // 2026-12-12 田平氏 GO: 欄の中の記事 1 本は、Daily Intel と同じ大きなサムネを
+        // やめ、直近の Signal の行と同じ ArticleThumbRow (小サムネ + 題名) にする。
+        // 主役は Daily Intel 1 本・数字はすぐ下の 12指標のマスにあるため。見出しと
+        // アーカイブリンクは欄の上下のまま (右隣に置かない = 10/26 の問題は戻らない)。
+        // この欄は PC 専用 (スマホは左列の mkt12-card-mobile・変えない)。
         const mkt12Text = mkt12ReadingText(slots.mkt12.variant, copy.mkt12);
         return (
           <section
@@ -98,18 +104,12 @@ export function CoincidentColumn({
             </h3>
             <div data-mkt12-role="hero" className="mt-3">
               {slots.mkt12.article ? (
-                <LeadArticleCard
-                  slot={{
-                    state: "today",
-                    article: slots.mkt12.article,
-                    previous: null,
-                  }}
-                  labels={{
-                    ...copy.lead,
-                    family: familyLabels[slots.mkt12.article.family],
-                  }}
-                  headingLevel="h4"
-                />
+                <div className="border-t border-border-primary">
+                  <ArticleThumbRow
+                    article={slots.mkt12.article}
+                    familyLabel={familyLabels[slots.mkt12.article.family]}
+                  />
+                </div>
               ) : (
                 <div className="rounded bg-bg-tertiary p-3 text-xs text-text-secondary">
                   <p>{mkt12Text.awaiting}</p>
