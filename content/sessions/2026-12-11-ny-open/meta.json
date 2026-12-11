@@ -1,0 +1,107 @@
+{
+  "sessionId": "2026-12-11-ny-open",
+  "date": "2026-12-11",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-11-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-11-ny-open",
+  "publishedAt": "2026-12-12T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261211_1803_5e8a43c5",
+  "asOfJst": "2026-12-11T18:03:02+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月11日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,202.80 → 6,991.30（-2.94%）",
+    "変動幅上位: Coinbase（perp） -4.6% / WTI（perp） -4.2%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261211_1839_f0569208",
+    "crawlAnchorJst": "2026-12-11T18:03:00+09:00",
+    "writtenAtJst": "2026-12-11T18:39:40+09:00",
+    "lead": "夕方は国内の漏えい対応が続いた。楽天証券は資産や年収の情報が漏れた約271万件に1人2000円相当を払うと決め、全銀協も信用情報センターからの流出の恐れを謝罪した。暗号資産では、Ledgerの古いアプリの脆弱性と、米FDICのステーブルコイン規則の確定が並んだ。市場はアジア株安の流れの中にある。",
+    "items": [
+      {
+        "headline": "楽天証券、資産・年収情報が漏れた約271万件に1人2000円相当を支払うと発表",
+        "sourceUrl": "https://x.com/nikkei/status/2131287220539597174",
+        "note": "11日午後の社長会見で表明。氏名・住所だけが漏れた人は対象外とされる。"
+      },
+      {
+        "headline": "全銀協、信用情報センターのネット申込システムから約12万件流出の恐れで謝罪",
+        "sourceUrl": "https://x.com/47news_official/status/2131298924157936010",
+        "note": "一部は借り入れ情報や本人確認書類の画像を含む可能性がある。影響を調べている。"
+      },
+      {
+        "headline": "GMOのグループ会社のレンタルサーバーから顧客データが漏えい",
+        "sourceUrl": "https://x.com/nhk_news/status/2131287380221218994"
+      },
+      {
+        "headline": "Ledgerの古いBitcoinアプリで、Taprootアドレスの鍵が漏れうる脆弱性",
+        "sourceUrl": "https://x.com/WuBlockchain/status/2131266265625059545",
+        "note": "Galaxy Researchは約1,200BTCが影響を受けうると試算。ファームウェアとアプリの更新が呼びかけられている。"
+      },
+      {
+        "headline": "米FDIC、GENIUS法に基づく決済用ステーブルコインの最終規則を承認",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693"
+      },
+      {
+        "headline": "ワシントン州の行政法判事、Coinbaseのステーキングは州法上の証券に当たらないと判断と報道",
+        "sourceUrl": "https://www.theblock.co/news/business/2026-12-11-washington-coinbase-staking-case-454684",
+        "note": "3年半続いた州の申し立てが退けられたとThe Blockが伝えた。"
+      },
+      {
+        "headline": "ADAの永久先物が米国のRobinhoodで取引開始、開始時の8銘柄の1つとCardano財団",
+        "sourceUrl": "https://x.com/Cardano_CF/status/2131305790564901017"
+      },
+      {
+        "headline": "日銀の賃金調査、追加利上げを支える内容とBloomberg",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-11/boj-releases-wage-survey-results-that-support-further-rate-hikes"
+      },
+      {
+        "headline": "金利懸念とエヌビディア安でアジア株が大幅安",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/maerkte/maerkte-zinssorgen-und-nvidia-schwaeche-belasten-boersen-in-asien/100276933.html"
+      },
+      {
+        "headline": "エヌビディア、チップの密輸防止と技術の管理強化へ 中国向けの流出に対応",
+        "sourceUrl": "https://x.com/business/status/2131262211284680818"
+      },
+      {
+        "headline": "SBIが出資するXRPの財務会社Evernorth、持ち分の評価が57%下落",
+        "sourceUrl": "https://www.theblock.co/news/business/2026-12-11-japans-sbi-paper-loss-evernorth-454689"
+      },
+      {
+        "headline": "Zcash、耐量子の透明アドレスを含むNU8を公開テストネットで有効化",
+        "sourceUrl": "https://x.com/Zcash/status/2131275193280798756"
+      },
+      {
+        "headline": "安全保障上重要な土地の取得を規制する法律が成立",
+        "sourceUrl": "https://x.com/nhk_news/status/2131312042351202540"
+      },
+      {
+        "headline": "安保3文書の有識者会議を今夜開催へ 防衛費は5年で60兆円台後半の見通しとNHK",
+        "sourceUrl": "https://x.com/nhk_news/status/2131289645103435901"
+      },
+      {
+        "headline": "日立とSakana AI、フィジカルAIのセキュリティ対策で提携",
+        "sourceUrl": "https://x.com/nhk_news/status/2131315815991632001"
+      },
+      {
+        "headline": "インフルエンザの定点当たり報告数、第49週は22.63（前週15.74）",
+        "sourceUrl": "https://x.com/MHLWitter/status/2131267870193860650"
+      },
+      {
+        "headline": "金融庁、破綻金融機関の処理のために講じた措置の報告を国会に提出",
+        "sourceUrl": "https://www.fsa.go.jp/news/r8/ginkou/20261211/20261211.html"
+      }
+    ],
+    "watch": [
+      "楽天証券の2000円相当の支払い方法と対象者への案内",
+      "米上院のつなぎ予算の採決と12日の期限",
+      "今夜の安保3文書の有識者会議で示される防衛費の規模"
+    ]
+  }
+}
