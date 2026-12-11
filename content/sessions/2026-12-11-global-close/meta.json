@@ -1,0 +1,115 @@
+{
+  "sessionId": "2026-12-11-global-close",
+  "date": "2026-12-11",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-11-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-11-global-close",
+  "publishedAt": "2026-12-12T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261211_2303_d74b4228",
+  "asOfJst": "2026-12-11T23:03:02+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月11日 23:03 JST",
+  "bullets": [
+    "BTC/USD $48,127 → $46,536（-3.31%）",
+    "変動幅上位: WTI（perp） -6.0% / Coinbase（perp） -4.5%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261211_2355_01705b8f",
+    "crawlAnchorJst": "2026-12-11T23:03:00+09:00",
+    "writtenAtJst": "2026-12-11T23:55:20+09:00",
+    "lead": "AI への懸念が米株を押し下げ、ダウは 1 日で 1,586 ドル下げて 5 万ドルを割った。利上げした FRB をトランプ大統領が名指しで批判し、金融政策と株価の対立がはっきりした。原油は 77 ドルを割り、円は 161 円台後半で動かない。暗号資産では耐量子の備えが取引所と財布の現場の課題に移っている。",
+    "items": [
+      {
+        "headline": "NY 株が 1,586 ドル安、AI への懸念でダウは 5 万ドルを割り込む",
+        "sourceUrl": "https://x.com/kyodo_official/status/2131145702436958427"
+      },
+      {
+        "headline": "米株先物は金曜も AI 売りの続きで始まり、原油安を受けて下げを消す",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-11/us-stock-index-futures-drop-as-ai-selloff-extends-into-friday"
+      },
+      {
+        "headline": "トランプ大統領、利上げした FRB の政策を「正気ではない」と批判",
+        "sourceUrl": "https://x.com/kyodo_official/status/2131169605645471948"
+      },
+      {
+        "headline": "米原油価格が 1 バレル 77 ドルを割り、8 月 7 日以来の安値",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2131344479818768767"
+      },
+      {
+        "headline": "日銀、12 月の利上げの後もさらなる利上げの条件がそろうとみる（ブルームバーグ）",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-11/boj-is-said-to-see-conditions-for-more-hikes-after-december-move"
+      },
+      {
+        "headline": "東京外為で円は 161 円台後半",
+        "sourceUrl": "https://x.com/kyodo_official/status/2131201850460565609"
+      },
+      {
+        "headline": "米上院、政府閉鎖の期限の数時間前につなぎ予算案の採決へ",
+        "sourceUrl": "https://www.cnbc.com/2026/12/11/government-shutdown-senate.html"
+      },
+      {
+        "headline": "サトシの 520 億ドルの保有分が、ビットコインの耐量子化の議論にのしかかる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-11/satoshi-s-52-billion-fortune-looms-over-bitcoin-s-quantum-fight"
+      },
+      {
+        "headline": "Ledger、Taproot アドレスから送金した利用者に資金の移動を呼びかけ",
+        "sourceUrl": "https://x.com/Ledger/status/2131323321278943706"
+      },
+      {
+        "headline": "ナイジェリア、Quidax に初の暗号資産取引所の登録を付与",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-11/nigeria-grants-quidax-its-first-crypto-exchange-registration"
+      },
+      {
+        "headline": "米労働省監察官、クローガーを外国人雇用の労働認証から停止し刑事捜査と表明",
+        "sourceUrl": "https://x.com/USLaborIG/status/2131144996522959174"
+      },
+      {
+        "headline": "エヌビディアのフアン氏、議会で中国への流出をめぐり再び陳謝。議員は「国より現金」と批判",
+        "sourceUrl": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html"
+      },
+      {
+        "headline": "テキサスで計画中のデータセンターの多くは、まだ顧客が決まっていない",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-11/most-data-centers-planned-for-texas-don-t-yet-have-customers"
+      },
+      {
+        "headline": "ロシアの財政赤字が GDP 比 2% に、プーチン大統領はリスクを小さく語る",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-11/russia-s-budget-gap-reaches-2-of-gdp-as-putin-plays-down-risks"
+      },
+      {
+        "headline": "中国、人型ロボットが人と情緒的な結びつきを作ることを禁じる AI 規則を起草",
+        "sourceUrl": "https://www.bloomberg.com/news/newsletters/2026-12-11/china-drafts-ai-rules-barring-humanoid-robots-from-forming-emotional-bonds"
+      },
+      {
+        "headline": "サントリー、サイバー攻撃で 11 日の出荷を停止し 12 日に再開へ",
+        "sourceUrl": "https://x.com/kyodo_official/status/2131205643780657200"
+      },
+      {
+        "headline": "楽天証券、156 万 8 千件の漏えい。不正取引は確認されず",
+        "sourceUrl": "https://x.com/kyodo_official/status/2131191016116134013"
+      },
+      {
+        "headline": "Cardano の Intersect、憲法の改正案が v9 で最終化に近づくと告知",
+        "sourceUrl": "https://x.com/IntersectMBO/status/2131387319227752893"
+      },
+      {
+        "headline": "Unreal Engine 5.9、改変版エンジンのソース公開を認める新しい利用規約",
+        "sourceUrl": "https://x.com/UnrealEngine/status/2131064676608077938"
+      },
+      {
+        "headline": "Anthropic の Claude Duet が研究プレビューを終え、150 か国以上で提供",
+        "sourceUrl": "https://x.com/claudeai/status/2131090969177334183"
+      }
+    ],
+    "watch": [
+      "米上院のつなぎ予算の採決と、政府閉鎖を避けられるか",
+      "AI 売りが株から社債・データセンター融資へ広がるか",
+      "習近平氏の 13〜16 日の訪米とトランプ氏との会談"
+    ]
+  }
+}
