@@ -104,6 +104,7 @@ export default async function ArticleDetailPage({
   const tShare = await getTranslations("share");
   const tTopics = await getTranslations("topics");
   const tVideos = await getTranslations("videos");
+  const tHome = await getTranslations("home");
 
   const language = locale === "en" ? "en" : "ja";
   const detail = await loadPublicArticleInflowDetail(slug, language);
@@ -148,6 +149,12 @@ export default async function ArticleDetailPage({
     atlasPublishedHeading: t("detail.atlasPublishedHeading"),
     atlasUnpublishedHeading: t("detail.atlasUnpublishedHeading"),
     familyLabels,
+    // 「最新の記事」の lanes タグ (ホームの右列と同じ文言・2026-12-12 田平氏 GO)
+    laneLabels: {
+      macro: tHome("lanes.macro"),
+      crypto: tHome("lanes.crypto"),
+      rwa: tHome("lanes.rwa"),
+    },
   };
 
   // 右レーンの動画の窓 (2026-10-31 田平氏 GO・YouTube に上がった回だけ)

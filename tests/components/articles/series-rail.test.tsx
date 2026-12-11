@@ -127,6 +127,58 @@ describe("SeriesRail (G44 D9)", () => {
     ).toHaveLength(20);
   });
 
+  // 2026-12-12 田平氏 GO: ホーム・一覧ページの右レールと同じ選び方に揃える
+  // (selectLatestArticles = 速報を載せない・今日より先の公開日を載せない・lanes タグ付き)
+  it("leaves flash articles out of the latest articles, like the home rail", () => {
+    const withFlash = [
+      ...catalog,
+      article("flash-1", "flash", "2026-07-09T09:00:00+09:00"),
+    ];
+    const { container } = render(
+      <SeriesRail articles={withFlash} current={current} surfacePublished={false} copy={copy} />,
+    );
+    const latest = container.querySelector('[data-rail-section="latest-articles"]')!;
+    expect(latest.querySelector('[data-article-id="flash-1"]')).toBeNull();
+    expect(latest.querySelectorAll("[data-article-id]")).toHaveLength(catalog.length - 1);
+  });
+
+  it("leaves articles dated after today out of the latest articles", () => {
+    const withFuture = [
+      ...catalog,
+      article("sig-future", "signal", "2026-07-10T08:00:00+09:00"),
+    ];
+    const { container } = render(
+      <SeriesRail
+        articles={withFuture}
+        current={current}
+        surfacePublished={false}
+        copy={copy}
+        today="2026-07-09"
+      />,
+    );
+    const latest = container.querySelector('[data-rail-section="latest-articles"]')!;
+    expect(latest.querySelector('[data-article-id="sig-future"]')).toBeNull();
+  });
+
+  it("shows lane tags on the latest articles when the copy has lane labels", () => {
+    const withLane = [
+      ...catalog,
+      { ...article("sig-lane", "signal", "2026-07-09T09:00:00+09:00"), lanes: ["crypto" as const] },
+    ];
+    const { container } = render(
+      <SeriesRail
+        articles={withLane}
+        current={current}
+        surfacePublished={false}
+        copy={{ ...copy, laneLabels: { macro: "MACRO", crypto: "主要アルトコイン20", rwa: "RWA" } }}
+      />,
+    );
+    const row = container.querySelector(
+      '[data-rail-section="latest-articles"] [data-article-id="sig-lane"]',
+    )!;
+    expect(row.textContent).toContain("主要アルトコイン20");
+  });
+
   it("hoists deep dive as the current series with five rows while keeping the ten standing sections", () => {
     const ddCurrent = catalog.find((entry) => entry.articleId === "dd-1")!;
     const { container } = render(

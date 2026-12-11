@@ -1,9 +1,10 @@
 import { Link } from "@/i18n/navigation";
-import type { ArticleFamily, ArticleMeta } from "@/lib/articles/article-model";
+import type { ArticleFamily, ArticleLane, ArticleMeta } from "@/lib/articles/article-model";
 import { ArticleRow } from "@/components/home/ArticleRow";
 import type { LatestVideoRows } from "@/components/home/LatestArticlesCard";
 import { LatestEntryRows } from "@/components/home/LatestEntryRows";
-import { mergeLatestEntries } from "@/lib/articles/latest-articles";
+import { mergeLatestEntries, selectLatestArticles } from "@/lib/articles/latest-articles";
+import { resolveTodayJst } from "@/lib/home/resolve-today";
 import { buildAtlasEntry } from "@/lib/home/atlas-entry";
 import { restartStageSummary } from "@/lib/restart-map/stages";
 import { VideoRailCard, type VideoRailCardProps } from "@/components/videos/VideoRailCard";
@@ -17,6 +18,9 @@ import type { FeaturePromo } from "@/lib/features/promo";
  * - ⑦ 未来アトラスは D4 と同じ flag 単一導出 (buildAtlasEntry・G46 §11.3)。
  * - ④ 最新の記事 = 全 family 更新順 20 本 (2026-08-21 田平氏指示で Deep Dive 常設枠を
  *   置換。ホーム右カラム⑤と同じ件数)。現在記事は除外・入口リンクなし。
+ *   2026-12-12 田平氏 GO: 選び方をホーム・一覧ページの右レールと同じ
+ *   selectLatestArticles に揃える (速報は載せない・今日より先の公開日は載せない・
+ *   copy.laneLabels があれば lanes タグを付ける)。🪦 旧「全 family をそのまま更新順」。
  * - Deep Dive は常設枠を持たないが、Deep Dive 記事の閲覧中は current series として
  *   先頭へ 5 本の枠が立つ (置換前の挙動を維持)。
  * - 件数 = 最新の記事 20 本・current Deep Dive 5 本・他は各 1 本。
@@ -79,6 +83,8 @@ export interface SeriesRailCopy {
   atlasPublishedHeading: string;
   atlasUnpublishedHeading: string;
   familyLabels: Record<ArticleFamily, string>;
+  /** 「最新の記事」の行の lanes タグ (ホームの右列と同じ文言・2026-12-12) */
+  laneLabels?: Record<ArticleLane, string>;
 }
 
 const sectionForFamily = (family: ArticleFamily): RailSection | null => {
@@ -91,9 +97,11 @@ const sectionForFamily = (family: ArticleFamily): RailSection | null => {
 function RailArticleList({
   articles,
   copy,
+  laneLabels,
 }: {
   articles: ArticleMeta[];
   copy: SeriesRailCopy;
+  laneLabels?: Record<ArticleLane, string>;
 }) {
   if (articles.length === 0) return null;
   return (
@@ -103,6 +111,7 @@ function RailArticleList({
           key={article.articleId}
           article={article}
           familyLabel={copy.familyLabels[article.family]}
+          laneLabels={laneLabels}
           indexNav
         />
       ))}
@@ -119,6 +128,7 @@ export function SeriesRail({
   latestVideo = null,
   latestVideoRows = null,
   features = [],
+  today,
 }: {
   articles: ArticleMeta[];
   /** 閲覧中の記事。記事でないページ (動画の記事など) は null — 先頭へ移す枠も除外もしない */
@@ -130,6 +140,8 @@ export function SeriesRail({
   latestVideoRows?: LatestVideoRows | null;
   /** 右の列の上の特集のカード (2026-12-01 田平氏 GO・12/7 から 2 つまで) */
   features?: readonly FeaturePromo[];
+  /** 記事の時計 (JST の今日・YYYY-MM-DD)。省略時は今の時刻から (テストで固定する) */
+  today?: string;
 }) {
   const byNewest = (left: ArticleMeta, right: ArticleMeta): number =>
     right.publishedAtJst.localeCompare(left.publishedAtJst);
@@ -207,10 +219,11 @@ export function SeriesRail({
             section === "session-terminal"
               ? []
               : section === "latest-articles"
-                ? articles
-                    .filter((candidate) => candidate.articleId !== current?.articleId)
-                    .toSorted(byNewest)
-                    .slice(0, LATEST_ARTICLES_COUNT)
+                ? selectLatestArticles(
+                    articles.filter((candidate) => candidate.articleId !== current?.articleId),
+                    today ?? resolveTodayJst(new Date()),
+                    LATEST_ARTICLES_COUNT,
+                  )
                 : section === "future-atlas"
                   ? (isCurrent
                       ? ofFamily("future-map", count, true)
@@ -251,11 +264,16 @@ export function SeriesRail({
                   <LatestEntryRows
                     entries={mergeLatestEntries(rows, latestVideoRows.items, LATEST_ARTICLES_COUNT)}
                     familyLabels={copy.familyLabels}
+                    laneLabels={copy.laneLabels}
                     videoLabel={latestVideoRows.label}
                   />
                 </div>
               ) : (
-                <RailArticleList articles={rows} copy={copy} />
+                <RailArticleList
+                  articles={rows}
+                  copy={copy}
+                  laneLabels={section === "latest-articles" ? copy.laneLabels : undefined}
+                />
               )}
               {stageLine ? (
                 <p
