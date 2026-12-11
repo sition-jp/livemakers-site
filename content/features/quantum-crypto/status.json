@@ -1,6 +1,6 @@
 {
   "marketCapAsOfJst": "2026-12-06",
-  "updatedJst": "2026-12-07",
+  "updatedJst": "2026-12-11",
   "chains": [
     {
       "key": "bitcoin",
@@ -1546,33 +1546,45 @@
         "checkedJst": "2026-12-06"
       },
       "plan": {
-        "text": "AIP-137 (承認済み) が、SLH-DSA-SHA2-128s (ハッシュだけに頼る NIST 標準の署名) を最初の量子耐性アカウント方式として追加する。コードは aptos-core に入り、機能フラグ付きで開発用ネット (devnet) だけ有効。テストネットとメインネットは無効。",
+        "text": "AIP-137 (承認済み) が、SLH-DSA-SHA2-128s (ハッシュだけに頼る NIST 標準の署名) を最初の量子耐性アカウント方式として追加する。希望者だけが使う方式で、アドレスの変更も資金の移動も要らない。12/10 にテストネットで有効になった (機能フラグ 107 は開発用ネットとテストネットで有効、メインネットは無効)。メインネットで有効にするかはガバナンスの投票で決める。",
         "sources": [
           {
             "url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
             "labelJa": "AIP-137 本文 (Status: Accepted)"
           },
           {
+            "url": "https://x.com/Aptos/status/2130844967413444708",
+            "labelJa": "Aptos 公式 X の告知 (12/10・テストネットで有効)"
+          },
+          {
             "url": "https://github.com/aptos-labs/aptos-core/pull/18300",
             "labelJa": "aptos-core PR #18300: SLH-DSA 署名の対応 (機能フラグ 107)"
           },
           {
-            "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
-            "labelJa": "Aptos devnet のオンチェーン機能フラグ"
+            "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+            "labelJa": "Aptos testnet のオンチェーン機能フラグ"
+          },
+          {
+            "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+            "labelJa": "Aptos mainnet のオンチェーン機能フラグ"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-11",
         "stage": "implementing"
       },
       "targetYear": {
-        "text": "公表なし",
+        "text": "公表なし。メインネットの投票の日付も示されていない (12/10 の告知は「近く」)。",
         "sources": [
           {
             "url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
-            "labelJa": "AIP-137 (本番の期日の記載なし)"
+            "labelJa": "AIP-137 本文 (Status: Accepted)"
+          },
+          {
+            "url": "https://x.com/Aptos/status/2130844967413444708",
+            "labelJa": "Aptos 公式 X の告知 (12/10・テストネットで有効)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-11"
       },
       "decider": {
         "text": "Aptos のガバナンス。AIP-137 は、量子コンピュータの脅威が現実味を帯びた時点でガバナンスが機能を有効にできる、としている。",
@@ -1585,15 +1597,19 @@
         "checkedJst": "2026-12-06"
       },
       "latest": {
-        "text": "aptos-core に、ネットワーク通信の鍵交換を従来方式と ML-KEM (量子耐性の鍵交換) の併用にする PR が出された (未マージ)。",
+        "text": "量子耐性のアカウント署名 (SLH-DSA) がテストネットで使えるようになった。Aptos は、メインネットで有効にするガバナンスの投票を「近く」行うとしている。",
         "sources": [
           {
-            "url": "https://github.com/aptos-labs/aptos-core/pull/21158",
-            "labelJa": "aptos-core PR #21158: ポスト量子ネットワーク接続"
+            "url": "https://x.com/Aptos/status/2130844967413444708",
+            "labelJa": "Aptos 公式 X の告知 (12/10・テストネットで有効)"
+          },
+          {
+            "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+            "labelJa": "Aptos testnet のオンチェーン機能フラグ"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-05"
+        "checkedJst": "2026-12-11",
+        "dateJst": "2026-12-10"
       }
     },
     {
