@@ -42,6 +42,21 @@ describe("trimRailArticles", () => {
     );
   });
 
+  // 2026-12-12 田平氏: 記事ページの「最新の記事」をトップと同じ 20 本にする。
+  // 速報は「最新の記事」に載らないので、全体の新しい 25 本に数えない
+  it("counts the newest 25 without flash, so a burst of flash does not push signals out", () => {
+    const signals = Array.from({ length: 30 }, (_, index) => article(`sig-${index}`, "signal", at(100 + index)));
+    const flashes = Array.from({ length: 12 }, (_, index) => article(`flash-${index}`, "flash", at(200 + index)));
+    const trimmed = trimRailArticles([...signals, ...flashes]);
+
+    const ids = trimmed.map((item) => item.articleId);
+    expect(ids.filter((id) => id.startsWith("sig-"))).toHaveLength(RAIL_FEED_LATEST_COUNT);
+    expect(ids).toContain("sig-5");
+    expect(ids).not.toContain("sig-4");
+    // 速報のページの右側 (同じシリーズの枠) のために、速報もシリーズの 6 本は残す
+    expect(ids.filter((id) => id.startsWith("flash-"))).toHaveLength(RAIL_FEED_PER_FAMILY_COUNT);
+  });
+
   it("drops duplicate articles (repository and rail can both carry one)", () => {
     const one = article("sig-1", "signal", at(1));
     expect(trimRailArticles([one, { ...one }, article("sig-2", "signal", at(2))])).toHaveLength(2);

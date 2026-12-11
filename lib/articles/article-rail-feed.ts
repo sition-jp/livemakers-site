@@ -24,7 +24,11 @@ export type ArticleRailFeed = {
   feature?: FeaturePromo | null;
 };
 
-/** 全体の新しい順で残す本数 (最新の記事 20 本 + 開いている記事の除外 + 関連記事の余裕)。 */
+/**
+ * 全体の新しい順で残す本数 (最新の記事 20 本 + 開いている記事の除外 + 関連記事の余裕)。
+ * 速報は「最新の記事」に載らないので数えない (2026-12-12 田平氏: 記事ページの
+ * 「最新の記事」をトップと同じ 20 本にする。速報が続くと Signal が押し出されていた)。
+ */
 export const RAIL_FEED_LATEST_COUNT = 25;
 /** シリーズごとに残す本数 (開いている Deep Dive の枠 5 本 + 開いている記事の除外 1 本)。 */
 export const RAIL_FEED_PER_FAMILY_COUNT = 6;
@@ -35,8 +39,8 @@ const byNewest = (left: ArticleMeta, right: ArticleMeta): number => {
 };
 
 /**
- * レーンと関連記事に要る分だけ残す。全体の新しい 25 本と、シリーズごとの新しい
- * 6 本の和集合を新しい順で返す (同じ記事は 1 回)。
+ * レーンと関連記事に要る分だけ残す。速報を除いた全体の新しい 25 本と、シリーズ
+ * ごとの新しい 6 本 (速報も含む) の和集合を新しい順で返す (同じ記事は 1 回)。
  */
 export function trimRailArticles(articles: readonly ArticleMeta[]): ArticleMeta[] {
   const unique = new Map<string, ArticleMeta>();
@@ -44,7 +48,12 @@ export function trimRailArticles(articles: readonly ArticleMeta[]): ArticleMeta[
     if (!unique.has(article.articleId)) unique.set(article.articleId, article);
   }
   const sorted = [...unique.values()].toSorted(byNewest);
-  const keep = new Set(sorted.slice(0, RAIL_FEED_LATEST_COUNT).map((article) => article.articleId));
+  const keep = new Set(
+    sorted
+      .filter((article) => article.family !== "flash")
+      .slice(0, RAIL_FEED_LATEST_COUNT)
+      .map((article) => article.articleId),
+  );
   const perFamily = new Map<string, number>();
   for (const article of sorted) {
     const seen = perFamily.get(article.family) ?? 0;
