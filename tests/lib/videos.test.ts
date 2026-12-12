@@ -259,7 +259,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(33);
   });
 
-  it("wonder-02 は第 25 回・9 章・YouTube 概要欄と同じ時刻・出典 23 件・シリーズ「未来の謎解き #2」を持つ", () => {
+  it("wonder-02 は第 25 回・9 章・YouTube 概要欄と同じ時刻・出典 24 件・シリーズ「未来の謎解き #2」を持つ", () => {
     const video = getVideoBySlug("wonder-02-ai-department-2027");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-02");
@@ -269,14 +269,14 @@ describe("content/videos (repo の実データ)", () => {
       "01:10",
       "04:49",
       "09:08",
-      "11:33",
-      "15:43",
-      "19:05",
-      "22:51",
-      "25:26",
+      "11:46",
+      "16:27",
+      "19:49",
+      "23:37",
+      "26:12",
     ]);
-    expect(video!.durationSeconds).toBe(27 * 60 + 32);
-    expect(video!.sources).toHaveLength(23);
+    expect(video!.durationSeconds).toBe(28 * 60 + 18);
+    expect(video!.sources).toHaveLength(24);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
   });
 
