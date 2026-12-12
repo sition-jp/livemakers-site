@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
+import { firstSentenceJa } from "@/lib/home/first-sentence";
 import {
   REGION_MODULES,
   type GradientRegion,
@@ -91,6 +92,7 @@ export function CoincidentColumn({
         // やめ、直近の Signal の行と同じ ArticleThumbRow (小サムネ + 題名) にする。
         // 主役は Daily Intel 1 本・数字はすぐ下の 12指標のマスにあるため。見出しと
         // アーカイブリンクは欄の上下のまま (右隣に置かない = 10/26 の問題は戻らない)。
+        // 題名は毎回ほぼ同じなので、要約の最初の 1 文を題名の下に出す (同日 GO)。
         // この欄は PC 専用 (スマホは左列の mkt12-card-mobile・変えない)。
         const mkt12Text = mkt12ReadingText(slots.mkt12.variant, copy.mkt12);
         return (
@@ -108,6 +110,7 @@ export function CoincidentColumn({
                   <ArticleThumbRow
                     article={slots.mkt12.article}
                     familyLabel={familyLabels[slots.mkt12.article.family]}
+                    summaryJa={firstSentenceJa(slots.mkt12.article.excerptJa)}
                   />
                 </div>
               ) : (

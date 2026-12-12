@@ -8,18 +8,22 @@ import { FAMILY_COLORS } from "./ArticleRow";
  * 直近の Signal 全行と Deep Dive の題名行で共用する。サムネ未検証/無しの
  * 記事は family 色のグラデーション帯で枠を保つ (CLS ゼロ・ArticleThumbnail
  * と同じ判断)。`indexNav` は ArticleRow と同じ dedup 免除の意味論。
+ * `summaryJa` を渡した行だけ、題名の下に要約 (2 行まで) を出す。文字がサムネより
+ * 高くなるので、サムネは題名の上端にそろえる (2026-12-12 田平氏 GO・12指標の行)。
  */
 export function ArticleThumbRow({
   article,
   familyLabel,
   indexNav = false,
   trackArticleId = true,
+  summaryJa,
 }: {
   article: ArticleMeta;
   familyLabel: string;
   indexNav?: boolean;
   /** false = data-article-id を付けない (スマホ専用カードは id を持たない・gate 6) */
   trackArticleId?: boolean;
+  summaryJa?: string;
 }) {
   return (
     <Link
@@ -27,7 +31,7 @@ export function ArticleThumbRow({
       data-article-id={trackArticleId ? article.articleId : undefined}
       data-index-nav={indexNav ? "" : undefined}
       data-thumb-row
-      className="group flex items-center gap-3 border-b border-border-primary px-3 py-2.5 text-left transition-colors hover:bg-bg-tertiary"
+      className={`group flex ${summaryJa ? "items-start" : "items-center"} gap-3 border-b border-border-primary px-3 py-2.5 text-left transition-colors hover:bg-bg-tertiary`}
     >
       <span className="w-24 shrink-0 overflow-hidden rounded">
         {article.thumbnailUrl ? (
@@ -55,6 +59,14 @@ export function ArticleThumbRow({
         <span className="block text-sm font-semibold text-text-primary group-hover:underline">
           {article.titleJa}
         </span>
+        {summaryJa ? (
+          <span
+            data-thumb-row-summary
+            className="mt-1 line-clamp-2 text-xs leading-relaxed text-text-secondary"
+          >
+            {summaryJa}
+          </span>
+        ) : null}
         <span className="mt-1.5 flex flex-wrap items-center gap-2">
           <FamilyBadge
             family={article.family}
