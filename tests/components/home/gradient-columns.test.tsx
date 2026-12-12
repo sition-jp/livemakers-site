@@ -320,10 +320,10 @@ describe("LeadingColumn (gradient leading, D5)", () => {
 });
 
 describe("CoincidentColumn (gradient coincident, D6)", () => {
-  function renderCoincident() {
+  function renderCoincident(slots = props.slots) {
     return render(
       <CoincidentColumn
-        slots={props.slots}
+        slots={slots}
         snapshot={props.snapshot}
         coreCells={props.coreCells}
         laneCells={props.laneCells}
@@ -373,11 +373,11 @@ describe("CoincidentColumn (gradient coincident, D6)", () => {
     expect(card.hasAttribute("data-lead-variant")).toBe(false);
     expect(card.querySelector("[data-article-thumbnail]")).toBeNull();
     expect(card.textContent).toContain(copy.familyLabels["mkt12-morning"]);
-    // 直近の Signal の行と同じ部品 (同じ大きさ)
+    // 直近の Signal の行と同じ部品・同じ大きさのサムネ (縦の位置だけは次のテスト)
     const signalRow = container.querySelector(
       '[data-column-module="signal-timeline"] a[data-thumb-row]',
     )!;
-    expect(card.className).toBe(signalRow.className);
+    expect(card.firstElementChild!.className).toBe(signalRow.firstElementChild!.className);
     const archive = reading.querySelector('[data-mkt12-role="archive-link"]')!;
     expect(archive.querySelector('a[href="/articles/series/mkt12-morning"]')).not.toBeNull();
     expect(archive.hasAttribute("data-index-nav")).toBe(true);
@@ -388,6 +388,38 @@ describe("CoincidentColumn (gradient coincident, D6)", () => {
 
     // 8/23 の帯は残さない
     expect(container.querySelector("[data-morning-desk]")).toBeNull();
+  });
+
+  // 2026-12-12 田平氏 GO: 12指標の行だけ、要約の最初の 1 文 (2 行まで) を題名の下に
+  // 出し、サムネを上寄せにする (大きさはそのまま)。Signal の行は変えない
+  it("shows the first sentence of the 12 indicators summary and aligns the thumbnail to the top", () => {
+    const { container } = renderCoincident({
+      ...props.slots,
+      mkt12: {
+        ...props.slots.mkt12,
+        article: {
+          ...props.slots.mkt12.article!,
+          excerptJa: "米10年金利は5.01%から4.88%へ下げた。株と金はそろって下げた。",
+        },
+      },
+    });
+    const card = container.querySelector(
+      '[data-mkt12-reading] [data-mkt12-role="hero"] a[data-thumb-row]',
+    )!;
+    const summary = card.querySelector("[data-thumb-row-summary]")!;
+    expect(summary.textContent).toBe("米10年金利は5.01%から4.88%へ下げた。");
+    expect(summary.classList.contains("line-clamp-2")).toBe(true);
+    expect(card.classList.contains("items-start")).toBe(true);
+    expect(card.classList.contains("items-center")).toBe(false);
+
+    const signalRows = container.querySelectorAll(
+      '[data-column-module="signal-timeline"] a[data-thumb-row]',
+    );
+    expect(signalRows.length).toBeGreaterThan(0);
+    for (const row of signalRows) {
+      expect(row.querySelector("[data-thumb-row-summary]")).toBeNull();
+      expect(row.classList.contains("items-center")).toBe(true);
+    }
   });
 
   it("puts the signal timeline right after the 12 indicators card", () => {
