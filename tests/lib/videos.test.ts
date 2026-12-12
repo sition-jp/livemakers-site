@@ -259,6 +259,27 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(33);
   });
 
+  it("wonder-02 は第 25 回・9 章・YouTube 概要欄と同じ時刻・出典 23 件・シリーズ「未来の謎解き #2」を持つ", () => {
+    const video = getVideoBySlug("wonder-02-ai-department-2027");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("wonder-02");
+    expect(video!.episodeNumber).toBe(25);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "01:10",
+      "04:49",
+      "09:08",
+      "11:33",
+      "15:43",
+      "19:05",
+      "22:51",
+      "25:26",
+    ]);
+    expect(video!.durationSeconds).toBe(27 * 60 + 32);
+    expect(video!.sources).toHaveLength(23);
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
+  });
+
   it("news-01 は第 24 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #1」を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("news-01-bitcoin-crash-three-fears");
     expect(video).not.toBeNull();

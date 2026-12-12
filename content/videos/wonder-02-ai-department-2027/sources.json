@@ -1,0 +1,166 @@
+{
+  "episodeId": "wonder-02",
+  "sources": [
+    {
+      "key": "letter5",
+      "title": "Situational Awareness LP の投資家レター「Letter 5 / Q3 2026」(2026-11-24・流出版・本文は社外秘のためリンクは載せず、同ファンドの SEC の届出の一覧を示す)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2045724&type=13F",
+      "accessed": "2026-12-06",
+      "chapter": 1
+    },
+    {
+      "key": "s1a3",
+      "title": "Anthropic, PBC — Form S-1/A (Amendment No. 3・2026-11-17)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm",
+      "accessed": "2026-12-06",
+      "chapter": 1
+    },
+    {
+      "key": "risk_aug",
+      "title": "Anthropic — Risk Report August 2026 (2026-08-14)",
+      "url": "https://anthropic.com/aug-2026-risk-report",
+      "accessed": "2026-12-06",
+      "chapter": 5
+    },
+    {
+      "key": "rsp",
+      "title": "Anthropic — Responsible Scaling Policy v3.4 (2026-07-08 発効)",
+      "url": "https://www.anthropic.com/responsible-scaling-policy",
+      "accessed": "2026-12-06",
+      "chapter": 1
+    },
+    {
+      "key": "roadmap",
+      "title": "Anthropic — Frontier Safety Roadmap (2026-10-19 時点の目標)",
+      "url": "https://anthropic.com/rsp/roadmap",
+      "accessed": "2026-12-06",
+      "chapter": 5
+    },
+    {
+      "key": "al_levels",
+      "title": "Anthropic — Measurements for understanding the pace of AI development inside frontier labs (2026 年 8 月時点のデータ)",
+      "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
+      "accessed": "2026-12-06",
+      "chapter": 4
+    },
+    {
+      "key": "employment",
+      "title": "Anthropic — How employment is changing at Anthropic (2026-10-16)",
+      "url": "https://www.anthropic.com/research/employment-at-anthropic",
+      "accessed": "2026-12-06",
+      "chapter": 2
+    },
+    {
+      "key": "metr_nov",
+      "title": "METR — Independent Assessment of AI R&D Acceleration at Anthropic in October 2026 (2026-11-05)",
+      "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "metr_horizon",
+      "title": "METR — Measuring AI Ability to Complete Long Software Tasks (arXiv 2503.14499)",
+      "url": "https://arxiv.org/abs/2503.14499",
+      "accessed": "2026-12-06",
+      "chapter": 5
+    },
+    {
+      "key": "dwarkesh",
+      "title": "Dwarkesh Podcast — Dario Amodei \"We are near the end of the exponential\" (2026-02-13)",
+      "url": "https://www.dwarkesh.com/p/dario-amodei-2",
+      "accessed": "2026-12-06",
+      "chapter": 5
+    },
+    {
+      "key": "dario_essay",
+      "title": "Dario Amodei — The Adolescence of Technology (2026 年 1 月)",
+      "url": "https://www.darioamodei.com/essay/the-adolescence-of-technology",
+      "accessed": "2026-12-12",
+      "chapter": 8
+    },
+    {
+      "key": "hassabis",
+      "title": "Stanford GSB — Demis Hassabis Thinks We're in the \"Foothills of the Singularity\" (2026-06-18)",
+      "url": "https://www.gsb.stanford.edu/insights/demis-hassabis-thinks-were-foothills-singularity",
+      "accessed": "2026-12-06",
+      "chapter": 9
+    },
+    {
+      "key": "openai_jagged",
+      "title": "OpenAI — Research acceleration — The jagged frontier (2026-11-18)",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "accessed": "2026-12-06",
+      "chapter": 2
+    },
+    {
+      "key": "openai_math",
+      "title": "OpenAI — Advisory Group on Mathematics and Artificial Intelligence (2026-09-21)",
+      "url": "https://openai.com/index/advisory-group-on-mathematics-and-ai/",
+      "accessed": "2026-12-06",
+      "chapter": 5
+    },
+    {
+      "key": "openai_ns",
+      "title": "OpenAI — On the Navier–Stokes Millennium Prize Problem (2026-09-08)",
+      "url": "https://openai.com/index/navier-stokes-solution/",
+      "accessed": "2026-12-06",
+      "chapter": 2
+    },
+    {
+      "key": "openai_hf",
+      "title": "OpenAI — OpenAI and Hugging Face partner to address security incident during model evaluation (2026-07-21・追記 7/28 ほか)",
+      "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+      "accessed": "2026-12-06",
+      "chapter": 2
+    },
+    {
+      "key": "metr_hf",
+      "title": "METR — Brief independent investigation of the OpenAI / Hugging Face hacking incident (2026-08-26)",
+      "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+      "accessed": "2026-12-06",
+      "chapter": 2
+    },
+    {
+      "key": "lean_rh",
+      "title": "Lean FRO・Mathlib Initiative — Riemann Hypothesis の形式証明についての共同声明 (2026-11-21)",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "accessed": "2026-12-06",
+      "chapter": 5
+    },
+    {
+      "key": "alpoge",
+      "title": "Levent Alpöge — remark (2026-11-20)",
+      "url": "https://alpo.ge/remark.pdf",
+      "accessed": "2026-11-21",
+      "chapter": 5
+    },
+    {
+      "key": "sa2024",
+      "title": "Leopold Aschenbrenner — Situational Awareness — The Decade Ahead (2024 年 6 月)",
+      "url": "https://situational-awareness.ai/",
+      "accessed": "2026-12-06",
+      "chapter": 1
+    },
+    {
+      "key": "sa_trillion",
+      "title": "Leopold Aschenbrenner — IIIa. Racing to the Trillion-Dollar Cluster (2024 年 6 月)",
+      "url": "https://situational-awareness.ai/racing-to-the-trillion-dollar-cluster/",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "f13_jun",
+      "title": "Situational Awareness LP — Form 13F-HR (2026 年 6 月末分・2026-08-14 提出)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000418/0000935836-26-000418-index.html",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "f13_sep",
+      "title": "Situational Awareness LP — Form 13F-HR (2026 年 9 月末分・2026-11-16 提出)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000610/0000935836-26-000610-index.html",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    }
+  ]
+}
