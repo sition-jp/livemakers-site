@@ -1,0 +1,118 @@
+{
+  "sessionId": "2026-12-13-europe-bridge",
+  "date": "2026-12-13",
+  "sessionSlug": "europe-bridge",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-13-europe-bridge",
+  "canonicalArticleUrl": "/sessions/2026-12-13-europe-bridge",
+  "publishedAt": "2026-12-14T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261213_1203_122e6132",
+  "asOfJst": "2026-12-13T12:03:05+09:00",
+  "focusInstruments": [
+    "eur_usd",
+    "us10y"
+  ],
+  "titleJa": "Europe Bridge Terminal — 12月13日 12:03 JST",
+  "bullets": [
+    "EUR/USD（perp） 1.0787 → 1.0788（+0.01%）",
+    "変動幅上位: BTCボラティリティ（BVIV） -3.6% / BTC/USD +1.1%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261213_1236_563259c0",
+    "crawlAnchorJst": "2026-12-13T12:03:00+09:00",
+    "writtenAtJst": "2026-12-13T12:36:43+09:00",
+    "lead": "G20 首脳会議を前に、貿易の組み替えが動いた。カナダとインドは米国以外の相手を広げる協定をまとめ、米中は閉幕後の夕食会でレアアース規制の期限を話し合う。一方で米国の足元では、州の失業保険を狙う攻撃が連邦のデータ接続の遮断にまで広がった。ビットコインでは、署名の仕組みを支えてきた開発者自身が移行を最優先と言い、保管する側も期限を切り始めている。",
+    "items": [
+      {
+        "headline": "ビットコイン署名ライブラリの保守者、secp256k1 からの移行を「最優先」と提言",
+        "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
+        "note": "Schnorr 署名の提案に加わったティム・ラフィング氏が、最悪の場合を想定して開発者の掲示板に書いた。いま鍵が破れるという主張ではない。"
+      },
+      {
+        "headline": "コインベース、ビットコインの全コールドウォレットの耐量子化を 1 月 19 日までに終える見込み",
+        "sourceUrl": "https://x.com/brian_armstrong/status/2131808945270571504",
+        "note": "アームストロング CEO の投稿。方式の説明は無い。"
+      },
+      {
+        "headline": "米社会保障局、州の失業保険システムとのデータ接続を一時停止",
+        "sourceUrl": "https://x.com/WatcherGuru/status/2131934420403892692",
+        "note": "州のシステムへのサイバー攻撃が波及するのを防ぐ措置。新しい申請の確認が遅れる可能性がある。"
+      },
+      {
+        "headline": "カナダとインド、貿易の 95% 超で関税を下げる協定の交渉を妥結",
+        "sourceUrl": "https://www.cbsnews.com/news/canada-india-free-trade-deal-tariffs/",
+        "note": "正式な署名は 2027 年の見込み。両国とも米国以外へ貿易を広げようとしている。"
+      },
+      {
+        "headline": "米中首脳、15 日夜にフロリダで夕食会",
+        "sourceUrl": "https://x.com/jijicom/status/2131875542626644044",
+        "note": "G20 首脳会議の閉幕後に開く。1 月 10 日に迫るレアアース規制強化の停止期限の延長が議題になる見通し（時事通信）。"
+      },
+      {
+        "headline": "習近平国家主席、G20 首脳会議のため北京を出発",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-13/china-s-xi-leaves-for-g20-summit-in-us-cctv-reports"
+      },
+      {
+        "headline": "トランプ氏、プーチン氏が G20 にオンラインで参加すると発言",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-13/trump-says-putin-will-zoom-into-g20-sidelines-zelenskyy",
+        "note": "ゼレンスキー氏は招かれていない。"
+      },
+      {
+        "headline": "トランプ氏、ゼレンスキー氏に「モスクワへ行け」と電話で迫ったと英紙が報道",
+        "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/12/trump-zelenskyy-phone-call-ukraine-russia",
+        "note": "約 50 分の電話で声を荒らげたという。フィナンシャル・タイムズの報道をガーディアンが伝えた。"
+      },
+      {
+        "headline": "トランプ氏、つなぎ予算に署名 政府閉鎖を回避",
+        "sourceUrl": "https://www.cnbc.com/2026/12/12/trump-signs-funding-bill-to-avoid-government-shutdown.html"
+      },
+      {
+        "headline": "バンス副大統領、G20 を前に米企業の経営者へ演説",
+        "sourceUrl": "https://x.com/VP/status/2131862875496939759",
+        "note": "AFP によると「グローバリズムの時代は終わった」と述べ、国内の働き手を優先するよう求めた。"
+      },
+      {
+        "headline": "米国とベトナム、G20 に合わせて貿易協定に署名する見通し",
+        "sourceUrl": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html"
+      },
+      {
+        "headline": "オランダ、ASML の装置の輸出規制は中国の自立を招くと米国に訴え",
+        "sourceUrl": "https://x.com/nikkei/status/2131849929710600240"
+      },
+      {
+        "headline": "北朝鮮、25 式高速滑空弾の北海道配備に反発し配備地域を「重要な標的」と警告",
+        "sourceUrl": "https://x.com/Sankei_news/status/2131877202547667105",
+        "note": "朝鮮中央通信の報道を産経新聞が伝えた。"
+      },
+      {
+        "headline": "イーサリアム・クラシック、耐量子への移行を 2 段階のフォークで進める草案",
+        "sourceUrl": "https://x.com/eth_classic/status/2131901162295325099",
+        "note": "1 段目は土台づくり、2 段目で耐量子のアカウントを入れる。まだ議論中だ。"
+      },
+      {
+        "headline": "豪の暗号資産アプリ Bamboo、出金と取引を停止",
+        "sourceUrl": "https://x.com/coinbureau/status/2131867942203601135",
+        "note": "運営会社は 12 月 11 日に任意管理に入ったと公式サイトで告知した。利用者は無担保の債権者になると報じられている。"
+      },
+      {
+        "headline": "ANA、会員向けサービスの停止が続く 情報の流出は調査中",
+        "sourceUrl": "https://x.com/nhk_news/status/2131927597844185590"
+      },
+      {
+        "headline": "セルビアの軍需工場の爆発、死者 11 人・負傷者 1,700 人超",
+        "sourceUrl": "https://x.com/nhk_news/status/2131852855263002956"
+      },
+      {
+        "headline": "イスラエルの新政権に反対するデモ、ネタニヤフ氏が参加を呼びかけ",
+        "sourceUrl": "https://x.com/Sankei_news/status/2131883009494360338"
+      }
+    ],
+    "watch": [
+      "14〜15 日の G20 首脳会議と、15 日夜の米中首脳の夕食会。1 月 10 日のレアアース規制の期限がどう扱われるか。",
+      "米社会保障局が州との接続をいつ戻すか。長引けば、新しく失業給付を申請する人への影響が広がる。",
+      "ビットコインの開発者の議論が、具体的な移行案の絞り込みへ進むか。"
+    ]
+  }
+}
