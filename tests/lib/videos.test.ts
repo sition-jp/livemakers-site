@@ -259,7 +259,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(33);
   });
 
-  it("wonder-02 は第 25 回・9 章・YouTube 概要欄と同じ時刻・出典 24 件・シリーズ「未来の謎解き #2」を持つ", () => {
+  it("wonder-02 は第 25 回・9 章・YouTube 概要欄と同じ時刻・出典 24 件・シリーズ「未来の謎解き #2」を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("wonder-02-ai-department-2027");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-02");
@@ -276,11 +276,13 @@ describe("content/videos (repo の実データ)", () => {
       "26:12",
     ]);
     expect(video!.durationSeconds).toBe(28 * 60 + 18);
+    expect(video!.youtubeVideoId).toBe("uyCyBuzE5vw");
     expect(video!.sources).toHaveLength(24);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
+    expect(getLatestPostedVideo()?.slug).toBe("wonder-02-ai-department-2027");
   });
 
-  it("news-01 は第 24 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #1」を持ち、最新の投稿になる", () => {
+  it("news-01 は第 24 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #1」を持つ", () => {
     const video = getVideoBySlug("news-01-bitcoin-crash-three-fears");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-01");
@@ -290,7 +292,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.youtubeVideoId).toBe("jczVqgGpJno");
     expect(video!.sources).toHaveLength(16);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #1");
-    expect(getLatestPostedVideo()?.slug).toBe("news-01-bitcoin-crash-three-fears");
   });
 
   it("wonder-01 は第 23 回・4 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「未来の謎解き #1」を持つ", () => {
