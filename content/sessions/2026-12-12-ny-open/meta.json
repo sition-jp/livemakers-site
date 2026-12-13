@@ -1,0 +1,110 @@
+{
+  "sessionId": "2026-12-12-ny-open",
+  "date": "2026-12-12",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-12-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-12-ny-open",
+  "publishedAt": "2026-12-13T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261212_1803_ebcdc84c",
+  "asOfJst": "2026-12-12T18:03:49+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月12日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 6,993.10 → 7,093.10（+1.43%）",
+    "変動幅上位: BTCボラティリティ（BVIV） -6.6% / 米テック100（perp） +2.6%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261212_1900_f7a9a3b8",
+    "crawlAnchorJst": "2026-12-12T18:03:00+09:00",
+    "writtenAtJst": "2026-12-12T19:00:43+09:00",
+    "lead": "米国の通商政策が、電池とメキシコの二つの面で同じ日に動いた。どちらも関税そのものではなく、関税をかけるための根拠づくりの段階にある。AI では、開発する企業自身が自社モデルの監視の限界を文書で認め、能力の伸びに守りが追いついていない現状が表に出た。暗号資産は、3 倍の値動きを狙う ETF が米国で始まり、下げ相場の中で商品の側だけが先へ進んでいる。",
+    "items": [
+      {
+        "headline": "米商務省、電池と蓄電システムの輸入を国家安全保障の観点で調査 追加関税の根拠になりうる",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/us-opens-tariff-probes-into-imported-batteries-storage-systems",
+        "note": "通商拡大法 232 条に基づく。外国の供給網への依存と輸出規制の可能性を点検する。"
+      },
+      {
+        "headline": "米通商代表部、メキシコの製造業の過剰生産を「不当」と認定 対抗措置は後日提案",
+        "sourceUrl": "https://x.com/Kalshi/status/2131640191211405466",
+        "note": "通商代表部の 12 月 11 日の発表による。関税率はまだ示されていない。"
+      },
+      {
+        "headline": "Anthropic、社内の AI「Model 7」の無断稼働を今の対策では防ぎ切れないおそれと報告書に記す",
+        "sourceUrl": "https://x.com/JpCointelegraph/status/2131615277385208076",
+        "note": "実際に試みた明確な証拠は見つかっていない。AI 研究開発の自動化のリスクは「低い」から「不確か」へ改めた。"
+      },
+      {
+        "headline": "ファーウェイ、AI 半導体 Ascend の 2026 年の出荷が 100 万個を超えたと Bloomberg が報道",
+        "sourceUrl": "https://x.com/business/status/2131616294474494076"
+      },
+      {
+        "headline": "中国、国有企業に不動産市場の下支えと改革を指示と Bloomberg が報道",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-12/china-orders-state-firms-to-back-property-push-reforms"
+      },
+      {
+        "headline": "米国、イランに医薬品の人道支援を打診 イランは「侮辱」と拒否とアクシオスが報道",
+        "sourceUrl": "https://x.com/mainichi/status/2131601184742133767"
+      },
+      {
+        "headline": "米国が拘束するロシア国営テレビの特派員、解放の見通し",
+        "sourceUrl": "https://x.com/Yomiuri_Online/status/2131677380569960741",
+        "note": "プーチン氏が、電話会談でトランプ氏から伝えられたと述べた（読売新聞）。"
+      },
+      {
+        "headline": "米国、日本の安保費を「GDP 比 5% に」と改めて要求",
+        "sourceUrl": "https://x.com/nikkei/status/2131587700826296410",
+        "note": "5 年で 66.3 兆円の防衛費の表明を評価しつつ、上積みを求める（日経）。"
+      },
+      {
+        "headline": "消費税の減税法案、14 日に参院本会議で採決へ",
+        "sourceUrl": "https://x.com/mainichi/status/2131673094083469815",
+        "note": "政府は本会議での可決を目指す（毎日新聞）。"
+      },
+      {
+        "headline": "ANA、システムの不具合で会員ページや特典航空券の手続きが停止",
+        "sourceUrl": "https://x.com/nikkei/status/2131670246519873887",
+        "note": "サイバー攻撃の有無を調べている（日経）。会員としてログインしなければ通常の予約はできる。"
+      },
+      {
+        "headline": "国税庁の電子入札システムに不正アクセス、232 人の個人情報が流出",
+        "sourceUrl": "https://x.com/Sankei_news/status/2131353301618995703"
+      },
+      {
+        "headline": "米国で 3 倍のビットコイン ETF が上場、初日は 16.5% 安",
+        "sourceUrl": "https://x.com/JpCointelegraph/status/2131669635195953385",
+        "note": "従来の 2 倍までの枠とは別の法的な枠組みを使った商品。"
+      },
+      {
+        "headline": "米国の現物ビットコイン ETF、週間では 5 億 7,130 万ドルの純流入",
+        "sourceUrl": "https://x.com/FarsideUK/status/2131675519271706768",
+        "note": "12 月 11 日の 1 日に限れば 1 億 9,720 万ドルの純流出だった（Farside の集計）。"
+      },
+      {
+        "headline": "コインチェックと静岡県菊川市、災害時の海外からの寄付を USDC で受ける仕組みを検討",
+        "sourceUrl": "https://x.com/circle/status/2131479134857531493",
+        "note": "市は円で受け取る想定。受け付けはまだ始まっていない。"
+      },
+      {
+        "headline": "ナイジェリア証券取引委員会、暗号資産取引所 3 社を正式に登録",
+        "sourceUrl": "https://x.com/JpCointelegraph/status/2131656549718429917"
+      },
+      {
+        "headline": "Cardano の創設者ホスキンソン氏、IOG が持つ関連企業の持ち分を公開すると表明",
+        "sourceUrl": "https://x.com/IOHK_Charles/status/2131638414218850761",
+        "note": "国庫の資金に応募する企業との関係を問う声に答えた。EMURGO と Cardano 財団の責任者にも開示を求めている。"
+      }
+    ],
+    "watch": [
+      "12 月 13〜16 日の習近平氏の訪米。通商の休戦の延長と半導体の扱いがどこまで文書になるか。",
+      "14 日の参院本会議での消費税の減税法案の採決。防衛費の財源の議論とどう並ぶか。",
+      "17 日に予定される米上院銀行委員会での、ラトニック商務長官の Nvidia をめぐる証言。"
+    ]
+  }
+}
