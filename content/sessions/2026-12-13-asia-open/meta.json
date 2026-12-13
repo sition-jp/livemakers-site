@@ -1,0 +1,115 @@
+{
+  "sessionId": "2026-12-13-asia-open",
+  "date": "2026-12-13",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-13-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-13-asia-open",
+  "publishedAt": "2026-12-14T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261213_0730_79676857",
+  "asOfJst": "2026-12-13T07:30:06+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月13日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 58,560 → 58,400（-0.27%）",
+    "変動幅上位: BTCボラティリティ（BVIV） -6.0% / BTC/USD +2.8%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261213_0603_bd698c08",
+    "crawlAnchorJst": "2026-12-13T05:03:00+09:00",
+    "writtenAtJst": "2026-12-13T06:03:29+09:00",
+    "lead": "ベルギーの連立政権が予算をまとめられずに倒れ、財政の重さが金利だけでなく政権を動かした。米国では 2 年と 5 年の金利が逆転し、赤字も膨らんだ。週末のサイバー攻撃は航空と研究機関に及び、米政府は省庁に期限つきの棚卸しを命じた。暗号資産は急落の後の戻りを試している。",
+    "items": [
+      {
+        "headline": "ベルギーのデウェーフェル首相が辞任、予算で連立が合意できず",
+        "sourceUrl": "https://x.com/Polymarket/status/2131795003232100452",
+        "note": "国王が辞任を受け入れ、政権は当面の実務だけを担う。11 月の長期金利は月平均でギリシャを上回っていた。"
+      },
+      {
+        "headline": "米 2 年と 5 年の国債の利回りが逆転",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2131763883006181789",
+        "note": "米財務省の 11 日の値は 2 年 4.74%・5 年 4.73%。前回の逆転は 2024 年 8 月だった。"
+      },
+      {
+        "headline": "米国の 11 月の財政赤字は 1,830 億ドル、前年より 90 億ドル増",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2131784643301249390"
+      },
+      {
+        "headline": "ドル指数が 21 か月ぶりの高さで週を終える",
+        "sourceUrl": "https://x.com/Kalshi/status/2131824656722403592"
+      },
+      {
+        "headline": "習近平氏、G20 の終わりにトランプ大統領と夕食会",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/trump-to-host-xi-for-dinner-at-end-of-g20-summit"
+      },
+      {
+        "headline": "NSPM-19、連邦の各省庁に外部に面したシステムの棚卸しを 30 日以内に命じる",
+        "sourceUrl": "https://x.com/coinbureau/status/2131830193392377943",
+        "note": "90 日以内に危険を評価し、古いシステムは 12 か月以内に外すか入れ替える。"
+      },
+      {
+        "headline": "ライアンエアーなど欧州の格安航空 3 社で顧客の情報が漏えい",
+        "sourceUrl": "https://x.com/coinbureau/status/2131815094208102512",
+        "note": "ライアンエアーと Jet2 は決済の委託先への攻撃、ウィズエアーは別の事案と説明している。"
+      },
+      {
+        "headline": "英国の核融合の研究機関がサイバーの事案、Microsoft の一部のサービスを停止",
+        "sourceUrl": "https://x.com/Kalshi/status/2131732209958572513"
+      },
+      {
+        "headline": "バンス副大統領、AI の利益を働き手と分けるよう経営者に求める",
+        "sourceUrl": "https://x.com/axios/status/2131782902459367740",
+        "note": "分け合わなければ反 AI の「革命」が起きかねないと警告する内容だと Axios が伝えた。"
+      },
+      {
+        "headline": "ナスダック 100 に Anthropic、CoreWeave は除外",
+        "sourceUrl": "https://x.com/Polymarket/status/2131769292681056309",
+        "note": "入れ替えは 12 月 21 日の取引開始前に効力を持つ。"
+      },
+      {
+        "headline": "世界の半導体の輸出、7〜9 月は過去最高の 6,000 億ドル",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2131834802928263558"
+      },
+      {
+        "headline": "英国の AI の安全を担う機関、最先端モデルの評価の手引きを初めて公表",
+        "sourceUrl": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/"
+      },
+      {
+        "headline": "Solana の Hylo、12 秒の攻撃で 520 万ドルを失う",
+        "sourceUrl": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033"
+      },
+      {
+        "headline": "10〜12 月のビットコインの買い持ちの清算、100 億ドル規模に",
+        "sourceUrl": "https://x.com/coinbureau/status/2131807544184058263"
+      },
+      {
+        "headline": "ウォラー FRB 理事、暗号資産が金融に組み込まれれば仲介者は避けられないと発言",
+        "sourceUrl": "https://x.com/coinbureau/status/2131799239420244164"
+      },
+      {
+        "headline": "Uniswap で取引された株のトークン、累計 250 億ドルを超える",
+        "sourceUrl": "https://x.com/Uniswap/status/2131813483339542996"
+      },
+      {
+        "headline": "Cardano、ブロックを作る鍵の署名を耐量子に替える案が CIP-0213 の候補に",
+        "sourceUrl": "https://x.com/Cardano/status/2131781208803578057",
+        "note": "署名が大きくなり、ブロックのヘッダーは約 6KB に増える。"
+      },
+      {
+        "headline": "メキシコ、汚職の捜査で州知事らの口座の凍結へ",
+        "sourceUrl": "https://www.straitstimes.com/world/mexico-moves-to-freeze-accounts-of-governors-in-corruption-probe"
+      }
+    ],
+    "watch": [
+      "月曜の欧州の国債市場でのベルギーとドイツの金利差と、新しい交渉役の指名",
+      "14〜15 日の G20 首脳会議での米中の貿易の扱い",
+      "17〜18 日の日銀の会合と、1 ドル 161 円台の円への当局の発言"
+    ]
+  }
+}
