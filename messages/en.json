@@ -573,6 +573,13 @@
       "empty": "No recent flash stories.",
       "seriesLink": "All flash →"
     },
+    "headlines": {
+      "title": "News briefs",
+      "subtitle": "What others are reporting, in one line",
+      "all": "All news briefs →",
+      "empty": "No recent news.",
+      "pageLead": "One-line summaries of outside reports, in Japanese. Each line opens the original post."
+    },
     "radar": {
       "recent": {
         "title": "Recent Signals",

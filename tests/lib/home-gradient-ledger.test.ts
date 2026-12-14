@@ -25,7 +25,7 @@ describe("gradient ledger", () => {
     // 2026-11-23 田平氏 GO (案 A): サイクル予報のカードを速報の一覧の下へ (号が無い日は hidden)。
     expect(REGION_MODULES.leading).toEqual([
       "session-now", "schedule", "focus", "lead-card-mobile", "mkt12-card-mobile",
-      "event-risk", "flash-list", "cycle-forecast",
+      "event-risk", "flash-list", "headlines", "cycle-forecast",
     ]);
     // 2026-08-23 田平氏 GO B-1: lead-article + mkt12-reading を morning-desk
     // (「Daily Intel」帯) へ統合し、signal-timeline を前面化。
