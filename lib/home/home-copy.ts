@@ -4,6 +4,7 @@ import type { ArticleFamily } from "@/lib/articles/article-model";
 import type { IndicatorTileCopy } from "@/components/home/IndicatorTileCard";
 import type { LeadArticleLabels } from "@/components/home/LeadArticleCard";
 import type { FlashListCopy } from "@/components/home/FlashListCard";
+import type { HeadlineListCopy } from "@/components/home/HeadlineList";
 import type { SessionFocusCopy } from "@/components/home/SessionFocusChart";
 import type { SessionNowCopy } from "@/components/home/SessionNowCard";
 import type { SessionScheduleCopy } from "@/components/home/SessionScheduleCard";
@@ -95,6 +96,7 @@ export interface HomeCopy {
   // 2026-08-23: sectionTitle / jointLabel / promoted (昇格ペア) は撤去 (spec §D)
   // 2026-10-09 田平氏 GO (案 A): radar.observations (観測カード) → flashList
   flashList: FlashListCopy;
+  headlines: HeadlineListCopy;
   lanes: {
     titles: Record<LaneId, string>;
     subtitle: string;
@@ -249,6 +251,12 @@ export function buildHomeCopy(
       title: translate("flashList.title"),
       empty: translate("flashList.empty"),
       seriesLink: translate("flashList.seriesLink"),
+    },
+    headlines: {
+      title: translate("headlines.title"),
+      subtitle: translate("headlines.subtitle"),
+      all: translate("headlines.all"),
+      empty: translate("headlines.empty"),
     },
     lanes: {
       titles: {

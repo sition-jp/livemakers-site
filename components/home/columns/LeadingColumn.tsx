@@ -8,6 +8,7 @@ import { getSessionBySlug } from "@/lib/sessions/session-registry";
 import type { HomeCompositionProps } from "../HomeComposition";
 import { EventRiskModule } from "../EventRiskModule";
 import { FlashListCard } from "../FlashListCard";
+import { HeadlineList } from "../HeadlineList";
 import { ForecastRowsTable } from "../ForecastRowsTable";
 import { IndexEntryCard } from "../IndexEntryCard";
 import { MobileLeadCard, MobileMkt12Card } from "../MobileMorningCards";
@@ -53,6 +54,8 @@ const MODULE_CLASSNAMES: Readonly<Record<string, string>> = {
   "lead-card-mobile": "xl:hidden",
   "mkt12-card-mobile": "xl:hidden",
   "event-risk": "hidden xl:block",
+  // 中身はブラウザで読む。1 本も無い日は余白ごと消す
+  headlines: "empty:hidden",
 };
 
 export function LeadingColumn({
@@ -130,6 +133,9 @@ export function LeadingColumn({
             locale={locale}
           />
         );
+      case "headlines":
+        // 見出しは日本語だけなので、英語のトップには出さない
+        return locale === "en" ? null : <HeadlineList copy={copy.headlines} limit={10} />;
       case "cycle-forecast":
         // 2026-11-23 田平氏 GO (案 A): 最新号と天気の 1 行 (号に 1 行が無ければ題とリンクだけ・
         // 前の号の 1 行は付けない)。号が無い日は下の map で hidden にする

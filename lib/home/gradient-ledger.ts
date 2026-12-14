@@ -50,6 +50,8 @@ export const REGION_MODULES: Readonly<Record<GradientRegion, readonly string[]>>
     "mkt12-card-mobile",
     "event-risk",
     "flash-list",
+    // 2026-12-15 田平氏 GO: 各社の報道を 1 行で (元の投稿への案内・10 本)。無い日は出ない
+    "headlines",
     // 2026-11-23 田平氏 GO (案 A): サイクル予報の最新号と天気の 1 行。号が無い日は hidden
     //   spec: core 08_DOCS/knowledge/specs/2026-11-23-lvm-cycle-forecast-home-card-design.md
     //   号が無い日は枠ごと hidden (リンクが 0 本になる) ので video と同じく INDEX_NAV_MODULES

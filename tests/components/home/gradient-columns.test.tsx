@@ -202,7 +202,7 @@ describe("LeadingColumn (gradient leading, D5)", () => {
       const modules = [...container.querySelectorAll("[data-column-module]")].map((el) =>
         el.getAttribute("data-column-module"),
       );
-      expect(modules.slice(-2)).toEqual(["flash-list", "cycle-forecast"]);
+      expect(modules.slice(-2)).toEqual(["headlines", "cycle-forecast"]);
     });
 
     it("hides the module when no issue has been published", () => {
