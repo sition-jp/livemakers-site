@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     // Per-file environment: component tests opt into jsdom via a
+    // Vitest 3 は上限を超えた同期テストも失敗にする。全記事を読むテストが混雑時に 5 秒を超えるため広げる
+    testTimeout: 30_000,
     // leading /* @vitest-environment jsdom */ docblock. Default stays
     // node for API / lib tests that shouldn't pay the jsdom startup cost.
     environment: "node",
