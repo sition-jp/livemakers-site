@@ -1,0 +1,111 @@
+{
+  "sessionId": "2026-12-15-global-close",
+  "date": "2026-12-15",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-15-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-15-global-close",
+  "publishedAt": "2026-12-16T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261215_2303_76e7adb5",
+  "asOfJst": "2026-12-15T23:03:02+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月15日 23:03 JST",
+  "bullets": [
+    "BTC/USD $46,871 → $45,709（-2.48%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +4.6% / Coinbase（perp） -3.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261215_2359_4736426c",
+    "crawlAnchorJst": "2026-12-15T23:03:00+09:00",
+    "writtenAtJst": "2026-12-15T23:59:50+09:00",
+    "lead": "米国の11月の生産者物価は財の値下がりで前月より下がり、物価の鈍化を示した。それでも暗号資産の売りは止まらず、ビットコインは4万5,000ドルを割り込んだ。その裏で、15年以上眠っていたコインの移動は過去最大となり、イーサリアムやCardanoでは耐量子への備えが一段進んだ。保険大手MetLifeと名鉄観光の流出の公表も続いている。",
+    "items": [
+      {
+        "headline": "米国の11月の生産者物価は前月比0.1%下落、前年比は5.7%に鈍化した",
+        "sourceUrl": "https://x.com/zerohedge/status/2132830619411333423",
+        "note": "財が1.4%下がる一方で、サービスは0.5%上がった。食品・エネルギー・小売マージンを除く指数は前年比4.9%。"
+      },
+      {
+        "headline": "ビットコインは一時4万5,000ドルを割り込み、イーサリアムも1,400ドルを下回った",
+        "sourceUrl": "https://x.com/KobeissiLetter/status/2132688751864451297",
+        "note": "年末にかけて売りが続いている。"
+      },
+      {
+        "headline": "15年以上動いていなかったビットコイン2.31万BTCが、12月14日までの30日で動いた",
+        "sourceUrl": "https://x.com/glxyresearch/status/2132819245859815903",
+        "note": "Galaxy Researchの集計で、30日の過去最高の10倍。5年以上動いていなかったコインも12.8万BTCで記録となった。"
+      },
+      {
+        "headline": "イーサリアムが耐量子の次期アップグレードHegotáの最初の開発用ネットを動かし始めた",
+        "sourceUrl": "https://x.com/terencechain/status/2132451055992791395",
+        "note": "耐量子の署名による取引、ECDSAからの移行、バリデーターの耐量子の鍵の登録を試す。"
+      },
+      {
+        "headline": "RedStoneが耐量子の署名つきのデータをEthereumのテストネットへ届け始めた",
+        "sourceUrl": "https://x.com/Securitize/status/2132841293264929232",
+        "note": "最初はSecuritizeのトークン化ファンド（BUIDLなど）の基準価額。"
+      },
+      {
+        "headline": "Chainlinkが、ニューヨーク証券取引所の株式とETFのリアルタイムの相場をオンチェーンへ配り始めた",
+        "sourceUrl": "https://x.com/chainlink/status/2132835915202539593",
+        "note": "NYSEとNYSE Arcaの気配値と約定のデータを、トークン化した金融商品に使えるようにする。"
+      },
+      {
+        "headline": "保険大手MetLifeが、団体保険のポータルから一部のデータが流出したと開示した",
+        "sourceUrl": "https://x.com/zerohedge/status/2132831905091334437",
+        "note": "11月18日に侵入を検知した。会社は不正利用は把握していないとしている。"
+      },
+      {
+        "headline": "エヌビディアが中国向けの半導体の出荷を止めた（共同通信）",
+        "sourceUrl": "https://x.com/47news_official/status/2132736677441626476"
+      },
+      {
+        "headline": "トレンドマイクロで、マイクロソフトの欠陥を突かれてパスワードなどが流出した（日経）",
+        "sourceUrl": "https://x.com/nikkei/status/2132808746946437493"
+      },
+      {
+        "headline": "名鉄観光サービスが、旅行予約のシステムへの不正アクセスを公表した。調査の対象は最大約400万件",
+        "sourceUrl": "https://x.com/piyokango/status/2132814426743144777",
+        "note": "氏名・住所・パスポート番号などが漏れた可能性がある。会社は不審な電話やメールへの注意を呼びかけている。"
+      },
+      {
+        "headline": "米通貨監督庁が、ステーブルコインの発行を目指す企業の申請の受け付けを始めた",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2132790310036025418",
+        "note": "銀行の免許を持たない企業も申請できる。"
+      },
+      {
+        "headline": "IOGが、Cardanoの耐量子化の計画を2027年に向けて前倒しすると説明した",
+        "sourceUrl": "https://x.com/IOGroup/status/2132777686573687043",
+        "note": "2027年前半に緊急時の計画と最小限の耐量子化を置く。"
+      },
+      {
+        "headline": "Cardanoのウォレット「Daedalus」11.6.4が出た",
+        "sourceUrl": "https://x.com/se7en_labs/status/2132821143845245130",
+        "note": "外れたLedgerとTrezorのつながりを直せるようになり、Mithrilの同期も取得済みのブロックから再開できる。"
+      },
+      {
+        "headline": "Cardanoの貸し借りで、Surfが預かり資産の首位に立ちLiqwidを抜いた",
+        "sourceUrl": "https://x.com/Protocoolc/status/2132615937702383977",
+        "note": "DefiLlamaの集計で差はわずか。"
+      },
+      {
+        "headline": "Cardanoのトレジャリーが出資したOrion Fundが、8か月で31社に出資したと報告した",
+        "sourceUrl": "https://x.com/Cardano_CF/status/2132787880179253582",
+        "note": "外部の投資家からは500万ドルを集めた。"
+      },
+      {
+        "headline": "Zcashが、12月17日のメインネットでのNU8の有効化に向けてノードの更新を呼びかけた",
+        "sourceUrl": "https://x.com/Zcash/status/2132842727259914675"
+      }
+    ],
+    "watch": [
+      "12月17日のZcashのNU8の有効化と、耐量子の各チェーンの次の一手。",
+      "EUの運転支援の採決の結果と、豪中銀の金の売却をめぐる公式の説明。"
+    ]
+  }
+}
