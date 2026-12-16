@@ -1,0 +1,99 @@
+{
+  "sessionId": "2026-12-16-global-close",
+  "date": "2026-12-16",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-16-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-16-global-close",
+  "publishedAt": "2026-12-17T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261216_2303_24b51743",
+  "asOfJst": "2026-12-16T23:03:07+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月16日 23:03 JST",
+  "bullets": [
+    "BTC/USD $45,777 → $43,771（-4.38%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +8.4% / Coinbase（perp） -5.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261216_2357_c44a9b5a",
+    "crawlAnchorJst": "2026-12-16T23:03:00+09:00",
+    "writtenAtJst": "2026-12-16T23:57:12+09:00",
+    "lead": "G20の閉幕後、米中首脳の夕食会をめぐる中国側の発表で、半導体での協力と対中輸出の拡大が前面に出た。米国側の説明はまだ無く、輸出規制がどこまで動くかは未確定だ。一方で円は162円台に下げ、日銀は17日から決定会合に入る。半導体と金利という二つの軸が、年末の市場の地合いを決める。",
+    "items": [
+      {
+        "headline": "米中首脳、半導体分野で協力で一致と新華社",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2133062301976519118",
+        "note": "中国側の発表として、両首脳が半導体での協力と日本・朝鮮半島情勢を話し合ったと伝えた。"
+      },
+      {
+        "headline": "トランプ氏、半導体の対中輸出を増やす用意を示したと中国側",
+        "sourceUrl": "https://x.com/CNN/status/2133208063020569021",
+        "note": "米国側の発表はまだ出ていない。輸出規制がどう変わるかは米政府の説明待ち。"
+      },
+      {
+        "headline": "米中首脳、G20閉幕後に2時間半超の夕食会 関税休戦の延長を協議",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2133071933612720423"
+      },
+      {
+        "headline": "G20首脳宣言、AIの表現は米国寄りに ウクライナ戦争と気候変動は盛り込まず",
+        "sourceUrl": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html"
+      },
+      {
+        "headline": "南鳥島のレアアース、2031年から商用の生産を目指すと高市首相",
+        "sourceUrl": "https://x.com/ReutersJapan/status/2133096406432780748",
+        "note": "重要鉱物の調達先を広げる動き。試掘から商用までの道のりが焦点になる。"
+      },
+      {
+        "headline": "日銀、17日から金融政策決定会合 植田総裁の下で7回目の利上げが焦点",
+        "sourceUrl": "https://x.com/jijicom/status/2133163995653919029"
+      },
+      {
+        "headline": "円が4カ月ぶりの1ドル162円台 米国の利上げ継続の見方でドル買い",
+        "sourceUrl": "https://x.com/nikkei/status/2133133033062408215"
+      },
+      {
+        "headline": "11月の原油輸入単価が過去最高 中東情勢と円安が重なる",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2133038371924533496"
+      },
+      {
+        "headline": "ユーロ圏PMI、12月は予想外の減速 ECBは今年3回目の利上げの見通し",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2133159041006219703"
+      },
+      {
+        "headline": "インドネシア中銀、2カ月連続の利上げ ルピア安への対応",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2133143890823676173"
+      },
+      {
+        "headline": "スウェーデン中銀、政策金利2%に据え置き",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2133162825694564603"
+      },
+      {
+        "headline": "英国の物価は予想外の横ばい 17日の英中銀の判断を前に",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2133155260319338536"
+      },
+      {
+        "headline": "ニデック、監査法人がまた結論を出さず 上場維持に不透明感",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2133117286655389883"
+      },
+      {
+        "headline": "名鉄ミューズポイントに不正アクセス 個人情報漏えいの可能性",
+        "sourceUrl": "https://x.com/nikkeinagoya/status/2133136770141389104",
+        "note": "会員は名古屋鉄道の案内と不審な連絡への注意を確かめたい。"
+      },
+      {
+        "headline": "新潟のトキエア、民事再生法の適用を申請",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2132764381364601172"
+      }
+    ],
+    "watch": [
+      "日銀の決定会合（17〜18日）で利上げが決まるか、円相場の反応",
+      "半導体の対中輸出について、米政府が中国側の発表と同じ説明をするか",
+      "17日の英中銀の判断と、ECBの年内3回目の利上げ観測"
+    ]
+  }
+}
