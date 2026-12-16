@@ -10,7 +10,7 @@
  * - User-Agent だけの判定なので偽装されうる。「確認済みの AI の来訪」ではない。
  */
 
-import { classifyUserAgent, type BotCategory } from "./ai-bots";
+import { classifyUserAgent, isSampledBot, type BotCategory } from "./ai-bots";
 
 /** 記録だけして、言語の振り分けを通さずにそのまま返すファイル。 */
 export const RECORDED_FILES = [
@@ -36,6 +36,7 @@ type Env = Record<string, string | undefined>;
 /**
  * Cloudflare 無料プランの上限 (アカウント全体で 1 日 10 万件) を守るため、
  * AI 以外の種類は間引く (spec §7-4b)。AI の種類 (training・search・user_fetch) は全件。
+ * ただし量の多い AI 検索 (`ai-bots.ts` の `sampled: true`) は AI の種類でも間引く (2026-12-16)。
  */
 const SAMPLED_CATEGORIES: ReadonlySet<BotCategory> = new Set<BotCategory>([
   "search_engine",
@@ -75,7 +76,7 @@ export function buildBotVisit(
   if (!hit || !ua) return null;
 
   let sample = 1;
-  if (SAMPLED_CATEGORIES.has(hit.category)) {
+  if (SAMPLED_CATEGORIES.has(hit.category) || isSampledBot(hit.bot)) {
     sample = sampleRate(env);
     if (!(random() < 1 / sample)) return null;
   }

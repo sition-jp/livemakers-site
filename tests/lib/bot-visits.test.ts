@@ -97,6 +97,34 @@ describe("buildBotVisit", () => {
     expect(buildBotVisit(req("/ja"), "page", NO_ENV, () => 0.999)).toMatchObject({ sample: 1 });
   });
 
+  it("samples the high-volume AI search bots 1 in 10, keeping their name and category", () => {
+    const exa = "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)";
+    expect(buildBotVisit(req("/ja", { ua: exa }), "page", NO_ENV, () => 0.05)).toMatchObject({
+      bot: "ExaSearchBot",
+      category: "search",
+      sample: 10,
+    });
+    expect(buildBotVisit(req("/ja", { ua: exa }), "page", NO_ENV, () => 0.5)).toBeNull();
+    const linkup =
+      "LinkupBot/1.0 (LinkupBot for web indexing; https://linkup.so/bot; bot@linkup.so)";
+    expect(buildBotVisit(req("/ja", { ua: linkup }), "page", NO_ENV, () => 0.5)).toBeNull();
+    // The other AI search bots stay unsampled.
+    const oai = "Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)";
+    expect(buildBotVisit(req("/ja", { ua: oai }), "page", NO_ENV, () => 0.999)).toMatchObject({
+      bot: "OAI-SearchBot",
+      sample: 1,
+    });
+  });
+
+  it("records Linkup-User (a user's request) in full", () => {
+    const ua = "Linkup-User/1.0 (+https://www.linkup.so/bot; bot@linkup.so)";
+    expect(buildBotVisit(req("/ja", { ua }), "page", NO_ENV, () => 0.999)).toMatchObject({
+      bot: "Linkup-User",
+      category: "user_fetch",
+      sample: 1,
+    });
+  });
+
   it("uses BOT_VISIT_SAMPLE_RATE when it is an integer 1..1000, else 10", () => {
     const g = () => req("/ja", { ua: GOOGLEBOT_UA });
     expect(buildBotVisit(g(), "page", { BOT_VISIT_SAMPLE_RATE: "100" }, () => 0.005)).toMatchObject({
