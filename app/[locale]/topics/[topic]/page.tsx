@@ -6,8 +6,8 @@ import {
 } from "@/components/articles/TopicListPage";
 import { ARTICLE_TOPICS } from "@/lib/articles/topics";
 
-// 段 1 (2026-11-12): 時間での作り直しは保険 (6 時間)。記事の公開の合図で作り直す
-// (lib/revalidate.ts の ARTICLE_LISTING_ROUTES)
+// 段 1 (2026-11-12): 時間での作り直しは保険 (6 時間)。1 時間ごとの cron で作り直す
+// (lib/revalidate.ts の ARTICLE_HOURLY_ROUTES・2026-12-16 に公開の合図から移した)
 export const revalidate = 21600;
 
 export function generateStaticParams() {

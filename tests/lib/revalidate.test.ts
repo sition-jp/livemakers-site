@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import {
   ARTICLE_FEED_PATHS,
+  ARTICLE_HOURLY_ROUTES,
   ARTICLE_LISTING_ROUTES,
+  ARTICLE_PUBLISH_ROUTES,
   articleSlugsFromPaths,
   decideCronRefresh,
+  decideListingRefresh,
   decideRevalidate,
   pagePathTag,
   pageRouteTag,
@@ -59,7 +62,52 @@ describe("on-demand revalidation decision (GO#2 追補・GO#3 まで inert)", ()
       ],
       // RSS・sitemap は paths と分ける (IndexNow と記事の slug は paths だけを見る)
       feeds: [...ARTICLE_FEED_PATHS],
-      routes: [...ARTICLE_LISTING_ROUTES],
+      // 2026-12-16: 公開ですぐ作り直すのは中身が変わる一覧だけ。about・特集・
+      // 動画一覧などは 1 時間ごとの cron (/api/cron/refresh-listings) に回す
+      routes: [...ARTICLE_PUBLISH_ROUTES],
+    });
+  });
+
+  // 2026-12-16: 合図 1 回で一覧系 15 種類を丸ごと古くしていたため、中身の変わらない
+  // /ja/about まで 1 日 400 回以上作り直していた (ISR Writes が月 $20 ペース)
+  it("refreshes only the pages a new article changes right away", () => {
+    expect(ARTICLE_PUBLISH_ROUTES).toEqual([
+      "/[locale]",
+      "/[locale]/articles/today",
+      "/[locale]/articles/series/[series]",
+      "/[locale]/articles/series/[series]/page/[page]",
+    ]);
+    expect(ARTICLE_HOURLY_ROUTES).not.toContain("/[locale]");
+    expect(ARTICLE_LISTING_ROUTES).toEqual([
+      ...ARTICLE_PUBLISH_ROUTES,
+      ...ARTICLE_HOURLY_ROUTES,
+    ]);
+  });
+
+  // 未確認の記事の出し直し (記事のページだけの合図・公開の回ごとに来る) では
+  // 一覧を古くしない。一覧は公開のとき (記事一覧の path を含む合図) に作り直し済み
+  it("does not expand to listing routes for a detail-only re-purge", () => {
+    const decision = decideRevalidate(TOKEN, AUTH, {
+      paths: [
+        "/ja/articles/signal-20260807-abc12345",
+        "/en/articles/signal-20260807-abc12345",
+      ],
+    });
+    expect(decision).toEqual({
+      ok: true,
+      paths: [
+        "/ja/articles/signal-20260807-abc12345",
+        "/en/articles/signal-20260807-abc12345",
+      ],
+    });
+  });
+
+  it("treats either locale's article index as the publish signal", () => {
+    const decision = decideRevalidate(TOKEN, AUTH, { paths: ["/en/articles"] });
+    expect(decision).toMatchObject({
+      ok: true,
+      feeds: [...ARTICLE_FEED_PATHS],
+      routes: [...ARTICLE_PUBLISH_ROUTES],
     });
   });
 
@@ -176,6 +224,50 @@ describe("cron refresh backstop decision (Phase 1, 2026-08-14)", () => {
 // revalidate) で送る。revalidatePath はページを即時に捨てるので、作り直しが
 // Blob の 403 で失敗すると前のページが残らず 500 になった (手元で再現)。
 // revalidatePath が内部で使う印 (暗黙タグ) を revalidateTag(…, "max") で送る
+// 2026-12-16: 「最新記事」の欄を持つが記事の公開で中身の本体が変わらない一覧は、
+// 1 時間ごとにまとめて作り直す (欄の遅れは最大 1 時間)
+describe("hourly listing refresh (2026-12-16)", () => {
+  it("is fully inert (404) while CRON_SECRET is not provisioned", () => {
+    expect(decideListingRefresh(undefined, AUTH)).toEqual({
+      ok: false,
+      status: 404,
+      reason: "route_disabled",
+    });
+  });
+
+  it("rejects a missing or wrong bearer with 401", () => {
+    expect(decideListingRefresh(TOKEN, null)).toMatchObject({ ok: false, status: 401 });
+    expect(decideListingRefresh(TOKEN, "Bearer nope")).toMatchObject({ ok: false, status: 401 });
+  });
+
+  it("refreshes the hourly listing routes and nothing else", () => {
+    expect(decideListingRefresh(TOKEN, AUTH)).toEqual({
+      ok: true,
+      paths: [],
+      routes: [...ARTICLE_HOURLY_ROUTES],
+    });
+  });
+
+  it("is scheduled every hour in vercel.json", async () => {
+    const fs = await import("node:fs");
+    const vercel = JSON.parse(fs.readFileSync("vercel.json", "utf8")) as {
+      crons: { path: string; schedule: string }[];
+    };
+    const schedules = vercel.crons
+      .filter((cron) => cron.path === "/api/cron/refresh-listings")
+      .map((cron) => cron.schedule);
+    expect(schedules).toEqual(["20 * * * *"]);
+  });
+
+  it("sends the route types with the stale-while-revalidate profile", async () => {
+    const fs = await import("node:fs");
+    const source = fs.readFileSync("app/api/cron/refresh-listings/route.ts", "utf8");
+    expect(source).toContain("decideListingRefresh(");
+    expect(source).toContain('revalidateTag(pageRouteTag(route), "max")');
+    expect(source).not.toMatch(/revalidatePath\(/);
+  });
+});
+
 describe("pagePathTag (the implicit tag revalidatePath would expire)", () => {
   it("matches Next.js's implicit tag prefix", async () => {
     const { NEXT_CACHE_IMPLICIT_TAG_ID } = await import("next/dist/lib/constants");

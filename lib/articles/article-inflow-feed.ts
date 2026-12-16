@@ -225,7 +225,7 @@ async function fetchValidatedArticleInflowFeed(
         // revalidate (push purge) が担うため 3600s で読者影響なし。
         // 段 1 (2026-11-12 入れ直し): ここの値は一覧系ページの作り直し間隔の
         // 上限になる (カタログは 2MB を超えて保存されないが、値は効く)。一覧系の
-        // 6 時間に合わせる。鮮度は公開の合図 (ARTICLE_LISTING_ROUTES) が担う
+        // 6 時間に合わせる。鮮度は公開の合図と 1 時間ごとの cron (ARTICLE_LISTING_ROUTES) が担う
         next: { revalidate: ARTICLE_INFLOW_CATALOG_REVALIDATE_SECONDS },
         signal: AbortSignal.timeout(ARTICLE_INFLOW_FEED_FETCH_TIMEOUT_MS),
       });

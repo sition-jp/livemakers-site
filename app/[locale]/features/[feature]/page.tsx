@@ -26,8 +26,8 @@ import { SITE_NAME, X_SITE_HANDLE } from "@/lib/site";
 import { getPostedVideoCards } from "@/lib/videos";
 
 // 特集のページ (2026-12-01 田平氏 GO・core specs/2026-12-01-lvm-feature-index-2027-prophecy-design.md)。
-// 回は記事のカタログから題の照合で拾う。記事の公開の合図で作り直し (lib/revalidate.ts の
-// ARTICLE_LISTING_ROUTES)、時間での作り直しは保険 (6 時間)
+// 回は記事のカタログから題の照合で拾う。1 時間ごとの cron で作り直し (lib/revalidate.ts の
+// ARTICLE_HOURLY_ROUTES・2026-12-16 に公開の合図から移した)、時間での作り直しは保険 (6 時間)
 export const revalidate = 21600;
 export const dynamicParams = false;
 

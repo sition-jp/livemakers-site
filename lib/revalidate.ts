@@ -71,11 +71,21 @@ export function pageRouteTag(route: string): string {
  * 記事詳細の種類は含めない — 公開レーンが記事ごとの path を送る。
  * 5 つ目以降は「最新記事」の欄 (loadLatestArticlesRail) を持つページ。
  */
-export const ARTICLE_LISTING_ROUTES = [
+export const ARTICLE_PUBLISH_ROUTES = [
   "/[locale]",
   "/[locale]/articles/today",
   "/[locale]/articles/series/[series]",
   "/[locale]/articles/series/[series]/page/[page]",
+] as const;
+
+/**
+ * 2026-12-16: 「最新記事」の欄や記事の題を持つが、記事の公開で本体は変わらない
+ * 一覧。公開のたびに作り直すと、合図 (1 日 100 回前後) のたびに作り直しが走り
+ * `/ja/about` だけで 1 日 400 回以上書き込んでいた (ISR Writes が月 $20 ペース)。
+ * 1 時間ごとの cron (`/api/cron/refresh-listings`) でまとめて作り直す
+ * (欄と特集の回の一覧の遅れは最大 1 時間)。
+ */
+export const ARTICLE_HOURLY_ROUTES = [
   "/[locale]/about",
   "/[locale]/sessions/archive",
   "/[locale]/sessions/archive/past",
@@ -93,6 +103,12 @@ export const ARTICLE_LISTING_ROUTES = [
   "/[locale]/features/[feature]/[chain]",
 ] as const;
 
+/** 記事カタログを読む一覧の全部 (公開ですぐ + 1 時間ごと)。 */
+export const ARTICLE_LISTING_ROUTES = [
+  ...ARTICLE_PUBLISH_ROUTES,
+  ...ARTICLE_HOURLY_ROUTES,
+] as const;
+
 /** 記事カタログから作る RSS・sitemap (記事の合図で一緒に作り直す)。 */
 export const ARTICLE_FEED_PATHS = [
   "/sitemap.xml",
@@ -101,8 +117,10 @@ export const ARTICLE_FEED_PATHS = [
   "/ja/feed",
 ] as const;
 
-// 記事の path (一覧・シリーズ・詳細) を含む合図か
-const ARTICLE_SIGNAL_PATH_RE = /^\/(ja|en)\/articles(\/|$)/;
+// 記事一覧の path を含む合図 = 公開・訂正・取り下げ (公開レーンは必ず /ja/articles を
+// 送る)。記事のページだけの合図 (未確認の記事の出し直し) では一覧を古くしない
+// (2026-12-16: 公開の回ごとの出し直しも一覧を丸ごと古くしていた)
+const ARTICLE_SIGNAL_PATH_RE = /^\/(ja|en)\/articles$/;
 
 export type RevalidateDecision =
   | {
@@ -160,6 +178,24 @@ export function decideCronRefresh(
   };
 }
 
+/**
+ * 2026-12-16: 1 時間ごとの一覧の作り直し (vercel.json の `/api/cron/refresh-listings`)。
+ * 認証は decideCronRefresh と同じ (CRON_SECRET 未設定なら 404 で inert)。
+ */
+export function decideListingRefresh(
+  configuredSecret: string | undefined,
+  authorizationHeader: string | null,
+): RevalidateDecision {
+  if (!configuredSecret) {
+    return { ok: false, status: 404, reason: "route_disabled" };
+  }
+  const bearer = (authorizationHeader ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!bearer || !tokensMatch(bearer, configuredSecret)) {
+    return { ok: false, status: 401, reason: "invalid_token" };
+  }
+  return { ok: true, paths: [], routes: [...ARTICLE_HOURLY_ROUTES] };
+}
+
 export function decideRevalidate(
   configuredToken: string | undefined,
   authorizationHeader: string | null,
@@ -190,7 +226,7 @@ export function decideRevalidate(
       ok: true,
       paths: [...new Set(normalized)],
       feeds: [...ARTICLE_FEED_PATHS],
-      routes: [...ARTICLE_LISTING_ROUTES],
+      routes: [...ARTICLE_PUBLISH_ROUTES],
     };
   }
   return { ok: true, paths: [...new Set(normalized)] };
