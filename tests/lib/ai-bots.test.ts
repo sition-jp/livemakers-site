@@ -5,6 +5,7 @@ import {
   ROBOTS_DISALLOW,
   ROBOTS_ONLY_TOKENS,
   classifyUserAgent,
+  isSampledBot,
 } from "@/lib/ai-bots";
 
 describe("classifyUserAgent", () => {
@@ -25,6 +26,16 @@ describe("classifyUserAgent", () => {
     ["Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)", "Slackbot", "preview"],
     ["Twitterbot/1.0", "Twitterbot", "preview"],
     ["facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)", "facebookexternalhit", "preview"],
+    // As recorded on LiveMakers (D1 bot_visits, 2026-11/12): a browser string with the token appended.
+    [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/web-crawlers))",
+      "meta-webindexer",
+      "search",
+    ],
+    ["meta-webindexer/1.1", "meta-webindexer", "search"],
+    ["Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)", "ExaSearchBot", "search"],
+    ["LinkupBot/1.0 (LinkupBot for web indexing; https://linkup.so/bot; bot@linkup.so)", "LinkupBot", "search"],
+    ["Linkup-User/1.0 (+https://www.linkup.so/bot; bot@linkup.so)", "Linkup-User", "user_fetch"],
   ];
 
   it.each(cases)("%s", (ua, bot, category) => {
@@ -62,6 +73,16 @@ describe("lists", () => {
     for (const b of KNOWN_BOTS.filter((x) => x.robots)) {
       expect(["search_engine", "preview"]).not.toContain(b.category);
     }
+  });
+  it("samples only the three high-volume AI search bots", () => {
+    expect(KNOWN_BOTS.filter((b) => b.sampled).map((b) => b.name).sort()).toEqual([
+      "ExaSearchBot",
+      "LinkupBot",
+      "meta-webindexer",
+    ]);
+    expect(isSampledBot("ExaSearchBot")).toBe(true);
+    expect(isSampledBot("OAI-SearchBot")).toBe(false);
+    expect(isSampledBot("other")).toBe(false);
   });
   it("every bot has an https source", () => {
     for (const b of KNOWN_BOTS) expect(b.source).toMatch(/^https:\/\//);

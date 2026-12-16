@@ -25,6 +25,13 @@ export interface KnownBot {
   robots: boolean;
   /** 公式の説明ページ。 */
   source: string;
+  /**
+   * AI の種類でも 10 件に 1 件だけ記録するか (2026-12-16 田平氏 GO)。
+   * 30 日の基準値で 1 日 1,000〜5,000 回来ていた AI 検索だけに付ける。全件にすると
+   * D1 の書き込みが多い日に 1 日 5 万前後になり、無料枠を守れなくなるため
+   * (core `08_DOCS/reports/ventures/ai_bot_baseline/2026-12-16-lvm-30d.md` §5)。
+   */
+  sampled?: boolean;
 }
 
 const OPENAI = "https://developers.openai.com/api/docs/bots";
@@ -36,14 +43,19 @@ const GOOGLE = "https://developers.google.com/search/docs/crawling-indexing/goog
 const BING = "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0";
 const SLACK = "https://api.slack.com/robots";
 const X_CARDS = "https://developer.x.com/en/docs/x-for-websites/cards/guides/getting-started";
+const EXA = "https://crawler.exa.ai/";
+const LINKUP = "https://linkup.so/bot";
 
 function bot(
   name: string,
   category: BotCategory,
   robots: boolean,
   source: string,
+  sampled = false,
 ): KnownBot {
-  return { name, token: name, category, robots, source };
+  return sampled
+    ? { name, token: name, category, robots, source, sampled }
+    : { name, token: name, category, robots, source };
 }
 
 export const KNOWN_BOTS: readonly KnownBot[] = [
@@ -58,12 +70,28 @@ export const KNOWN_BOTS: readonly KnownBot[] = [
   bot("CCBot", "training", true, "https://commoncrawl.org/ccbot"),
   bot("meta-externalagent", "training", true, META),
   bot("Amazonbot", "training", true, "https://developer.amazon.com/amazonbot"),
+  // 2026-12-16 追加 (30 日の基準値で other_bot の最多だった AI 検索)。名前と用途は各社の
+  // 公式ページで確認: Meta「AI search result quality」・Exa「search and retrieval」・
+  // Linkup「web search index」。Linkup-User は利用者の求めで 1 ページずつ取りに来るもの。
+  bot("meta-webindexer", "search", true, META, true),
+  bot("ExaSearchBot", "search", true, EXA, true),
+  bot("LinkupBot", "search", true, LINKUP, true),
+  bot("Linkup-User", "user_fetch", true, LINKUP),
   bot("Googlebot", "search_engine", false, GOOGLE),
   bot("Bingbot", "search_engine", false, BING),
   bot("Slackbot", "preview", false, SLACK),
   bot("Twitterbot", "preview", false, X_CARDS),
   bot("facebookexternalhit", "preview", false, META),
 ];
+
+const SAMPLED_BOT_NAMES: ReadonlySet<string> = new Set(
+  KNOWN_BOTS.filter((b) => b.sampled).map((b) => b.name),
+);
+
+/** 種類にかかわらず 10 件に 1 件だけ記録するボットか。 */
+export function isSampledBot(name: string): boolean {
+  return SAMPLED_BOT_NAMES.has(name);
+}
 
 /** User-Agent を持たず robots.txt のトークンだけで効くもの。 */
 export const ROBOTS_ONLY_TOKENS: readonly string[] = [
