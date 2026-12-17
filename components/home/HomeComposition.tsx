@@ -93,6 +93,7 @@ export function HomeComposition({
           copy={copy}
           showSessionEditorial={showSessionEditorial}
           locale={locale}
+          videoCard={videoCard}
         />
         <CoincidentColumn
           slots={slots}
@@ -112,6 +113,13 @@ export function HomeComposition({
           videoCard={videoCard}
           latestVideoRows={latestVideoRows}
           featurePromos={featurePromos}
+          snapshot={snapshot}
+          coreCells={coreCells}
+          laneCells={laneCells}
+          laneProvenance={laneProvenance}
+          alt20={alt20}
+          mkt12Provenance={mkt12Provenance}
+          heatmap={heatmap}
         />
       </div>
     </div>

@@ -571,9 +571,19 @@ describe("CoincidentColumn (gradient coincident, D6)", () => {
 });
 
 describe("LaggingColumn (gradient lagging, D7)", () => {
+  // 2026-12-18: 末尾にスマホ用の 12指標のマス・レーン補完値を描くのでデータも渡す
+  const laggingData = {
+    snapshot: props.snapshot,
+    coreCells: props.coreCells,
+    laneCells: props.laneCells,
+    laneProvenance: props.laneProvenance,
+    alt20: props.alt20,
+    mkt12Provenance: props.mkt12Provenance,
+  };
   function renderLagging(surfacePublished = false) {
     return render(
       <LaggingColumn
+        {...laggingData}
         slots={props.slots}
         surfacePublished={surfacePublished}
         copy={copy}
@@ -589,8 +599,10 @@ describe("LaggingColumn (gradient lagging, D7)", () => {
     expect(rendered).toEqual(orderLaggingModules(props.slots));
     // permutation of the ledger — nothing added, nothing dropped
     expect([...rendered].sort()).toEqual([...REGION_MODULES.lagging].sort());
-    expect(rendered.slice(-2)).toEqual([
+    expect(rendered.slice(-4)).toEqual([
       "latest-articles",
+      "mkt12-tiles-mobile",
+      "lane-values-mobile",
       "turning-point-reserved",
     ]);
     // the article block really is in publishedAtJst descending order
@@ -622,6 +634,7 @@ describe("LaggingColumn (gradient lagging, D7)", () => {
     };
     const { container } = render(
       <LaggingColumn
+        {...laggingData}
         slots={{ ...props.slots, weeklyBriefLatest: newest }}
         surfacePublished={false}
         copy={copy}
@@ -631,8 +644,10 @@ describe("LaggingColumn (gradient lagging, D7)", () => {
       ...container.querySelectorAll("[data-column-module]"),
     ].map((el) => el.getAttribute("data-column-module"));
     expect(rendered[0]).toBe("weekly-brief");
-    expect(rendered.slice(-2)).toEqual([
+    expect(rendered.slice(-4)).toEqual([
       "latest-articles",
+      "mkt12-tiles-mobile",
+      "lane-values-mobile",
       "turning-point-reserved",
     ]);
   });
@@ -650,6 +665,7 @@ describe("LaggingColumn (gradient lagging, D7)", () => {
   it("renders restart-map with the series entry and the confirmed stage line", () => {
     const { container } = render(
       <LaggingColumn
+        {...laggingData}
         slots={{
           ...props.slots,
           restartMapLatest: restartIssue("restart-map-20261026-3539f54e"),
@@ -678,6 +694,7 @@ describe("LaggingColumn (gradient lagging, D7)", () => {
   it("omits the stage line for an issue whose stages are not confirmed in the table", () => {
     const { container } = render(
       <LaggingColumn
+        {...laggingData}
         slots={{
           ...props.slots,
           restartMapLatest: restartIssue("restart-map-20261126-deadbeef"),

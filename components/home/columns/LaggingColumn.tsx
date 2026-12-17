@@ -1,22 +1,26 @@
 import type { ReactNode } from "react";
 
 import { buildAtlasEntry } from "@/lib/home/atlas-entry";
-import { type GradientRegion } from "@/lib/home/gradient-ledger";
+import { moduleClassName, type GradientRegion } from "@/lib/home/gradient-ledger";
 import { orderLaggingModules } from "@/lib/home/lagging-order";
 import { restartStageSummary } from "@/lib/restart-map/stages";
 import type { HomeCompositionProps } from "../HomeComposition";
-import { DeepDiveShelf } from "../DeepDiveShelf";
 import { EventRiskModule } from "../EventRiskModule";
 import { IndexEntryCard } from "../IndexEntryCard";
 import { LatestArticlesCard } from "../LatestArticlesCard";
+import {
+  DeepDiveModule,
+  LaneValuesModule,
+  Mkt12TilesModule,
+} from "../SplitModuleBodies";
 import { FeatureRailCard } from "@/components/features/FeatureCards";
 import { VideoRailCard } from "@/components/videos/VideoRailCard";
 
 const REGION = "lagging" satisfies GradientRegion;
 
-const MODULE_CLASSNAMES: Readonly<Record<string, string>> = {
-  "event-risk-mobile": "xl:hidden",
-};
+// スマホ用 / PC 用の出し分け (event-risk-mobile・deep-dive・video・mkt12-tiles-mobile・
+// lane-values-mobile) は台帳の SPLIT_MODULES が決める (moduleClassName)。列だけの出し分けは無い。
+const MODULE_CLASSNAMES: Readonly<Record<string, string>> = {};
 
 /**
  * 右カラム = 遅行 (索引) (G44 D7)。モジュールの集合と末尾固定枠は勾配台帳
@@ -29,11 +33,25 @@ const MODULE_CLASSNAMES: Readonly<Record<string, string>> = {
  * ③ 週末の12指標 ④ Weekly Brief (latest null なら記事ブロック末尾)。②〜④ は
  * IndexEntryCard 共用 (最新 1 本は DeepDive featured と同じサムネ付きカード・
  * 2026-08-23)・⑤ と DeepDive の title 行は data-index-nav。
+ * 2026-12-18 田平氏 GO: Deep Dive と最新の動画は PC 専用 (スマホは左列の deep-dive-mobile /
+ * video-mobile)。末尾にスマホ専用の 12指標のマス・レーン補完値 (PC は中央の列)。
  */
 export type LaggingColumnProps = Pick<
   HomeCompositionProps,
-  "slots" | "surfacePublished" | "copy" | "videoCard" | "latestVideoRows" | "featurePromos"
->;
+  | "slots"
+  | "surfacePublished"
+  | "copy"
+  | "videoCard"
+  | "latestVideoRows"
+  | "featurePromos"
+  | "snapshot"
+  | "coreCells"
+  | "laneCells"
+  | "laneProvenance"
+  | "alt20"
+  | "mkt12Provenance"
+> &
+  Partial<Pick<HomeCompositionProps, "heatmap">>;
 
 export function LaggingColumn({
   slots,
@@ -42,6 +60,13 @@ export function LaggingColumn({
   videoCard = null,
   latestVideoRows = null,
   featurePromos = [],
+  snapshot,
+  coreCells,
+  laneCells,
+  laneProvenance,
+  alt20,
+  mkt12Provenance,
+  heatmap = null,
 }: LaggingColumnProps) {
   const atlas = buildAtlasEntry(surfacePublished, slots.atlasLatest);
   const indexCopy = { familyLabels: copy.familyLabels };
@@ -52,16 +77,7 @@ export function LaggingColumn({
   const renderModule = (module: string): ReactNode => {
     switch (module) {
       case "deep-dive":
-        return (
-          <DeepDiveShelf
-            articles={slots.deepDives}
-            copy={{
-              title: copy.gradient.deepDiveTitle,
-              familyLabels: copy.familyLabels,
-              seriesLink: copy.gradient.deepDiveSeriesLink,
-            }}
-          />
-        );
+        return <DeepDiveModule slots={slots} copy={copy} />;
       case "atlas-entry":
         return (
           <IndexEntryCard
@@ -138,6 +154,27 @@ export function LaggingColumn({
             }}
           />
         );
+      case "mkt12-tiles-mobile":
+        // 2026-12-18 田平氏 GO: スマホではデータをページの一番下へ (PC は中央の列の mkt12-tiles)
+        return (
+          <Mkt12TilesModule
+            slots={slots}
+            snapshot={snapshot}
+            coreCells={coreCells}
+            mkt12Provenance={mkt12Provenance}
+            copy={copy}
+            heatmap={heatmap}
+          />
+        );
+      case "lane-values-mobile":
+        return (
+          <LaneValuesModule
+            laneCells={laneCells}
+            laneProvenance={laneProvenance}
+            alt20={alt20}
+            copy={copy}
+          />
+        );
       default:
         return null;
     }
@@ -147,7 +184,8 @@ export function LaggingColumn({
     <section
       data-ledger-group={REGION}
       data-lagging-order="newest-first"
-      className="min-w-0 space-y-6"
+      // 2026-12-18: スマホは gap (隠れた PC 専用の枠を飛ばす)・PC (xl) は従来どおり space-y-6
+      className="flex min-w-0 flex-col gap-6 xl:block xl:space-y-6"
     >
       {/* 2026-12-01 田平氏: 特集のカードは広い画面では右の列の一番上 (台帳の動的な並べ替えの外に
           固定)。狭い画面では右の列が下に回るので、見出しの下の札 (app/[locale]/page.tsx) が受け持つ */}
@@ -171,7 +209,7 @@ export function LaggingColumn({
           <div
             key={module}
             data-column-module={module}
-            className={MODULE_CLASSNAMES[module]}
+            className={moduleClassName(module, MODULE_CLASSNAMES)}
           >
             {renderModule(module)}
           </div>

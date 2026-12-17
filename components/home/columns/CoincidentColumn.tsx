@@ -4,18 +4,16 @@ import { Link } from "@/i18n/navigation";
 import { firstSentenceJa } from "@/lib/home/first-sentence";
 import {
   REGION_MODULES,
+  moduleClassName,
   type GradientRegion,
 } from "@/lib/home/gradient-ledger";
 import { ArticleThumbRow } from "../ArticleThumbRow";
 import type { HomeCompositionProps } from "../HomeComposition";
 import { FundingShelf } from "../FundingShelf";
-import { IndicatorTileCard } from "../IndicatorTileCard";
-import { LaneValuesCard } from "../LaneValuesCard";
 import { LeadArticleCard } from "../LeadArticleCard";
 import { mkt12ReadingText } from "../mkt12-reading-text";
 import { SignalTimeline } from "../SignalTimeline";
-import { TopMoversCard } from "../TopMoversCard";
-import { UsHeatmapCard } from "../UsHeatmapCard";
+import { LaneValuesModule, Mkt12TilesModule } from "../SplitModuleBodies";
 
 const REGION = "coincident" satisfies GradientRegion;
 
@@ -44,10 +42,10 @@ export type CoincidentColumnProps = Pick<
 
 // 2026-10-26 田平氏 GO: スマホでは Daily Intel と今朝の12指標を左列の Intelligence
 // Terminal の下 (lead-card-mobile / mkt12-card-mobile) に出すので、この 2 欄は PC 専用。
-const MODULE_CLASSNAMES: Readonly<Record<string, string>> = {
-  "lead-article": "hidden xl:block",
-  "mkt12-reading": "hidden xl:block",
-};
+// 2026-12-18 田平氏 GO: 12指標のマス (mkt12-tiles) とレーン補完値 (lane-values) も PC 専用
+// (スマホは右列の末尾の mkt12-tiles-mobile / lane-values-mobile)。
+// この出し分けは台帳の SPLIT_MODULES が決める (moduleClassName)。列だけの出し分けは無い。
+const MODULE_CLASSNAMES: Readonly<Record<string, string>> = {};
 
 export function CoincidentColumn({
   slots,
@@ -142,25 +140,14 @@ export function CoincidentColumn({
       }
       case "mkt12-tiles":
         return (
-          <div className="space-y-3">
-            <IndicatorTileCard
-              cells={coreCells}
-              dataDate={snapshot.dataDate}
-              asOfLabel={snapshot.asOfLabel}
-              regimeNoteJa={slots.mkt12.article?.regimeNoteJa}
-              provenance={mkt12Provenance}
-              copy={copy.mkt12.indicator}
-            />
-            <TopMoversCard
-              cells={coreCells}
-              provenance={mkt12Provenance}
-              copy={copy.mkt12.movers}
-            />
-            {/* 2026-11-10: 昨夜の米国市場は 12指標のマスの直後 (台帳は変えない)。
-                直後の lane-values に主要アルトコイン20 があるので、スマホでも
-                12指標 → 昨夜の米国市場 → アルト20 の順 */}
-            <UsHeatmapCard heatmap={heatmap} copy={copy.usHeatmap} />
-          </div>
+          <Mkt12TilesModule
+            slots={slots}
+            snapshot={snapshot}
+            coreCells={coreCells}
+            mkt12Provenance={mkt12Provenance}
+            copy={copy}
+            heatmap={heatmap}
+          />
         );
       case "signal-timeline":
         return (
@@ -188,16 +175,11 @@ export function CoincidentColumn({
         );
       case "lane-values":
         return (
-          <LaneValuesCard
+          <LaneValuesModule
             laneCells={laneCells}
             laneProvenance={laneProvenance}
             alt20={alt20}
-            copy={{
-              title: copy.gradient.laneValuesTitle,
-              laneLabels: copy.lanes.titles,
-              provenance: copy.provenance,
-              alt20: copy.lanes.alt20,
-            }}
+            copy={copy}
           />
         );
       default:
@@ -206,7 +188,13 @@ export function CoincidentColumn({
   };
 
   return (
-    <section data-ledger-group={REGION} className="min-w-0 space-y-6">
+    // 2026-12-18: スマホでは PC 専用の欄 (末尾の 12指標のマス・レーン補完値) が隠れて
+    // 資金調達が見える最後になる。space-y は隠れた子を見ないので余白が残る — スマホは
+    // gap で間を取る (隠れた子を飛ばす)。PC (xl) は従来どおり space-y-6 で見た目は変えない
+    <section
+      data-ledger-group={REGION}
+      className="flex min-w-0 flex-col gap-6 xl:block xl:space-y-6"
+    >
       {REGION_MODULES[REGION].map((module) =>
         // 0 本の資金調達は、列の余白 (space-y-6) を取らないよう隠す
         module === "funding" && slots.fundingArticles.length === 0 ? (
@@ -220,7 +208,7 @@ export function CoincidentColumn({
           <div
             key={module}
             data-column-module={module}
-            className={MODULE_CLASSNAMES[module]}
+            className={moduleClassName(module, MODULE_CLASSNAMES)}
           >
             {renderModule(module)}
           </div>

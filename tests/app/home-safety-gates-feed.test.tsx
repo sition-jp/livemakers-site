@@ -431,13 +431,16 @@ describe("G44 safety gates with validated Production feed overlay", () => {
           case "focus":
             expect(packets, label).toEqual(focusExpected);
             break;
+          // 2026-12-18: スマホ用の写し (一番下) は PC 用と同じ packet を運ぶ
           case "mkt12-tiles":
+          case "mkt12-tiles-mobile":
             expect(packets, label).toEqual([
               "mkt12_20260710_am",
               "mkt12_20260710_am",
             ]);
             break;
           case "lane-values":
+          case "lane-values-mobile":
             expect(packets, label).toEqual([
               "lmk_20260710_0758_fx01",
               "lmk_20260710_0758_fx01",

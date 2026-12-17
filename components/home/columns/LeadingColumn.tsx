@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import {
   REGION_MODULES,
+  moduleClassName,
   type GradientRegion,
 } from "@/lib/home/gradient-ledger";
 import { getSessionBySlug } from "@/lib/sessions/session-registry";
@@ -15,6 +16,8 @@ import { MobileLeadCard, MobileMkt12Card } from "../MobileMorningCards";
 import { SessionFocusChart } from "../SessionFocusChart";
 import { SessionNowCard } from "../SessionNowCard";
 import { SessionScheduleCard } from "../SessionScheduleCard";
+import { DeepDiveModule } from "../SplitModuleBodies";
+import { VideoRailCard } from "@/components/videos/VideoRailCard";
 
 const REGION = "leading" satisfies GradientRegion;
 
@@ -30,6 +33,8 @@ const REGION = "leading" satisfies GradientRegion;
  * 2026-10-09 田平氏 GO (案 A): 観測リスト (radar-observations) を速報リストへ置き換え。
  * 2026-10-09 田平氏 GO: focus を schedule 直下へ (順序の正本は台帳)。
  * session-now は live → live card / recentClosed → closed card / なし → fallback。
+ * 2026-12-18 田平氏 GO: deep-dive-mobile / video-mobile = スマホ専用の Deep Dive と最新の動画
+ * (12指標の小カードの直下・PC は右の列の deep-dive / video)。
  */
 export type LeadingColumnProps = Pick<
   HomeCompositionProps,
@@ -43,17 +48,18 @@ export type LeadingColumnProps = Pick<
   | "showSessionEditorial"
 > &
   Partial<
-    Pick<HomeCompositionProps, "recentClosed" | "recentClosedProvenance" | "locale">
+    Pick<
+      HomeCompositionProps,
+      "recentClosed" | "recentClosedProvenance" | "locale" | "videoCard"
+    >
   >;
 
 // 2026-10-26 田平氏 GO: session-now・schedule はスマホも PC と同じ部品で出す。
-// Daily Intel・12指標のカードはスマホ専用 (PC は中央の 2 欄)・event-risk は PC 専用
-// (スマホは右列の event-risk-mobile)。
+// Daily Intel・12指標・Deep Dive・動画のカードはスマホ専用、event-risk は PC 専用
+// (スマホは右列の event-risk-mobile)。この出し分けは台帳の SPLIT_MODULES が決める
+// (moduleClassName)。ここには列だけの出し分けを書く。
 const MODULE_CLASSNAMES: Readonly<Record<string, string>> = {
   focus: "hidden md:block",
-  "lead-card-mobile": "xl:hidden",
-  "mkt12-card-mobile": "xl:hidden",
-  "event-risk": "hidden xl:block",
   // 中身はブラウザで読む。1 本も無い日は余白ごと消す
   headlines: "empty:hidden",
 };
@@ -70,6 +76,7 @@ export function LeadingColumn({
   copy,
   showSessionEditorial = true,
   locale = "ja",
+  videoCard = null,
 }: LeadingColumnProps) {
   const sessionName = focusSessionSlug
     ? getSessionBySlug(focusSessionSlug).nameEn
@@ -109,6 +116,16 @@ export function LeadingColumn({
         return <MobileLeadCard lead={slots.lead} copy={copy} />;
       case "mkt12-card-mobile":
         return <MobileMkt12Card mkt12={slots.mkt12} copy={copy} />;
+      case "deep-dive-mobile":
+        // 2026-12-18 田平氏 GO: PC の右の列と同じ棚。写しなので棚ごと索引扱い (gate 6)
+        return (
+          <div data-index-nav>
+            <DeepDiveModule slots={slots} copy={copy} />
+          </div>
+        );
+      case "video-mobile":
+        // 2026-12-18 田平氏 GO: PC の右の列と同じ窓 (窓自身が data-index-nav を持つ)
+        return videoCard ? <VideoRailCard {...videoCard} placement="latest" /> : null;
       case "focus":
         return (
           <SessionFocusChart
@@ -169,14 +186,15 @@ export function LeadingColumn({
         {copy.intelligenceTerminal}
       </h2>
       {REGION_MODULES[REGION].map((module) =>
-        // 号の無いサイクル予報は枠ごと隠す (列は gap なので余白も残らない)
-        module === "cycle-forecast" && !slots.cycleForecastLatest ? (
+        // 号の無いサイクル予報・上がった動画の無い動画の窓は枠ごと隠す (列は gap なので余白も残らない)
+        (module === "cycle-forecast" && !slots.cycleForecastLatest) ||
+        (module === "video-mobile" && !videoCard) ? (
           <div key={module} data-column-module={module} hidden aria-hidden="true" />
         ) : (
           <div
             key={module}
             data-column-module={module}
-            className={MODULE_CLASSNAMES[module]}
+            className={moduleClassName(module, MODULE_CLASSNAMES)}
           >
             {renderModule(module)}
           </div>

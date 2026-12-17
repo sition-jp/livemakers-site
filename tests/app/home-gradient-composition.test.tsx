@@ -13,6 +13,7 @@ import {
 import {
   GRADIENT_REGIONS,
   REGION_MODULES,
+  SPLIT_MODULES,
 } from "@/lib/home/gradient-ledger";
 import { orderLaggingModules } from "@/lib/home/lagging-order";
 import { buildTestHomeCopy } from "@/lib/home/home-copy";
@@ -136,26 +137,37 @@ describe("gradient home composition (doctrine §4 gradient ledger, G44)", () => 
   // 2026-10-26 田平氏 GO (2 回目): スマホも Intelligence Terminal を先頭に PC と同じ
   // 部品 (セッションカード + 本日の更新予定の全行) で出し、その下に Daily Intel・12指標。
   // 旧スマホのセッション 1 行はセッション名が「昼・ア…」と切れて読めなかった。
-  it("stacks the mobile page: Intelligence Terminal → Daily Intel → 12 indicators → … → Event Risk → latest articles", () => {
+  // 2026-12-18 田平氏 GO: スマホでは Deep Dive (と最新の動画) を 12指標の小カードの直下へ上げ、
+  // 12指標のマス・レーン補完値はページの一番下へ下げる。PC の並びは下のテストで固定したまま。
+  it("stacks the mobile page: Intelligence Terminal → Daily Intel → 12 indicators → Deep Dive → … → latest articles → market data", () => {
     const { container } = renderHome();
     const lagging = orderLaggingModules(props.slots).filter(
       (module) =>
-        !["video", "event-risk-mobile", "latest-articles", "turning-point-reserved"].includes(module),
+        ![
+          "deep-dive",
+          "video",
+          "event-risk-mobile",
+          "latest-articles",
+          "mkt12-tiles-mobile",
+          "lane-values-mobile",
+          "turning-point-reserved",
+        ].includes(module),
     );
     expect(visibleModules(container, "mobile")).toEqual([
       "session-now",
       "schedule",
       "lead-card-mobile",
       "mkt12-card-mobile",
+      "deep-dive-mobile",
       "flash-list",
       "headlines",
       "signal-timeline",
       ...funding,
-      "mkt12-tiles",
-      "lane-values",
       ...lagging,
       "event-risk-mobile",
       "latest-articles",
+      "mkt12-tiles-mobile",
+      "lane-values-mobile",
     ]);
     // セッションカードは Intelligence Terminal の見出しのすぐ下
     const leading = container.querySelector('[data-ledger-group="leading"]')!;
@@ -177,8 +189,10 @@ describe("gradient home composition (doctrine §4 gradient ledger, G44)", () => 
 
   it("keeps the desktop columns unchanged by the mobile order", () => {
     const { container } = renderHome();
+    // スマホ専用の部品 (SPLIT_MODULES のキー) は PC では見えない
     const lagging = orderLaggingModules(props.slots).filter(
-      (module) => !["video", "event-risk-mobile", "turning-point-reserved"].includes(module),
+      (module) =>
+        !["video", "turning-point-reserved"].includes(module) && !(module in SPLIT_MODULES),
     );
     expect(visibleModules(container, "xl")).toEqual([
       "session-now",
@@ -195,6 +209,71 @@ describe("gradient home composition (doctrine §4 gradient ledger, G44)", () => 
       "lane-values",
       ...lagging,
     ]);
+  });
+
+  it("shows the latest video right under Deep Dive on mobile, and keeps the desktop video in the right column", () => {
+    const videoCard = {
+      video: {
+        slug: "ep001-finance-reboot",
+        href: "/videos/ep001-finance-reboot",
+        titleJa: "金融は再起動している",
+        subtitleJa: "副題",
+        durationSeconds: 2303,
+        eyecatch: { src: "/thumbnails/video-ep001-finance-reboot.jpg", width: 1536, height: 1024, alt: "絵" },
+      },
+      heading: "最新の動画",
+      watchLabel: "動画を見る",
+    };
+    const { container } = render(
+      <HomeComposition {...props} surfacePublished={false} copy={copy} videoCard={videoCard} />,
+    );
+    const mobile = visibleModules(container, "mobile");
+    expect(mobile.slice(mobile.indexOf("deep-dive-mobile"), mobile.indexOf("deep-dive-mobile") + 3)).toEqual([
+      "deep-dive-mobile",
+      "video-mobile",
+      "flash-list",
+    ]);
+    expect(mobile).not.toContain("video");
+    const desktop = visibleModules(container, "xl");
+    expect(desktop).toContain("video");
+    expect(desktop).not.toContain("video-mobile");
+    const mobileVideo = container.querySelector('[data-column-module="video-mobile"]')!;
+    expect(mobileVideo.querySelector('a[href="/videos/ep001-finance-reboot"]')).not.toBeNull();
+  });
+
+  it("hides the mobile video slot when no video is on YouTube yet", () => {
+    const { container } = renderHome();
+    const slot = container.querySelector('[data-column-module="video-mobile"]')!;
+    expect(slot).toHaveAttribute("hidden");
+    expect(slot.childElementCount).toBe(0);
+  });
+
+  // doctrine §4 追加規則: 出し分けた片方は必ず隠れ、同じ部品が同じ幅で 2 回見えない
+  it("never shows a split module and its counterpart at the same width", () => {
+    const { container } = renderHome();
+    for (const width of ["mobile", "xl"] as const) {
+      const visible = visibleModules(container, width);
+      for (const [mobile, desktop] of Object.entries(SPLIT_MODULES)) {
+        expect(
+          visible.includes(mobile) && visible.includes(desktop),
+          `${width}: ${mobile} + ${desktop}`,
+        ).toBe(false);
+      }
+    }
+  });
+
+  it("renders the same Deep Dive and market data in the mobile copies as on desktop", () => {
+    const { container } = renderHome();
+    const text = (module: string) =>
+      container.querySelector(`[data-column-module="${module}"]`)!.textContent;
+    expect(text("deep-dive-mobile")).toBe(text("deep-dive"));
+    expect(text("mkt12-tiles-mobile")).toBe(text("mkt12-tiles"));
+    expect(text("lane-values-mobile")).toBe(text("lane-values"));
+    // スマホ用の Deep Dive は索引扱い (記事 id の重複検査の対象外・gate 6)
+    const mobileDeepDive = container.querySelector('[data-column-module="deep-dive-mobile"]')!;
+    for (const anchor of mobileDeepDive.querySelectorAll("a[href]")) {
+      expect(anchor.closest("[data-index-nav]")).not.toBeNull();
+    }
   });
 
   it("keeps the mobile-only Daily Intel and 12 indicators cards free of data-article-id", () => {
