@@ -124,3 +124,21 @@ export function FeatureMastheadCard({ promo }: { promo: FeaturePromo }) {
     </Link>
   );
 }
+
+/**
+ * スマホ (xl 未満) の見出しの下に、有効な特集の札を渡した順に縦に並べる (2026-12-18 田平氏
+ * 「2 つ並べて」)。12/7 から右の列は 2 つまで並ぶが、札は 1 枠のままで、2 つ目の特集が
+ * スマホに出ていなかった。広い画面 (xl) では右の列の一番上のカードが受け持つので隠す。
+ * 特集が無ければ枠ごと出さない。
+ */
+export function FeatureMastheadStack({ promos }: { promos: readonly FeaturePromo[] }) {
+  if (promos.length === 0) return null;
+  return (
+    <div data-feature-masthead-stack="" className="mt-3 flex flex-col gap-2 xl:hidden">
+      {promos.map((promo) => (
+        <FeatureMastheadCard key={promo.slug} promo={promo} />
+      ))}
+    </div>
+  );
+}
+
