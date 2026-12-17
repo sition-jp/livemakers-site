@@ -71,6 +71,8 @@ describe("lagging-order (2026-08-23 田平氏 GO A: 記事の枠は新着順・�
       "video",
       "event-risk-mobile",
       "latest-articles",
+      "mkt12-tiles-mobile",
+      "lane-values-mobile",
       "turning-point-reserved",
     ]);
   });
@@ -96,6 +98,8 @@ describe("lagging-order (2026-08-23 田平氏 GO A: 記事の枠は新着順・�
       "video",
       "event-risk-mobile",
       "latest-articles",
+      "mkt12-tiles-mobile",
+      "lane-values-mobile",
       "turning-point-reserved",
     ]);
   });
@@ -137,9 +141,11 @@ describe("lagging-order (2026-08-23 田平氏 GO A: 記事の枠は新着順・�
       videoPublishedAtJst: "2026-08-22T12:24:07+09:00",
     });
     expect(ordered.slice(0, 3)).toEqual(["video", "atlas-entry", "mkt12-weekend"]);
-    expect(ordered.slice(-3)).toEqual([
+    expect(ordered.slice(-5)).toEqual([
       "event-risk-mobile",
       "latest-articles",
+      "mkt12-tiles-mobile",
+      "lane-values-mobile",
       "turning-point-reserved",
     ]);
   });
@@ -156,6 +162,8 @@ describe("lagging-order (2026-08-23 田平氏 GO A: 記事の枠は新着順・�
       "restart-map",
       "event-risk-mobile",
       "latest-articles",
+      "mkt12-tiles-mobile",
+      "lane-values-mobile",
       "turning-point-reserved",
     ]);
   });

@@ -48,6 +48,12 @@ export const REGION_MODULES: Readonly<Record<GradientRegion, readonly string[]>>
     "focus",
     "lead-card-mobile",
     "mkt12-card-mobile",
+    // 2026-12-18 田平氏 GO: スマホだけ Deep Dive と最新の動画を 12指標の小カードの直下へ
+    //   (右の列の deep-dive / video はスマホでは約 10 画面下にあった)。PC は右の列のまま
+    //   (中身は同じ部品・SPLIT_MODULES)。deep-dive-mobile は索引扱い。video-mobile は
+    //   video と同じく窓自身が data-index-nav を持ち、上がった回が無い日は hidden
+    "deep-dive-mobile",
+    "video-mobile",
     "event-risk",
     "flash-list",
     // 2026-12-15 田平氏 GO: 各社の報道を 1 行で (元の投稿への案内・10 本)。無い日は出ない
@@ -89,9 +95,50 @@ export const REGION_MODULES: Readonly<Record<GradientRegion, readonly string[]>>
     "video",
     "event-risk-mobile",
     "latest-articles",
+    // 2026-12-18 田平氏 GO: スマホだけ 12指標のマス (変動幅上位・昨夜の米国市場を含む) と
+    //   レーン補完値をページの一番下 (最新の記事の後) へ。PC は中央の列のまま (SPLIT_MODULES)
+    "mkt12-tiles-mobile",
+    "lane-values-mobile",
     "turning-point-reserved",
   ],
 } as const;
+
+/**
+ * スマホと PC で置き場所が違う部品の対 (スマホ用 → PC 用)。doctrine §4 追加規則の
+ * 「mobile 専用の表現と desktop 専用の表現の出し分け」の一覧 (2026-12-18 田平氏 GO で表にした)。
+ * スマホ用は xl 以上で、PC 用は xl 未満で必ず隠れる (splitVisibilityClass)。
+ * そのため **PC 用を動かしたり直したりしてもスマホの見た目は動かず、その逆も同じ**。
+ * 分けていない部品 (セッション・Signal など) は両方の幅で同じ位置に出るので、
+ * 片方の幅だけ置き場所を変えたくなったら、ここに対を足して部品を分ける。
+ * CSS の order で見た目の順だけを入れ替えるのは禁止 (読み上げ・キーボードの順がずれる)。
+ */
+export const SPLIT_MODULES: Readonly<Record<string, string>> = {
+  "lead-card-mobile": "lead-article",
+  "mkt12-card-mobile": "mkt12-reading",
+  "event-risk-mobile": "event-risk",
+  "deep-dive-mobile": "deep-dive",
+  "video-mobile": "video",
+  "mkt12-tiles-mobile": "mkt12-tiles",
+  "lane-values-mobile": "lane-values",
+};
+
+const SPLIT_DESKTOP_MODULES = new Set(Object.values(SPLIT_MODULES));
+
+/** 対になった部品の表示クラス。スマホ用 = xl で隠す・PC 用 = xl 未満で隠す・それ以外 = なし */
+export function splitVisibilityClass(module: string): string | undefined {
+  if (module in SPLIT_MODULES) return "xl:hidden";
+  if (SPLIT_DESKTOP_MODULES.has(module)) return "hidden xl:block";
+  return undefined;
+}
+
+/** 列ごとのクラス (focus の md 出し分けなど) に、対になった部品の表示クラスを足す */
+export function moduleClassName(
+  module: string,
+  columnClassNames: Readonly<Record<string, string>>,
+): string | undefined {
+  const classes = [splitVisibilityClass(module), columnClassNames[module]].filter(Boolean);
+  return classes.length > 0 ? classes.join(" ") : undefined;
+}
 
 /**
  * data-index-nav 扱いのモジュール (articleId 重複検査から除外 = gate 6)。
@@ -104,6 +151,8 @@ export const REGION_MODULES: Readonly<Record<GradientRegion, readonly string[]>>
 export const INDEX_NAV_MODULES: readonly string[] = [
   "lead-card-mobile",
   "mkt12-card-mobile",
+  // 2026-12-18: PC の deep-dive (本体) のスマホ用の写しなので索引扱い (doctrine §4 追加規則)
+  "deep-dive-mobile",
   "flash-list",
   "event-risk-mobile",
   "atlas-entry",
