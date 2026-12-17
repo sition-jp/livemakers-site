@@ -6,7 +6,11 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SeriesRail, buildTestSeriesRailCopy } from "@/components/articles/SeriesRail";
-import { FeatureMastheadCard, FeatureRailCard } from "@/components/features/FeatureCards";
+import {
+  FeatureMastheadCard,
+  FeatureMastheadStack,
+  FeatureRailCard,
+} from "@/components/features/FeatureCards";
 import { HomeComposition } from "@/components/home/HomeComposition";
 import { buildHomeCompositionProps } from "@/lib/home/build-home-props";
 import { buildTestHomeCopy } from "@/lib/home/home-copy";
@@ -191,6 +195,25 @@ describe("特集の入口のカード", () => {
     expect(link?.getAttribute("href")).toBe("/features/2027-prophecy");
     expect(link?.textContent).toContain("2027年の予言");
     expect(link?.textContent).toContain("#3 まで公開中");
+  });
+
+  // 2026-12-18 田平氏「2 つ並べて」: スマホの見出しの下の札は 1 枠だったので、PC の右の列に
+  // 出ている 2 つ目の特集 (量子と暗号資産) がスマホに出ていなかった。特集の数だけ縦に並べる
+  it("スマホの見出しの下には、有効な特集の札を渡した順に全部並べる (PC では隠す)", () => {
+    const quantum = { ...promo(), slug: "quantum-crypto", href: "/features/quantum-crypto" };
+    const { container } = render(<FeatureMastheadStack promos={[promo(), quantum]} />);
+    const stack = container.querySelector("[data-feature-masthead-stack]")!;
+    expect(stack.classList.contains("xl:hidden")).toBe(true);
+    expect(
+      [...stack.querySelectorAll("a[data-feature-masthead]")].map((link) =>
+        link.getAttribute("data-feature-masthead"),
+      ),
+    ).toEqual(["2027-prophecy", "quantum-crypto"]);
+  });
+
+  it("有効な特集が無ければスマホの札の枠ごと出さない", () => {
+    const { container } = render(<FeatureMastheadStack promos={[]} />);
+    expect(container.querySelector("[data-feature-masthead-stack]")).toBeNull();
   });
 
   it("記事の右の列 (SeriesRail) の一番上に出る・無ければ出ない", () => {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Fragment } from "react";
 
-import { FeatureMastheadCard } from "@/components/features/FeatureCards";
+import { FeatureMastheadStack } from "@/components/features/FeatureCards";
 import { HomeComposition } from "@/components/home/HomeComposition";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { buildFeaturePromos } from "@/lib/features/promo";
@@ -88,12 +88,11 @@ export default async function OverviewPage({
   const latestVideoRows = { items: getPostedVideoCards(), label: tVideos("rowLabel") };
   // 特集の札 (2026-12-01 田平氏の案: 見出しの右の空いた場所)。カタログは
   // loadHomeCompositionProps と同じ呼び方なので、同じ request の中では取りに行き直さない
-  // 2026-12-07 田平氏: 右の列は 2 つまで並べる・札は 1 枠のまま (並びの先頭)
+  // 2026-12-07 田平氏: 右の列は 2 つまで並べる。2026-12-18 田平氏: スマホの札も同じく全部並べる
   const featurePromos = buildFeaturePromos({
     articles: (await loadPublicArticleInflowCatalog()).articles,
     locale,
   });
-  const featurePromo = featurePromos[0] ?? null;
 
   return (
     <>
@@ -128,13 +127,10 @@ export default async function OverviewPage({
               {copy.masthead.subtitle}
             </p>
           </div>
-          {featurePromo ? (
-            // 2026-12-01 田平氏: 広い画面 (xl) では右の列の一番上のカードへ移した
-            // (この札は絵が小さい)。狭い画面だけ見出しの下に出す
-            <div className="mt-3 xl:hidden">
-              <FeatureMastheadCard promo={featurePromo} />
-            </div>
-          ) : null}
+          {/* 2026-12-01 田平氏: 広い画面 (xl) では右の列の一番上のカードへ移した (この札は
+              絵が小さい)。狭い画面だけ見出しの下に出す。2026-12-18 田平氏「2 つ並べて」:
+              右の列と同じく有効な特集を全部並べる (以前は先頭の 1 つだけで、2 つ目が出なかった) */}
+          <FeatureMastheadStack promos={featurePromos} />
         </div>
       </header>
       <HomeComposition
