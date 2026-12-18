@@ -269,10 +269,10 @@ describe("content/videos (repo の実データ)", () => {
       "02:19",
       "06:42",
       "09:58",
-      "13:22",
+      "13:21",
       "16:49",
     ]);
-    expect(video!.durationSeconds).toBe(18 * 60 + 47);
+    expect(video!.durationSeconds).toBe(18 * 60 + 48);
     expect(video!.youtubeVideoId).toBeUndefined();
     expect(video!.sources).toHaveLength(51);
     expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #1");
