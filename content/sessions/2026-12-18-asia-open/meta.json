@@ -1,0 +1,138 @@
+{
+  "sessionId": "2026-12-18-asia-open",
+  "date": "2026-12-18",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-18-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-18-asia-open",
+  "publishedAt": "2026-12-19T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261218_0730_9f4443d1",
+  "asOfJst": "2026-12-18T07:30:14+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月18日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 58,847 → 60,710（+3.17%）",
+    "変動幅上位: ETH/USD +8.9% / BTCボラティリティ（BVIV） -8.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261218_0616_f2a18c5e",
+    "crawlAnchorJst": "2026-12-18T05:03:00+09:00",
+    "writtenAtJst": "2026-12-18T06:16:43+09:00",
+    "lead": "暗号資産の耐量子化が、研究から各チェーンの実装の競争に移った。Avalanche、Arbitrum、バイナンスが相次いで計画や仕組みを示し、量子の懸念はビットコインの値動きの重しとして市場の評価にも表れ始めた。米国では議会がエプスタイン文書の第 2 法案で大統領の拒否権を覆し、エヌビディアの半導体をめぐる議会の追及も強まった。",
+    "items": [
+      {
+        "headline": "耐量子化、アルトが相次ぎ実装へ　Avalanche が Safe 向けの Quill を公開",
+        "sourceUrl": "https://x.com/CryptosR_Us/status/2133613947102339241",
+        "note": "資産を移さずに耐量子の署名を足せる仕組みを、まずテストネットで出した。"
+      },
+      {
+        "headline": "バイナンス、耐量子の計画を公表　基盤の更新と財布の移行に 1,000 万ドル",
+        "sourceUrl": "https://www.theblock.co/news/business/2026-12-17-binance-post-quantum-plan-infrastructure-upgrades-wallet-migration-10m-funding-456008"
+      },
+      {
+        "headline": "Arbitrum、2027 年に耐量子と AI への耐性を持たせる工程を提示",
+        "sourceUrl": "https://x.com/arbitrum/status/2133639317973004337",
+        "note": "利用者が今すぐ何かをする必要はないとしている。"
+      },
+      {
+        "headline": "Circle、財布のアドレスと耐量子の鍵を結ぶ記録の仕組みを公開",
+        "sourceUrl": "https://x.com/circle/status/2133636171234521216",
+        "note": "登録だけで資金が守られるわけではないと明記した。"
+      },
+      {
+        "headline": "Algorand、メインネットの耐量子の取引が 600 万件を超えた",
+        "sourceUrl": "https://x.com/Algorand/status/2133619995385147731"
+      },
+      {
+        "headline": "グレースケール、7 銘柄がすでに耐量子の署名を出荷していると整理",
+        "sourceUrl": "https://x.com/Grayscale/status/2133596750623694991"
+      },
+      {
+        "headline": "Fireblocks、耐量子のビットコインの試作がメインネットで動いたと説明",
+        "sourceUrl": "https://x.com/BitcoinNews/status/2133623258436063450"
+      },
+      {
+        "headline": "JPMorgan、量子の懸念でビットコインのポジションが「極めて弱気」と分析",
+        "sourceUrl": "https://www.theblock.co/news/markets/2026-12-17-jpmorgan-says-bitcoin-positioning-turns-extremely-bearish-amid-quantum-fears-456018"
+      },
+      {
+        "headline": "glassnode、大口の財布ほど量子にさらされた割合が高いと分析",
+        "sourceUrl": "https://x.com/glassnode/status/2133612773280018659",
+        "note": "10 BTC 未満の財布では約 12%、1 万 BTC 超では約半分という。"
+      },
+      {
+        "headline": "ビットコインは 4 万 6,000 ドル台を回復",
+        "sourceUrl": "https://x.com/BitcoinNews/status/2133611035345236310"
+      },
+      {
+        "headline": "米国のビットコイン現物 ETF は水曜も 2 億 8,163 万ドルの流出",
+        "sourceUrl": "https://x.com/BitcoinNews/status/2133654715816984827"
+      },
+      {
+        "headline": "米議会、エプスタイン文書の第 2 法案で大統領の拒否権を覆し法律が成立",
+        "sourceUrl": "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein-transparency",
+        "note": "上院は 98 対 1 と伝えられた。司法省は法的な異議を検討しているとの報道もある。"
+      },
+      {
+        "headline": "上院銀行委員会でラトニック商務長官がエヌビディアをめぐる対応を弁明",
+        "sourceUrl": "https://www.npr.org/2026/12/17/nx-s1-6078568/takeaways-lutnick-commerce-senate-nvidia"
+      },
+      {
+        "headline": "下院の民主党の有力議員、エヌビディアの件で FBI と司法省を調査",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-17/nvidia-fallout-prompts-probe-of-fbi-doj-by-key-house-democrat"
+      },
+      {
+        "headline": "米ハイテク株が急伸、エヌビディアは 10% 高",
+        "sourceUrl": "https://x.com/BloombergJapan/status/2133630838738694592"
+      },
+      {
+        "headline": "アンソロピック、Claude と作った生物学の仮説数百件を公開し検証を募る",
+        "sourceUrl": "https://x.com/AnthropicAI/status/2133613460378243115",
+        "note": "最大 1 億ドルの研究助成を用意する。"
+      },
+      {
+        "headline": "Claude に、ほぼどのアプリにも声で書き込める機能",
+        "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation"
+      },
+      {
+        "headline": "AI を使ったとみられるサイバー攻撃が民間と米国の政府に続く",
+        "sourceUrl": "https://the-decoder.com/suspected-ai-powered-cyberattacks-continue-to-hit-the-private-sector-and-us-government/"
+      },
+      {
+        "headline": "米国務省、セキュリティ上の事案の可能性で一部のシステムを停止と報道",
+        "sourceUrl": "https://x.com/Polymarket/status/2133624013675229670"
+      },
+      {
+        "headline": "テザーの 5 億 2,600 万ドルをめぐる裁判、暗号資産の凍結の是非が焦点に",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-17/tether-s-526-million-case-exposes-battle-over-crypto-freezes"
+      },
+      {
+        "headline": "Ondo Perps、米国株 16 銘柄の先物に Chainlink のデータを採用",
+        "sourceUrl": "https://www.theblock.co/news/business/2026-12-17-ondo-perps-chainlink-data-streams-us-stock-perpetuals-455969"
+      },
+      {
+        "headline": "Cardano のノード 11.2.4 がメインネットで利用可能に",
+        "sourceUrl": "https://x.com/IntersectMBO/status/2133502548623458329"
+      },
+      {
+        "headline": "ICC、ベネズエラの政府高官 2 人の逮捕状を公開",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/17/icc-unsealing-arrest-warrants-two-venezuelan-officials-crimes/"
+      },
+      {
+        "headline": "プーチン大統領、軍の近代化の計画を示しウクライナでの目標達成を誓う",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/17/vladimir-putin-outlines-plans-modernize-russias-military-vows-meet/"
+      }
+    ],
+    "watch": [
+      "BNB Chain の Hooke ハードフォークの 21 日のテストネットと、ビットコインの耐量子の署名案の議論の行方",
+      "ビットコイン現物 ETF の流出が止まるか、量子の懸念で弱気に傾いたポジションが巻き戻されるか",
+      "エヌビディアの取締役会への議会の証言要求と、商務長官への追及の広がり"
+    ]
+  }
+}

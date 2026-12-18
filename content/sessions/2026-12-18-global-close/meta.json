@@ -1,0 +1,110 @@
+{
+  "sessionId": "2026-12-18-global-close",
+  "date": "2026-12-18",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-18-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-18-global-close",
+  "publishedAt": "2026-12-19T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261218_2303_fcdfcf1a",
+  "asOfJst": "2026-12-18T23:03:03+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月18日 23:03 JST",
+  "bullets": [
+    "BTC/USD $45,535 → $44,041（-3.28%）",
+    "変動幅上位: BTC/USD -3.3% / 米テック100（perp） +2.0%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261218_2336_c993c14f",
+    "crawlAnchorJst": "2026-12-18T23:03:00+09:00",
+    "writtenAtJst": "2026-12-18T23:36:26+09:00",
+    "lead": "今夜の日本は、国の形を決める文書がそろって動いた。安全保障の3文書が閣議決定され、与党は来年度の税制改正大綱をまとめた。同じ日に、通販や公的事業の事務局から大きな個人情報の流出が相次いで明らかになった。海外では利上げを示す中銀の声が続き、暗号資産は量子への備えが金融の大手にまで広がっている。",
+    "items": [
+      {
+        "headline": "コナミの通販サイトに不正アクセス、登録者の情報最大約224万件が流出したおそれ",
+        "sourceUrl": "https://www.security-next.com/194414",
+        "note": "2003年から今月16日までの登録者が対象で、配送先の情報ものべ最大約600万件に及ぶ可能性がある。会社は17日に個人情報保護委員会へ報告した。"
+      },
+      {
+        "headline": "マイナポイント事業の元事務局で情報漏えい、総務省が発表",
+        "sourceUrl": "https://x.com/nhk_news/status/2133905130097610874",
+        "note": "事務局を担った団体のシステムに不正アクセスがあり、問い合わせの記録などが漏えいした。"
+      },
+      {
+        "headline": "ファミリーマートの店頭印刷サービスで36万件余りの情報が漏えいのおそれ",
+        "sourceUrl": "https://x.com/nhk_news/status/2133882982801064184"
+      },
+      {
+        "headline": "政府、新たな安全保障関連3文書を臨時閣議で決定",
+        "sourceUrl": "https://www.kantei.go.jp/jp/tyoukanpress/202612/18_p.html",
+        "note": "AIやドローンを使う新しい戦い方への対応を掲げ、高市総理が会見で説明した。"
+      },
+      {
+        "headline": "2027年度税制改正、地方税収の偏在是正で国税化率を52%に引き上げ",
+        "sourceUrl": "https://x.com/jijicom/status/2133891360029818956",
+        "note": "東京に集まる税収を地方へ回す制度改正が土壇場で決着した。"
+      },
+      {
+        "headline": "与党、信託型ステーブルコインの税の報告義務を緩める方針",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092",
+        "note": "保有者が変わるたびの調書の提出を不要にし、オンチェーンで流通させやすくする。"
+      },
+      {
+        "headline": "日銀、12月17・18日の決定会合の後に金融政策の声明を公表",
+        "sourceUrl": "https://x.com/Bank_of_Japan_e/status/2133895450444865717"
+      },
+      {
+        "headline": "NY連銀のウィリアムズ総裁「金利はさらに上げる必要がありそう」",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-18/fed-s-williams-says-interest-rates-likely-have-to-move-higher",
+        "note": "日銀・ECBに続き、米国でも利上げを示す声が中銀の中枢から出た。"
+      },
+      {
+        "headline": "ビットコインの含み損、下落で4000億ドルを超える",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-18/bitcoin-paper-losses-top-400-billion-after-painful-rout"
+      },
+      {
+        "headline": "JPモルガンのダイモン氏、耐量子暗号の導入を2027年7月1日から始める目標と語ったと伝えられる",
+        "sourceUrl": "https://x.com/BitcoinMagazine/status/2133896825757483393"
+      },
+      {
+        "headline": "Bittensor、検証者の署名を耐量子方式へ移す 緊急時は5分以内に切り替え可能",
+        "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121"
+      },
+      {
+        "headline": "Bitcoin Optech、2026年の振り返り号を公開",
+        "sourceUrl": "https://bitcoinops.org/en/newsletters/2026/12/18/"
+      },
+      {
+        "headline": "Midnight、ブロック生成の分散化に向けた試作版のコードを公開",
+        "sourceUrl": "https://github.com/midnightntwrk/midnight-node/releases/tag/node-3.0.0-prototype.decentralization.1",
+        "note": "12月3日に収録したデモに使ったコードを記録した試作版で、本番への適用ではない。"
+      },
+      {
+        "headline": "米議会がエプスタイン文書の法案で大統領の拒否権を覆す、トランプ氏は「隠すことはない」",
+        "sourceUrl": "https://www.theguardian.com/us-news/live/2026/dec/18/donald-trump-corey-booker-jeffrey-epstein-files-doj-congress-latest-news-updates"
+      },
+      {
+        "headline": "ウクライナ、クリミアとロシアを結ぶケルチ橋の鉄道橋を攻撃",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/18/ukraine-fresh-drone-strike-kerch-bridge-annexed-crimea-russia"
+      },
+      {
+        "headline": "米政府、AIのサプライチェーンの途絶を警告する仕組みを構築へ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-18/us-to-build-platform-to-warn-of-ai-supply-chain-disruptions"
+      },
+      {
+        "headline": "Anthropic、表計算の「Claude Sheets」を一般提供",
+        "sourceUrl": "https://claude.com/changelog/claude-sheets-is-generally-available"
+      }
+    ],
+    "watch": [
+      "税制改正大綱の本文の公表と、暗号資産の分離課税・ステーブルコインの扱いの書きぶり",
+      "コナミとマイナポイント事務局の流出で、対象者への連絡と影響範囲の確定がどこまで進むか",
+      "米国の利上げ観測が年明けの市場と暗号資産の値動きにどう効くか"
+    ]
+  }
+}

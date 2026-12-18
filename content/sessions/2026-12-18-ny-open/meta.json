@@ -1,0 +1,129 @@
+{
+  "sessionId": "2026-12-18-ny-open",
+  "date": "2026-12-18",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-18-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-18-ny-open",
+  "publishedAt": "2026-12-19T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261218_1803_2744c257",
+  "asOfJst": "2026-12-18T18:03:02+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月18日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,033.70 → 7,167.70（+1.91%）",
+    "変動幅上位: 米テック100（perp） +2.3% / ETH/USD +2.2%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261218_1843_6ebca170",
+    "crawlAnchorJst": "2026-12-18T18:03:00+09:00",
+    "writtenAtJst": "2026-12-18T18:43:28+09:00",
+    "lead": "日銀が政策金利を1.5%程度へ上げ、年3回の利上げは1989年以来となった。円金利の正常化は一段進み、為替と国債の反応が次の焦点になる。暗号資産では耐量子化が設計の議論に入り、ビットコインの更新案は合意を取りやすい形に改められた。",
+    "items": [
+      {
+        "headline": "日銀、政策金利を1.5%程度へ引き上げ 年3回の利上げはバブル期の1989年以来",
+        "sourceUrl": "https://x.com/Bank_of_Japan_e/status/2133761675694145796"
+      },
+      {
+        "headline": "日銀の利上げ後、アジア株は上昇し円は買われた",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/maerkte-asien-asiens-boersen-im-plus-yen-zieht-nach-boj-zinserhoehung-an/100278829.html"
+      },
+      {
+        "headline": "ビットコインの暗号の更新案が「Waystone」に改訂 P-521の経路を将来止める仕掛けを外す",
+        "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053",
+        "note": "批判を受け、採用のしやすさを優先した。より強い暗号への将来の移行は複雑になると提案者自身が書いている。"
+      },
+      {
+        "headline": "FBI、北朝鮮のTraderTraitorが偽の会社「CITA Lab」で暗号資産企業の開発者を狙ったと警告",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080",
+        "note": "求人とコードレビューを装ってマルウェアを入れさせる手口。"
+      },
+      {
+        "headline": "Block、司法省のマネーロンダリング対策違反で9億6,400万ドルを支払い和解",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-18-jack-dorsey-block-settle-charges-456074"
+      },
+      {
+        "headline": "BNB Chain、耐量子の署名の検証を入れるHookeハードフォークを3日後にテストネットへ",
+        "sourceUrl": "https://x.com/BNBChainDevs/status/2133713898800837018"
+      },
+      {
+        "headline": "Pyth、Baseの耐量子ワーキンググループに参加",
+        "sourceUrl": "https://x.com/PythNetwork/status/2133848669166190716"
+      },
+      {
+        "headline": "ビットコインは4万5,000ドル近辺でもみ合い",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-18/bitcoin-struggles-near-45-000-as-traders-brace-for-another-drop"
+      },
+      {
+        "headline": "米議会、エプスタイン文書の追加公開法への拒否権を覆す",
+        "sourceUrl": "https://www.npr.org/2026/12/18/nx-s1-6082804/congress-overrides-trumps-veto-over-epstein-bill"
+      },
+      {
+        "headline": "ラトニック商務長官、エヌビディアの半導体を巡り上院で厳しく追及される",
+        "sourceUrl": "https://www.npr.org/2026/12/18/nx-s1-6084106/commerce-secretary-lutnick-faced-tough-questions-in-senate-over-nvidia-chips"
+      },
+      {
+        "headline": "日本、新たな安保の計画で原子力潜水艦の保有を検討",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-18/japan-considers-nuclear-powered-submarines-in-new-security-plans"
+      },
+      {
+        "headline": "シンガポールの銀行株、AI向け融資への懸念で時価総額440億ドルが消える",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-18/singapore-banks-suffer-44-billion-rout-as-ai-lending-fears-grow"
+      },
+      {
+        "headline": "デ・コス氏、ECB総裁就任を前にBISの総支配人を退任",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-18/de-cos-steps-down-as-bis-chief-ahead-of-his-switch-to-lead-ecb"
+      },
+      {
+        "headline": "ルネサス、米ソフトウェア会社Arasを22億5,000万ドルで買収",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-18/japan-s-renesas-to-buy-us-software-firm-aras-for-2-25-billion"
+      },
+      {
+        "headline": "米住宅着工、季節調整済み年率119.1万戸",
+        "sourceUrl": "https://x.com/stlouisfed/status/2133761423792554035"
+      },
+      {
+        "headline": "証券取引等監視委員会、アドバンスクリエイトへの課徴金納付命令を勧告",
+        "sourceUrl": "https://x.com/SESC_JAPAN/status/2133813424341889047"
+      },
+      {
+        "headline": "金融庁、デジタル・分散型金融への対応を議論する研究会の第4回資料を公表",
+        "sourceUrl": "https://x.com/fsa_JAPAN/status/2133834846372003883"
+      },
+      {
+        "headline": "金融庁、諸外国のプライベートデットの実態に関する委託調査の報告書を公表",
+        "sourceUrl": "https://x.com/fsa_JAPAN/status/2133850999202975796"
+      },
+      {
+        "headline": "関税・外国為替等審議会、令和9年度の関税率と関税制度の改正について答申",
+        "sourceUrl": "https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218_toushin.html"
+      },
+      {
+        "headline": "NTT西日本の証明書発行サービスへの不正アクセス、9大学の約12万人分の証明書が漏えい",
+        "sourceUrl": "https://x.com/nikkei/status/2133689200373334239"
+      },
+      {
+        "headline": "Epic Games、Unreal Engine 5.9を公開 新しい利用規約でエンジンのソースの公開・配布が可能に",
+        "sourceUrl": "https://forest.watch.impress.co.jp/docs/news/2166072.html"
+      },
+      {
+        "headline": "仏Mistral AI、NVIDIAと開発したオープンウェイトのMistral 5をプレビュー",
+        "sourceUrl": "https://forest.watch.impress.co.jp/docs/news/2166061.html"
+      },
+      {
+        "headline": "IOG、MetaMaskのままCardanoを使えるAdaPressを紹介",
+        "sourceUrl": "https://x.com/IOGroup/status/2133778064022622214"
+      }
+    ],
+    "watch": [
+      "日銀総裁の会見を受けた円相場と国債利回りの動き",
+      "Waystone案へのビットコイン開発者の反応と、BIPの草案が出る時期",
+      "BNB ChainのHookeハードフォークがテストネットで動くか"
+    ]
+  }
+}
