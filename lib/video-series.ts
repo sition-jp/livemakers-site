@@ -8,7 +8,7 @@
  * fs を読まないので、ブラウザで描く部品からも使える。
  */
 
-export const VIDEO_SERIES_IDS = ["future-mysteries", "ai-robot-2050", "financial-reboot"] as const;
+export const VIDEO_SERIES_IDS = ["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027"] as const;
 
 export type VideoSeriesId = (typeof VIDEO_SERIES_IDS)[number];
 
@@ -27,6 +27,12 @@ export const VIDEO_SERIES: Record<VideoSeriesId, { nameJa: string; descriptionJa
     nameJa: "金融再起動 × 世界の転換",
     descriptionJa:
       "金融の仕組みが作り替わっていく転換を、その週のニュースから読むシリーズ。何が起きたか、なぜ起きたか、次に何を見るかを、一次の資料で確かめる。",
+  },
+  // 2026-12-18 田平氏「特集に変える」。前編 = #1・後編 = #2 (番号は正の整数が要るため)
+  "prophecy-2027": {
+    nameJa: "特集 2027年の予言",
+    descriptionJa:
+      "2026 年の出来事から、2027 年に起きることを読み、期日と当たりの条件をつけた 20 枚の予言の札に書いた特集。前編はお金の作り直し、後編は AI が働き手になる年を読み、期日が来たら札のまま採点する。",
   },
 };
 
@@ -59,6 +65,7 @@ export const EARLIER_EPISODES: Record<VideoSeriesId, readonly string[]> = {
     "ep020",
     "ep021",
   ],
+  "prophecy-2027": [],
 };
 
 export interface VideoSeriesRef {

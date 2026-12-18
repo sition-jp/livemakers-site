@@ -36,8 +36,11 @@ const RELATED_ARTICLE_FAMILIES = Object.keys(FAMILY_MARK) as [ArticleFamily, ...
 
 const TIMESTAMP = /^(?:(\d+):)?([0-5]?\d):([0-5]\d)$/;
 
-/** 回の名前: ep + 3 桁 (ep023) か、シリーズの回の 英小文字 + 2 桁 (wonder-01・2026-12-05) */
-const EPISODE_ID = /^(ep\d{3}|[a-z]+-\d{2})$/;
+/**
+ * 回の名前: ep + 3 桁 (ep023) か、シリーズの回の 英小文字 + 2 桁 (wonder-01・2026-12-05)、
+ * 前編・後編に分けた回の 英小文字 + zenpen / kouhen (prophecy-zenpen・2026-12-18)
+ */
+const EPISODE_ID = /^(ep\d{3}|[a-z]+-\d{2}|[a-z]+-(?:zenpen|kouhen))$/;
 
 export const VideoChapterSchema = z.strictObject({
   start: z.string().regex(TIMESTAMP),
