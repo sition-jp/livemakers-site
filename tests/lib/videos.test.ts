@@ -273,7 +273,7 @@ describe("content/videos (repo の実データ)", () => {
       "16:49",
     ]);
     expect(video!.durationSeconds).toBe(18 * 60 + 48);
-    expect(video!.youtubeVideoId).toBeUndefined();
+    expect(video!.youtubeVideoId).toBe("jsiGyioqwmM");
     expect(video!.sources).toHaveLength(51);
     expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #1");
   });
@@ -298,7 +298,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.youtubeVideoId).toBe("uyCyBuzE5vw");
     expect(video!.sources).toHaveLength(24);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
-    expect(getLatestPostedVideo()?.slug).toBe("wonder-02-ai-department-2027");
+    expect(getLatestPostedVideo()?.slug).toBe("prophecy-2027-zenpen-money-remade");
   });
 
   it("news-01 は第 24 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #1」を持つ", () => {
