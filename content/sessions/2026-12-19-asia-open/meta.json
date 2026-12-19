@@ -1,0 +1,110 @@
+{
+  "sessionId": "2026-12-19-asia-open",
+  "date": "2026-12-19",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-19-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-19-asia-open",
+  "publishedAt": "2026-12-20T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261219_0730_4f3911f0",
+  "asOfJst": "2026-12-19T07:30:07+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月19日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 60,718 → 61,077（+0.59%）",
+    "変動幅上位: BTCボラティリティ（BVIV） -3.2% / ETH/USD +2.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261219_0600_bfe5e1f9",
+    "crawlAnchorJst": "2026-12-19T05:03:00+09:00",
+    "writtenAtJst": "2026-12-19T06:00:44+09:00",
+    "lead": "日銀が政策金利を 1.5% に上げ、年 3 回の利上げは 37 年ぶりになった。ECB の利上げ、ニューヨーク連銀総裁の追加利上げの示唆と並び、主要な中銀の引き締めがそろった。米国では商務省が半導体の流出をめぐって数十社を取引制限に加え、暗号資産と Cardano では耐量子とハードフォークの準備が具体的になった。",
+    "items": [
+      {
+        "headline": "日銀が今年 3 回目の利上げ、政策金利は 1.5% に",
+        "sourceUrl": "https://x.com/nhk_news/status/2134017620475330847",
+        "note": "年 3 回の利上げは 1989 年以来。今後の利上げの判断は難しくなるとの見方が出ている。"
+      },
+      {
+        "headline": "11 月の消費者物価指数は 2.6% 上昇、電気・ガスの補助の終了が押し上げ",
+        "sourceUrl": "https://x.com/nikkei/status/2133708329503305848"
+      },
+      {
+        "headline": "日銀が ECB・FRB に続いて利上げ、主要中銀の引き締めがそろう",
+        "sourceUrl": "https://x.com/business/status/2133975093583786295"
+      },
+      {
+        "headline": "NY 連銀のウィリアムズ総裁、金利はさらに上げる必要がありそうだと発言",
+        "sourceUrl": "https://x.com/business/status/2133928281619431636"
+      },
+      {
+        "headline": "日銀の利上げでも円安の圧力は続くとの分析",
+        "sourceUrl": "https://x.com/nikkei/status/2134002261944602778"
+      },
+      {
+        "headline": "米国の人口、移民の制限を背景に約 70 年ぶりの流出超",
+        "sourceUrl": "https://x.com/nhk_news/status/2133831644595564762"
+      },
+      {
+        "headline": "商務省、ラトニック長官の公聴会のあと Megaspeed Indonesia など数十社を取引制限",
+        "sourceUrl": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
+        "note": "エヌビディアの半導体の中国への流出をめぐり、長官は財務長官らの責任を主張した。"
+      },
+      {
+        "headline": "ビットコインの暗号更新の提案 Waystone、議論を呼んだ Tripwire を外す",
+        "sourceUrl": "https://x.com/BitcoinNews/status/2133937425541927023"
+      },
+      {
+        "headline": "Bittensor、ブロック生成から統治まで耐量子の署名に移行",
+        "sourceUrl": "https://x.com/opentensor/status/2133937447683977491"
+      },
+      {
+        "headline": "Cardano の Upgrade Bulletin 47、Dijkstra のハードフォークへ準備が進む",
+        "sourceUrl": "https://x.com/IntersectMBO/status/2133880056648810914"
+      },
+      {
+        "headline": "Cardano の dApp 開発者に withdraw-0 の取引の組み立ての見直しを呼びかけ",
+        "sourceUrl": "https://x.com/mattpiz/status/2133941980950581674"
+      },
+      {
+        "headline": "モンベル、不正ログイン対策で 2 段階認証を必須に",
+        "sourceUrl": "https://x.com/montbellJP/status/2133858676947796465"
+      },
+      {
+        "headline": "e-hon、不正アクセスで会員の個人情報が漏えいした可能性を公表",
+        "sourceUrl": "https://x.com/e_hon_ne_jp/status/2133891418439741881"
+      },
+      {
+        "headline": "ソニー銀行の一部のアプリに不正アクセス、情報漏えいを公表",
+        "sourceUrl": "https://x.com/piyokango/status/2133833309474177025"
+      },
+      {
+        "headline": "Google、速さと効率を重視した Gemini Helium を公開",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      },
+      {
+        "headline": "OpenAI、聞く・話す・見るを同時にこなす音声モデル GPT-Live-1.2",
+        "sourceUrl": "https://x.com/OpenAI/status/2133960979360985268"
+      },
+      {
+        "headline": "SpaceX、スターシップ 16 回目に向け Super Heavy を発射台へ",
+        "sourceUrl": "https://x.com/SpaceX/status/2133995501670592889"
+      },
+      {
+        "headline": "Waymo、FIA の道路安全の指標で満点の 5 つ星",
+        "sourceUrl": "https://x.com/Waymo/status/2133970551076995134"
+      }
+    ],
+    "watch": [
+      "日銀の利上げのあとの円と日本の長期金利の動き",
+      "FRB の高官の発言が追加の利上げとけん制のどちらに寄るか",
+      "ビットコインの耐量子の草案が出る 1 月末に向けた議論"
+    ]
+  }
+}
