@@ -298,7 +298,19 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.youtubeVideoId).toBe("uyCyBuzE5vw");
     expect(video!.sources).toHaveLength(24);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
-    expect(getLatestPostedVideo()?.slug).toBe("prophecy-2027-zenpen-money-remade");
+  });
+
+  it("news-02 は第 27 回・5 章・YouTube 概要欄と同じ時刻・出典 10 件・シリーズ「金融再起動 × 世界の転換 #2」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-02-anthropic-ai-research-block");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-02");
+    expect(video!.episodeNumber).toBe(27);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:40", "03:25", "05:32", "08:10"]);
+    expect(video!.durationSeconds).toBe(12 * 60 + 2);
+    expect(video!.youtubeVideoId).toBe("Tp-fJNsB3Rs");
+    expect(video!.sources).toHaveLength(10);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #2");
+    expect(getLatestPostedVideo()?.slug).toBe("news-02-anthropic-ai-research-block");
   });
 
   it("news-01 は第 24 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #1」を持つ", () => {
