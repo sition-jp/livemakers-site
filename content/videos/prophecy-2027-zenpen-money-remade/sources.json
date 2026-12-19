@@ -1,0 +1,362 @@
+{
+  "episodeId": "prophecy-zenpen",
+  "sources": [
+    {
+      "key": "p01_mof_jgb",
+      "title": "財務省「国債金利情報」— 10 年債の日次の利回り (2025-11-17 1.745%・2026-10-07 3.111%・これより高いのは 1996-08-27 の 3.179% が最後)",
+      "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm",
+      "accessed": "2026-12-13",
+      "chapter": 2
+    },
+    {
+      "key": "p01_boj_plan",
+      "title": "日本銀行「長期国債の買入れ計画について」(2026-06-16) — 2027 年 4 月以降は月 2 兆円程度・急上昇時の増額と指値オペ",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260616b.pdf",
+      "accessed": "2026-11-29",
+      "chapter": 2
+    },
+    {
+      "key": "p01_mof_plan",
+      "title": "財務省「令和8年度国債発行計画のポイント」— 超長期債の市中発行額",
+      "url": "https://www.mof.go.jp/jgbs/issuance_plan/fy2026/highlight251226.pdf",
+      "accessed": "2026-11-29",
+      "chapter": 2
+    },
+    {
+      "key": "p02_nh_rsa",
+      "title": "ニューハンプシャー州法 RSA 6:8-d — 公的資金の 5% までを時価総額 5,000 億ドル超のデジタル資産と貴金属に",
+      "url": "https://gc.nh.gov/rsa/html/I/6/6-8-d.htm",
+      "accessed": "2026-11-29",
+      "chapter": 4
+    },
+    {
+      "key": "p02_az_law",
+      "title": "アリゾナ州 2025 年法律第 150 号 (HB 2749) — ビットコインとデジタル資産の準備基金・2025-05-07 知事の承認",
+      "url": "https://www.azleg.gov/legtext/57leg/1R/laws/0150.htm",
+      "accessed": "2026-12-02",
+      "chapter": 4
+    },
+    {
+      "key": "p02_tx_sb21",
+      "title": "テキサス州議会「89(R) SB 21」の経過と成立版の条文 — 2025 年 6 月の知事の署名・州の財政の外の準備金",
+      "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB21",
+      "accessed": "2026-12-02",
+      "chapter": 4
+    },
+    {
+      "key": "p02_hr8957",
+      "title": "米下院 H.R. 8957「American Reserve Modernization Act of 2026」委員会の報告版 (2026-11-24・Report No. 119-894) — 第 8 条 州の任意の参加と分けた口座",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8957rh/html/BILLS-119hr8957rh.htm",
+      "accessed": "2026-12-02",
+      "chapter": 4
+    },
+    {
+      "key": "p05_billstatus",
+      "title": "米議会の法案の公式記録 (govinfo BILLSTATUS) H.R.3633 — 2026-09-15 上院の討論終結の採決 49 対 50 (Record Vote 234)・同日の Tillis 議員の再審議の動議が最後の記録",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3633.xml",
+      "accessed": "2026-12-05",
+      "chapter": 5
+    },
+    {
+      "key": "p05_senate_record",
+      "title": "米議会 議事録 (Congressional Record) 上院 2026-09-15 — H.R.3633 の討論終結の採決 49 対 50",
+      "url": "https://www.govinfo.gov/content/pkg/CREC-2026-09-15/pdf/CREC-2026-09-15-senate.pdf",
+      "accessed": "2026-12-05",
+      "chapter": 5
+    },
+    {
+      "key": "p05_npr_midterms",
+      "title": "NPR「2026 midterms: Congress balance of power」(2026-11-03) — 民主党が上下両院の多数を獲得",
+      "url": "https://www.npr.org/2026/11/03/g-s1-149526/2026-midterms-congress-balance-of-power",
+      "accessed": "2026-12-05",
+      "chapter": 5
+    },
+    {
+      "key": "p05_sec_proposal",
+      "title": "官報 2026-17183「Regulation Crypto Assets」(SEC の規則案・2026-08-21 掲載・意見の締め切り 10/20)",
+      "url": "https://www.federalregister.gov/documents/2026/08/21/2026-17183/regulation-crypto-assets",
+      "accessed": "2026-12-05",
+      "chapter": 5
+    },
+    {
+      "key": "p05_cftc_anprm",
+      "title": "官報 2026-20888「Regulation Crypto Asset Transactions and Regulation Crypto Asset Markets」(CFTC の事前の規則案・2026-10-13 掲載・意見の締め切り 12/14)",
+      "url": "https://www.federalregister.gov/documents/2026/10/13/2026-20888/regulation-crypto-asset-transactions-and-regulation-crypto-asset-markets",
+      "accessed": "2026-12-05",
+      "chapter": 5
+    },
+    {
+      "key": "p06_mof_1203",
+      "title": "財務省「日米財務大臣会談 (令和8年12月3日 (木))」— 8 月の日米協調介入時のプレス声明のラインに沿って、高い警戒感をもって連携することで一致",
+      "url": "https://www.mof.go.jp/policy/international_policy/convention/dialogue/20261203171208.html",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "p06_mof_q3",
+      "title": "財務省「Foreign Exchange Intervention Operations (July–September 2026)」— 合計 15 兆 3,993 億円 (7/30・7/31・8/3 の円買い)",
+      "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "p06_mof_0803",
+      "title": "財務省「Statement by Ms. KATAYAMA Satsuki, Minister of Finance」(2026-08-03) — 米財務省と協調して円を買った・さらなる共同介入をためらわない",
+      "url": "https://www.mof.go.jp/english/public_relations/statement/others/20260803073000.html",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "p06_nyfed_q3",
+      "title": "ニューヨーク連銀「Treasury and Federal Reserve Foreign Exchange Operations, July–September 2026」— 7/31 に米財務省の代理で 794 億円の円買い・164 円前後から 155 円前後へ",
+      "url": "https://www.newyorkfed.org/medialibrary/media/newsevents/news/markets/2026/q3-2026-fx-quarterly-report.pdf",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "p06_ecb_ref",
+      "title": "欧州中央銀行「Euro foreign exchange reference rates」— 2026-12-04 の USD 1.0801・JPY 173.95 (ドル円 161.05 円に換算)",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "p06_mof_data",
+      "title": "財務省「外国為替平衡操作の実施状況 統計表一覧」— 1991 年 4 月からの介入の全実績 (2023 年・2025 年は介入なし)",
+      "url": "https://www.mof.go.jp/policy/international_policy/reference/feio/data/index.html",
+      "accessed": "2026-12-06",
+      "chapter": 3
+    },
+    {
+      "key": "p09_fr_ta",
+      "title": "Federal Register「Transfer Agent Rules」(2026-09-04) — File No. S7-2026-30・意見の締め切り 2026-11-03・1977 年 6 月 16 日の規則 17Ad-1〜7 の採択・名簿の正本 (master securityholder file) と分散型台帳",
+      "url": "https://www.federalregister.gov/documents/2026/09/04/2026-18190/transfer-agent-rules",
+      "accessed": "2026-12-09",
+      "chapter": 5
+    },
+    {
+      "key": "p09_sec_ta",
+      "title": "SEC「Transfer Agent Rules」(Release No. 34-106246・2026-09-01) — 提案の本文",
+      "url": "https://www.sec.gov/files/rules/proposed/2026/34-106246.pdf",
+      "accessed": "2026-12-09",
+      "chapter": 5
+    },
+    {
+      "key": "p09_sec_bd",
+      "title": "SEC「SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets」(2026-12-08・press release 2026-126) — 証券会社によるトークン化した証券の保管の要件を明確にする",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+      "accessed": "2026-12-09",
+      "chapter": 5
+    },
+    {
+      "key": "p10_wgc_q3",
+      "title": "World Gold Council「Gold Demand Trends Q3 2026 — Central Banks」— 7〜9 月の買い越し 321 トン・1〜9 月 675 トン",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "p10_wgc_fy2025",
+      "title": "World Gold Council「Gold Demand Trends Full Year 2025 — Central Banks」(2026-01-29) — 2010〜2021 年の年平均 473 トン・ポーランドの保有 550 トンと目標",
+      "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/central-banks",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "p10_wgc_oct",
+      "title": "World Gold Council「Central bank gold buying marches on in October」(2026-12-03) — 10 月の買い越し 40 トン・7 か月連続・ポーランドの年初来 140 トン",
+      "url": "https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "p10_safe_reserves",
+      "title": "国家外汇管理局「官方储备资产」(2026-12-07 公表) — 金 7,830 万オンス (10 月末) → 7,894 万オンス (11 月末)",
+      "url": "https://www.safe.gov.cn/safe/2026/0206/27116.html",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "lvm_feature",
+      "title": "LiveMakers 特集「2027年の予言」— 20 枚の予言の札の一覧",
+      "url": "https://livemakers.com/ja/features/2027-prophecy",
+      "accessed": "2026-12-12",
+      "chapter": 1
+    },
+    {
+      "key": "p01_mof_jgbcm",
+      "title": "財務省「国債金利情報」日次 CSV — 10 年債 12/3 2.810% → 12/10 2.681% (12 月の一服)",
+      "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
+      "accessed": "2026-12-12",
+      "chapter": 2
+    },
+    {
+      "key": "p13_us_yield",
+      "title": "米財務省「Daily Treasury Par Yield Curve Rates」2026 年 — 10 年債 1/2 は 4.19%・9/15 に 5.00%・2026 年の最高 10/5 の 5.31%・12/11 は 4.88%",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "accessed": "2026-12-13",
+      "chapter": 2
+    },
+    {
+      "key": "p13_refunding",
+      "title": "米財務省 四半期の発行計画と発行の助言委員会 (TBAC) の報告 (2026-11-04) — 「今後数四半期は維持」(「少なくとも」を外した)・「利付債の入札規模の増額が FY27 の後半に必要」",
+      "url": "https://home.treasury.gov/news/press-releases/sb0679",
+      "accessed": "2026-12-04",
+      "chapter": 2
+    },
+    {
+      "key": "p13_mts",
+      "title": "米財務省 月次財政報告 (2026 年 9 月号) — FY2026 の財政赤字 1.992 兆ドル",
+      "url": "https://www.fiscal.treasury.gov/reports-statements/mts/",
+      "accessed": "2026-12-04",
+      "chapter": 2
+    },
+    {
+      "key": "p18_ratings",
+      "title": "フランス国債庁 (AFT)「France's credit ratings」— ムーディーズ Aa3 ネガティブ (2026-10-23)・フィッチ A+ ネガティブ (10-30)・S&P A+ ネガティブ (11-27)",
+      "url": "https://www.aft.gouv.fr/en/frances-credit-ratings",
+      "accessed": "2026-12-12",
+      "chapter": 2
+    },
+    {
+      "key": "p18_budget",
+      "title": "France 24 (2026-12-11) — 2027 年の社会保障と国の予算に憲法 49 条 3 項 (採決を省く手続き)・不信任の動議は 125 票と 172 票で否決 (必要 288)・最終の成立は 12/18 の見込み (報道)",
+      "url": "https://www.france24.com/fr/france/20261211-budget-lecornu-devrait-%C3%A9chapper-aux-premi%C3%A8res-motions-de-censure-mais-reste-sous-pression",
+      "accessed": "2026-12-12",
+      "chapter": 2
+    },
+    {
+      "key": "p13_fomc",
+      "title": "米 FRB FOMC 声明 (2026-12-09) — 政策金利を 0.25 ポイント引き上げ 4.00〜4.25% に (12 対 0)・2026 年は 9 月に続く 2 回めの利上げ",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "accessed": "2026-12-12",
+      "chapter": 2
+    },
+    {
+      "key": "p12_nevada",
+      "title": "米連邦最高裁 No. 26-344 ネバダ州の書面 (2026-12-07) — 控訴裁で勝った州も、この事件の受理を求める",
+      "url": "https://www.supremecourt.gov/DocketPDF/26/26-344/434815/20261207163727539_26-344%20-%20CDNA%20v.%20Nevada%20-%20Brief%20for%20State%20Respondents.pdf",
+      "accessed": "2026-12-12",
+      "chapter": 5
+    },
+    {
+      "key": "p18_ecb_yields",
+      "title": "ECB Data Portal — 長期金利の月平均 (IRS.M.FR / DE / IT.L.L40.CI.0000.EUR.N.Z) — フランスがイタリアを 8〜11 月の 4 か月続けて上回る",
+      "url": "https://data.ecb.europa.eu/data/datasets/IRS",
+      "accessed": "2026-12-11",
+      "chapter": 2
+    },
+    {
+      "key": "p18_election",
+      "title": "フランス政府「Présidentielle 2027」— 第 1 回 2027-04-18・決選 2027-05-02",
+      "url": "https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles",
+      "accessed": "2026-12-11",
+      "chapter": 2
+    },
+    {
+      "key": "p14_mufg",
+      "title": "三菱 UFJ 銀行・みずほ銀行・三井住友銀行 共同発表 (2026-06-10) — 円建てステーブルコインの 2026 年度中の実取引の開始をめざす",
+      "url": "https://www.bk.mufg.jp/news/news2026/pdf/news0610.pdf",
+      "accessed": "2026-12-11",
+      "chapter": 4
+    },
+    {
+      "key": "p14_poc",
+      "title": "PR TIMES (2026-10-16) — 3 行の共同のステーブルコインの実証 (7/17〜23・三菱商事の拠点間の支払いを想定・発行から償還まで)",
+      "url": "https://prtimes.jp/main/html/rd/p/000000384.000036656.html",
+      "accessed": "2026-12-11",
+      "chapter": 4
+    },
+    {
+      "key": "p01_boj_1218",
+      "title": "日本銀行「金融市場調節方針の変更について」(2026-12-18) — 無担保コールレートを 1.5% 程度へ (賛成 7 反対 2)。国債の買入れには触れていない (6/16 の計画は変わらず)",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "accessed": "2026-12-18",
+      "chapter": 2
+    },
+    {
+      "key": "p14_mufg_usd",
+      "title": "MUFG Bank (2026-09-02) — Twenty-one leading international financial institutions (Fidelity Investments などを含む) がドルのステーブルコインの新会社を設立",
+      "url": "https://www.bk.mufg.jp/global/newsroom/news2026/pdf/newse0902.pdf",
+      "accessed": "2026-12-18",
+      "chapter": 4
+    },
+    {
+      "key": "p14_fsa",
+      "title": "金融庁 研究会 (2026-11-02) 事務局資料 — 3 メガバンクのステーブルコインの実取引を「今年度中に開始予定」・主要国の大手銀行 21 行の共同会社",
+      "url": "https://www.fsa.go.jp/singi/digital_2026/shiryo/261102/jimukyoku.pdf",
+      "accessed": "2026-12-11",
+      "chapter": 4
+    },
+    {
+      "key": "p14_fdic",
+      "title": "FDIC (2026-12-10) — GENIUS 法を実施する最終規則・施行 2027-01-18",
+      "url": "https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act",
+      "accessed": "2026-12-11",
+      "chapter": 4
+    },
+    {
+      "key": "p12_docket",
+      "title": "米連邦最高裁 事件記録 No. 26-299 (Flaherty v. KalshiEX) — 2026-09-02 申立て・12/7 Kalshi の答弁書",
+      "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-299.html",
+      "accessed": "2026-12-11",
+      "chapter": 5
+    },
+    {
+      "key": "p12_cftc_states",
+      "title": "CFTC (9326-26) — ルイジアナ州を提訴 (州への提訴は 12 州目)",
+      "url": "https://www.cftc.gov/PressRoom/PressReleases/9326-26",
+      "accessed": "2026-12-11",
+      "chapter": 5
+    },
+    {
+      "key": "p12_cftc_rule",
+      "title": "CFTC「予測市場 — 公共の利益の判定」最終規則 (12/4 承認・2026-12-09 官報 91 FR 80646・RIN 3038-AF65)",
+      "url": "https://www.federalregister.gov/citation/91-FR-80646",
+      "accessed": "2026-12-11",
+      "chapter": 5
+    },
+    {
+      "key": "p18_ec_opinion",
+      "title": "欧州委員会 フランスの 2027 年の予算案への意見 (2026-11-24・C(2026) 9506) — 委員会の見通し 赤字 2027 年 5.4%・債務 122.1%・過剰赤字の手続きは保留",
+      "url": "https://economy-finance.ec.europa.eu/document/download/d9859437-3474-40c0-a9a9-3c4924ee7601_en?filename=C_2026_9506_1_EN_France_v2.pdf",
+      "accessed": "2026-12-11",
+      "chapter": 2
+    },
+    {
+      "key": "p18_tpi",
+      "title": "ECB (2022-07-21) — 伝達保護措置 (TPI)・使う条件に EU の財政の決まりを守っていること",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220721_1~973e6e7273.en.html",
+      "accessed": "2026-12-11",
+      "chapter": 2
+    },
+    {
+      "key": "p13_tic",
+      "title": "米財務省 TIC「Major Foreign Holders of Treasury Securities」— 日本 2026 年 4 月 1 兆 2,099 億ドル → 9 月 1 兆 631 億ドル・国別 1 位",
+      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html",
+      "accessed": "2026-12-04",
+      "chapter": 3
+    },
+    {
+      "key": "p14_defillama",
+      "title": "DefiLlama Stablecoins — 米ドル建ての流通総額 2026-05-17 3,123 億ドル (過去最高) → 2026-12-10 2,808 億ドル",
+      "url": "https://defillama.com/stablecoins",
+      "accessed": "2026-12-11",
+      "chapter": 4
+    },
+    {
+      "key": "p12_ca_ag",
+      "title": "カリフォルニア州司法長官 (2026-12-02) — Kalshi を違法なスポーツ賭博として提訴",
+      "url": "https://oag.ca.gov/node/633691",
+      "accessed": "2026-12-11",
+      "chapter": 5
+    },
+    {
+      "key": "p12_bio",
+      "title": "米連邦最高裁 No. 26-299 Kalshi の答弁書 (2026-12-07) — 「まだ当裁判所の審理に熟していない」",
+      "url": "https://www.supremecourt.gov/DocketPDF/26/26-299/434729/20261207120920150_26-299%20Flaherty%20BIO.pdf",
+      "accessed": "2026-12-11",
+      "chapter": 5
+    }
+  ]
+}

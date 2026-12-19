@@ -259,6 +259,25 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(33);
   });
 
+  it("prophecy-zenpen は第 26 回・6 章・YouTube 概要欄と同じ時刻・出典 51 件・シリーズ「特集 2027年の予言 #1」を持つ", () => {
+    const video = getVideoBySlug("prophecy-2027-zenpen-money-remade");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("prophecy-zenpen");
+    expect(video!.episodeNumber).toBe(26);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "02:19",
+      "06:42",
+      "09:58",
+      "13:21",
+      "16:49",
+    ]);
+    expect(video!.durationSeconds).toBe(18 * 60 + 48);
+    expect(video!.youtubeVideoId).toBe("jsiGyioqwmM");
+    expect(video!.sources).toHaveLength(51);
+    expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #1");
+  });
+
   it("wonder-02 は第 25 回・9 章・YouTube 概要欄と同じ時刻・出典 24 件・シリーズ「未来の謎解き #2」を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("wonder-02-ai-department-2027");
     expect(video).not.toBeNull();
@@ -279,7 +298,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.youtubeVideoId).toBe("uyCyBuzE5vw");
     expect(video!.sources).toHaveLength(24);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
-    expect(getLatestPostedVideo()?.slug).toBe("wonder-02-ai-department-2027");
+    expect(getLatestPostedVideo()?.slug).toBe("prophecy-2027-zenpen-money-remade");
   });
 
   it("news-01 は第 24 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #1」を持つ", () => {
@@ -574,12 +593,25 @@ function seriesDir(entries: Array<{ slug: string; episodeNumber: number; series?
 }
 
 describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () => {
-  it("回の名前は ep + 3 桁のほか、英小文字 + 2 桁 (wonder-01) も通す", () => {
+  it("回の名前は ep + 3 桁のほか、英小文字 + 2 桁 (wonder-01) と 前編・後編 (prophecy-zenpen) も通す", () => {
     const load = loadMutated((meta, sources) => {
       meta.episodeId = "wonder-01";
       sources.episodeId = "wonder-01";
     });
     expect(load()[0].episodeId).toBe("wonder-01");
+    for (const episodeId of ["prophecy-zenpen", "prophecy-kouhen"]) {
+      const loadHalf = loadMutated((meta, sources) => {
+        meta.episodeId = episodeId;
+        sources.episodeId = episodeId;
+      });
+      expect(loadHalf()[0].episodeId).toBe(episodeId);
+    }
+    expect(() =>
+      loadMutated((meta, sources) => {
+        meta.episodeId = "prophecy-zenpen2";
+        sources.episodeId = "prophecy-zenpen2";
+      })(),
+    ).toThrow();
     expect(() =>
       loadMutated((meta, sources) => {
         meta.episodeId = "wonder01";
@@ -617,7 +649,8 @@ describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () 
   it("札の文字はシリーズ名と番号", () => {
     expect(videoSeriesLabel({ id: "future-mysteries", number: 1 })).toBe("未来の謎解き #1");
     expect(videoSeriesLabel({ id: "ai-robot-2050", number: 2 })).toBe("AI とロボットの 2050 年 #2");
-    expect(VIDEO_SERIES_IDS).toEqual(["future-mysteries", "ai-robot-2050", "financial-reboot"]);
+    expect(videoSeriesLabel({ id: "prophecy-2027", number: 2 })).toBe("特集 2027年の予言 #2");
+    expect(VIDEO_SERIES_IDS).toEqual(["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027"]);
   });
 });
 
@@ -643,6 +676,7 @@ describe("シリーズを始める前の、同じテーマの回 (2026-12-06 田
     );
     expect(finance.map((video) => video.episodeId)).toContain("ep021");
     expect(getEarlierVideosForSeries("ai-robot-2050")).toEqual([]);
+    expect(getEarlierVideosForSeries("prophecy-2027")).toEqual([]);
   });
 
   it("札の付いた回は、id が表にあっても添えない", () => {
