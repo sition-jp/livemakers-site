@@ -1,0 +1,75 @@
+{
+  "episodeId": "news-02",
+  "sources": [
+    {
+      "key": "anthropic1218",
+      "title": "Anthropic — Expanding our safeguards on AI research (2026-12-18)",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "accessed": "2026-12-19",
+      "chapter": 1
+    },
+    {
+      "key": "mccandlish1218",
+      "title": "Sam McCandlish (Anthropic) の X の告知 (2026-12-18)",
+      "url": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+      "accessed": "2026-12-19",
+      "chapter": 2
+    },
+    {
+      "key": "amodei_pace2",
+      "title": "Dario Amodei — We Must Pace the Frontier, Part 2 (2026-11)",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "accessed": "2026-12-19",
+      "chapter": 3
+    },
+    {
+      "key": "openai_sol",
+      "title": "OpenAI — Previewing GPT-5.6 Sol (2026-06-26)",
+      "url": "https://openai.com/index/previewing-gpt-5-6-sol/",
+      "accessed": "2026-12-19",
+      "chapter": 4
+    },
+    {
+      "key": "anthropic_distill",
+      "title": "Anthropic — Strengthening our defenses against distillation attacks (2026-10-12)",
+      "url": "https://www.anthropic.com/news/distillation-defenses",
+      "accessed": "2026-12-19",
+      "chapter": 4
+    },
+    {
+      "key": "mccandlish1208",
+      "title": "Sam McCandlish (Anthropic) の X の投稿 — 暗号を破る手法への利用制限 (2026-12-08)",
+      "url": "https://x.com/Sam_McCandlish/status/2130348692603597277",
+      "accessed": "2026-12-19",
+      "chapter": 4
+    },
+    {
+      "key": "lvm_dd",
+      "title": "LiveMakers Deep Dive — Anthropic の AI 研究遮断、半導体の次に囲われるアルゴリズム (2026-12-19)",
+      "url": "https://livemakers.com/ja/articles/deep-dive-20261219-d4e9dc4c",
+      "accessed": "2026-12-19",
+      "chapter": 5
+    },
+    {
+      "key": "hoskinson",
+      "title": "Charles Hoskinson の X の引用の投稿 (2026-12-19)",
+      "url": "https://x.com/IOHK_Charles/status/2134127299738136945",
+      "accessed": "2026-12-19",
+      "chapter": 5
+    },
+    {
+      "key": "hf_incident",
+      "title": "Hugging Face — Security incident disclosure — July 2026 (2026-07-16)",
+      "url": "https://huggingface.co/blog/security-incident-july-2026",
+      "accessed": "2026-12-19",
+      "chapter": 5
+    },
+    {
+      "key": "deepseek_v3",
+      "title": "DeepSeek-AI — DeepSeek-V3 Technical Report (arXiv 2412.19437・2024-12-27)",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "accessed": "2026-12-19",
+      "chapter": 5
+    }
+  ]
+}
