@@ -1,6 +1,6 @@
 {
   "marketCapAsOfJst": "2026-12-06",
-  "updatedJst": "2026-12-12",
+  "updatedJst": "2026-12-20",
   "chains": [
     {
       "key": "bitcoin",
@@ -24,7 +24,7 @@
             "labelJa": "BIP-360 (P2MR)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "P2PKH・P2SH・P2WPKH などハッシュ型の出力は、送金に使うまで公開鍵が見えない (アドレスを使い回すと見えたままになる)。P2PK (初期の形式)・P2MS (古い複数署名の形式)・Taproot (bc1p で始まる) は、出力そのものに公開鍵が載る。",
@@ -34,25 +34,33 @@
             "labelJa": "BIP-360 (出力の形式ごとの長期露出の一覧)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "BIP-360 (P2MR) は Taproot から鍵での支出の経路を除いた新しい出力形式の提案で、公開鍵を長く晒す攻撃を防ぐ。量子耐性の署名そのものは別の提案に分ける。BIP-361 は旧署名を段階的に使えなくする案 (どちらも草案)。",
+        "text": "BIP-360 (P2MR) は Taproot から鍵での支出の経路を除いた新しい出力形式の案、BIP-361 は旧署名を段階的に使えなくする案 (どちらも草案)。開発者 10 人の「Waystone」案 (12/17 改訂) は P2MR に secp521r1 (より大きい楕円曲線)・SHRINCS (ハッシュ型署名・BIP-363 の PR は未マージ)・その組み合わせの鍵を置く。",
         "sources": [
           {
             "url": "https://raw.githubusercontent.com/bitcoin/bips/master/bip-0360.mediawiki",
-            "labelJa": "BIP-360 本文 (Status: Draft)"
+            "labelJa": "BIP-360 本文 (Status: Draft・0.13.0)"
           },
           {
             "url": "https://raw.githubusercontent.com/bitcoin/bips/master/bip-0361.mediawiki",
             "labelJa": "BIP-361 本文 (Status: Draft)"
+          },
+          {
+            "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+            "labelJa": "Delving Bitcoin: Waystone 案 (2026-12-17)"
+          },
+          {
+            "url": "https://github.com/bitcoin/bips/pull/2407",
+            "labelJa": "bitcoin/bips PR #2407: BIP 363 SHRINCS (オープン)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "proposed"
       },
       "targetYear": {
-        "text": "公表なし。BIP-360 に有効化の時期や方式の記載は無い。BIP-361 は有効化から約 3 年後・約 5 年後という相対の年数のみで、西暦の目標は無い。",
+        "text": "公表なし。BIP-360 に有効化の時期や方式の記載は無い。BIP-361 は有効化から約 3 年後・約 5 年後という相対の年数のみで、西暦の目標は無い。Waystone 案の投稿にも有効化の日付は無い。",
         "sources": [
           {
             "url": "https://raw.githubusercontent.com/bitcoin/bips/master/bip-0360.mediawiki",
@@ -61,9 +69,13 @@
           {
             "url": "https://raw.githubusercontent.com/bitcoin/bips/master/bip-0361.mediawiki",
             "labelJa": "BIP-361 本文"
+          },
+          {
+            "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+            "labelJa": "Delving Bitcoin: Waystone 案 (2026-12-17)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "ソフトフォーク (後方互換のルール変更) なので、開発者の合意とノード運用者の採用で決まる。有効化の方式は提案に書かれていない。",
@@ -73,18 +85,22 @@
             "labelJa": "BIP-360 (Layer: Consensus soft fork)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "開発者 9 人 (Pieter Wuille・Matt Corallo ら) が 2026-12-04 に共同声明を出し、耐量子署名を最優先にすると表明した。2027 年 1 月末までに、耐量子署名の方式・Script への組み込み・新しい出力の形式 (1 つ以上) の提案をまとめる。個人としての署名で、組織を代表するものではない。",
+        "text": "開発者 10 人が 12/8 に出した設計案を、議論を受けて 2026-12-17 に「Waystone」として改訂した。旧署名を止める仕掛け (Tripwire) を外し、P2MR の出力に secp521r1・SHRINCS・その組み合わせの鍵を置く案にした。いずれも草案で、合意は成立していない。",
         "sources": [
           {
-            "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
-            "labelJa": "Delving Bitcoin: 耐量子署名を優先する共同声明 (2026-12-04)"
+            "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+            "labelJa": "Delving Bitcoin: Waystone 案 (2026-12-17)"
+          },
+          {
+            "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+            "labelJa": "Delving Bitcoin: 12/8 の設計案"
           }
         ],
-        "checkedJst": "2026-12-07",
-        "dateJst": "2026-12-04"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-18"
       }
     },
     {
@@ -101,11 +117,15 @@
         "text": "アカウントは ECDSA (secp256k1)、バリデーター (承認役) の投票は BLS 署名。ブロブ用の KZG 約束 (データ検証の仕組み) も楕円曲線を使う。",
         "sources": [
           {
+            "url": "https://pq.ethereum.org/faq/",
+            "labelJa": "EF 量子耐性チーム: FAQ (アカウントは ECDSA・検証役は BLS・データは KZG)"
+          },
+          {
             "url": "https://ethereum.org/roadmap/security/quantum-resistance/",
             "labelJa": "ethereum.org 量子耐性のロードマップ"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "送金を 1 回でもすると公開鍵がチェーンに載る。受け取るだけのアカウントはアドレス (公開鍵のハッシュ) しか見えない。",
@@ -115,65 +135,65 @@
             "labelJa": "ethereum.org 量子耐性のロードマップ"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "Lean Ethereum の計画で、検証者の署名を BLS からハッシュ型の leanXMSS (leanSig) へ替え、leanVM でまとめる。この合意側は開発用ネット (pq-devnet) で動いており、10 以上のクライアントチームが毎週の相互接続テストに参加している。アカウント側は EIP-8141 (草案) で各自が量子耐性の署名へ移れるようにする案で、次のハードフォーク Hegotá で検討中。",
+        "text": "Lean Ethereum の計画で、検証者の署名を BLS からハッシュ型の leanXMSS へ替え、leanVM でまとめる。開発用ネットで動作中。Hegotá に EIP-8141 (口座が署名の種類を選ぶ案)・EIP-8483 (検証役の鍵の事前登録)・口座移行用の EIP-7851・EIP-8151 が入る方向。検証役の署名の切り替えは次の Izar で、方式は未決。",
         "sources": [
           {
-            "url": "https://pq.ethereum.org/",
-            "labelJa": "EF 量子耐性チームのサイト"
+            "url": "https://pq.ethereum.org/plan/",
+            "labelJa": "EF 量子耐性チーム: 計画 (2026-12-19 更新・案を含む)"
           },
           {
-            "url": "https://ethereum.org/roadmap/security/quantum-resistance/",
-            "labelJa": "ethereum.org 量子耐性のロードマップ"
-          },
-          {
-            "url": "https://github.com/leanEthereum/pm/blob/main/breakout-rooms/leanConsensus/pq-interop/pq-devnet-4.md",
-            "labelJa": "Lean Ethereum: pq-devnet-4 の計画"
+            "url": "https://ethereum-magicians.org/t/30625",
+            "labelJa": "ACDE #251 の記録 (2026-12-17)"
           },
           {
             "url": "https://eips.ethereum.org/EIPS/eip-8141",
             "labelJa": "EIP-8141 (Status: Draft)"
+          },
+          {
+            "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8483.md",
+            "labelJa": "EIP-8483 (Status: Draft)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "implementing"
       },
       "targetYear": {
-        "text": "2029 年 12 月までに L1 (本体) を 3 層とも量子耐性にする、とイーサリアム財団が掲げる。ethereum.org は 2029 年ごろを目標とし、ただし確約ではないとしている。",
+        "text": "ethereum.org は 2026 年 12 月時点で、量子耐性の取引のメインネットを 2027 年前半、ウォレットが新しい署名を選べる第 1 段を Hegotá の 2027 年第 1 四半期と置く。どれも目標で、確定した日付は無い。",
         "sources": [
-          {
-            "url": "https://blog.ethereum.org/2026/09/07/protocol-priorities",
-            "labelJa": "EF の優先事項の投稿 (2026-09-07)"
-          },
           {
             "url": "https://ethereum.org/roadmap/security/quantum-resistance/",
             "labelJa": "ethereum.org 量子耐性のロードマップ"
+          },
+          {
+            "url": "https://pq.ethereum.org/faq/",
+            "labelJa": "EF 量子耐性チーム: FAQ (目標は 2027 年前半)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "All Core Devs (クライアント開発者の定例会) での合意と、各クライアントの実装・ノード運用者の採用 (ハードフォーク)。",
         "sources": [
           {
-            "url": "https://pq.ethereum.org/",
-            "labelJa": "EF 量子耐性チームのサイト"
+            "url": "https://pq.ethereum.org/plan/",
+            "labelJa": "EF 量子耐性チーム: 計画 (2026-12-19 更新)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "2026-12-03 の All Core Devs で、次のハードフォーク Hegotá の範囲は決まらず、量子耐性を中心にした小さな内容で 3〜4 月の配備を目指す案が出た。",
+        "text": "2026-12-17 の All Core Devs (実行層) #251 で、Hegotá の範囲に口座移行用の EIP-7851・EIP-8151 を入れる方向とし、仕様の凍結を 12/29 の次回で目指すことにした。Glamsterdam のメインネットは 2027-01-26 のまま。",
         "sources": [
           {
-            "url": "https://ethereum-magicians.org/t/all-core-devs-execution-acde-250-december-3-2026/30463",
-            "labelJa": "ACDE #250 の記録 (2026-12-03)"
+            "url": "https://ethereum-magicians.org/t/30625",
+            "labelJa": "ACDE #251 の記録 (2026-12-17)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-03"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-17"
       }
     },
     {
@@ -194,7 +214,7 @@
             "labelJa": "BSC 量子耐性移行レポート (2026-05-14)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "BSC はアドレスを使い回す方式のため、一度でも取引を送ったアドレスは公開鍵が公開済みになる (BNB Chain の移行ロードマップ BEP-713 の記述)。",
@@ -204,32 +224,44 @@
             "labelJa": "BEP-713 (PR #713・未マージ) フェーズ 2 の説明"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "BEP-713 は BSC の移行ロードマップ (情報提供型の提案) で、検証用の組み込み関数 (BEP-736)、通信、アカウントと署名、投票の集約の 4 段階。アカウントは住所を変えずに量子耐性の鍵を任意で登録できる形を目指す。BEP-713 は未マージ、BEP-736 は草案。",
+        "text": "Hooke ハードフォークが BEP-736 (ML-DSA-65・SLH-DSA-SHA2-128s の署名を検証する組み込み関数) を入れ、テストネット Chapel で 2026-12-21 に有効になる予定 (クライアント v1.8.3 公開済み)。BEP-713 は 4 段階の移行ロードマップ (情報提供型・PR は未マージ)。アカウントは住所を変えずに任意で量子耐性の鍵を登録する形を目指す。",
         "sources": [
+          {
+            "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
+            "labelJa": "BNB Chain 公式ドキュメント: Hooke ハードフォークの告知"
+          },
+          {
+            "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+            "labelJa": "BSC v1.8.3 リリースノート (2026-12-17)"
+          },
           {
             "url": "https://github.com/bnb-chain/BEPs/pull/713",
             "labelJa": "BEP-713 (PR #713・未マージ)"
           },
           {
-            "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
-            "labelJa": "BNB Chain 公式ブログ (2026-12-03)"
+            "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+            "labelJa": "BEP-736 (Status: Draft)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "proposed"
       },
       "targetYear": {
-        "text": "公表なし。テストネットは 2027 年 1 月ごろを目標とするが、メインネットの有効化日は未発表。",
+        "text": "Hooke のメインネットは 2027 年 1 月中旬〜下旬が目標で、正確な日時は別途発表とされる。Hooke は検証用の組み込み関数のみ。アカウント側 (BEP-713 のフェーズ 2) に日付の記載は無い。",
         "sources": [
           {
-            "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
-            "labelJa": "BNB Chain 公式ブログ (2026-12-03)"
+            "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
+            "labelJa": "BNB Chain 公式ドキュメント: Hooke ハードフォークの告知"
+          },
+          {
+            "url": "https://github.com/bnb-chain/BEPs/pull/713",
+            "labelJa": "BEP-713 (PR #713・未マージ)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "BEP (改善提案) の手続きで決まる。合意の仕組みや経済設計を変える BEP はガバナンス投票が必要で、投票するのは BNB をステーキングした人 (ステーキング・クレジットの保有者・7 日間・投票率 10% 以上が条件)。BEP-713 も、フェーズ 2・3 はこの手続きに従うとしている。",
@@ -247,18 +279,22 @@
             "labelJa": "BEP-713 (PR #713)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "BNB Chain が 2026-12-03 に BEP-713 / BEP-736 を紹介する公式ブログを出し、テストネットを 4〜8 週間後 (2027 年 1 月ごろ) に出す目標を示した。",
+        "text": "BSC v1.8.3 が 2026-12-17 に公開され、Hooke ハードフォークで BEP-736 を有効にする。テストネット Chapel では 2026-12-21 06:30 UTC (日本時間 15:30)、メインネットは 1 月中旬〜下旬が目標。",
         "sources": [
           {
-            "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
-            "labelJa": "BNB Chain 公式ブログ (2026-12-03)"
+            "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+            "labelJa": "BSC v1.8.3 リリースノート (2026-12-17)"
+          },
+          {
+            "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
+            "labelJa": "BNB Chain 公式ドキュメント: Hooke ハードフォークの告知"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-03"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-17"
       }
     },
     {
@@ -279,7 +315,7 @@
             "labelJa": "XLS 提案 #295 (Post-Quantum Signatures)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "取引に署名するたびに、そのアカウントの公開鍵がチェーンに載る。",
@@ -289,22 +325,23 @@
             "labelJa": "Ripple「XRP レジャーの量子耐性への備え」(2026-04-20)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "XLS 草案 #295 は NIST 標準の ML-DSA-44 (Dilithium) を新しい鍵の種類として足し、アカウント・検証役・ノード間の署名に使う案 (アップデート名は Quantum)。XLS 番号は未割り当てで、rippled の xrplf/quantum ブランチに実装がある。",
+        "text": "XLS 草案 #295 は NIST 標準の ML-DSA-44 (Dilithium) を新しい鍵の種類として足す案 (アップデート名は Quantum)。XRPL Foundation は試験網 AlphaNet で ML-DSA-44・UOV・Falcon-512・SHRINCS の 4 方式を試し、検証役の鍵を移す訓練を済ませた。メインネットには未搭載で、方式は選ばれておらず、日付は未定。",
         "sources": [
           {
             "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
-            "labelJa": "XLS 提案 #295 (Draft)"
+            "labelJa": "XLS 提案 #295 (Status: Draft)"
           },
           {
-            "url": "https://github.com/Transia-RnD/rippled/pull/27",
-            "labelJa": "rippled 実装 PR (移行先 xrplf/quantum)"
+            "url": "https://pages.xrpl.foundation/quantum-migration/",
+            "labelJa": "XRPL Foundation: AlphaNet の量子耐性の移行の記録 (2026-12-16 更新)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "stage": "proposed"
+        "checkedJst": "2026-12-20",
+        "stage": "implementing",
+        "stageScopeJa": "試験網 AlphaNet のみ"
       },
       "targetYear": {
         "text": "2028 年までに量子耐性署名への完全な移行を終える、と Ripple が示している。",
@@ -322,24 +359,24 @@
           {
             "url": "https://xrpl.org/docs/concepts/networks-and-servers/amendments",
             "labelJa": "XRPL 公式: アメンドメント"
-          }
-        ],
-        "checkedJst": "2026-12-06"
-      },
-      "latest": {
-        "text": "2026-10-29 に、実装の作業が rippled の xrplf/quantum ブランチへ移った。XLS #295 では 11 月も第三者の検証コメントが続いている。",
-        "sources": [
-          {
-            "url": "https://github.com/Transia-RnD/rippled/pull/27",
-            "labelJa": "rippled 実装 PR #27 (クローズ・移行)"
           },
           {
-            "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
-            "labelJa": "XLS 提案 #295"
+            "url": "https://pages.xrpl.foundation/quantum-migration/",
+            "labelJa": "XRPL Foundation: 変更は検証役の投票で有効になると明記 (2026-12-16 更新)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-10-29"
+        "checkedJst": "2026-12-20"
+      },
+      "latest": {
+        "text": "XRPL Foundation が試験網 AlphaNet で、検証役の鍵を ML-DSA-44 (12/3)・UOV (12/5)・Falcon-512 (12/7)・SHRINCS (12/11) へ順に移す訓練を終えた (日付は協定世界時)。メインネットの日付は未定。",
+        "sources": [
+          {
+            "url": "https://pages.xrpl.foundation/quantum-migration/",
+            "labelJa": "XRPL Foundation: AlphaNet の量子耐性の移行の記録 (2026-12-16 更新)"
+          }
+        ],
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-12"
       }
     },
     {
@@ -360,7 +397,7 @@
             "labelJa": "Anza「量子の攻撃者から Solana を守る」"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "アカウントのアドレスが Ed25519 の公開鍵そのもの。そのため鍵は初めから見えている。",
@@ -370,25 +407,25 @@
             "labelJa": "Anza「量子の攻撃者から Solana を守る」"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "Anza の計画は 2 段階。第 1 段階は資産を守る (Falcon-512 署名と PQ Key Registry: 財布の Ed25519 鍵に量子耐性の鍵をひも付ける)。第 2 段階は合意の署名を Quantumglow (ハッシュ型の Ax) へ替える。Anza の量子耐性版 Agave を非公開の試作クラスター (10 台) で動かした段階で、公開のテストネットと提案文書 (SIMD) はまだない。",
+        "text": "Anza の計画は 2 段階。第 1 段階は資産を守る (財布の Ed25519 鍵に量子耐性の鍵をひも付ける PQ Key Registry など)、第 2 段階は合意の署名を Quantumglow へ替える。SIMD-0759 (署名の型を増やす案・Idea) と SIMD-0772 (量子耐性の確定の印を足す案・Draft) が出た。動作は 12/3 時点で非公開の試作クラスターのみ。",
         "sources": [
           {
             "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
             "labelJa": "Anza「AI 時代の Solana の量子耐性への道」(2026-12-03)"
           },
           {
-            "url": "https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing",
-            "labelJa": "Anza「Quantumglow」"
+            "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md",
+            "labelJa": "SIMD-0759 (型つきの取引の署名者)"
           },
           {
-            "url": "https://github.com/solana-foundation/solana-improvement-documents/pulls",
-            "labelJa": "SIMD の提案一覧 (量子耐性の採用済み提案なし)"
+            "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
+            "labelJa": "SIMD-0772 (PR #772・Draft)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "implementing"
       },
       "targetYear": {
@@ -413,18 +450,22 @@
             "labelJa": "Anza (2026-12-03)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "Anza が 2026-12-03 に計画を公表。2026-12-01 の非公開クラスターで量子耐性署名の取引を 6 時間、毎秒約 18,400 件処理した。",
+        "text": "SIMD-0759 (型つきの取引の署名者・ML-DSA-44 が最初の追加方式) が 2026-12-18 (日本時間) に取り込まれた。SIMD-0772 (Alpenglow に量子耐性の確定の印を足す案・Draft) は 12/17 に PR として出ている。",
         "sources": [
           {
-            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
-            "labelJa": "Anza (2026-12-03)"
+            "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md",
+            "labelJa": "SIMD-0759 (型つきの取引の署名者)"
+          },
+          {
+            "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
+            "labelJa": "SIMD-0772 (PR #772・Draft)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-03"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-18"
       }
     },
     {
@@ -445,7 +486,7 @@
             "labelJa": "TRON 開発者ドキュメント: アカウント"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "アドレスは公開鍵を Keccak-256 でハッシュ化した値の末尾 20 バイトから作る。アドレスには公開鍵そのものは載らない。",
@@ -455,25 +496,25 @@
             "labelJa": "TRON 開発者ドキュメント: アカウント"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "TIP-899「Post-Quantum Signature Support」(草案) が Falcon-512 (FN-DSA-512) と ML-DSA-44 の署名を、取引・ブロック生成・ノード間通信・コントラクトの検証に足す。方式ごとの提案投票で有効にする設計で、テストネット Nile では Falcon-512 が有効、ML-DSA-44 は未有効。本番にはこの設定がまだ無い。",
+        "text": "TIP-899 (草案) が量子耐性の署名を取引・ブロック生成・ノード間の接続・コントラクトの検証に足す案。方式は Falcon-512 (FN-DSA-512)・ML-DSA-44・SLH-DSA (12/18 に追加) で、有効化は提案投票 3 本に分ける設計。実装はテストネット Nile で試験中。本番の有効化はまだ無い。",
         "sources": [
           {
             "url": "https://github.com/tronprotocol/tips/issues/899",
-            "labelJa": "TRON TIP-899 (GitHub)"
+            "labelJa": "TRON TIP-899 (GitHub・Status: Draft)"
           },
           {
-            "url": "https://nile.trongrid.io/wallet/getchainparameters",
-            "labelJa": "Nile のチェーン設定 (getAllowFnDsa512 = 1)"
+            "url": "https://github.com/tronprotocol/java-tron/pull/7149",
+            "labelJa": "java-tron PR #7149 (署名の実装・release_post_quantum へ取り込み済み)"
           },
           {
-            "url": "https://api.trongrid.io/wallet/getchainparameters",
-            "labelJa": "本番のチェーン設定 (量子耐性の項目なし)"
+            "url": "https://github.com/tronprotocol/java-tron/pull/7150",
+            "labelJa": "java-tron PR #7150 (SLH-DSA・オープン)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "implementing"
       },
       "targetYear": {
@@ -484,10 +525,10 @@
             "labelJa": "TRON TIP-899 (GitHub)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
-        "text": "スーパー代表 (SR) によるオンチェーンの提案投票。期限の時点で、上位 27 人の SR のうち 18 人以上が承認していれば成立し、新しい命令などの機能もこの提案で有効になる。TIP-899 は方式ごとに提案を分けて有効化する設計。",
+        "text": "スーパー代表 (SR) によるオンチェーンの提案投票。期限の時点で、上位 27 人の SR のうち 18 人以上が承認していれば成立し、新しい命令などの機能もこの提案で有効になる。TIP-899 は方式ごとに提案を分け、全部で 3 本 (Falcon-512・ML-DSA-44・SLH-DSA) で有効にする設計。",
         "sources": [
           {
             "url": "https://developers.tron.network/docs/committee",
@@ -498,18 +539,18 @@
             "labelJa": "TRON TIP-899 (GitHub)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "TIP-899 の提案者 (メンテナ) が、本番の有効化前に独立した確認 (監査) を予定しているが、まだ確定していないと回答した。",
+        "text": "TIP-899 が 2026-12-18 に更新され、ハッシュ型で状態を持たない署名 SLH-DSA (FIPS 205) が Falcon-512・ML-DSA-44 に並ぶ第 3 の方式として加わった。提案者は、本番の有効化前に外部の監査と公表を行う方針を文書に書いている。",
         "sources": [
           {
             "url": "https://github.com/tronprotocol/tips/issues/899",
             "labelJa": "TRON TIP-899 (GitHub)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-11-18"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-18"
       }
     },
     {
@@ -547,19 +588,24 @@
         "checkedJst": "2026-12-06"
       },
       "plan": {
-        "text": "IO の 2026 年研究計画は、量子耐性の VRF の設計、Ouroboros の安全性証明、試作、移行戦略 (SIP) までを成果物に挙げる。CIP リポジトリに採録されたのは問題提起の CPS-0027 (署名) と CPS-0030 (合意) だけで、解決策の CIP 案 (署名の組み込み関数 ML-DSA・SLH-DSA、KES の葉を ML-DSA-44 にする案など) は PR のままで、番号の付いた採録はない。",
+        "text": "IO の 2026 年研究計画は、量子耐性の VRF の設計、Ouroboros の安全性証明、試作、移行戦略までを成果物に挙げる。CIP リポジトリでは、署名の組み込み関数 (ML-DSA・SLH-DSA) の CIP-0206 が 12/8 に番号付きで採録された (状態は Proposed)。KES の葉を ML-DSA-44 にする案、資格情報の移行案、移行ロードマップ案は PR で審査中。",
         "sources": [
           {
-            "url": "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano",
-            "labelJa": "IO: Cardano Vision 2026"
+            "url": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0206/README.md",
+            "labelJa": "CIP-0206 ML-DSA・SLH-DSA 署名検証の組み込み関数 (Status: Proposed)"
           },
           {
             "url": "https://github.com/cardano-foundation/CIPs/pulls?q=quantum",
             "labelJa": "CIP リポジトリ 量子関連 PR 一覧"
+          },
+          {
+            "url": "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano",
+            "labelJa": "IO: Cardano Vision 2026"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "stage": "discussion"
+        "checkedJst": "2026-12-20",
+        "stage": "proposed",
+        "stageScopeJa": "スマコンの署名検証だけ"
       },
       "targetYear": {
         "text": "公表なし。IO の計画は成果物の順序を示すだけで年は書かれていない。",
@@ -573,7 +619,7 @@
             "labelJa": "IO: 暗号の脅威と機敏性"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "ハードフォークの開始には、憲法委員会・DRep・SPO の 3 者すべての承認 (オンチェーン投票) が要る。CIP そのものは CIP 編集者のレビューで採択される。",
@@ -586,15 +632,15 @@
         "checkedJst": "2026-12-06"
       },
       "latest": {
-        "text": "IO の Kiayias 氏が、暗号は後から差し替えられる設計 (機敏性) にすべきだとする記事を公開。期限や移行の予定は書かれていない。",
+        "text": "移行の全体像を扱う技術ロードマップの CIP 案 (PR #1371) が CIP リポジトリに出された。方式の選定と有効化の時期は未定と明記され、審査はこれから。",
         "sources": [
           {
-            "url": "https://www.iog.io/news/threats-against-cryptography-and-the-case-for-agility",
-            "labelJa": "IO: 暗号の脅威と機敏性"
+            "url": "https://github.com/cardano-foundation/CIPs/pull/1371",
+            "labelJa": "CIP 案 PR #1371 (Post-quantum technical migration roadmap)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-04"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-16"
       }
     },
     {
@@ -647,7 +693,7 @@
             "labelJa": "Horizon (現在のプロトコル 30)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "live",
         "stageScopeJa": "コントラクトの口座だけ"
       },
@@ -659,7 +705,7 @@
             "labelJa": "Stellar 財団: 量子対策計画"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "CAP (改善提案) は CAP コアチームの投票を経て受け入れが決まる。プロトコルの更新は、本番のバリデータ (承認役) が新しい版に投票し、取引の合意と同じ水準の合意に達すると有効になる。",
@@ -687,7 +733,7 @@
             "labelJa": "Horizon: プロトコル 30 の最初の台帳 (2026-11-23 17:00:06 UTC)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "dateJst": "2026-11-24"
       }
     },
@@ -726,7 +772,7 @@
         "checkedJst": "2026-12-06"
       },
       "plan": {
-        "text": "NEP-645 (2026-07-21 に取り込み・本文の状態は Draft) で、口座に ML-DSA-65 のアクセスキーを足し、その鍵で取引に署名できる。nearcore 2.13 で本番に入り (いまの本番はプロトコル 88)、2.14 でコントラクトから ML-DSA-65 を検証する機能も入った。検証者の鍵とブロックの署名は NEP-645 の対象外で、変わっていない。",
+        "text": "NEP-645 (2026-07-21 に取り込み・本文の状態は Final) で、口座に ML-DSA-65 のアクセスキーを足し、その鍵で取引に署名できる。nearcore 2.13 で本番に入り (いまの本番はプロトコル 89)、2.14 でコントラクトから ML-DSA-65 を検証する機能も入った。検証者の鍵とブロックの署名は NEP-645 の対象外で、変わっていない。",
         "sources": [
           {
             "url": "https://github.com/near/NEPs/blob/master/neps/nep-0645.md",
@@ -741,7 +787,7 @@
             "labelJa": "nearcore 2.14.0"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "live",
         "stageScopeJa": "希望した口座だけ"
       },
@@ -753,7 +799,7 @@
             "labelJa": "NEAR: 量子耐性ロードマップ"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "ロードマップと時期は NEAR One チームが決め、更新は審査・監査を経て段階的に本番へ。バリデータ (承認役) が新しいプロトコル版へ投票して有効にする。",
@@ -767,18 +813,18 @@
             "labelJa": "nearcore 2.13.0"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "nearcore 2.14.0 を公開。コントラクトから ML-DSA-65 の署名を検証する機能と、量子耐性の導出を使う「ユニバーサル口座」を入れた (本番は 11 月の投票でプロトコル 88 へ)。",
+        "text": "NEP-649 (BIP-39 のシードから ML-DSA-65 の鍵を決まった手順で導く規約) が NEP リポジトリに取り込まれた。",
         "sources": [
           {
-            "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
-            "labelJa": "nearcore 2.14.0"
+            "url": "https://github.com/near/NEPs/pull/649",
+            "labelJa": "NEP-649 ML-DSA-65 鍵の決定的な導出"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-10-27"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-08"
       }
     },
     {
@@ -820,8 +866,12 @@
         "checkedJst": "2026-12-06"
       },
       "plan": {
-        "text": "量子耐性の移行提案 (LIP) は公表なし。Litecoin Core の課題 #1104 に対し、開発メンバーが「検討している」と返信している段階。",
+        "text": "量子耐性の移行提案 (LIP) は公表なし。課題 #1104 では開発メンバーが「検討している」と返信した (9/10)。12/12 には外部の投稿者が、Schnorr と量子耐性の署名の両方を要る支払いを regtest (非公開の試験網) で試す RFC を PR #1179 に出した。メインネットの規則は変えない。",
         "sources": [
+          {
+            "url": "https://github.com/litecoin-project/litecoin/pull/1179",
+            "labelJa": "Litecoin Core PR #1179 (RFC・regtest のみ)"
+          },
           {
             "url": "https://github.com/litecoin-project/litecoin/issues/1104",
             "labelJa": "Litecoin Core の課題 #1104"
@@ -831,7 +881,7 @@
             "labelJa": "Litecoin 改善提案 (LIP) リポジトリ"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "discussion"
       },
       "targetYear": {
@@ -846,7 +896,7 @@
             "labelJa": "Litecoin Core の課題 #1104"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "LIP 提案の受理は LIP 編集者が担い、採用はコミュニティと開発者の合意に委ねる (LIP の運用方針)。量子耐性の方式を決める手続きは公表なし。",
@@ -859,15 +909,15 @@
         "checkedJst": "2026-12-06"
       },
       "latest": {
-        "text": "Litecoin Core の課題 #1104 に量子対策を求める投稿があり、開発メンバーが「検討している」と返信した。",
+        "text": "外部の投稿者が、量子耐性の署名を Schnorr と併用する支払いを regtest で試す RFC を Litecoin Core の PR #1179 に出した。メインネットの規則は変えず、開発メンバーの採否の返答はまだない。",
         "sources": [
           {
-            "url": "https://github.com/litecoin-project/litecoin/issues/1104",
-            "labelJa": "Litecoin Core の課題 #1104"
+            "url": "https://github.com/litecoin-project/litecoin/pull/1179",
+            "labelJa": "Litecoin Core PR #1179 (RFC・regtest のみ)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-09-10"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-12"
       }
     },
     {
@@ -909,7 +959,7 @@
         "checkedJst": "2026-12-06"
       },
       "plan": {
-        "text": "ACP (アバランチの改善提案) 案 AIP-QR-001 は外部の研究グループが PR #278 で出したが、マージされず閉じた。開発元の Ava Labs 側のエンジニアが 12/4 に Dilithium (署名方式) の実験コードを PR #6480 として出したが、「最善の統合方法とは限らない」と本人が注記している。",
+        "text": "ACP (アバランチの改善提案) 案 AIP-QR-001 は外部の研究グループが PR #278 で出したが、マージされず閉じた。AvalancheGo には 12/5 の Dilithium 実験 (#6480) に続き、ML-DSA の鍵・証明書の受け入れ (#6487・#6488)、合意 Simplex の ML-DSA 対応 (#6507)、ステーキング対応 (#6555) のドラフト PR が並ぶ。いずれも未マージで、ACP は出ていない。",
         "sources": [
           {
             "url": "https://github.com/avalanche-foundation/ACPs/pull/278",
@@ -918,9 +968,17 @@
           {
             "url": "https://github.com/ava-labs/avalanchego/pull/6480",
             "labelJa": "AvalancheGo PR #6480"
+          },
+          {
+            "url": "https://github.com/ava-labs/avalanchego/pull/6507",
+            "labelJa": "AvalancheGo PR #6507 (Simplex の ML-DSA 対応)"
+          },
+          {
+            "url": "https://github.com/ava-labs/avalanchego/pull/6555",
+            "labelJa": "AvalancheGo PR #6555 (ステーキングの ML-DSA 対応)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "discussion"
       },
       "targetYear": {
@@ -935,7 +993,7 @@
             "labelJa": "ACP 案 AIP-QR-001 の PR #278 (閉じた)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "ACP への支持表明を経て、コミュニティがクライアント (AvalancheGo など) の対応版を動かすことで採用される。",
@@ -948,15 +1006,15 @@
         "checkedJst": "2026-12-06"
       },
       "latest": {
-        "text": "Ava Labs の開発者が、ポスト量子署名 (Dilithium) の実験コードを AvalancheGo の PR #6480 で公開した (未マージ)。",
+        "text": "AvalancheGo の PR #6555 (ステーキングへの ML-DSA 対応) がドラフトで出た。未マージで、ACP としての提案はまだない。",
         "sources": [
           {
-            "url": "https://github.com/ava-labs/avalanchego/pull/6480",
-            "labelJa": "AvalancheGo PR #6480"
+            "url": "https://github.com/ava-labs/avalanchego/pull/6555",
+            "labelJa": "AvalancheGo PR #6555"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-05"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-19"
       }
     },
     {
@@ -994,7 +1052,7 @@
         "checkedJst": "2026-12-06"
       },
       "plan": {
-        "text": "ML-DSA-65 の口座署名を追加し、既存アドレスのまま鍵を差し替えられる。希望者だけが使う追加機能。メインネットは 12/9 (日本時間 9 時台) に始まったエポック 1336 からプロトコル版 145 になり、この署名が有効になった (mainnet-v1.85.3 のリリースノートと、チェーンの設定値 mldsa65_auth を 12/12 に確認)。高額資産向けの SLH-DSA 金庫は Move コントラクトで提供予定。",
+        "text": "ML-DSA-65 の口座署名を追加し、既存アドレスのまま鍵を差し替えられる。希望者だけが使う追加機能。メインネットは 12/9 (日本時間 9 時台) に始まったエポック 1336 からプロトコル版 145 になり、この署名が有効になった (mainnet-v1.85.3 のリリースノートと、チェーンの設定値 mldsa65_auth を 12/12 に確認)。高額資産向けの SLH-DSA 金庫は Move コントラクトで提供予定。 検証者側 (ネットワーク認証・合意ブロックの署名) の量子耐性化は PR で開発中で、合意の署名のフラグは全チェーンで無効。",
         "sources": [
           {
             "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
@@ -1005,11 +1063,15 @@
             "labelJa": "Sui PR #28830 (ML-DSA-65 をメインネットで有効化)"
           },
           {
+            "url": "https://github.com/MystenLabs/sui/pull/28975",
+            "labelJa": "Sui PR #28975 (合意ブロックへの FN-DSA-512 署名・フラグ無効)"
+          },
+          {
             "url": "https://www.sui.io/blog/making-sui-quantum-ready",
             "labelJa": "Sui 公式ブログ「Making Sui quantum ready」"
           }
         ],
-        "checkedJst": "2026-12-12",
+        "checkedJst": "2026-12-20",
         "stage": "live",
         "stageScopeJa": "希望した口座だけ"
       },
@@ -1046,19 +1108,19 @@
         "checkedJst": "2026-12-06"
       },
       "latest": {
-        "text": "プロトコル版 145 がメインネットで有効になり、ML-DSA-65 の口座署名が使えるようになった (12/9 に始まったエポック 1336 から)。",
+        "text": "検証者が登録する量子耐性の公開鍵 (ML-DSA-44) の仕組みが開発版 (main) に取り込まれた。合意ブロックへの FN-DSA-512 署名の追加は PR で審査中。",
         "sources": [
           {
-            "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
-            "labelJa": "Sui mainnet-v1.85.3 リリースノート (プロトコル版 145)"
+            "url": "https://github.com/MystenLabs/sui/pull/28911",
+            "labelJa": "Sui PR #28911 (検証者の ML-DSA-44 鍵の登録)"
           },
           {
-            "url": "https://github.com/MystenLabs/sui/pull/28830",
-            "labelJa": "Sui PR #28830 (ML-DSA-65 をメインネットで有効化)"
+            "url": "https://github.com/MystenLabs/sui/pull/28975",
+            "labelJa": "Sui PR #28975"
           }
         ],
-        "checkedJst": "2026-12-12",
-        "dateJst": "2026-12-09"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-17"
       }
     },
     {
@@ -1085,7 +1147,7 @@
             "labelJa": "TON ブロックチェーン白書 (公式ドキュメント)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "ウォレットは公開鍵 (256 ビット) をコントラクトのデータとして持つ (公式ドキュメント)。公開鍵がコントラクトのデータとして置かれる、というところまでが一次ソースで確認できた事実。",
@@ -1095,60 +1157,65 @@
             "labelJa": "TON 公式ドキュメント (ウォレット v5)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "量子耐性の提案・計画は公表なし。TEP リポジトリと TON 本体のリポジトリで、量子に関する提案や課題は見つからなかった。",
+        "text": "TEP-911 が 12/16 に有効 (Active) になった。Ed25519 の予備として、ML-DSA-44 と SLH-DSA-SHA2-192s の公開鍵のハッシュを、ウォレットが自分宛ての取引で記録する仕組み。署名は Ed25519 のまま。TON 本体には ML-DSA-44 の検証命令を足す PR #2671 が未マージで開いている。",
         "sources": [
           {
-            "url": "https://github.com/ton-blockchain/TEPs",
-            "labelJa": "TON 改善提案 (TEP) リポジトリ"
+            "url": "https://github.com/ton-blockchain/TEPs/blob/master/text/0911-post-quantum-backup-commitments.md",
+            "labelJa": "TEP-911: ポスト量子の予備の鍵の登録 (TON 改善提案)"
+          },
+          {
+            "url": "https://github.com/ton-blockchain/TEPs/pull/622",
+            "labelJa": "TEP-911 の PR #622 (12/16 にマージ)"
+          },
+          {
+            "url": "https://github.com/ton-blockchain/ton/pull/2671",
+            "labelJa": "TON 本体 PR #2671: ML-DSA-44 の検証命令 (未マージ)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "stage": "none"
+        "checkedJst": "2026-12-20",
+        "stage": "proposed"
       },
       "targetYear": {
-        "text": "公表なし",
+        "text": "公表なし。TEP-911 は、予備の鍵を使った復旧や移行の手続きを別の TEP で決めるとしており、時期は示されていない。",
         "sources": [
           {
-            "url": "https://github.com/ton-blockchain/TEPs",
-            "labelJa": "TON 改善提案 (TEP) リポジトリ"
-          },
-          {
-            "url": "https://docs.ton.org/standard/wallets/v5",
-            "labelJa": "TON 公式ドキュメント (ウォレット v5)"
+            "url": "https://github.com/ton-blockchain/TEPs/blob/master/text/0911-post-quantum-backup-commitments.md",
+            "labelJa": "TEP-911: ポスト量子の予備の鍵の登録 (未解決の問いの節)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
-        "text": "量子耐性の決定手続きは公表なし。",
+        "text": "TEP は審査者の多数決で承認される。TEP-911 は有効になったが、復旧に使う記録の範囲や手順は決めておらず、別の TEP が要るとしている。署名方式の切り替えの決定手続きは公表なし。",
         "sources": [
           {
-            "url": "https://github.com/ton-blockchain/TEPs",
-            "labelJa": "TON 改善提案 (TEP) リポジトリ"
+            "url": "https://github.com/ton-blockchain/TEPs/blob/master/text/0001-tep-lifecycle.md",
+            "labelJa": "TEP-1: TEP の手続き"
+          },
+          {
+            "url": "https://github.com/ton-blockchain/TEPs/blob/master/text/0911-post-quantum-backup-commitments.md",
+            "labelJa": "TEP-911: ポスト量子の予備の鍵の登録"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "量子対策についての公式の動きは公表なし (TEP、TON 本体のリポジトリの課題・PR・リリースノート・変更履歴、公式ドキュメントを確認)。",
+        "text": "12/16 に TEP-911 (量子耐性の予備の鍵の登録) が有効になった。実装例として MyTonWallet 26.12.2 と Toncenter のインデクサが挙がっている。",
         "sources": [
           {
-            "url": "https://github.com/ton-blockchain/TEPs",
-            "labelJa": "TON 改善提案 (TEP) リポジトリ"
+            "url": "https://github.com/ton-blockchain/TEPs/blob/master/text/0911-post-quantum-backup-commitments.md",
+            "labelJa": "TEP-911: ポスト量子の予備の鍵の登録 (実装の節)"
           },
           {
-            "url": "https://github.com/ton-blockchain/ton/blob/master/Changelog.md",
-            "labelJa": "TON 本体の変更履歴"
-          },
-          {
-            "url": "https://docs.ton.org/contracts/techniques/signing",
-            "labelJa": "TON 公式ドキュメント: 署名 (Ed25519 が標準)"
+            "url": "https://github.com/ton-blockchain/TEPs/pull/622",
+            "labelJa": "TEP-911 の PR #622 (12/16 にマージ)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-16"
       }
     },
     {
@@ -1173,7 +1240,7 @@
             "labelJa": "Hedera 公式ドキュメント (鍵と署名)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "アカウントの公開鍵はネットワーク上で他の利用者に見える (エクスプローラーや REST API で確認できる)。",
@@ -1183,65 +1250,81 @@
             "labelJa": "Hedera 公式ドキュメント (鍵と署名)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "Hedera の公式ブログの計画は 4 段階: ノード間通信の量子耐性化、クライアント向け通信、ノードのイベント署名を Ed25519 と FN-DSA の併用へ、最後に利用者向けのポスト量子鍵。正式な HIP (改善提案) は 2 件とも期限切れで閉じており、承認された提案はない。",
+        "text": "公式ブログ (12/10) の計画は、利用者向けのポスト量子鍵 (ML-DSA-87) を 2027 年第 1 四半期末までにテストネットへ、メインネットは後続。ノードの署名と TLS も 2027 年中に切り替える。対応する HIP-1594〜1596 の 3 件が 12/13 に提出され、状態は Draft (草案)。",
         "sources": [
           {
-            "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/",
-            "labelJa": "Hedera 公式ブログ「Post-quantum cryptography and blockchain」"
+            "url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+            "labelJa": "Hedera 公式ブログ「Roadmap to Post-Quantum Cryptography on Hedera」(2026-12-10)"
           },
           {
-            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1437",
-            "labelJa": "HIP-1399 PR #1437 (期限切れで閉じた)"
+            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+            "labelJa": "HIP-1594 (PR #1594): ポスト量子の鍵 (ML-DSA-87)"
           },
           {
-            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1103",
-            "labelJa": "HIP 案「ポスト量子署名の対応」PR #1103 (期限切れで閉じた)"
+            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1595",
+            "labelJa": "HIP-1595 (PR #1595): ポスト量子のブロック証明"
+          },
+          {
+            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1596",
+            "labelJa": "HIP-1596 (PR #1596): ノードのイベント署名"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "stage": "discussion"
+        "checkedJst": "2026-12-20",
+        "stage": "proposed"
       },
       "targetYear": {
-        "text": "2027 年 (利用者向けのポスト量子鍵。FN-DSA の標準が遅れれば ML-DSA を使うとしている)。",
+        "text": "2027 年。利用者向けのポスト量子鍵 (ML-DSA-87) は 2027 年第 1 四半期末までのテストネットを目指し、メインネットは後続。ノードの署名・通信も 2027 年中に切り替える。",
         "sources": [
           {
-            "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/",
-            "labelJa": "Hedera 公式ブログ「Post-quantum cryptography and blockchain」"
+            "url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+            "labelJa": "Hedera 公式ブログ「Roadmap to Post-Quantum Cryptography on Hedera」(2026-12-10)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
-        "text": "HIP (改善提案) をソフトウェア (Hiero) に入れるかは、Hiero の技術運営委員会 (TSC) が承認する。Hedera のネットワークで動かすか・いつ動かすかは、Hedera 側が自分の運営で別に決める。量子対策の HIP 草案 (#1103) は 2025-12-06 に動きがないまま閉じられた。",
+        "text": "HIP をソフトウェア (Hiero) に入れるかは、Hiero の技術運営委員会 (TSC) が決める。Hedera のネットワークで動かすかは Hedera 側が別に審査する (HIP-1594 の前書きは両方を「要」とする)。旧草案 #1103 は 2025-12-06 に閉じた。",
         "sources": [
           {
             "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/blob/main/HIP/hip-1.md",
-            "labelJa": "HIP-1 (HIP の手続き・2026-09-16 改訂)"
+            "labelJa": "HIP-1 (HIP の手続き)"
+          },
+          {
+            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+            "labelJa": "HIP-1594 (PR #1594): 前書き"
           },
           {
             "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1103",
             "labelJa": "HIP 草案 PR #1103 (閉じた)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "ノード通信のポスト量子 TLS を調べる課題 #24840 が開発リポジトリで開いたまま。公式ブログの計画は 4/10 に公開された。",
+        "text": "ポスト量子の鍵 (ML-DSA-87)・ブロック証明・ノードのイベント署名を扱う HIP-1594〜1596 が提出された。Hedera 公式ブログは 12/10 に 2027 年の工程を示した。",
         "sources": [
           {
-            "url": "https://github.com/hiero-ledger/hiero-consensus-node/issues/24840",
-            "labelJa": "hiero-consensus-node 課題 #24840"
+            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594",
+            "labelJa": "HIP-1594 (PR #1594)"
           },
           {
-            "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/",
-            "labelJa": "Hedera 公式ブログ「Post-quantum cryptography and blockchain」"
+            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1595",
+            "labelJa": "HIP-1595 (PR #1595)"
+          },
+          {
+            "url": "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1596",
+            "labelJa": "HIP-1596 (PR #1596)"
+          },
+          {
+            "url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+            "labelJa": "Hedera 公式ブログ (2026-12-10)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-05-08"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-13"
       }
     },
     {
@@ -1266,7 +1349,7 @@
             "labelJa": "Algorand 公式: ポスト量子ページ"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "標準アカウントでは、アドレスがそのまま公開鍵に相当する。アドレスが分かった時点で、量子計算で狙われる公開鍵が見える状態になる。",
@@ -1276,10 +1359,10 @@
             "labelJa": "Algorand 公式ブログ: ポスト量子の台帳 (2026-05-14)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "Falcon-1024 の鍵から作る新しいアドレスのアカウント (ネイティブの量子耐性アカウント) が、プロトコル v42 (2026-08 の go-algorand 5.0.0) で有効になり、いまの本番 v43 でも希望者が使える。量子耐性の鍵で委任するロジック署名も同じ版で入った。Falcon-512・ML-DSA は開発版プロトコル (vFuture) だけで有効で、既存アカウントの一斉移行の計画は公表なし。",
+        "text": "Falcon-1024 の鍵から作る新しいアドレスの口座が、プロトコル v42 (2026-08 の go-algorand 5.0.0) で有効になり、いまの本番 v43 でも希望者が使える。量子耐性の鍵で委任するロジック署名も同じ版。Falcon-512・ML-DSA・ECDSA の口座は開発版 (vFuture) だけで有効、既存口座の一斉移行の計画は公表なし。",
         "sources": [
           {
             "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable",
@@ -1294,7 +1377,7 @@
             "labelJa": "go-algorand PR #6639: ネイティブ PQ アカウント"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "live",
         "stageScopeJa": "新しく作る専用の口座だけ"
       },
@@ -1310,7 +1393,7 @@
             "labelJa": "Algorand 公式: ポスト量子ページ (期限の記載なし)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "プロトコルの新しい版は、ノード運用者の承認票と待ち時間を経て有効になる (go-algorand の設定)。公式ブログも、変更は「ガバナンス・バリデータの採用・実装・エコシステム調整」の手続きに従うとしている。",
@@ -1324,18 +1407,18 @@
             "labelJa": "Algorand 公式ブログ: ポスト量子の台帳"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "go-algorand に ML-DSA (NIST 標準の署名方式) のネイティブアカウント追加が取り込まれた。開発版プロトコルでの有効化で、本番には未反映。",
+        "text": "go-algorand 5.1.2 (12/15) に ML-DSA (NIST 標準の署名方式) の口座の下準備が入った。有効化はしておらず、プロトコルの変更もない。",
         "sources": [
           {
-            "url": "https://github.com/algorand/go-algorand/pull/6822",
-            "labelJa": "go-algorand PR #6822: ML-DSA ネイティブアカウント"
+            "url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable",
+            "labelJa": "go-algorand v5.1.2 リリースノート"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-04"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-15"
       }
     },
     {
@@ -1356,7 +1439,7 @@
             "labelJa": "Polkadot Wiki: 暗号方式"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "アドレスは公開鍵そのものを別の表記 (SS58) にしたもの。アドレスを見れば公開鍵が分かる。",
@@ -1366,10 +1449,10 @@
             "labelJa": "Polkadot Wiki: アカウント"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "Web3 Foundation が 2025 年 6 月に、バリデータ署名に ML-DSA、アカウントに Falcon を使う移行ロードマップをフォーラムで公開。フェローシップの RFC 案 (#165) は、SLH-DSA (ハッシュだけに頼る署名) の追加と、既存鍵に Falcon 鍵を足す「ハイブリッド」アカウントを提案しているが、作者が DRAFT と付けた未承認の PR のまま。",
+        "text": "Web3 Foundation が 2025 年 6 月にポスト量子のロードマップを公開。フェローシップの RFC 案 (#165) は、SLH-DSA-SHAKE-128s (ハッシュ型署名) をまず足し、NIST の標準化後に FN-DSA (Falcon) を既存鍵と組み合わせる「ハイブリッド」口座を足す案。作者が DRAFT と付けた未承認の PR のまま。",
         "sources": [
           {
             "url": "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
@@ -1377,25 +1460,25 @@
           },
           {
             "url": "https://github.com/polkadot-fellows/RFCs/pull/165",
-            "labelJa": "polkadot-fellows RFC PR #165 (DRAFT・未承認)"
+            "labelJa": "polkadot-fellows RFC PR #165「Hash-based and hybrid post-quantum accounts (DRAFT)」(未承認)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "discussion"
       },
       "targetYear": {
-        "text": "公表なし",
+        "text": "公表なし。JAM (次世代の実行基盤) の立ち上げは 2027 年末が目安で、鍵の方式の変更の影響を受けるという (12/15 の開発者会議の記録)。",
         "sources": [
           {
-            "url": "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
-            "labelJa": "Polkadot フォーラム: ロードマップ (年の記載なし)"
+            "url": "https://forum.polkadot.network/t/polkadot-technical-fellowship-opendev-call-proceedings-15-december-2026/19991",
+            "labelJa": "Polkadot フォーラム: Technical Fellowship OpenDev Call の記録 (2026-12-15)"
           },
           {
             "url": "https://github.com/polkadot-fellows/RFCs/pull/165",
             "labelJa": "RFC PR #165 (年の記載なし)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
         "text": "RFC はフェローシップのオンチェーン投票で承認される。ランタイム (チェーンの中身) の変更は、別途リレーチェーンのガバナンスで採否が決まる。",
@@ -1405,18 +1488,18 @@
             "labelJa": "polkadot-fellows RFCs: プロセスの説明"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "ハイブリッド・ポスト量子アカウントの RFC 草案 (#165) に、Falcon と ML-DSA の速度比較を取り込む更新があった。",
+        "text": "12/15 のフェローシップの開発者会議で、JAM の仕様 (Gray Paper) にポスト量子・AI 対策を入れる提案が予告された。バリデータごとにハッシュ型のマスター鍵を 1 つ持ち、セッション鍵をそこから自動で切り替える設計。",
         "sources": [
           {
-            "url": "https://github.com/polkadot-fellows/RFCs/pull/165",
-            "labelJa": "polkadot-fellows RFC PR #165 コメント"
+            "url": "https://forum.polkadot.network/t/polkadot-technical-fellowship-opendev-call-proceedings-15-december-2026/19991",
+            "labelJa": "Polkadot フォーラム: Technical Fellowship OpenDev Call の記録 (2026-12-15)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-05"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-15"
       }
     },
     {
@@ -1458,11 +1541,11 @@
         "checkedJst": "2026-12-06"
       },
       "plan": {
-        "text": "問題提起 MPS-0050 (秘匿側の暗号化の量子耐性) と MPS-0051 (公開側の支払い認可) が 2026-11-18 に改善提案のリポジトリへ採録された。解決策の MIP 案 (zswap の暗号化、ML-DSA-65 の署名、移行の道筋など) は PR で審査中で採録されたものはなく、方式の選定も実装の承認もまだ。",
+        "text": "問題提起 MPS-0050 (秘匿側の暗号化) と MPS-0051 (公開側の支払い認可) が 11/18 に採録され、解決策の MIP-0036 (秘匿側の暗号化に ML-KEM を足す案) が 12/16 に Draft として採録された。ML-DSA の署名や移行の道筋の MIP 案は PR で審査中で、方式の選定と実装の承認はまだ。",
         "sources": [
           {
-            "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/main/NUMBERS_INDEX.md",
-            "labelJa": "Midnight 改善提案の番号一覧"
+            "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/main/mips/mip-0036-post-quantum-note-encryption-zswap.md",
+            "labelJa": "Midnight MIP-0036 (Status: Draft)"
           },
           {
             "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pulls?q=quantum",
@@ -1470,11 +1553,12 @@
           },
           {
             "url": "https://midnight.network/blog/the-post-quantum-clock-and-midnights-path",
-            "labelJa": "Midnight: 量子の時計とミッドナイトの道筋"
+            "labelJa": "Midnight: 量子の時計とミッドナイトの道筋 (2026-12-04)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "stage": "discussion"
+        "checkedJst": "2026-12-20",
+        "stage": "proposed",
+        "stageScopeJa": "秘匿側の暗号化だけ"
       },
       "targetYear": {
         "text": "公表なし。Midnight 自身の目標年は示されていない (記事は NIST の 2030・2035 年の期限を引用するだけ)。",
@@ -1488,28 +1572,32 @@
             "labelJa": "Midnight ロードマップ"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
-        "text": "公表なし。決める主体は公式の記事に書かれていない。提案は改善提案の手続きで公開レビューを受ける。",
+        "text": "改善提案 (MIP) は Proposed、Review、Accepted、Implemented の順に進み、Accepted への移行は投票の後に記録される (12/15 の投票で 6 件)。量子耐性の方式を誰が決めるかは公表なし。",
         "sources": [
           {
-            "url": "https://midnight.network/blog/the-post-quantum-clock-and-midnights-path",
-            "labelJa": "Midnight: 量子の時計とミッドナイトの道筋"
+            "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/main/README.md",
+            "labelJa": "Midnight 改善提案リポジトリ README"
+          },
+          {
+            "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/475",
+            "labelJa": "MIP の状態更新 PR #475 (12/15 の投票後)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "Midnight が量子対策の方針と段階を示す記事を公開。最優先は秘匿側の暗号化 (今のうちに集めて後で解読される攻撃への備え)。",
+        "text": "MIP-0036 (秘匿側の暗号化を量子耐性にする案) が改善提案のリポジトリに Draft として採録された。ML-KEM を今の方式と組み合わせる設計で、すでにチェーン上にある暗号文は守れない。",
         "sources": [
           {
-            "url": "https://midnight.network/blog/the-post-quantum-clock-and-midnights-path",
-            "labelJa": "Midnight: 量子の時計とミッドナイトの道筋"
+            "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/main/mips/mip-0036-post-quantum-note-encryption-zswap.md",
+            "labelJa": "Midnight MIP-0036 (Status: Draft)"
           }
         ],
-        "checkedJst": "2026-12-06",
-        "dateJst": "2026-12-04"
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-16"
       }
     },
     {
@@ -1523,14 +1611,18 @@
         "Aptos"
       ],
       "signature": {
-        "text": "標準は Ed25519 署名。ほかに Secp256k1・Secp256r1 (パスキー) の ECDSA、キーレス (ログイン情報から鍵を作る方式)、複数署名にも対応する。",
+        "text": "標準は Ed25519 署名。ほかに Secp256k1・Secp256r1 (パスキー) の ECDSA、キーレス (ログイン情報から鍵を作る方式)、複数署名に対応する。量子耐性の SLH-DSA-SHA2-128s はメインネットでは有効化の投票中で、まだ使えない。",
         "sources": [
           {
             "url": "https://aptos.dev/network/blockchain/accounts",
             "labelJa": "Aptos 公式ドキュメント: アカウント"
+          },
+          {
+            "url": "https://governance.aptosfoundation.org/proposal/208",
+            "labelJa": "Aptos ガバナンス: 提案 #208 (投票中)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "アドレスは公開鍵のハッシュから作られる。ただし取引には公開鍵が付いて送られるため、一度でも送金すると公開鍵が見える。",
@@ -1544,73 +1636,73 @@
             "labelJa": "AIP-137 (取引に公開鍵 32 バイトが付く記述)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "AIP-137 (承認済み) が、SLH-DSA-SHA2-128s (ハッシュだけに頼る NIST 標準の署名) を最初の量子耐性アカウント方式として追加する。希望者だけが使う方式で、アドレスの変更も資金の移動も要らない。12/10 にテストネットで有効になった (機能フラグ 107 は開発用ネットとテストネットで有効、メインネットは無効)。メインネットで有効にするかはガバナンスの投票で決める。",
+        "text": "AIP-137 (承認済み) が、SLH-DSA-SHA2-128s (ハッシュだけに頼る NIST 標準の署名) を最初の量子耐性アカウント方式として追加する。希望者だけが使い、アドレス変更も資金移動も要らない。12/10 にテストネットで有効。メインネットは有効化の投票が 12/18 に始まり、12/21 12:23 (日本時間) に締め切る。",
         "sources": [
           {
             "url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
             "labelJa": "AIP-137 本文 (Status: Accepted)"
           },
           {
+            "url": "https://governance.aptosfoundation.org/proposal/208",
+            "labelJa": "Aptos ガバナンス: 提案 #208「Enable SLH-DSA-SHA2-128s Signatures」(投票中)"
+          },
+          {
+            "url": "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+            "labelJa": "mainnet-proposals PR #239: 機能フラグ 107 の有効化 (12/18 にマージ)"
+          },
+          {
             "url": "https://x.com/Aptos/status/2130844967413444708",
             "labelJa": "Aptos 公式 X の告知 (12/10・テストネットで有効)"
-          },
-          {
-            "url": "https://github.com/aptos-labs/aptos-core/pull/18300",
-            "labelJa": "aptos-core PR #18300: SLH-DSA 署名の対応 (機能フラグ 107)"
-          },
-          {
-            "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
-            "labelJa": "Aptos testnet のオンチェーン機能フラグ"
-          },
-          {
-            "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
-            "labelJa": "Aptos mainnet のオンチェーン機能フラグ"
           }
         ],
-        "checkedJst": "2026-12-11",
+        "checkedJst": "2026-12-20",
         "stage": "implementing"
       },
       "targetYear": {
-        "text": "公表なし。メインネットの投票の日付も示されていない (12/10 の告知は「近く」)。",
+        "text": "公表なし。メインネットの有効化の投票は 12/21 12:23 (日本時間) に締め切る。提案は可決後に次のエポックで機能フラグを有効にする設定になっている。",
         "sources": [
           {
-            "url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
-            "labelJa": "AIP-137 本文 (Status: Accepted)"
+            "url": "https://governance.aptosfoundation.org/proposal/208",
+            "labelJa": "Aptos ガバナンス: 提案 #208 (投票期間 12/18〜12/21)"
           },
           {
-            "url": "https://x.com/Aptos/status/2130844967413444708",
-            "labelJa": "Aptos 公式 X の告知 (12/10・テストネットで有効)"
+            "url": "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+            "labelJa": "mainnet-proposals PR #239 (機能フラグ 107・次のエポックで有効化)"
           }
         ],
-        "checkedJst": "2026-12-11"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
-        "text": "Aptos のガバナンス。AIP-137 は、量子コンピュータの脅威が現実味を帯びた時点でガバナンスが機能を有効にできる、としている。",
+        "text": "Aptos のガバナンスの投票で決める。AIP-137 は、量子コンピュータの脅威が現実味を帯びた時点でガバナンスが機能を有効にできる、としている。有効化の提案 #208 の投票は 12/18 に始まった。",
         "sources": [
           {
             "url": "https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
             "labelJa": "AIP-137 本文 (Impact 節)"
-          }
-        ],
-        "checkedJst": "2026-12-06"
-      },
-      "latest": {
-        "text": "量子耐性のアカウント署名 (SLH-DSA) がテストネットで使えるようになった。Aptos は、メインネットで有効にするガバナンスの投票を「近く」行うとしている。",
-        "sources": [
-          {
-            "url": "https://x.com/Aptos/status/2130844967413444708",
-            "labelJa": "Aptos 公式 X の告知 (12/10・テストネットで有効)"
           },
           {
-            "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
-            "labelJa": "Aptos testnet のオンチェーン機能フラグ"
+            "url": "https://governance.aptosfoundation.org/proposal/208",
+            "labelJa": "Aptos ガバナンス: 提案 #208"
           }
         ],
-        "checkedJst": "2026-12-11",
-        "dateJst": "2026-12-10"
+        "checkedJst": "2026-12-20"
+      },
+      "latest": {
+        "text": "メインネットで SLH-DSA 署名を有効にするガバナンス投票 (提案 #208) が 12/18 に始まった。締め切りは 12/21 12:23 (日本時間)。",
+        "sources": [
+          {
+            "url": "https://governance.aptosfoundation.org/proposal/208",
+            "labelJa": "Aptos ガバナンス: 提案 #208"
+          },
+          {
+            "url": "https://github.com/aptos-foundation/mainnet-proposals/pull/239",
+            "labelJa": "mainnet-proposals PR #239"
+          }
+        ],
+        "checkedJst": "2026-12-20",
+        "dateJst": "2026-12-18"
       }
     },
     {
@@ -1635,7 +1727,7 @@
             "labelJa": "QRL ドキュメント: OTS 鍵"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "keyExposure": {
         "text": "アドレスは記述子と公開鍵のハッシュ (SHA2-256) から作られ、公開鍵そのものは出ない。取引データには公開鍵が含まれる。一回限りの署名鍵は、同じ番号を再利用すると危険になる。",
@@ -1649,10 +1741,10 @@
             "labelJa": "QRL リポジトリ: qrl.proto (Transaction に public_key)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "現行の本番 (2018 年から) は XMSS (ハッシュ型の署名) で、量子耐性の署名をいま使える。次の QRL 2.0 (ML-DSA-87 で署名する PoS のチェーン) はまだテストの段階で、テストネット V2 が公開中・V3 は開発中、リリース候補 RC1 は 12/4 に「1 週間以内」と告知された。2.0 の本番の日付と 1.0 からの移行の手順は未公表。",
+        "text": "現行の本番 (2018 年から) は XMSS (ハッシュ型の署名) で、量子耐性の署名をいま使える。次の QRL 2.0 (ML-DSA-87 で署名する PoS のチェーン) はテスト段階で、テストネット V2 が公開中・V3 は開発中。RC1 は 12/4 に「1 週間以内」と告知されたが、12/20 時点で公式の面に公開の記載は見当たらない。本番の日付と 1.0 からの移行の手順は未公表。",
         "sources": [
           {
             "url": "https://www.theqrl.org/roadmap",
@@ -1663,7 +1755,7 @@
             "labelJa": "QRL 公式ブログ: QRL 2.0 RC1 間近 (2026-12-04)"
           }
         ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "stage": "live"
       },
       "targetYear": {
@@ -1678,31 +1770,35 @@
             "labelJa": "QRL 公式ロードマップ (メインネット日程の記載なし)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-20"
       },
       "decider": {
-        "text": "QRL 財団とコア開発者がリリースを進める。公式資料に、保有者などによる投票手続きの記載は見つからなかった (公表なし)。",
+        "text": "QRL 財団とコア開発者がリリースを進める。プロトコル改善提案 (QIP) の手続きは、QRL 2.0 の公開まで保留と QIP リポジトリの README にある。保有者などによる投票手続きの記載は見つからなかった (公表なし)。",
+        "sources": [
+          {
+            "url": "https://github.com/theQRL/qips",
+            "labelJa": "QRL: QIP リポジトリ (README に保留の注記)"
+          },
+          {
+            "url": "https://www.theqrl.org/blog/qrl-20-release-candidate-rc1-imminent/",
+            "labelJa": "QRL 公式ブログ: QRL 2.0 RC1 間近"
+          }
+        ],
+        "checkedJst": "2026-12-20"
+      },
+      "latest": {
+        "text": "QRL 2.0 のリリース候補 RC1 を 1 週間以内に出すと公式ブログが告知した (12/4)。12/20 時点で公開の記載は公式ブログ・ロードマップに見当たらない。",
         "sources": [
           {
             "url": "https://www.theqrl.org/blog/qrl-20-release-candidate-rc1-imminent/",
             "labelJa": "QRL 公式ブログ: QRL 2.0 RC1 間近"
           },
           {
-            "url": "https://www.theqrl.org/2/",
-            "labelJa": "QRL 2.0 公式ページ"
+            "url": "https://www.theqrl.org/roadmap",
+            "labelJa": "QRL 公式ロードマップ"
           }
         ],
-        "checkedJst": "2026-12-06"
-      },
-      "latest": {
-        "text": "QRL 2.0 のリリース候補 RC1 を 1 週間以内に出すと公式ブログが告知した。",
-        "sources": [
-          {
-            "url": "https://www.theqrl.org/blog/qrl-20-release-candidate-rc1-imminent/",
-            "labelJa": "QRL 公式ブログ: QRL 2.0 RC1 間近"
-          }
-        ],
-        "checkedJst": "2026-12-06",
+        "checkedJst": "2026-12-20",
         "dateJst": "2026-12-04"
       }
     }
