@@ -1612,6 +1612,8 @@
     "chainArticlesHeading": "このチェーンを扱った記事",
     "toStatusRow": "表のこのチェーンの行へ",
     "relatedHeading": "関連記事",
+    "asOfNote": "この記事は {articleDate} 時点の内容です。各チェーンの最新の状況は、特集の状況表 ({updated} 更新) にまとめています。",
+    "asOfNoteLink": "状況表を見る →",
     "statusMeta": "時価総額の順 ({capDate} 時点)・表の更新 {updated}",
     "checkedAt": "{date} 時点",
     "currency": "通貨 {symbol}",

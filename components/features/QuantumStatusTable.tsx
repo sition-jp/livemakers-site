@@ -53,7 +53,7 @@ export function QuantumStatusTable({
 }) {
   const chains = [...status.chains].sort((a, b) => a.marketCapRank - b.marketCapRank);
   return (
-    <section data-quantum-status="" className="mt-10">
+    <section id="status" data-quantum-status="" className="mt-10 scroll-mt-20">
       <h2 className="text-sm font-bold text-text-primary">{copy.heading}</h2>
       <p data-quantum-meta="" className="mt-1 text-[11px] text-text-tertiary">
         {copy.meta(formatMonthDayJa(status.marketCapAsOfJst), formatMonthDayJa(status.updatedJst))}
