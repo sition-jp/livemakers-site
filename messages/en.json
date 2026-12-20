@@ -1612,6 +1612,8 @@
     "chainArticlesHeading": "Articles about this chain",
     "toStatusRow": "Back to this chain's row in the table",
     "relatedHeading": "Related articles",
+    "asOfNote": "This article reflects the situation as of {articleDate}. The latest status of each chain is kept in the feature's status table (updated {updated}).",
+    "asOfNoteLink": "See the table →",
     "statusMeta": "By market cap (as of {capDate}) · table updated {updated}",
     "checkedAt": "as of {date}",
     "currency": "Currency {symbol}",

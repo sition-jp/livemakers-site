@@ -15,6 +15,7 @@ import { ArticlePrevNext } from "@/components/articles/ArticlePrevNext";
 import { FollowBox } from "@/components/articles/FollowBox";
 import { ShareButtons } from "@/components/articles/ShareButtons";
 import { ArticleThumbnail } from "@/components/articles/ArticleThumbnail";
+import { FeatureAsOfNote } from "@/components/features/FeatureAsOfNote";
 import { FamilyBadge } from "@/components/articles/FamilyBadge";
 import { ArticleRelatedClient, ArticleSeriesRailClient } from "@/components/articles/ArticleRailClient";
 import type { SeriesRailCopy } from "@/components/articles/SeriesRail";
@@ -43,6 +44,8 @@ import { applyArticleDisplayTransform } from "@/lib/articles/display-transform";
 import { createSourceCardCollector } from "@/lib/articles/source-links";
 import { extractToc } from "@/lib/articles/toc";
 import { featureSlugForArticle } from "@/lib/features/features";
+import { buildFeatureAsOfNote, statusFeatureForArticle } from "@/lib/features/as-of-note";
+import { loadQuantumStatus } from "@/lib/features/quantum-status";
 import { loadFutureAtlas } from "@/lib/future-atlas/load";
 import { SITE_URL, X_HANDLE } from "@/lib/site";
 import { getLatestPostedVideo, getPostedVideoCards, getPostedVideoForArticle } from "@/lib/videos";
@@ -157,6 +160,14 @@ export default async function ArticleDetailPage({
     },
   };
 
+  // 状況表のある特集の回・まとめの記事: 「いつ時点の記事か・最新は状況表で」の箱 (2026-12-20 田平氏 GO)
+  const statusFeature = language === "ja" ? statusFeatureForArticle(article) : null;
+  const asOfNote =
+    statusFeature?.statusTable === "quantum"
+      ? buildFeatureAsOfNote(statusFeature, article, loadQuantumStatus().updatedJst)
+      : null;
+  const tFeatures = await getTranslations("features");
+
   // 右レーンの動画の窓 (2026-10-31 田平氏 GO・YouTube に上がった回だけ)
   const relatedVideo = getPostedVideoForArticle(`/articles/${article.articleId}`);
   const latestVideo = relatedVideo ? null : getLatestPostedVideo();
@@ -246,6 +257,15 @@ export default async function ArticleDetailPage({
         {/* INFLOW-G2 T1a (D4): 検証済みサムネ or placeholder 帯。固定 16:9 枠で
             画像有無により本文位置が動かない (CLS ゼロ)。atlas chrome の
             「authorship は header 直後」契約を守るため authorship/contract の後段 */}
+        {asOfNote ? (
+          <FeatureAsOfNote
+            note={asOfNote}
+            copy={{
+              body: (articleDate, updated) => tFeatures("asOfNote", { articleDate, updated }),
+              link: tFeatures("asOfNoteLink"),
+            }}
+          />
+        ) : null}
         <ArticleThumbnail
           thumbnailUrl={article.thumbnailUrl}
           family={article.family}
