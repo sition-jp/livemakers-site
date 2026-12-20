@@ -1,0 +1,151 @@
+{
+  "sessionId": "2026-12-20-asia-open",
+  "date": "2026-12-20",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-20-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-20-asia-open",
+  "publishedAt": "2026-12-21T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261220_0730_e174637c",
+  "asOfJst": "2026-12-20T07:30:07+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月20日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 61,022 → 61,327（+0.50%）",
+    "変動幅上位: BTC/USD +3.0% / ETH/USD +2.8%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261220_0541_e1cda715",
+    "crawlAnchorJst": "2026-12-20T05:03:00+09:00",
+    "writtenAtJst": "2026-12-20T05:41:47+09:00",
+    "lead": "米国株の 3 日の反発とビットコインの 4 万 7,000 ドル回復で、年末の市場は売りの一服を確かめる局面に入った。SEC は株式の古い取引規則を撤廃し、トークン化 MMF は 30 億ドルを超え、伝統的な市場の制度と暗号資産の距離がまた縮んだ。地政学では、米国の移民と制裁、黒海と東欧での破壊工作の非難が続く。AI では、研究を AI に任せる範囲と安全の基準をめぐる議論が強まった。",
+    "items": [
+      {
+        "headline": "暗号資産関連株、ハッキング・AI への不安・政治に揺れた 1 年を終える",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-19/crypto-stocks-cap-brutal-year-of-hacks-ai-fears-and-politics",
+        "note": "ブルームバーグは、暗号資産関連株が年末にかけて厳しい年を締めくくりつつあると伝えた。"
+      },
+      {
+        "headline": "ヘイズ氏、「強気相場はひとまず戻った」と書く",
+        "sourceUrl": "https://x.com/CryptoHayes/status/2134087603108696192",
+        "note": "値動きの大きい銘柄への資金の戻りを根拠に挙げた。"
+      },
+      {
+        "headline": "SEC、2005 年からの株式取引の規則 2 本の撤廃を可決",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2134068765331529796"
+      },
+      {
+        "headline": "SEC 登録のトークン化 MMF の資産が 11 月に 30 億ドルを超える",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2134031183449129074"
+      },
+      {
+        "headline": "セイラー氏、優先株 STRC の 1 年のリターンが配当込みで 9% と強調",
+        "sourceUrl": "https://x.com/saylor/status/2134339841882042787"
+      },
+      {
+        "headline": "AI の債務の急増で、ヘッジファンドの発言力が強まる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-19/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-credit-weekly",
+        "note": "ブルームバーグの週次のクレジットの解説。AI 向けの資金調達の担い手の変化を扱う。"
+      },
+      {
+        "headline": "ベッセント財務長官、FT の国債の発行の記事は TBAC の指針を誤って引用と反論",
+        "sourceUrl": "https://x.com/SecScottBessent/status/2134067849597448618",
+        "note": "短期債の比率は指針の 1% 以内にあると主張した。"
+      },
+      {
+        "headline": "ルミス上院議員、FRB の内部の手続きを改めて批判",
+        "sourceUrl": "https://x.com/SenLummis/status/2134306511069528516"
+      },
+      {
+        "headline": "国務省、永住権のないソマリア人 4,440 人超の送還に道を開く",
+        "sourceUrl": "https://x.com/WhiteHouse/status/2134346174635143533",
+        "note": "難民として入国した人の保護を終える判断。"
+      },
+      {
+        "headline": "米政権、イスラエルへ 70 億ドルの攻撃用の兵器を送る方向と報道",
+        "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons"
+      },
+      {
+        "headline": "トランプ大統領、韓国の李在明大統領と実務の会談",
+        "sourceUrl": "https://x.com/WhiteHouse/status/2134034248688431376"
+      },
+      {
+        "headline": "イラク、OPEC との関係が冷える中でエクソンとシェブロンを油田に招く",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-19/iraq-lures-exxon-chevron-with-oil-riches-as-opec-relations-sour"
+      },
+      {
+        "headline": "ルーマニア大統領、黒海の船 3 隻へのドローン攻撃をロシアの仕業と非難",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/19/romanian-president-nicusor-dan-blames-russia-drone-attacks-3-ships/"
+      },
+      {
+        "headline": "ロシアの破壊工作が、再軍備を進める NATO の防衛を脅かす",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/19/russian-sabotage-threatens-nato-defenses-alliance-rearms/"
+      },
+      {
+        "headline": "セルビアの爆薬工場の爆発、米情報機関がロシアの破壊工作と見ると報道",
+        "sourceUrl": "https://www.nzz.ch/international/explosion-in-serbischer-sprengstofffabrik-der-amerikanische-geheimdienst-beschuldigt-laut-einem-bericht-russland-der-sabotage-ld.10097650"
+      },
+      {
+        "headline": "ウクライナのザルジニー駐英大使が辞任、世論調査で首位に",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/19/ukraine-valerii-zaluzhnyi-resigns-uk-ambassador"
+      },
+      {
+        "headline": "米情報機関、2026 年の中間選挙の評価をまとめ大統領に機密の報告",
+        "sourceUrl": "https://www.foxnews.com/politics/us-intelligence-completes-2026-midterm-assessment-sends-classified-report-trump"
+      },
+      {
+        "headline": "Gala Games から 450 万ドルが流出、研究者は Fusionist の攻撃との関連を指摘",
+        "sourceUrl": "https://www.theblock.co/news/defi/2026-12-19-gala-games-hacker-nets-4-5-million-in-exploit-that-researcher-links-to-recent-fusionist-attack-456215"
+      },
+      {
+        "headline": "アンソロピック、他社の事前学習の研究に Claude を使うことを制限へ",
+        "sourceUrl": "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs/",
+        "note": "自社の研究所は対象外とした。"
+      },
+      {
+        "headline": "OpenAI、研究の判断を AI のエージェントが担う回数が増え、人が追えなくなっていると報告",
+        "sourceUrl": "https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/"
+      },
+      {
+        "headline": "元研究者ら、OpenAI とアンソロピックが競争のために安全の基準を緩めたと批判",
+        "sourceUrl": "https://the-decoder.com/former-researchers-accuse-openai-and-anthropic-of-bending-safety-standards-to-keep-up-in-the-ai-race/"
+      },
+      {
+        "headline": "グーグル・ディープマインドの安全の研究者が退任、AI を制御できなくなるおそれを訴える",
+        "sourceUrl": "https://the-decoder.com/google-deepmind-safety-researcher-steps-down-warns-we-could-lose-control-of-ai/"
+      },
+      {
+        "headline": "OpenAI、Etched と組み、モデルが Kimi-K3 向けの計算の部品を一から作り性能を 97% まで高めた",
+        "sourceUrl": "https://x.com/OpenAI/status/2134053666172940345"
+      },
+      {
+        "headline": "Meta の Muse Glimmer 1.5、メモリ 24GB の GPU 1 枚で動く",
+        "sourceUrl": "https://the-decoder.com/metas-muse-glimmer-1-5-runs-locally-on-a-single-graphics-card-with-24gb-of-memory/"
+      },
+      {
+        "headline": "マスク氏、Starlink のギガビットの通信を旅客機にも載せると表明",
+        "sourceUrl": "https://x.com/elonmusk/status/2134101343388229731"
+      },
+      {
+        "headline": "Cardano の貸し借りの Surf Lending、TVL で 7 位に上昇",
+        "sourceUrl": "https://defillama.com/protocol/surf-lending",
+        "note": "DefiLlama の集計。FluidTokens も 8 位に上がった。"
+      },
+      {
+        "headline": "ホスキンソン氏、Leios の近況を動画で説明",
+        "sourceUrl": "https://x.com/IOHK_Charles/status/2134106594891698188"
+      }
+    ],
+    "watch": [
+      "米国株とビットコインの反発が、年末の薄い商いの中で続くか",
+      "SEC の規則の撤廃とトークン化 MMF の拡大を受けた、取引所と運用会社の次の動き",
+      "黒海とセルビアの事件をめぐる NATO とロシアの応酬"
+    ]
+  }
+}
