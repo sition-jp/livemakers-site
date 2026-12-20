@@ -1,0 +1,70 @@
+{
+  "sessionId": "2026-12-20-ny-open",
+  "date": "2026-12-20",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-20-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-20-ny-open",
+  "publishedAt": "2026-12-21T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261220_1803_8270ac81",
+  "asOfJst": "2026-12-20T18:03:03+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月20日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,321.20 → 7,309.80（-0.16%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +1.6% / ETH/USD -1.0%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261220_1824_600ccd35",
+    "crawlAnchorJst": "2026-12-20T18:03:00+09:00",
+    "writtenAtJst": "2026-12-20T18:24:48+09:00",
+    "lead": "日曜の夕方は、イスラエルの国内政治が焦点になった。発足間もないアイゼンコット政権に抗議するネタニヤフ前首相の支持者のデモが暴徒化し、首相は「暴力に屈しない」と応じた。AI の計算基盤では、中国・内モンゴルのデータセンター計画が 34GW 規模に達したとする調査が出た。電力そのものより、電力を構内へ届ける送電が次の制約になる。",
+    "items": [
+      {
+        "headline": "イスラエルで反アイゼンコット政権デモが暴徒化、警官 29 人が負傷",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
+        "note": "テルアビブで前首相ネタニヤフ氏の支持者が新政権に抗議した。アイゼンコット首相は 20 日の閣議で暴力を非難し、野党に責任ある行動を求めた。"
+      },
+      {
+        "headline": "アイゼンコット政権の発足後で最大の抗議に数千人",
+        "sourceUrl": "https://www.npr.org/2026/12/20/nx-s1-6086718/israels-biggest-protest-eisenkot"
+      },
+      {
+        "headline": "内モンゴルのデータセンター計画、確約容量は約 34GW に",
+        "sourceUrl": "https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias",
+        "note": "SemiAnalysis の推計で、引き渡し済みは約 4GW、建設中が約 4GW。烏蘭察布は電力の純輸入に転じ、2027 年は送電が逼迫すると見る。"
+      },
+      {
+        "headline": "中国、2027 年もより積極的な財政政策へ（CCTV の報道として Bloomberg）",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-20/china-plans-more-proactive-fiscal-policy-for-2027-cctv-says"
+      },
+      {
+        "headline": "Anthropic、MCP サーバーから Skills を読み込む機能を一般提供に",
+        "sourceUrl": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
+      },
+      {
+        "headline": "IntersectMBO、dmq-node 0.9.0.0 のタグを公開",
+        "sourceUrl": "https://github.com/IntersectMBO/dmq-node/releases/tag/0.9.0.0",
+        "note": "変更内容の公開メモはまだ読めない。"
+      },
+      {
+        "headline": "IOG、実装の違う Cardano ノードが同じ台帳に合意できる仕組みを解説",
+        "sourceUrl": "https://x.com/IOGroup/status/2134544330891157966"
+      },
+      {
+        "headline": "「EV は維持費が安い」を検証、テスラ「モデル 3」の 5 年の実績とプリウスの試算",
+        "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/20/2000004211/"
+      }
+    ],
+    "watch": [
+      "ネタニヤフ氏の街頭路線が続くか、連立の足場と治安当局の対応",
+      "中国の全国財政工作会議で、2027 年の赤字と債務の規模がどう示されるか",
+      "dmq-node 0.9.0.0 の変更内容の公開"
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "sessionId": "2026-12-20-global-close",
+  "date": "2026-12-20",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-20-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-20-global-close",
+  "publishedAt": "2026-12-21T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261220_2303_f0b6783d",
+  "asOfJst": "2026-12-20T23:03:03+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月20日 23:03 JST",
+  "bullets": [
+    "BTC/USD $47,281 → $46,549（-1.55%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +3.2% / BTC/USD -1.5%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261220_2326_b3bfceac",
+    "crawlAnchorJst": "2026-12-20T23:03:00+09:00",
+    "writtenAtJst": "2026-12-20T23:26:18+09:00",
+    "lead": "日曜の夜は、米上院が国防権限法を積み残したまま年内の採決を終え、政策の持ち越しが 1 月の新議会の最初の争点になった。AI では OpenAI が 3 つ目のミレニアム懸賞問題を解いたと主張し、検証の手続きが問われる局面に入った。暗号資産では Binance と Solana が耐量子の備えを前に進め、量子への対応が取引所とチェーンの両方で日程の話になっている。",
+    "items": [
+      {
+        "headline": "米上院が年内の採決を終える 国防権限法は年を越す",
+        "sourceUrl": "https://www.politico.com/news/2026/12/20/senate-final-votes-2026-01222122",
+        "note": "FISA の監視権限の延長は通り、国防権限法は可決に届かなかった。残った案件は 1 月の新しい議会に持ち越される。"
+      },
+      {
+        "headline": "OpenAI、ミレニアム懸賞問題のバーチ・スウィンナートン＝ダイアー予想を解いたと主張",
+        "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "note": "約 900 頁の原稿と形式証明を公開したが、第三者の検証はこれから。9 月の Navier-Stokes、11 月のリーマン予想に続く主張になる。"
+      },
+      {
+        "headline": "Chainlink、カストディの資産を外に出さずに DeFi の貸し借りへつなぐ CustodySync を発表",
+        "sourceUrl": "https://x.com/chainlink/status/2134294250238169448",
+        "note": "機関の資金が DeFi に入る経路を、保管の形を変えずに作るという設計。"
+      },
+      {
+        "headline": "Binance、量子計算機への備えの道筋を公表し、耐量子の対策ページを開設",
+        "sourceUrl": "https://x.com/binance/status/2134574540189794439"
+      },
+      {
+        "headline": "Solana の週のまとめ、耐量子の移行の目標を 2027 年 2 月へ前倒ししたと記載",
+        "sourceUrl": "https://x.com/solana/status/2134650036814488064",
+        "note": "12 月半ばに示した 3 月の目標からさらに早まった形。元の発表で範囲の確認が要る。"
+      },
+      {
+        "headline": "サウジ主導の連合、フーシ派がジッダのガス会社を攻撃したと発表",
+        "sourceUrl": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html"
+      },
+      {
+        "headline": "ウクライナ、ケルチ橋に新たな攻撃とガーディアンが報道 ロシアと欧州の緊張が高まる中",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/20/ukraine-fresh-attack-kerch-bridge-russia-europe-tensions"
+      },
+      {
+        "headline": "テヘラン近郊で車両の爆発、2 人死亡",
+        "sourceUrl": "https://www.straitstimes.com/world/middle-east/two-killed-in-vehicle-explosion-near-irans-capital"
+      },
+      {
+        "headline": "中国、病死した豚の肉の流通を巡る捜査で逮捕を承認と報道",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-20/china-approves-arrests-in-sick-pig-meat-probe-report-says"
+      },
+      {
+        "headline": "米議会、大学スポーツの制度の大幅な見直しを承認",
+        "sourceUrl": "https://www.cbsnews.com/news/college-sports-overhaul-trump-protect-act/"
+      },
+      {
+        "headline": "経済産業省、大雪の日の屋内の発電機の使用に注意を呼びかけ",
+        "sourceUrl": "https://x.com/meti_NIPPON/status/2134505585957867601",
+        "note": "一酸化炭素中毒の危険。切れた電線や LP ガスの設備の落雪による損傷にも注意を求めた。"
+      },
+      {
+        "headline": "SpaceX、Starship を発射台へ移して Flight 16 に向けた積み上げへ",
+        "sourceUrl": "https://x.com/SpaceX/status/2134363928826159404"
+      }
+    ],
+    "watch": [
+      "OpenAI の証明を第三者の数学者がどう評価するか。形式証明の範囲と原稿の検証の進み方",
+      "国防権限法の扱いと、1 月の新議会での再審議の日程",
+      "Binance の耐量子の道筋の段階と時期、Solana の 2 月の目標の元の発表"
+    ]
+  }
+}
