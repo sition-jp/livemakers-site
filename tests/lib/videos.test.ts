@@ -300,7 +300,29 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
   });
 
-  it("news-02 は第 27 回・5 章・YouTube 概要欄と同じ時刻・出典 10 件・シリーズ「金融再起動 × 世界の転換 #2」を持ち、最新の投稿になる", () => {
+  it("prophecy-kohen は第 28 回・8 章・YouTube 概要欄と同じ時刻・出典 41 件・シリーズ「特集 2027年の予言 #2」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("prophecy-2027-kohen-ai-worker");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("prophecy-kohen");
+    expect(video!.episodeNumber).toBe(28);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "02:03",
+      "04:07",
+      "06:40",
+      "08:42",
+      "11:57",
+      "15:43",
+      "18:18",
+    ]);
+    expect(video!.durationSeconds).toBe(20 * 60 + 14);
+    expect(video!.youtubeVideoId).toBe("WXhihnOZi7Y");
+    expect(video!.sources).toHaveLength(41);
+    expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #2");
+    expect(getLatestPostedVideo()?.slug).toBe("prophecy-2027-kohen-ai-worker");
+  });
+
+  it("news-02 は第 27 回・5 章・YouTube 概要欄と同じ時刻・出典 10 件・シリーズ「金融再起動 × 世界の転換 #2」を持つ", () => {
     const video = getVideoBySlug("news-02-anthropic-ai-research-block");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-02");
@@ -310,7 +332,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.youtubeVideoId).toBe("Tp-fJNsB3Rs");
     expect(video!.sources).toHaveLength(10);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #2");
-    expect(getLatestPostedVideo()?.slug).toBe("news-02-anthropic-ai-research-block");
   });
 
   it("news-01 は第 24 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #1」を持つ", () => {
@@ -611,7 +632,7 @@ describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () 
       sources.episodeId = "wonder-01";
     });
     expect(load()[0].episodeId).toBe("wonder-01");
-    for (const episodeId of ["prophecy-zenpen", "prophecy-kouhen"]) {
+    for (const episodeId of ["prophecy-zenpen", "prophecy-kohen"]) {
       const loadHalf = loadMutated((meta, sources) => {
         meta.episodeId = episodeId;
         sources.episodeId = episodeId;

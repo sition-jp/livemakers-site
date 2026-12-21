@@ -1,0 +1,292 @@
+{
+  "episodeId": "prophecy-kohen",
+  "sources": [
+    {
+      "key": "lvm_wonder2",
+      "title": "LiveMakers 未来の謎解き #2「AI 部署」(YouTube・2026-12-13 公開)",
+      "url": "https://youtu.be/uyCyBuzE5vw",
+      "accessed": "2026-12-20",
+      "chapter": 1
+    },
+    {
+      "key": "p14_mufg",
+      "title": "三菱 UFJ 銀行・みずほ銀行・三井住友銀行 共同発表 (2026-06-10) — 円建てステーブルコインの 2026 年度中の実取引の開始をめざす",
+      "url": "https://www.bk.mufg.jp/news/news2026/pdf/news0610.pdf",
+      "accessed": "2026-12-11",
+      "chapter": 3
+    },
+    {
+      "key": "lvm_feature",
+      "title": "LiveMakers 特集「2027年の予言」— 20 枚の札と記事",
+      "url": "https://livemakers.com/ja/features/2027-prophecy",
+      "accessed": "2026-12-20",
+      "chapter": 1
+    },
+    {
+      "key": "p03_ant",
+      "title": "Anthropic, PBC 目論見書 (424B4・2026-11-19) — 公開価格 83 ドル・ナスダック「ANT」・2026 年 1〜9 月の売上高 332 億 4,200 万ドル (前年同期 25 億 4,500 万ドル)・計算資源などの約束 約 9,009 億ドル",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "accessed": "2026-12-03",
+      "chapter": 5
+    },
+    {
+      "key": "p03_openai",
+      "title": "OpenAI「Confidential submission of draft S-1 to the SEC」(2026-06-08) — 非公開の提出・時期は未定",
+      "url": "https://openai.com/index/openai-submits-confidential-s-1/",
+      "accessed": "2026-12-03",
+      "chapter": 1
+    },
+    {
+      "key": "p03_brockman",
+      "title": "TechCrunch「OpenAI president Greg Brockman says company could be IPO ready in 2027」(2026-11-05) — WSJ の催しで、2027 年に上場の準備が整うかと問われ、そう思うと答えた",
+      "url": "https://techcrunch.com/2026/11/05/openai-president-greg-brockman-says-company-could-be-ipo-ready-in-2027/",
+      "accessed": "2026-12-21",
+      "chapter": 5
+    },
+    {
+      "key": "p03_edgar",
+      "title": "SEC EDGAR 全文検索 —「OpenAI Group」の S-1・S-1/A・424B4 に OpenAI 自身の公開の届出書なし (2026-12-20 時点)",
+      "url": "https://www.sec.gov/edgar/search/#/q=%22OpenAI%2520Group%2520PBC%22&forms=S-1",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "p07_alpoge",
+      "title": "Levent Alpöge「remark」(2026-11-20) — Claude と取り組んだリーマン予想の証明",
+      "url": "https://alpo.ge/remark.pdf",
+      "accessed": "2026-12-07",
+      "chapter": 2
+    },
+    {
+      "key": "p07_lean",
+      "title": "Lean community blog「Lean verification of the Riemann Hypothesis」(2026-11-21) — Lean FRO と Mathlib Initiative の共同声明・1,700 万行・命題と証明を認証",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "accessed": "2026-12-07",
+      "chapter": 2
+    },
+    {
+      "key": "p07_tao",
+      "title": "Terence Tao ほか「AI contributions to Erdős problems」(wiki) — AI 単独の完全な解決 = 2026 年 1〜6 月に 18 問・4/9 に 5 問",
+      "url": "https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems",
+      "accessed": "2026-12-07",
+      "chapter": 2
+    },
+    {
+      "key": "p07_erdos",
+      "title": "erdosproblems.com「Changes」(2026-10-06) — 問題の状態と解決数の表示をやめる",
+      "url": "https://www.erdosproblems.com/forum/thread/blog:9",
+      "accessed": "2026-12-07",
+      "chapter": 2
+    },
+    {
+      "key": "p16_wf",
+      "title": "Wells Fargo「Online Access Agreement」(2026-11-24 発効) — AI エージェントの取引は本人が承認したもの",
+      "url": "https://www.wellsfargo.com/online-banking/online-access-agreement/",
+      "accessed": "2026-12-17",
+      "chapter": 3
+    },
+    {
+      "key": "p16_nydfs",
+      "title": "NYDFS「Industry Letter - December 3, 2026: Request for Information Regarding Consumer-Facing Agentic AI」— 回答の期限 2027-02-16",
+      "url": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI",
+      "accessed": "2026-12-20",
+      "chapter": 3
+    },
+    {
+      "key": "p16_fsa",
+      "title": "金融庁「AI等の健全な利活用の推進に関する研究会」第 1 回 事務局説明資料 (2026-11-24) — 検討テーマ⑤ 責任の所在・2027 年夏 (予定) AI ディスカッションペーパー 2.0",
+      "url": "https://www.fsa.go.jp/singi/ai_2026/shiryou/20261124/jimukyoku_1.pdf",
+      "accessed": "2026-12-17",
+      "chapter": 3
+    },
+    {
+      "key": "p11_wg",
+      "title": "内閣府 人工知能戦略専門調査会 制度の在り方検討 WG「とりまとめ（案）」(2026-11-27) — 任意の調査・7 月と 9 月の事案・報告の義務・命令・罰則",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_expert_wg/seido_4kai/shiryo1.pdf",
+      "accessed": "2026-12-12",
+      "chapter": 4
+    },
+    {
+      "key": "p11_ax",
+      "title": "内閣府「信頼できるＡＩで社会全体を駆動するＡＸの具体像（案）」(2026-12-07) — AI 法改正で定める事項",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_expert_panel/9kai/shiryo1_2.pdf",
+      "accessed": "2026-12-12",
+      "chapter": 4
+    },
+    {
+      "key": "p19_tsla",
+      "title": "Tesla Form 8-K (2026-12-07) — 統合の協議の打ち切り",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "p19_spcx",
+      "title": "SpaceX Form 8-K (2026-12-07) — 統合の検討の終了",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "p19_424b4",
+      "title": "SpaceX 目論見書 424B4 (2026-06-12) — Terafab は Tesla と大まかな枠組みに合意しただけ",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "p19_tx",
+      "title": "テキサス州会計監査官 JETI 推薦書 J0036 (2026-06-15) — Tesla・SpaceX・xAI を含む連合が率いる",
+      "url": "https://assets.comptroller.texas.gov/open-data/jeti/J0036/J0036-terafab-anderson-rec.pdf",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "p04_iea",
+      "title": "IEA「IEA Member countries to carry out largest ever oil stock release」(2026-03-11) — 32 か国・4 億バレル",
+      "url": "https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict",
+      "accessed": "2026-12-04",
+      "chapter": 6
+    },
+    {
+      "key": "p04_portwatch",
+      "title": "IMF PortWatch「Daily Chokepoints Data」— ホルムズ海峡の通航数 2026 年 2 月 1 日平均 78.25 隻・11 月 2.59 隻",
+      "url": "https://portwatch.imf.org/datasets/42132aa4e2fc4d41bdaf9a445f688931_0/about",
+      "accessed": "2026-12-04",
+      "chapter": 6
+    },
+    {
+      "key": "p08_docomo",
+      "title": "NTTドコモ「docomo Starlink Direct の接続者数が 500 万人を突破」(2026-07-10)",
+      "url": "https://www.docomo.ne.jp/binary/pdf/info/news_release/topics_260710_e1.pdf",
+      "accessed": "2026-12-08",
+      "chapter": 6
+    },
+    {
+      "key": "p08_mic",
+      "title": "総務省「総務省における宇宙関係予算について」(2026-01-20) — 令和 7 年度補正 低軌道衛星インフラ整備事業 1,500.0 億円",
+      "url": "https://www.soumu.go.jp/main_content/001050725.pdf",
+      "accessed": "2026-12-08",
+      "chapter": 6
+    },
+    {
+      "key": "p08_rakuten",
+      "title": "楽天グループほか「新会社 Rakuten AST を設立」(2026-11-09)",
+      "url": "https://corp.rakuten.co.jp/news/press/2026/1109_01.html",
+      "accessed": "2026-12-08",
+      "chapter": 6
+    },
+    {
+      "key": "p08_ntt",
+      "title": "NTTドコモビジネス「メガコンステレーション構想実現に向けた 5 社協業に関する覚書を締結」(2026-11-09)",
+      "url": "https://www.ntt.com/about-us/press-releases/news/article/2026/1109.html",
+      "accessed": "2026-12-08",
+      "chapter": 6
+    },
+    {
+      "key": "p08_cao",
+      "title": "内閣府「令和９年度概算要求における宇宙関係予算について」— 低軌道の通信網を名指しした項目なし",
+      "url": "https://www8.cao.go.jp/space/budget/r09/fy09yosan.pdf",
+      "accessed": "2026-12-08",
+      "chapter": 6
+    },
+    {
+      "key": "p15_jm",
+      "title": "新華社「PLA Eastern Theater Command conducts joint drills around Taiwan」(2025-12-29) — Justice Mission 2025",
+      "url": "https://english.news.cn/20251229/e3cdf8d3c2d54314adb102b819277973/c.html",
+      "accessed": "2026-12-16",
+      "chapter": 6
+    },
+    {
+      "key": "p15_2024a",
+      "title": "新華社「PLA conducts joint military drills surrounding Taiwan Island」(2024-05-23) — Joint Sword-2024A",
+      "url": "https://english.news.cn/20240523/2e8ebbb3171a4f4e96e0147f35fd1df4/c.html",
+      "accessed": "2026-12-16",
+      "chapter": 6
+    },
+    {
+      "key": "p15_2024b",
+      "title": "新華社「Chinese PLA completes \"Joint Sword-2024B\" drills」(2024-10-14)",
+      "url": "https://english.news.cn/20241014/aa87305897aa45a497c1df4dcc8b45c6/c.html",
+      "accessed": "2026-12-16",
+      "chapter": 6
+    },
+    {
+      "key": "p15_2025a",
+      "title": "新華社「PLA launches \"Strait Thunder-2025A\" exercises」(2025-04-02)",
+      "url": "https://english.news.cn/20250402/4998003bad714d19b7ba650fbad4cbf1/c.html",
+      "accessed": "2026-12-16",
+      "chapter": 6
+    },
+    {
+      "key": "p15_tsm",
+      "title": "Taiwan Security Monitor「Strait Snapshot, November 2026 Update」— 2026 年 1〜11 月 2,558 機 / 2025 年同期 4,963 機",
+      "url": "https://tsm.schar.gmu.edu/strait-snapshot-november-2026-update/",
+      "accessed": "2026-12-16",
+      "chapter": 6
+    },
+    {
+      "key": "p15_mod",
+      "title": "新華社が載せた中国軍 東部戦区の談話「東海相関空域戦備巡航行動」(2026-12-02)",
+      "url": "https://www.news.cn/politics/20261202/c919e3d4ac414df88a27ff0ba93b43df/c.html",
+      "accessed": "2026-12-22",
+      "chapter": 6
+    },
+    {
+      "key": "p15_gov",
+      "title": "中国政府網 第19期5中全会の公報 (2020-10-29) —「確保二〇二七年実現建軍百年奮闘目標」",
+      "url": "https://www.gov.cn/xinwen/2020-10/29/content_5555877.htm",
+      "accessed": "2026-12-16",
+      "chapter": 6
+    },
+    {
+      "key": "p17_joint",
+      "title": "Delving Bitcoin「Joint statement on post-quantum signature prioritization」(2026-12-03 21:22 UTC = 12-04 JST) — 9 人・2027 年 1 月末までに草案",
+      "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+      "accessed": "2026-12-20",
+      "chapter": 7
+    },
+    {
+      "key": "p17_bip363",
+      "title": "bitcoin/bips PR #2407 — SHRINCS に BIP 363 (2026-12-15)",
+      "url": "https://github.com/bitcoin/bips/pull/2407",
+      "accessed": "2026-12-20",
+      "chapter": 7
+    },
+    {
+      "key": "p17_waystone",
+      "title": "Delving Bitcoin「Waystone Bitcoin cryptography upgrade proposal」(2026-12-17 UTC) — secp521r1・SHRINCS",
+      "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+      "accessed": "2026-12-18",
+      "chapter": 7
+    },
+    {
+      "key": "p17_v33",
+      "title": "Bitcoin Core「Release Schedule for v33.0」— 2027-02-07 機能の締め切り",
+      "url": "https://github.com/bitcoin/bitcoin/issues/36695",
+      "accessed": "2026-12-20",
+      "chapter": 7
+    },
+    {
+      "key": "p20_fsa",
+      "title": "金融庁「暗号資産交換業等におけるサイバーセキュリティ強化に向けた取組方針」(2026-04-03) — 必ずしも署名鍵の盗難が原因ではない・署名鍵の管理などの外部の検証",
+      "url": "https://www.fsa.go.jp/news/r7/sonota/20260403/01.pdf",
+      "accessed": "2026-12-20",
+      "chapter": 7
+    },
+    {
+      "key": "p20_binance",
+      "title": "Binance 流出の中間報告 (2026-11-03) — Binance によれば入口は偽の採用面接と改ざんされた道具・関わった資産 約 63.4 億ドル",
+      "url": "https://www.binance.com/square/post/384314395829022",
+      "accessed": "2026-12-21",
+      "chapter": 7
+    },
+    {
+      "key": "p20_binance_oct31",
+      "title": "Binance「Security Incident Update Announcement #2」(2026-10-31) — 現時点で財布の秘密鍵が漏れた証拠は見つかっていない",
+      "url": "https://www.binance.com/square/post/382974122328634",
+      "accessed": "2026-12-21",
+      "chapter": 7
+    }
+  ]
+}
