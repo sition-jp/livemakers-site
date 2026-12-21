@@ -54,7 +54,9 @@ describe("editorial policy page", () => {
     expect(screen.getAllByText(/SITION \(代表: 田平茂樹\)/).length).toBeGreaterThan(0);
     expect(document.body.textContent).not.toMatch(/SITION\s+Group/i);
     expect(screen.getByText(/AI.*使っています/)).toBeInTheDocument();
-    expect(screen.getByText(/一次ソースで検証/)).toBeInTheDocument();
+    expect(screen.getByText(/一次ソースで確かめることを基本/)).toBeInTheDocument();
+    expect(screen.getByText(/公開の前に人が一本ずつ読んでいるわけではありません/)).toBeInTheDocument();
+    expect(screen.getByText(/記事を取り下げることがあります/)).toBeInTheDocument();
     expect(screen.getByText(/訂正した旨と更新日時/)).toBeInTheDocument();
     expect(screen.getByText(/出典 \(媒体名 \+ URL\) を明記/)).toBeInTheDocument();
   });
