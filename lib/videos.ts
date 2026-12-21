@@ -73,7 +73,7 @@ export const VideoMetaSchema = z
       .optional(),
     /** YouTube の動画 ID (11 文字)。投稿前は無し */
     youtubeVideoId: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
-    /** 記事のアイキャッチ (文字なしの生成画像・YouTube のサムネとは別) */
+    /** 動画ページの絵。YouTube で使うサムネと同じもの (文字入り・2026-12-21 から。それより前の回は文字なしの絵のまま) */
     eyecatch: z
       .strictObject({
         src: z.string().startsWith("/"),
