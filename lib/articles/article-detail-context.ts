@@ -2,6 +2,7 @@ import "server-only";
 
 import { toJstParts } from "@/lib/articles/article-inflow-contract";
 import {
+  ARTICLE_FRAME_CACHE_TAG,
   fetchArticleFamilyIndex,
   fetchArticleRail,
   fetchArticleTopicIndex,
@@ -82,7 +83,7 @@ export type ArticleDetailFrame = Pick<ArticleDetailContext, "neighbors" | "topic
 export async function loadArticleDetailFrame(article: ArticleMeta): Promise<ArticleDetailFrame> {
   const [familyIndex, fundingIndex] = await Promise.all([
     isFamily(article.family) ? fetchArticleFamilyIndex(article.family) : Promise.resolve(null),
-    fetchArticleTopicIndex("funding"),
+    fetchArticleTopicIndex("funding", fetch, ARTICLE_FRAME_CACHE_TAG),
   ]);
   const repository = repositoryArticles();
   const neighbors = familyIndex

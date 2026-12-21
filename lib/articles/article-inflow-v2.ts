@@ -37,6 +37,12 @@ const FETCH_TIMEOUT_MS = 4_000;
 // cron (1 日 6 回) が ARTICLE_OPTIONAL_CACHE_TAG で合図して新しくする
 export const OPTIONAL_REVALIDATE_SECONDS = 86400;
 export const ARTICLE_OPTIONAL_CACHE_TAG = "lvm-article-optional";
+// 2026-12-21: 記事詳細の HTML に焼く補助ファイル (前後リンク・棚の印) だけの印。
+// ARTICLE_OPTIONAL_CACHE_TAG を共有していたので、cron が 1 日 6 回、全記事ページ
+// (6,000 以上) を古くし、巡回が開くたびに作り直していた。こちらは 1 日 1 回だけ
+// 合図する (`/api/cron/refresh-articles`)。新しい記事のページは公開の合図で作るので
+// 遅れない。遅れるのは、直前の記事に付く「次の記事」のリンクだけ (最大 1 日)
+export const ARTICLE_FRAME_CACHE_TAG = "lvm-article-frame";
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HREF_BASE = "/articles";
 // 手元の確認 (Task 7) のための配信サーバーだけを Blob 以外に許す。
@@ -182,7 +188,7 @@ export async function fetchArticleFamilyIndex(
   if (!base || !SLUG_PATTERN.test(family)) return null;
   const payload = await fetchJson(
     `${base}/families/${family}.json`,
-    { next: { revalidate: OPTIONAL_REVALIDATE_SECONDS, tags: [ARTICLE_OPTIONAL_CACHE_TAG] } },
+    { next: { revalidate: OPTIONAL_REVALIDATE_SECONDS, tags: [ARTICLE_FRAME_CACHE_TAG] } },
     fetcher,
   );
   const index = payload && payload !== "missing" ? parseArticleFamilyIndex(payload) : null;
@@ -203,12 +209,14 @@ export async function fetchArticleFamilyIndex(
 export async function fetchArticleTopicIndex(
   topic: ArticleTopic,
   fetcher: typeof fetch = fetch,
+  // 記事詳細だけが ARTICLE_FRAME_CACHE_TAG を渡す (読むページに付く印が変わる)
+  cacheTag: string = ARTICLE_OPTIONAL_CACHE_TAG,
 ): Promise<ArticleTopicIndex | null> {
   const base = v2BaseUrl();
   if (!base || !isArticleInflowV2Enabled() || !isArticleTopic(topic)) return null;
   const payload = await fetchJson(
     `${base}/topics/${topic}.json`,
-    { next: { revalidate: OPTIONAL_REVALIDATE_SECONDS, tags: [ARTICLE_OPTIONAL_CACHE_TAG] } },
+    { next: { revalidate: OPTIONAL_REVALIDATE_SECONDS, tags: [cacheTag] } },
     fetcher,
   );
   const index = payload && payload !== "missing" ? parseArticleTopicIndex(payload) : null;

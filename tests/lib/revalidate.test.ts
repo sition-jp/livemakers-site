@@ -6,13 +6,17 @@ import {
   ARTICLE_LISTING_ROUTES,
   ARTICLE_PUBLISH_ROUTES,
   articleSlugsFromPaths,
+  decideArticleRefresh,
   decideCronRefresh,
   decideListingRefresh,
   decideRevalidate,
   pagePathTag,
   pageRouteTag,
 } from "@/lib/revalidate";
-import { ARTICLE_OPTIONAL_CACHE_TAG } from "@/lib/articles/article-inflow-v2";
+import {
+  ARTICLE_FRAME_CACHE_TAG,
+  ARTICLE_OPTIONAL_CACHE_TAG,
+} from "@/lib/articles/article-inflow-v2";
 import { TERMINAL_FEED_CACHE_TAG } from "@/lib/terminal/live-market-feed";
 
 const TOKEN = "test-revalidate-token";
@@ -264,6 +268,52 @@ describe("hourly listing refresh (2026-12-16)", () => {
     const source = fs.readFileSync("app/api/cron/refresh-listings/route.ts", "utf8");
     expect(source).toContain("decideListingRefresh(");
     expect(source).toContain('revalidateTag(pageRouteTag(route), "max")');
+    expect(source).not.toMatch(/revalidatePath\(/);
+  });
+});
+
+// 2026-12-21: 記事詳細 (6,000 ページ以上) を 1 日 6 回古くするのをやめ、1 日 1 回にした
+describe("daily article refresh (2026-12-21)", () => {
+  it("is fully inert (404) while CRON_SECRET is not provisioned", () => {
+    expect(decideArticleRefresh(undefined, AUTH)).toEqual({
+      ok: false,
+      status: 404,
+      reason: "route_disabled",
+    });
+  });
+
+  it("rejects a missing or wrong bearer with 401", () => {
+    expect(decideArticleRefresh(TOKEN, null)).toMatchObject({ ok: false, status: 401 });
+    expect(decideArticleRefresh(TOKEN, "Bearer nope")).toMatchObject({ ok: false, status: 401 });
+  });
+
+  it("refreshes only the article-frame tag, which the 6x/day cron no longer sends", () => {
+    expect(decideArticleRefresh(TOKEN, AUTH)).toEqual({
+      ok: true,
+      paths: [],
+      tags: [ARTICLE_FRAME_CACHE_TAG],
+    });
+    expect(decideCronRefresh(TOKEN, AUTH)).not.toMatchObject({
+      tags: expect.arrayContaining([ARTICLE_FRAME_CACHE_TAG]),
+    });
+  });
+
+  it("is scheduled once a day in vercel.json", async () => {
+    const fs = await import("node:fs");
+    const vercel = JSON.parse(fs.readFileSync("vercel.json", "utf8")) as {
+      crons: { path: string; schedule: string }[];
+    };
+    const schedules = vercel.crons
+      .filter((cron) => cron.path === "/api/cron/refresh-articles")
+      .map((cron) => cron.schedule);
+    expect(schedules).toEqual(["50 22 * * *"]);
+  });
+
+  it("sends the tag with the stale-while-revalidate profile", async () => {
+    const fs = await import("node:fs");
+    const source = fs.readFileSync("app/api/cron/refresh-articles/route.ts", "utf8");
+    expect(source).toContain("decideArticleRefresh(");
+    expect(source).toContain('revalidateTag(tag, "max")');
     expect(source).not.toMatch(/revalidatePath\(/);
   });
 });

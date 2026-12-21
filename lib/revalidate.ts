@@ -2,7 +2,10 @@ import { createHash, timingSafeEqual } from "node:crypto";
 
 import { NEXT_CACHE_IMPLICIT_TAG_ID } from "next/dist/lib/constants";
 
-import { ARTICLE_OPTIONAL_CACHE_TAG } from "@/lib/articles/article-inflow-v2";
+import {
+  ARTICLE_FRAME_CACHE_TAG,
+  ARTICLE_OPTIONAL_CACHE_TAG,
+} from "@/lib/articles/article-inflow-v2";
 import { TERMINAL_FEED_CACHE_TAG } from "@/lib/terminal/live-market-feed";
 
 /**
@@ -173,7 +176,8 @@ export function decideCronRefresh(
   return {
     ok: true,
     paths: ["/ja", "/en", "/ja/sessions/archive", "/en/sessions/archive"],
-    // 記事詳細の rail・前後リンク・棚の一覧も、ここで新しくする (保存は 1 日)
+    // 右レーン (/api/article-rail) と棚の一覧も、ここで新しくする (保存は 1 日)。
+    // 記事詳細の前後リンク・棚の印は decideArticleRefresh (1 日 1 回)
     tags: [TERMINAL_FEED_CACHE_TAG, ARTICLE_OPTIONAL_CACHE_TAG],
   };
 }
@@ -194,6 +198,26 @@ export function decideListingRefresh(
     return { ok: false, status: 401, reason: "invalid_token" };
   }
   return { ok: true, paths: [], routes: [...ARTICLE_HOURLY_ROUTES] };
+}
+
+/**
+ * 2026-12-21: 1 日 1 回の記事詳細の作り直し (vercel.json の
+ * `/api/cron/refresh-articles`・07:50 JST)。08:03 ごろの自動の本番反映 (節目データ) の
+ * 直前に置く — 本番に出すとページの保存は空になるので、作り直しが 1 回にまとまる。
+ * 認証は decideCronRefresh と同じ (CRON_SECRET 未設定なら 404 で inert)。
+ */
+export function decideArticleRefresh(
+  configuredSecret: string | undefined,
+  authorizationHeader: string | null,
+): RevalidateDecision {
+  if (!configuredSecret) {
+    return { ok: false, status: 404, reason: "route_disabled" };
+  }
+  const bearer = (authorizationHeader ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!bearer || !tokensMatch(bearer, configuredSecret)) {
+    return { ok: false, status: 401, reason: "invalid_token" };
+  }
+  return { ok: true, paths: [], tags: [ARTICLE_FRAME_CACHE_TAG] };
 }
 
 export function decideRevalidate(
