@@ -1,0 +1,109 @@
+{
+  "sessionId": "2026-12-21-asia-open",
+  "date": "2026-12-21",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-21-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-21-asia-open",
+  "publishedAt": "2026-12-22T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261221_0730_cff62151",
+  "asOfJst": "2026-12-21T07:30:07+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月21日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 61,345 → 61,213（-0.22%）",
+    "変動幅上位: BTCボラティリティ（BVIV） +4.0% / BTC/USD -1.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261221_0552_eff0dbb5",
+    "crawlAnchorJst": "2026-12-21T05:03:00+09:00",
+    "writtenAtJst": "2026-12-21T05:52:11+09:00",
+    "lead": "第 119 議会は最後の週末に、AI 半導体の輸出規制と金融の監督機関の人事を先に決め、戦費と戦争の権限は次の議会へ送った。輸出規制は下院の採決に移り、SEC と CFTC は超党派の構成に戻る。暗号資産では耐量子の計画が期限つきの段階に入り、中東と黒海ではエネルギーの通り道への圧力が続く。",
+    "items": [
+      {
+        "headline": "米上院、AI 半導体の輸出規制の法案を全会一致で可決し下院へ",
+        "sourceUrl": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+        "note": "国防権限法に載せる予定だったが、国防権限法が通らず単独で可決した。エヌビディアをめぐる問題で輸出管理への批判が強まっている。"
+      },
+      {
+        "headline": "上院、SEC と CFTC の委員 4 人を 50 対 47 で承認",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2134718483724189964",
+        "note": "就任すれば SEC は 4 人、CFTC は 3 人となり、両機関に民主党の委員が戻る。"
+      },
+      {
+        "headline": "共和党が上院の多数を失う前に、トランプ氏の指名候補が多数承認された",
+        "sourceUrl": "https://www.cbsnews.com/news/trump-nominees-confirmed-senate-republicans-lose-majority/"
+      },
+      {
+        "headline": "上院、FISA 702 条を新しい歯止めなしで延長",
+        "sourceUrl": "https://www.foxnews.com/politics/senate-extends-surveillance-power-without-new-safeguards-americans",
+        "note": "期限は 2027 年 6 月 17 日まで。国防権限法は 60 年以上続いた毎年の成立が途切れた。"
+      },
+      {
+        "headline": "ビットコインの耐量子の案 Hashstone をめぐり開発者の意見が割れる",
+        "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236",
+        "note": "Waystone 案の共著者ウィール氏は、今の暗号だけに頼り続けられる形が広がればシステミックなリスクになりうると述べた。"
+      },
+      {
+        "headline": "ソラナ、耐量子の署名と合意の安全を 2027 年 2 月にメインネットで動かす目標",
+        "sourceUrl": "https://x.com/solana/status/2134683681398612105"
+      },
+      {
+        "headline": "Bitcoin Core 32.2 の最終版が公開",
+        "sourceUrl": "https://github.com/bitcoin/bitcoin/releases/tag/v32.2"
+      },
+      {
+        "headline": "暗号資産と予測市場の監督の議論を前に、SEC と CFTC の構成がそろう",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179"
+      },
+      {
+        "headline": "貸し手が OpenAI への融資の期間を 5 年から 3 年へ縮めるよう求めていると報道",
+        "sourceUrl": "https://the-decoder.com/nervous-lenders-are-reportedly-closing-the-door-on-five-year-loans-for-openai/"
+      },
+      {
+        "headline": "マイクロソフトのナデラ CEO、サイバー防御の側が安く AI を使えるよう求める",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-20/microsoft-s-nadella-urges-cheap-ai-access-for-cyber-defenders"
+      },
+      {
+        "headline": "ベッセント財務長官、イランのガス不足を政権の失政だと批判",
+        "sourceUrl": "https://x.com/SecScottBessent/status/2134736344475693105",
+        "note": "学校の閉鎖や停電が広がっていると述べた。"
+      },
+      {
+        "headline": "ウクライナ、ケルチ橋を 3 日で 2 度攻撃 ロシアの攻撃でも死者",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/20/4-killed-russia-ukraine-kyiv-attacks-crimeas-kerch-bridge-200-drones/"
+      },
+      {
+        "headline": "ルーマニアの大統領、黒海の 3 隻への無人機攻撃をロシアのものと非難",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/20/romanian-president-blames-russia-drone-attacks-3-ships-black-sea/"
+      },
+      {
+        "headline": "米国の 11 月の LNG の輸出が 1,200 万トンと、3 月の記録を上回ったと米エネルギー省",
+        "sourceUrl": "https://x.com/ENERGY/status/2134728796158792005"
+      },
+      {
+        "headline": "債券の市場は、2027 年の FRB の見通しをかけて 1 月の指標を待つ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-20/bond-traders-look-to-january-data-with-2027-fed-bets-at-stake"
+      },
+      {
+        "headline": "Cardano のノード 11.3.0 が公開、Dijkstra の機能がそろう",
+        "sourceUrl": "https://github.com/IntersectMBO/cardano-node/releases/tag/11.3.0"
+      },
+      {
+        "headline": "スペースX、スターシップ 16 回目の飛行を米中部時間 20 日午後 3 時 10 分に予定",
+        "sourceUrl": "https://x.com/SpaceX/status/2134740220591677848"
+      }
+    ],
+    "watch": [
+      "米下院での AI 半導体の輸出規制の法案の採決",
+      "スターシップ 16 回目の飛行の結果",
+      "ビットコインの耐量子の案をめぐる議論と、ソラナの 2 月の目標に向けた試験網"
+    ]
+  }
+}
