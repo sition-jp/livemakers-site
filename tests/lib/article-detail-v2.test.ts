@@ -10,8 +10,11 @@ import {
   loadPublicArticleInflowDetail,
   resetArticleInflowFeedMemo,
 } from "@/lib/articles/article-inflow-feed";
-import { ARTICLE_INFLOW_V2_BASE_URL_ENV_KEY } from "@/lib/articles/article-inflow-v2";
-import { loadArticleDetailContext } from "@/lib/articles/article-detail-context";
+import {
+  ARTICLE_FRAME_CACHE_TAG,
+  ARTICLE_INFLOW_V2_BASE_URL_ENV_KEY,
+} from "@/lib/articles/article-inflow-v2";
+import { loadArticleDetailContext, loadArticleDetailFrame } from "@/lib/articles/article-detail-context";
 import { getAllArticles, type ArticleMeta } from "@/lib/articles/article-model";
 import { getSeriesNeighbors } from "@/lib/articles/related";
 import {
@@ -240,6 +243,23 @@ const topicRoute = (slugs: string[]) => () =>
     generated_at: "2026-10-28T07:00:00+09:00",
     items: slugs.map((slug) => item(slug)),
   });
+
+// 2026-12-21: 記事詳細が読む取得に 1 日 6 回の合図の印が付くと、全記事ページが
+// 1 日 6 回古くなり、巡回が開くたびに作り直しになる (費用の穴)
+describe("loadArticleDetailFrame cache tags", () => {
+  it("tags every fetch with the once-a-day frame tag only", async () => {
+    enableV2();
+    const fetcher = routed({
+      [`${BASE}/families/signal.json`]: familyRoute,
+      [`${BASE}/topics/funding.json`]: topicRoute([SLUG]),
+    });
+    const frame = await loadArticleDetailFrame(current());
+    expect(frame.topics).toEqual(["funding"]);
+    const calls = fetcher.mock.calls as unknown as [string, { next?: { tags?: string[] } }][];
+    expect(calls).toHaveLength(2);
+    for (const [, init] of calls) expect(init.next?.tags).toEqual([ARTICLE_FRAME_CACHE_TAG]);
+  });
+});
 
 describe("loadArticleDetailContext", () => {
   const config = { surfacePublished: false };

@@ -6,6 +6,7 @@
     { "path": "/api/cron/refresh-home", "schedule": "12 9 * * *" },
     { "path": "/api/cron/refresh-home", "schedule": "12 14 * * *" },
     { "path": "/api/cron/refresh-home", "schedule": "0 15 * * *" },
-    { "path": "/api/cron/refresh-listings", "schedule": "20 * * * *" }
+    { "path": "/api/cron/refresh-listings", "schedule": "20 * * * *" },
+    { "path": "/api/cron/refresh-articles", "schedule": "50 22 * * *" }
   ]
 }
