@@ -47,7 +47,9 @@ describe("EditorialDeskLine", () => {
       expect(messages.about.deskBody).toContain("AI");
       expect(messages.about.deskBody).not.toContain("田平");
     }
-    expect(jaMessages.about.deskBody).toContain("人が行います");
-    expect(enMessages.about.deskBody).toContain("a person verifies");
+    expect(jaMessages.about.deskBody).toContain("自動で公開されます");
+    expect(jaMessages.about.deskBody).toContain("編集の方針と検証の基準は人が決め");
+    expect(enMessages.about.deskBody).toContain("published automatically");
+    expect(enMessages.about.deskBody).toContain("People set the editorial policy");
   });
 });
