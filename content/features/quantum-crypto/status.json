@@ -1,6 +1,6 @@
 {
   "marketCapAsOfJst": "2026-12-06",
-  "updatedJst": "2026-12-20",
+  "updatedJst": "2026-12-22",
   "chains": [
     {
       "key": "bitcoin",
@@ -608,18 +608,14 @@
         "stageScopeJa": "スマコンの署名検証だけ"
       },
       "targetYear": {
-        "text": "公表なし。IO の計画は成果物の順序を示すだけで年は書かれていない。",
+        "text": "正式な決定はまだ。Input Output の工程表の草案 (12/11 付) は、最小構成の有効化を 2027 年第 4 四半期、古い署名の引退を含む完全な移行を 2029 年 12 月までの目安とする。準備と承認が条件。",
         "sources": [
           {
-            "url": "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano",
-            "labelJa": "IO: Cardano Vision 2026"
-          },
-          {
-            "url": "https://www.iog.io/news/threats-against-cryptography-and-the-case-for-agility",
-            "labelJa": "IO: 暗号の脅威と機敏性"
+            "url": "https://github.com/input-output-hk/cardano-pq-explorations/blob/main/reports/pdf/D3.1-cardano-pq-roadmap.pdf",
+            "labelJa": "IO: カルダノの量子耐性への移行の工程表 (草案・2026-12-11)"
           }
         ],
-        "checkedJst": "2026-12-20"
+        "checkedJst": "2026-12-22"
       },
       "decider": {
         "text": "ハードフォークの開始には、憲法委員会・DRep・SPO の 3 者すべての承認 (オンチェーン投票) が要る。CIP そのものは CIP 編集者のレビューで採択される。",
@@ -1589,15 +1585,19 @@
         "checkedJst": "2026-12-20"
       },
       "latest": {
-        "text": "MIP-0036 (秘匿側の暗号化を量子耐性にする案) が改善提案のリポジトリに Draft として採録された。ML-KEM を今の方式と組み合わせる設計で、すでにチェーン上にある暗号文は守れない。",
+        "text": "MIP-0036 (秘匿側の暗号化を量子耐性にする案) が改訂され、鍵の受け渡しを ML-KEM-768 と X25519 を重ねる既存の仕様 X-Wing に変えた。暗号文とアドレスの形式も決めた。状態は Draft のまま。",
         "sources": [
+          {
+            "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/494",
+            "labelJa": "MIP-0036 の改訂 PR #494"
+          },
           {
             "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/blob/main/mips/mip-0036-post-quantum-note-encryption-zswap.md",
             "labelJa": "Midnight MIP-0036 (Status: Draft)"
           }
         ],
-        "checkedJst": "2026-12-20",
-        "dateJst": "2026-12-16"
+        "checkedJst": "2026-12-22",
+        "dateJst": "2026-12-21"
       }
     },
     {
