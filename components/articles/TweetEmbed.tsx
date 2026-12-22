@@ -1,4 +1,4 @@
-import { getXPost, xPostDateJst, type XPostResult } from "@/lib/articles/x-post";
+import { xPostDateJst, type XPostResult } from "@/lib/articles/x-post";
 
 /**
  * 記事の肝ツイート 1 本の静的カード (2026-08-14 田平氏 GO — Phase 2)。
@@ -10,15 +10,12 @@ import { getXPost, xPostDateJst, type XPostResult } from "@/lib/articles/x-post"
  * リンク先が無いので何も描かない。
  *
  * いいね数など取得のたびに変わる値は載せない (ページの中身が変わると Vercel の
- * ISR 書き込みが増える)。
+ * ISR 書き込みが増える)。中身は記事ページが描く前に取って渡す (`getXPost`) — ここで
+ * 待つと、取得が終わった順にページ内部のデータが並び、作り直すたびに中身が変わる。
  */
-type Props = { id: string; handle: string };
+type Props = { id: string; handle: string; result: XPostResult };
 
-export async function TweetEmbed({ id, handle }: Props) {
-  return <TweetCardView id={id} handle={handle} result={await getXPost(id)} />;
-}
-
-export function TweetCardView({ id, handle, result }: Props & { result: XPostResult }) {
+export function TweetEmbed({ id, handle, result }: Props) {
   if (result.status === "missing") return null;
   const post = result.status === "ok" ? result.post : null;
   const date = xPostDateJst(id);

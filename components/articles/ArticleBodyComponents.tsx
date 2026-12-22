@@ -15,6 +15,7 @@ import { parseMarkedRelease } from "@/lib/articles/prtimes-photos";
 import type { SourceLink } from "@/lib/articles/source-links";
 import { extractTopicTweet } from "@/lib/articles/topic-tweet";
 import { extractTopicVideoId } from "@/lib/articles/topic-video";
+import type { XPostResult } from "@/lib/articles/x-post";
 
 /**
  * 記事本文 MDX の描画コンポーネント (G44 D10 の h2 anchor に加え、
@@ -31,6 +32,7 @@ import { extractTopicVideoId } from "@/lib/articles/topic-video";
 export function createArticleMdxComponents(
   body: string,
   sourceLinks: readonly SourceLink[] = [],
+  tweetResult: XPostResult = { status: "unavailable" },
 ): {
   h2: (props: ComponentProps<"h2">) => ReactNode;
   p: (props: ComponentProps<"p">) => ReactNode;
@@ -47,7 +49,7 @@ export function createArticleMdxComponents(
   const tweet = extractTopicTweet(body);
   const videoId = extractTopicVideoId(body);
   const pendingMedia: ReactNode[] = [];
-  if (tweet !== null) pendingMedia.push(<TweetEmbed {...tweet} />);
+  if (tweet !== null) pendingMedia.push(<TweetEmbed {...tweet} result={tweetResult} />);
   if (videoId !== null) pendingMedia.push(<VideoEmbed id={videoId} />);
   // ツイートも動画も無い記事は、筆頭の出典を最初の実段落の直後に大きいカードで
   // (2026-10-05 設計書 source-link-cards §2-3)。sourceLinks は remark 段階で埋まる

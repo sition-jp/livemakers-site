@@ -2,7 +2,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { TweetCardView } from "@/components/articles/TweetEmbed";
+import { TweetEmbed } from "@/components/articles/TweetEmbed";
 import type { XPost, XPostResult } from "@/lib/articles/x-post";
 
 const ID = "2102899767403851945";
@@ -15,9 +15,9 @@ const POST: XPost = {
   hasMedia: true,
 };
 const card = (result: XPostResult) =>
-  render(<TweetCardView id={ID} handle="spacex" result={result} />).container;
+  render(<TweetEmbed id={ID} handle="spacex" result={result} />).container;
 
-describe("TweetCardView", () => {
+describe("TweetEmbed", () => {
   it("renders the post as one link with author, text and date", () => {
     const a = card({ status: "ok", post: POST }).querySelector("a[data-topic-tweet]")!;
     expect(a.getAttribute("href")).toBe(POST.url);
