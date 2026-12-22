@@ -300,7 +300,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
   });
 
-  it("news-04 は第 28 回・5 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「金融再起動 × 世界の転換 #3」を持ち、最新の投稿になる", () => {
+  it("news-03 は第 29 回・5 章・YouTube 概要欄と同じ時刻・出典 11 件・シリーズ「金融再起動 × 世界の転換 #4」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-03-claude-code-no-read");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-03");
+    expect(video!.episodeNumber).toBe(29);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:29", "03:09", "04:47", "06:30"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 22);
+    expect(video!.youtubeVideoId).toBe("ekyDrbm7LmA");
+    expect(video!.sources).toHaveLength(11);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #4");
+    expect(getLatestPostedVideo()?.slug).toBe("news-03-claude-code-no-read");
+  });
+
+  it("news-04 は第 28 回・5 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「金融再起動 × 世界の転換 #3」を持つ", () => {
     const video = getVideoBySlug("news-04-claude-opus-5-6");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-04");
@@ -310,7 +323,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.youtubeVideoId).toBe("ogbY74d6bVg");
     expect(video!.sources).toHaveLength(4);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #3");
-    expect(getLatestPostedVideo()?.slug).toBe("news-04-claude-opus-5-6");
   });
 
   it("news-02 は第 27 回・5 章・YouTube 概要欄と同じ時刻・出典 10 件・シリーズ「金融再起動 × 世界の転換 #2」を持つ", () => {
