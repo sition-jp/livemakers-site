@@ -41,8 +41,11 @@ import {
 import { isArticleInflowV2Enabled } from "@/lib/articles/article-inflow-v2";
 import { ARTICLE_MDX_OPTIONS } from "@/lib/articles/article-mdx-options";
 import { applyArticleDisplayTransform } from "@/lib/articles/display-transform";
+import { preloadLinkPreviews } from "@/lib/articles/link-preview";
 import { createSourceCardCollector } from "@/lib/articles/source-links";
 import { extractToc } from "@/lib/articles/toc";
+import { extractTopicTweet } from "@/lib/articles/topic-tweet";
+import { getXPost } from "@/lib/articles/x-post";
 import { featureSlugForArticle } from "@/lib/features/features";
 import { buildFeatureAsOfNote, statusFeatureForArticle } from "@/lib/features/as-of-note";
 import { loadQuantumStatus } from "@/lib/features/quantum-status";
@@ -176,6 +179,29 @@ export default async function ArticleDetailPage({
   // 出典節のカード化 (2026-10-05 source-link-cards)。remark 段階で項目に目印を
   // 付け、筆頭の出典を大きいカード用に集める
   const sourceCardCollector = createSourceCardCollector();
+
+  // X 投稿と出典カードの中身を、描く前にそろえる (2026-12-22・ISR Writes 削減)。
+  // 描画の途中で待つと、取得が終わった順にページ内部のデータが並び、作り直すたびに
+  // 中身が変わる。出典の URL は本文を組み立てると出そろう
+  const topicTweet = extractTopicTweet(display.displayBody);
+  const tweetResult = topicTweet ? await getXPost(topicTweet.id) : undefined;
+  const renderedBody = await MDXRemote({
+    source: display.displayBody,
+    components: createArticleMdxComponents(
+      display.displayBody,
+      sourceCardCollector.links,
+      tweetResult,
+    ),
+    options: {
+      blockJS: true,
+      blockDangerousJS: true,
+      mdxOptions: {
+        ...ARTICLE_MDX_OPTIONS,
+        remarkPlugins: [...ARTICLE_MDX_OPTIONS.remarkPlugins, sourceCardCollector.remarkPlugin],
+      },
+    },
+  });
+  await preloadLinkPreviews(sourceCardCollector.links.map((link) => link.url));
 
   return (
     <div
@@ -311,18 +337,7 @@ export default async function ArticleDetailPage({
           data-rendered-body-checksum={detail.renderedBodyChecksum}
           className="prose prose-neutral max-w-none dark:prose-invert"
         >
-          <MDXRemote
-            source={display.displayBody}
-            components={createArticleMdxComponents(display.displayBody, sourceCardCollector.links)}
-            options={{
-              blockJS: true,
-              blockDangerousJS: true,
-              mdxOptions: {
-                ...ARTICLE_MDX_OPTIONS,
-                remarkPlugins: [...ARTICLE_MDX_OPTIONS.remarkPlugins, sourceCardCollector.remarkPlugin],
-              },
-            }}
-          />
+          {renderedBody}
         </div>
         {/* 2026-11-09 到達の第 0 段: 本文の直後にシェアボタン (X・LINE・はてブ) */}
         <ShareButtons
