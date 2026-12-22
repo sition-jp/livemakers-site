@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { extractTopicTweetId } from "@/lib/articles/topic-tweet";
+import { extractTopicTweet } from "@/lib/articles/topic-tweet";
 
-describe("extractTopicTweetId", () => {
+describe("extractTopicTweet", () => {
   it("returns the first external status id (x.com / twitter.com 両対応)", () => {
     const body = "リード https://x.com/Cardano/status/2087897484144111727 続き";
-    expect(extractTopicTweetId(body)).toBe("2087897484144111727");
+    expect(extractTopicTweet(body)).toEqual({ id: "2087897484144111727", handle: "Cardano" });
   });
 
   it("skips own accounts (case-insensitive)", () => {
@@ -17,16 +17,16 @@ describe("extractTopicTweetId", () => {
       "https://x.com/LiveMakersCom/status/334",
       "https://twitter.com/IntersectMBO/status/444",
     ].join("\n");
-    expect(extractTopicTweetId(body)).toBe("444");
+    expect(extractTopicTweet(body)).toEqual({ id: "444", handle: "IntersectMBO" });
   });
 
   it("ignores query strings when picking the id", () => {
     const body = "A https://twitter.com/Cardano/status/555?s=20&t=abc B";
-    expect(extractTopicTweetId(body)).toBe("555");
+    expect(extractTopicTweet(body)).toEqual({ id: "555", handle: "Cardano" });
   });
 
   it("returns null when no external status url exists", () => {
-    expect(extractTopicTweetId("https://example.com/page のみ")).toBeNull();
-    expect(extractTopicTweetId("")).toBeNull();
+    expect(extractTopicTweet("https://example.com/page のみ")).toBeNull();
+    expect(extractTopicTweet("")).toBeNull();
   });
 });

@@ -13,7 +13,7 @@ import {
 } from "@/lib/articles/toc";
 import { parseMarkedRelease } from "@/lib/articles/prtimes-photos";
 import type { SourceLink } from "@/lib/articles/source-links";
-import { extractTopicTweetId } from "@/lib/articles/topic-tweet";
+import { extractTopicTweet } from "@/lib/articles/topic-tweet";
 import { extractTopicVideoId } from "@/lib/articles/topic-video";
 
 /**
@@ -44,10 +44,10 @@ export function createArticleMdxComponents(
   // 「次の実段落」の直後へ 1 つずつ添える (片方だけなら最初の実段落の直後)。
   // single-pass 前提の closure 状態は上の `used` Map と同じ既存パターン。
   // body 文字列と checksum 契約には触れない
-  const tweetId = extractTopicTweetId(body);
+  const tweet = extractTopicTweet(body);
   const videoId = extractTopicVideoId(body);
   const pendingMedia: ReactNode[] = [];
-  if (tweetId !== null) pendingMedia.push(<TweetEmbed id={tweetId} />);
+  if (tweet !== null) pendingMedia.push(<TweetEmbed {...tweet} />);
   if (videoId !== null) pendingMedia.push(<VideoEmbed id={videoId} />);
   // ツイートも動画も無い記事は、筆頭の出典を最初の実段落の直後に大きいカードで
   // (2026-10-05 設計書 source-link-cards §2-3)。sourceLinks は remark 段階で埋まる
@@ -126,7 +126,7 @@ export function createArticleMdxComponents(
         </>
       );
     }
-    if (!press && realIndex === 1 && tweetId === null && videoId === null && lead) {
+    if (!press && realIndex === 1 && tweet === null && videoId === null && lead) {
       return (
         <>
           <p {...props}>{children}</p>
