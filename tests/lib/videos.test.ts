@@ -300,11 +300,11 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
   });
 
-  it("prophecy-kohen は第 28 回・8 章・YouTube 概要欄と同じ時刻・出典 41 件・シリーズ「特集 2027年の予言 #2」を持ち、最新の投稿になる", () => {
+  it("prophecy-kohen は第 29 回・8 章・YouTube 概要欄と同じ時刻・出典 41 件・シリーズ「特集 2027年の予言 #2」を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("prophecy-2027-kohen-ai-worker");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("prophecy-kohen");
-    expect(video!.episodeNumber).toBe(28);
+    expect(video!.episodeNumber).toBe(29);
     expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
       "00:00",
       "02:03",
