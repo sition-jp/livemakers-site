@@ -1,0 +1,22 @@
+{
+  "sessionId": "2026-12-22-global-close",
+  "date": "2026-12-22",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-22-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-22-global-close",
+  "publishedAt": "2026-12-23T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261222_2303_9d8b4880",
+  "asOfJst": "2026-12-22T23:03:05+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月22日 23:03 JST",
+  "bullets": [
+    "BTC/USD $45,151 → $45,303（+0.34%）",
+    "変動幅上位: BTCボラティリティ（BVIV） -4.3% / Coinbase（perp） +3.8%"
+  ]
+}
