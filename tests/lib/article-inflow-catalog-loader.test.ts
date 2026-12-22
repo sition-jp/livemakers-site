@@ -280,6 +280,72 @@ describe("catalog v1 loader", () => {
   });
 });
 
+// 2026-12-22 (費用): カタログ (6.8MB) は作り直しのたびに丸ごと取り直され、Blob 転送の
+// 大半を占めていた。印 (ETag) を付けて聞き、変わっていなければ中身を受け取らない。
+// 毎回かならず聞くので、9/22 の時間制 memo のような古い版の焼き付きは起きない
+describe("catalog v1 conditional fetch (ETag)", () => {
+  function store(initial: { etag: string; checksum: string }) {
+    const state = { ...initial, status: 0 };
+    const sent: (string | undefined)[] = [];
+    const fetcher = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const headers = init?.headers as Record<string, string>;
+      sent.push(headers["If-None-Match"]);
+      if (state.status) return new Response(null, { status: state.status });
+      if (headers["If-None-Match"] === state.etag) {
+        return new Response(null, { status: 304, headers: { etag: state.etag } });
+      }
+      return Response.json(
+        { ...catalogPayload(), feed_checksum: state.checksum },
+        { headers: { etag: state.etag } },
+      );
+    });
+    const load = () => fetchProductionArticleInflowFeed(fetcher as unknown as typeof fetch);
+    return { state, sent, load };
+  }
+
+  function enableCatalog() {
+    enablePublic();
+    process.env[ARTICLE_INFLOW_PRODUCTION_CATALOG_ENV_KEY] = CATALOG_URL;
+    delete process.env.NEXT_PHASE;
+  }
+
+  it("asks every time and reuses the catalog only when the store answers 304", async () => {
+    enableCatalog();
+    const { state, sent, load } = store({ etag: 'W/"v1"', checksum: "1111111111111111" });
+    const first = await load();
+    const second = await load();
+    expect(second).toBe(first);
+    expect(sent).toEqual([undefined, 'W/"v1"']);
+
+    // 公開・取り下げで中身が変わったら、次の取得ですぐ新しい版になる
+    state.etag = 'W/"v2"';
+    state.checksum = "2222222222222222";
+    expect((await load())?.feed_checksum).toBe("2222222222222222");
+    expect((await load())?.feed_checksum).toBe("2222222222222222");
+    expect(sent).toEqual([undefined, 'W/"v1"', 'W/"v1"', 'W/"v2"']);
+  });
+
+  it("never serves the held catalog when the store refuses", async () => {
+    enableCatalog();
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { state, load } = store({ etag: '"v1"', checksum: "1111111111111111" });
+    await load();
+    state.status = 403;
+    expect(await load()).toBeNull();
+  });
+
+  it("does not remember a payload the contract rejects", async () => {
+    enableCatalog();
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { state, sent, load } = store({ etag: '"bad"', checksum: "not-a-checksum" });
+    expect(await load()).toBeNull();
+    resetArticleInflowFeedMemo();
+    state.checksum = "1111111111111111";
+    expect((await load())?.feed_checksum).toBe("1111111111111111");
+    expect(sent).toEqual([undefined, undefined]);
+  });
+});
+
 describe("detail body fetch over catalog v1", () => {
   it("fetches, verifies, and renders the per-article body", async () => {
     enablePublic();
