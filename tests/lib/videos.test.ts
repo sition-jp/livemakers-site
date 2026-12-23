@@ -300,11 +300,11 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
   });
 
-  it("prophecy-kohen は第 29 回・8 章・YouTube 概要欄と同じ時刻・出典 41 件・シリーズ「特集 2027年の予言 #2」を持ち、最新の投稿になる", () => {
+  it("prophecy-kohen は第 31 回・8 章・YouTube 概要欄と同じ時刻・出典 41 件・シリーズ「特集 2027年の予言 #2」を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("prophecy-2027-kohen-ai-worker");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("prophecy-kohen");
-    expect(video!.episodeNumber).toBe(29);
+    expect(video!.episodeNumber).toBe(31);
     expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
       "00:00",
       "02:03",
@@ -320,6 +320,37 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(41);
     expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #2");
     expect(getLatestPostedVideo()?.slug).toBe("prophecy-2027-kohen-ai-worker");
+  });
+
+  it("wonder-03 は第 30 回・6 章・YouTube 概要欄と同じ時刻・出典 9 件・シリーズ「未来の謎解き #3」を持つ", () => {
+    const video = getVideoBySlug("wonder-03-ai-inner-speech");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("wonder-03");
+    expect(video!.episodeNumber).toBe(30);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "01:11",
+      "03:13",
+      "04:46",
+      "06:58",
+      "08:58",
+    ]);
+    expect(video!.durationSeconds).toBe(11 * 60 + 17);
+    expect(video!.youtubeVideoId).toBe("JcleqppbLlA");
+    expect(video!.sources).toHaveLength(9);
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #3");
+  });
+
+  it("news-03 は第 29 回・5 章・YouTube 概要欄と同じ時刻・出典 11 件・シリーズ「金融再起動 × 世界の転換 #4」を持つ", () => {
+    const video = getVideoBySlug("news-03-claude-code-no-read");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-03");
+    expect(video!.episodeNumber).toBe(29);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:29", "03:09", "04:47", "06:30"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 22);
+    expect(video!.youtubeVideoId).toBe("ekyDrbm7LmA");
+    expect(video!.sources).toHaveLength(11);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #4");
   });
 
   it("news-04 は第 28 回・5 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「金融再起動 × 世界の転換 #3」を持つ", () => {

@@ -1,0 +1,82 @@
+{
+  "episodeId": "news-03",
+  "sources": [
+    {
+      "key": "lex507",
+      "title": "Lex Fridman Podcast #507 — Boris Cherny・Katelyn Lesse (2026-12-20)",
+      "url": "https://www.youtube.com/watch?v=Ghu6Od2nCuA",
+      "accessed": "2026-12-21",
+      "chapter": 1
+    },
+    {
+      "key": "lex507_text",
+      "title": "Lex Fridman 公式サイトの書き起こし",
+      "url": "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript",
+      "accessed": "2026-12-21",
+      "chapter": 1
+    },
+    {
+      "key": "prs45",
+      "title": "claude.dev — Our PRs doubled every 45 days (2026-12-08)",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "accessed": "2026-12-21",
+      "chapter": 2
+    },
+    {
+      "key": "sensortower",
+      "title": "9to5Mac — App Store の新しいアプリと Sensor Tower の推計 (2026-07-20)",
+      "url": "https://9to5mac.com/2026/07/20/report-app-store-added-nearly-as-many-new-apps-in-h1-2026-as-in-all-of-2025/",
+      "accessed": "2026-12-21",
+      "chapter": 3
+    },
+    {
+      "key": "hack47",
+      "title": "Claude — Built with Opus 4.7 ハッカソンの受賞者",
+      "url": "https://claude.com/resources/articles/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon",
+      "accessed": "2026-12-21",
+      "chapter": 4
+    },
+    {
+      "key": "hack46",
+      "title": "Claude — Built with Opus 4.6 ハッカソンの受賞者 (2026-04-20)",
+      "url": "https://claude.com/blog/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon",
+      "accessed": "2026-12-21",
+      "chapter": 4
+    },
+    {
+      "key": "crossbeam",
+      "title": "CrossBeam (Mike Brown 氏の公式サイト)",
+      "url": "https://cc-crossbeam.vercel.app",
+      "accessed": "2026-12-21",
+      "chapter": 4
+    },
+    {
+      "key": "econ_index",
+      "title": "Anthropic — Economic Index 2026 年 12 月の報告 (2026-12-15)",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "accessed": "2026-12-21",
+      "chapter": 5
+    },
+    {
+      "key": "owid_books",
+      "title": "Our World in Data — Books (Buringh と van Zanden の推計)",
+      "url": "https://ourworldindata.org/books",
+      "accessed": "2026-12-21",
+      "chapter": 5
+    },
+    {
+      "key": "lse",
+      "title": "LSE Business Review — Gutenberg's moving type (2019-03-19)",
+      "url": "https://blogs.lse.ac.uk/businessreview/2019/03/19/gutenbergs-moving-type-propelled-europe-towards-the-scientific-revolution/",
+      "accessed": "2026-12-21",
+      "chapter": 5
+    },
+    {
+      "key": "lvm_dd",
+      "title": "LiveMakers — Deep Dive｜Claude Code 開発者「もうコードは読まない」、人の仕事は問いへ (2026-12-21)",
+      "url": "https://livemakers.com/ja/articles/deep-dive-20261221-118a2199",
+      "accessed": "2026-12-22",
+      "chapter": 1
+    }
+  ]
+}

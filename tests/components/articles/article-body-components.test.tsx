@@ -4,10 +4,12 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createArticleMdxComponents } from "@/components/articles/ArticleBodyComponents";
 
-// react-tweet の RSC <Tweet> は jsdom で render できないため、注入位置の
-// 検証はスタブで行う (実描画は Vercel preview / 本番で確認)
+// TweetEmbed は非同期の Server Component で jsdom では render できないため、
+// 注入位置の検証はスタブで行う (描画は tweet-embed.test.tsx)
 vi.mock("@/components/articles/TweetEmbed", () => ({
-  TweetEmbed: ({ id }: { id: string }) => <div data-topic-tweet={id} />,
+  TweetEmbed: ({ id, handle }: { id: string; handle: string }) => (
+    <div data-topic-tweet={id} data-handle={handle} />
+  ),
 }));
 
 vi.mock("@/components/articles/SourceCard", () => ({
@@ -165,7 +167,7 @@ describe("topic tweet injection", () => {
     const { p: P } = createArticleMdxComponents(TWEET_BODY);
     const first = render(<P>リード文。</P>);
     expect(
-      first.container.querySelector("[data-topic-tweet='777']"),
+      first.container.querySelector("[data-topic-tweet='777'][data-handle='Cardano']"),
     ).not.toBeNull();
     expect(first.container.querySelector("p")).not.toBeNull();
     const second = render(<P>本文。</P>);

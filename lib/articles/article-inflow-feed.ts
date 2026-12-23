@@ -118,12 +118,31 @@ const inflowFeedInFlight = new Map<string, Promise<ArticleInflowSource | null>>(
 const catalogInFlight = new Map<string, Promise<ArticleInflowSource | null>>();
 const catalogFailedAt = new Map<string, number>();
 
+/**
+ * 2026-12-22 (費用): 最後に読めたカタログと、その版の印 (ETag)。
+ *
+ * カタログ (6.8MB・圧縮 1.3MB) はデータキャッシュに載らず、一覧ページの作り直しの
+ * たびに Blob から丸ごと取り直していた (Blob 転送の大半)。次の取得では
+ * `If-None-Match` に印を付け、変わっていなければ Blob は 304 (中身なし) を返すので、
+ * 手元のカタログをそのまま使う。
+ *
+ * 9/22 に外した時間制の memo とは違う — **毎回かならず Blob に聞き**、304 のときだけ
+ * 使う。古い版が残る幅は今までと同じ (Blob の配信側の max-age=300 だけ) で、
+ * 新しい記事の 404 や取り下げた記事の焼き付きは増えない。
+ */
+interface CatalogSnapshot {
+  etag: string;
+  feed: ArticleInflowSource;
+}
+const catalogSnapshots = new Map<string, CatalogSnapshot>();
+
 /** テスト用: memo と in-flight を破棄する。 */
 export function resetArticleInflowFeedMemo(): void {
   inflowFeedMemo.clear();
   inflowFeedInFlight.clear();
   catalogInFlight.clear();
   catalogFailedAt.clear();
+  catalogSnapshots.clear();
 }
 
 function memoKey(url: string, requiredEnvironment?: string): string {
@@ -186,7 +205,7 @@ function fetchCatalogInFlightShared(
     return Promise.resolve(null);
   }
   const load = fetchValidatedArticleInflowFeed(
-    url, fetcher, "production", parseArticleInflowCatalog,
+    url, fetcher, "production", parseArticleInflowCatalog, catalogSnapshots,
   ).then((feed) => {
     if (feed === null) catalogFailedAt.set(url, Date.now());
     else catalogFailedAt.delete(url);
@@ -209,8 +228,11 @@ async function fetchValidatedArticleInflowFeed(
   fetcher: typeof fetch,
   requiredEnvironment?: ArticleInflowSource["environment"],
   parse: (raw: unknown) => ArticleInflowSource | null = parseArticleInflowFeed,
+  // 渡したときだけ「変わっていなければ送らない」取得にする (実行時のカタログ)
+  snapshots?: Map<string, CatalogSnapshot>,
 ): Promise<ArticleInflowSource | null> {
   let lastFailure = "unknown";
+  const snapshot = snapshots?.get(url);
   for (
     let attempt = 1;
     attempt <= ARTICLE_INFLOW_FEED_FETCH_ATTEMPTS;
@@ -218,7 +240,9 @@ async function fetchValidatedArticleInflowFeed(
   ) {
     try {
       const response = await fetcher(url, {
-        headers: { Accept: "application/json" },
+        headers: snapshot
+          ? { Accept: "application/json", "If-None-Match": snapshot.etag }
+          : { Accept: "application/json" },
         // ISR cost doctrine (2026-08-21 田平氏 GO): 300s data cache が
         // 全記事ページの実効 ISR 間隔を 5 分へ引き戻し、ISR Writes 42万回/11日
         // + Fluid CPU 38h の主因になっていた。鮮度は公開レーンの on-demand
@@ -229,6 +253,7 @@ async function fetchValidatedArticleInflowFeed(
         next: { revalidate: ARTICLE_INFLOW_CATALOG_REVALIDATE_SECONDS },
         signal: AbortSignal.timeout(ARTICLE_INFLOW_FEED_FETCH_TIMEOUT_MS),
       });
+      if (snapshot && response.status === 304) return snapshot.feed;
       if (!response.ok) {
         lastFailure = `status ${response.status}`;
       } else {
@@ -241,7 +266,10 @@ async function fetchValidatedArticleInflowFeed(
         // T1a (INFLOW-G2 D3): サムネは origin / atomic union / path checksum を
         // 検証し、通らない記事はサムネのみ剥がす (記事と feed は生存)。
         // bytes は取りに行かない (2026-10-17・照合は書き込み側の readback)
-        return stripUnverifiedThumbnails(feed);
+        const verified = stripUnverifiedThumbnails(feed);
+        const etag = snapshots ? response.headers?.get("etag") : null;
+        if (etag) snapshots?.set(url, { etag, feed: verified });
+        return verified;
       }
     } catch (error) {
       lastFailure = describeFailure(error);

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { unstable_cache } from "next/cache";
 
 /**
@@ -216,3 +217,20 @@ export const getLinkPreview = withFallback(
     revalidate: REVALIDATE_SECONDS,
   }),
 );
+
+/**
+ * 1 回の描画の中で先に取っておいた出典プレビュー (2026-12-22・Vercel ISR Writes 削減)。
+ *
+ * 出典カードがそれぞれ描画の途中で取得を待つと、取得が終わった順にページ内部の
+ * データが並び、見た目は同じでも作り直すたびに中身 (バイト列) が変わる。Vercel は
+ * 中身が前回と同じなら書き込みを課金しないので、描く前に全部そろえ、カードは
+ * 待たずに描く (`SourceCard`)。lifemakers-site と同じ形。
+ */
+export const resolvedLinkPreviews = cache(() => new Map<string, LinkPreview>());
+
+export async function preloadLinkPreviews(urls: readonly string[]): Promise<void> {
+  const store = resolvedLinkPreviews();
+  const pending = [...new Set(urls)].filter((url) => !store.has(url));
+  const previews = await Promise.all(pending.map((url) => getLinkPreview(url)));
+  pending.forEach((url, index) => store.set(url, previews[index]));
+}

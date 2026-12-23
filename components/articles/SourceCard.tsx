@@ -1,5 +1,5 @@
 import { SourceCardImage } from "@/components/articles/SourceCardImage";
-import { getLinkPreview, type LinkPreview } from "@/lib/articles/link-preview";
+import { getLinkPreview, resolvedLinkPreviews, type LinkPreview } from "@/lib/articles/link-preview";
 
 /**
  * 出典カード (2026-10-05 設計書 source-link-cards §2)。文字は書き手が付けた
@@ -40,7 +40,15 @@ export function SourceCardView({ url, label, size, preview }: Props & { preview:
   );
 }
 
-export async function SourceCard(props: Props) {
+// 記事ページは描く前に取得済み (`preloadLinkPreviews`) — その場合は待たずに描き、
+// ページ内部のデータの並びを毎回同じにする
+export function SourceCard(props: Props) {
+  const preview = resolvedLinkPreviews().get(props.url);
+  if (preview) return <SourceCardView {...props} preview={preview} />;
+  return <SourceCardWithFetch {...props} />;
+}
+
+async function SourceCardWithFetch(props: Props) {
   const preview = await getLinkPreview(props.url);
   return <SourceCardView {...props} preview={preview} />;
 }
