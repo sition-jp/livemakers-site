@@ -1,0 +1,68 @@
+{
+  "episodeId": "wonder-03",
+  "sources": [
+    {
+      "key": "ubm",
+      "title": "Meta — Universal Brain Model の論文 (2026-12-09 公開)",
+      "url": "https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf",
+      "accessed": "2026-12-22",
+      "chapter": 1
+    },
+    {
+      "key": "ubmblog",
+      "title": "Meta — Universal Brain Model の紹介ページ (2026 年 12 月)",
+      "url": "https://aidemos.atmeta.com/universal-brain/blog/",
+      "accessed": "2026-12-22",
+      "chapter": 1
+    },
+    {
+      "key": "b2q",
+      "title": "Brain2Qwerty (v1) の論文 — Nature Neuroscience (2026-06-29)",
+      "url": "https://doi.org/10.1038/s41593-026-02303-2",
+      "accessed": "2026-12-22",
+      "chapter": 2
+    },
+    {
+      "key": "v2",
+      "title": "Meta — 手術なしの脳の記録から文を読む研究 (改良版・2026-06-29)",
+      "url": "https://ai.meta.com/research/publications/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/",
+      "accessed": "2026-12-22",
+      "chapter": 2
+    },
+    {
+      "key": "metablog",
+      "title": "Meta — 脳の信号から言葉を読む研究の紹介 (2025-02-07)",
+      "url": "https://ai.meta.com/blog/brain-ai-research-human-communication/",
+      "accessed": "2026-12-22",
+      "chapter": 4
+    },
+    {
+      "key": "cell",
+      "title": "スタンフォード大学など — 心の中の言葉を読む研究・Cell (2025-08-14)",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12360486/",
+      "accessed": "2026-12-22",
+      "chapter": 3
+    },
+    {
+      "key": "mittr",
+      "title": "MIT Technology Review — Meta の「脳でタイピング」は研究室から出られない (2025-02-07)",
+      "url": "https://www.technologyreview.com/2025/02/07/1111292/meta-has-an-ai-for-brain-typing-but-its-stuck-in-the-lab/",
+      "accessed": "2026-12-22",
+      "chapter": 4
+    },
+    {
+      "key": "megnist",
+      "title": "オックスフォード大学 — MegNIST (2026-11-16・査読の前)",
+      "url": "https://arxiv.org/abs/2611.21399",
+      "accessed": "2026-12-22",
+      "chapter": 4
+    },
+    {
+      "key": "pna",
+      "title": "オックスフォード大学 — 手術なしの装置で心の中の数字を読む論文 (arXiv・2026-07-06)",
+      "url": "https://arxiv.org/abs/2607.05165",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    }
+  ]
+}
