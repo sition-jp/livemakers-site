@@ -119,8 +119,8 @@ export const PROPHECY_2027: FeatureDef = {
   promoUntilJst: "2027-01-31",
   promoLeadUntilJst: "2026-12-20",
   playlistUrl: "https://www.youtube.com/playlist?list=PLZLPaVCHCNio",
-  videoSlugs: ["prophecy-2027-zenpen-money-remade"],
-  videoNoteJa: "本編の動画は、お金の作り直しにかかわる 10 枚を読む前編を 12 月 19 日に公開した。AI が働き手になる年を読む後編 (残りの 10 枚) は 12 月 26 日に公開する予定。",
+  videoSlugs: ["prophecy-2027-zenpen-money-remade", "prophecy-2027-kohen-ai-worker"],
+  videoNoteJa: "本編の動画は 2 本。前編はお金の作り直しにかかわる 10 枚、後編は AI が働き手になる年と国の備えにかかわる 10 枚を読む。",
   answerSection: {
     headingJa: "答え合わせ",
     bodyJa: "2027 年の年末に、20 本の予言を 1 本ずつ採点する。採点の記事が出たら、ここに足す。",
