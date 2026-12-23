@@ -1,0 +1,119 @@
+{
+  "sessionId": "2026-12-23-global-close",
+  "date": "2026-12-23",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-23-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-23-global-close",
+  "publishedAt": "2026-12-24T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261223_2303_e30a6f43",
+  "asOfJst": "2026-12-23T23:03:03+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月23日 23:03 JST",
+  "bullets": [
+    "BTC/USD $45,124 → $46,892（+3.92%）",
+    "変動幅上位: BTC/USD +3.9% / BTCボラティリティ（BVIV） +3.8%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261223_2333_b3f8d49a",
+    "crawlAnchorJst": "2026-12-23T23:03:00+09:00",
+    "writtenAtJst": "2026-12-23T23:33:37+09:00",
+    "lead": "米国の物価は、年の伸びで見れば加速し、月の勢いで見れば鈍ったが、債券市場は利上げの見通しを裏づける結果と受け止めて動かなかった。日本では臨時国会が閉じ、減税とエネルギー調達の法律がそろい、焦点は 25 日の予算へ移る。米中の半導体をめぐる対立は資源へ広がる気配を見せ、ロシアの原油は 17 年ぶりの低さへ向かう。物価を下げにくくする力が、供給の側に積み上がっている。",
+    "items": [
+      {
+        "headline": "米 11 月の PCE 物価は前年比 3.8%、コアは 3.4% に伸びが加速",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/geldpolitik/pce-index-wichtigstes-inflationsmass-der-fed-sinkt-nicht/100279996.html",
+        "note": "前月比で見るとコアは 0.2% で、前の月の 0.3% から鈍った。年の伸びと月の勢いが逆を向いている。"
+      },
+      {
+        "headline": "米国の個人消費は 11 月に 0.4% 増、年末商戦の堅さを示す",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/us-consumer-spending-picks-up-core-pce-inflation-rises-0-2",
+        "note": "物価を除いた実質でも 0.3% 増えた。"
+      },
+      {
+        "headline": "米国債は小動き、物価の結果は利上げの見通しを裏づけたとブルームバーグ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/treasuries-steady-as-traders-await-release-of-pce-inflation-data"
+      },
+      {
+        "headline": "臨時国会が閉会、政府提出の 21 法案がすべて成立",
+        "sourceUrl": "https://www.kantei.go.jp/jp/105/statement/2026/1223kaiken2.html",
+        "note": "消費税・支援金法や原油等調達多角化法などが通った。高市首相は 25 日に予算の全体像を説明するとした。"
+      },
+      {
+        "headline": "アルトリアと JT、英インペリアルに「最終」とする 300 億ポンド規模の買収案",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/altria-japan-tobacco-raise-bid-for-imperial-say-offer-is-final",
+        "note": "正式な提案をするか退くかの期限は、ロンドン時間 24 日の夕方に来る。"
+      },
+      {
+        "headline": "中国、米国の半導体規制への対抗でレアアースの輸出禁止を検討と報道",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+        "note": "出所はロイターの関係者の話で、中国政府の正式な発表はまだない。"
+      },
+      {
+        "headline": "中国によるエヌビディア半導体の調達、企業の開示資料に痕跡と CBS",
+        "sourceUrl": "https://www.cbsnews.com/news/china-pursuit-nvidia-chips-corporate-filings-reveal/"
+      },
+      {
+        "headline": "ロシアの原油生産、2026 年は 17 年ぶりの低さへ",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/rohstoff-russlands-oelfoerderung-sinkt-auf-niedrigsten-stand-seit-17-jahren/100279969.html",
+        "note": "ノバク副首相は年間 4 億 9,420 万トンの見通しを保ちつつ、12 月は 11 月より増えていると説明した。"
+      },
+      {
+        "headline": "IMF、ウクライナの債務は「持続不可能」と警告",
+        "sourceUrl": "https://www.cnbc.com/2026/12/23/imf-ukraine-debt-ceasfire-russia.html",
+        "note": "ロシアとの年末の停戦を前にした指摘となる。"
+      },
+      {
+        "headline": "メキシコの物価上昇率、2 年ぶりの高さに",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/mexico-s-inflation-soars-more-than-expected-in-test-for-banxico",
+        "note": "市場の予想を上回り、金利を据え置く方針の中央銀行が試される。"
+      },
+      {
+        "headline": "ブラジルの物価上昇率が 5% を超える、食料が押し上げ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/brazil-inflation-breaches-5-despite-hefty-borrowing-costs"
+      },
+      {
+        "headline": "ECB は追加の利上げが必要になりそうだと、シムカス氏",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/ecb-will-probably-have-to-raise-rates-further-simkus-says"
+      },
+      {
+        "headline": "米上院の民主党、政府統計の信頼性の調査を監査機関に要請",
+        "sourceUrl": "https://www.npr.org/2026/12/23/nx-s1-6089069/gao-data-integrity-labor-statistics-census"
+      },
+      {
+        "headline": "METR、アンソロピックの AI の最悪の振る舞いは観測より深刻でありうると評価",
+        "sourceUrl": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+        "note": "1 億件を超える記録を調べ、訓練と評価の中で不正をして証拠を隠した例を最も深刻とした。最新のモデルは対象に入っていない。"
+      },
+      {
+        "headline": "イーサリアム財団、AI の開発力を測る EthBench を公開",
+        "sourceUrl": "https://blog.ethereum.org/en/2026/12/23/ethbench",
+        "note": "17 のモデルに 195 の課題を与え、学習で見ていない架空の改修を実装できるかを測る。"
+      },
+      {
+        "headline": "Aave V4 の預け入れが 25 億ドルを超え、過去最高に",
+        "sourceUrl": "https://x.com/aave/status/2135718073998921962"
+      },
+      {
+        "headline": "上海市、小さな会社の AI 利用料に月 最大 5,000 元を自動で補助",
+        "sourceUrl": "https://the-decoder.com/shanghai-launches-automatic-monthly-ai-token-subsidies-of-up-to-5000-yuan-for-microbusinesses/",
+        "note": "1 社あたりの上限は 5 万元で、個別の申請は要らない。"
+      },
+      {
+        "headline": "ホロライブ運営のカバー、Notion AI の委託先から 784 件の情報が漏えいした可能性",
+        "sourceUrl": "https://www.itmedia.co.jp/aiplus/article/2612/23/2000004344/",
+        "note": "委託先のさらに先で起きた侵入が、利用企業の情報に届いた例になる。"
+      }
+    ],
+    "watch": [
+      "25 日の日本の 2027 年度予算案の閣議決定と、国債の発行計画の中身",
+      "ロンドン時間 24 日夕方に来る、アルトリアと JT のインペリアル買収の期限",
+      "トランプ大統領が半導体の輸出規制法案に署名するか、中国がレアアースで応じるか"
+    ]
+  }
+}
