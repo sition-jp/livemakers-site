@@ -300,6 +300,18 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
   });
 
+  it("news-05 は第 32 回・5 章・YouTube 概要欄と同じ時刻・出典 13 件・シリーズ「金融再起動 × 世界の転換 #5」を持つ", () => {
+    const video = getVideoBySlug("news-05-anthropic-nasdaq100");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-05");
+    expect(video!.episodeNumber).toBe(32);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:34", "03:33", "06:08", "07:44"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 58);
+    expect(video!.youtubeVideoId).toBe("jTDoEMrM-hM");
+    expect(video!.sources).toHaveLength(13);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #5");
+  });
+
   it("prophecy-kohen は第 31 回・8 章・YouTube 概要欄と同じ時刻・出典 41 件・シリーズ「特集 2027年の予言 #2」を持つ", () => {
     const video = getVideoBySlug("prophecy-2027-kohen-ai-worker");
     expect(video).not.toBeNull();
