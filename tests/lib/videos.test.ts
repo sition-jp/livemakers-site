@@ -321,11 +321,11 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #2");
   });
 
-  it("quantum-01 は第 33 回・7 章・YouTube 概要欄と同じ時刻・出典 51 件・シリーズ「特集 量子と暗号資産 #1」を持ち、最新の投稿になる", () => {
+  it("quantum-01 は第 34 回・7 章・YouTube 概要欄と同じ時刻・出典 51 件・シリーズ「特集 量子と暗号資産 #1」を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("quantum-01-two-clocks");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("quantum-01");
-    expect(video!.episodeNumber).toBe(33);
+    expect(video!.episodeNumber).toBe(34);
     expect(video!.youtubeVideoId).toBe("tN3CBNriiHI");
     expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
       "00:00",
