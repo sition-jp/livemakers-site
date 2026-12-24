@@ -1,0 +1,96 @@
+{
+  "episodeId": "news-05",
+  "sources": [
+    {
+      "key": "nasdaq_ant",
+      "title": "Nasdaq — ANT (Anthropic, PBC Class A) の値段と売買高",
+      "url": "https://www.nasdaq.com/market-activity/stocks/ant/historical",
+      "accessed": "2026-12-24",
+      "chapter": 2
+    },
+    {
+      "key": "nasdaq_spcx",
+      "title": "Nasdaq — SPCX (Space Exploration Technologies) の値段",
+      "url": "https://www.nasdaq.com/market-activity/stocks/spcx/historical",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "ndx_recon",
+      "title": "Nasdaq — ナスダック 100 の年に 1 度の入れ替えの発表 (2026-12-11)",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/nasdaq-announces-annual-reconstitution-nasdaq-010000347.html",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "ndx_method",
+      "title": "Nasdaq — Nasdaq-100 Index Methodology (早い組み入れ・少ない株の重み)",
+      "url": "https://indexes.nasdaqomx.com/docs/methodology_NDX.pdf",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "ndx_faq",
+      "title": "Nasdaq — Nasdaq-100 の決まりの変更 よくある質問 (2026 年 7 月)",
+      "url": "https://indexes.nasdaqomx.com/docs/2026_NDX_Changes_FAQ.pdf",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "ndx_level",
+      "title": "Nasdaq — ナスダック 100 指数 (2026-12-22 の終値)",
+      "url": "https://indexes.nasdaqomx.com/Index/Overview/NDX",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "qqq",
+      "title": "Invesco — QQQ の保有一覧 (2026-12-21 時点)",
+      "url": "https://www.invesco.com/qqq-etf/en/about.html",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "msci_add",
+      "title": "MSCI — Anthropic を指数に加える通知 (2026-11-19・12-01 から)",
+      "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=ZcAS5badq4U",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "msci_acwi",
+      "title": "MSCI — ACWI 指数の大きさ (2026-11-30 時点)",
+      "url": "https://www.msci.com/indexes/index/892400/msci-acwi-index",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "allcountry",
+      "title": "三菱 UFJ アセットマネジメント — eMAXIS Slim 全世界株式（オール・カントリー）月次レポート (2026 年 11 月)",
+      "url": "https://www.am.mufg.jp/pdf/geppou/253425/253425_202611.pdf",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "house382",
+      "title": "米下院書記官 — 投票 382 番 S. 6088 (2026-12-21)",
+      "url": "https://clerk.house.gov/Votes/2026382",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "s1a2",
+      "title": "Anthropic, PBC — Form S-1/A 修正 2 号 (SEC・2026-11-10・売らない約束が解ける日付)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+      "accessed": "2026-11-14",
+      "chapter": 5
+    },
+    {
+      "key": "ep010",
+      "title": "LiveMakers — Anthropic 初値 +34%、終値は +17% (11 月 20 日の回)",
+      "url": "https://youtu.be/CyUiWGgeJPQ",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    }
+  ]
+}
