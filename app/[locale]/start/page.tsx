@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
-import { X_HANDLE, X_PROFILE_URL } from "@/lib/site";
+import { HOME_OG_IMAGE_PATH, SITE_NAME, X_HANDLE, X_PROFILE_URL, X_SITE_HANDLE } from "@/lib/site";
 
 /**
  * はじめての方へ (2026-12-24 田平氏 GO・正式版のお披露目)。
@@ -17,6 +17,7 @@ import { X_HANDLE, X_PROFILE_URL } from "@/lib/site";
  */
 
 const TITLE = "はじめての方へ";
+const CARD_TITLE = `${TITLE}｜${SITE_NAME}`;
 const INTRO =
   "LiveMakers は、「金融再起動」を追うインテリジェンス・ターミナルです。暗号資産、AI、科学技術、金利、国の借金、地政学。別々に見えるニュースを、お金の仕組みと世界秩序が作り直される 1 つの流れとして、毎日読みます。";
 const YOUTUBE_URL = "https://www.youtube.com/@LiveMakersCom";
@@ -102,6 +103,23 @@ export async function generateMetadata({
     alternates: {
       canonical: "/ja/start",
       languages: { ja: "/ja/start", "x-default": "/ja/start" },
+    },
+    // X のカード: 題と説明はこのページのもの、絵はトップと同じ
+    openGraph: {
+      title: CARD_TITLE,
+      description: INTRO,
+      url: "/ja/start",
+      type: "website",
+      locale: "ja_JP",
+      siteName: SITE_NAME,
+      images: [{ url: HOME_OG_IMAGE_PATH, width: 1200, height: 630, alt: SITE_NAME }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: X_SITE_HANDLE,
+      title: CARD_TITLE,
+      description: INTRO,
+      images: [HOME_OG_IMAGE_PATH],
     },
   };
 }
