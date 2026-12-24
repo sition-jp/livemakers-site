@@ -61,6 +61,16 @@ describe("はじめての方へ (/ja/start)", () => {
     }
   });
 
+  it("has its own link card title and description", async () => {
+    const meta = await generateMetadata(ja);
+    expect(meta.openGraph?.title).toBe("はじめての方へ｜LiveMakers");
+    expect(meta.twitter?.title).toBe("はじめての方へ｜LiveMakers");
+    expect(meta.openGraph?.description).toBe(meta.description);
+    expect(meta.openGraph?.images).toEqual([
+      expect.objectContaining({ url: "/og-home-horizon.jpg", width: 1200, height: 630 }),
+    ]);
+  });
+
   it("is Japanese only", async () => {
     const en = { params: Promise.resolve({ locale: "en" }) };
     await expect(StartPage(en)).rejects.toThrow("NOT_FOUND");
