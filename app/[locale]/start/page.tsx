@@ -18,7 +18,7 @@ import { X_HANDLE, X_PROFILE_URL } from "@/lib/site";
 
 const TITLE = "はじめての方へ";
 const INTRO =
-  "LiveMakers は、お金と技術の動きを毎日追いかけるメディアです。テーマは「金融再起動」。暗号資産、AI、金利、国の借金。別々に見えるニュースを、お金の仕組みが作り直される 1 つの流れとして読みます。";
+  "LiveMakers は、「金融再起動」を追うインテリジェンス・ターミナルです。暗号資産、AI、科学技術、金利、国の借金、地政学。別々に見えるニュースを、お金の仕組みと世界秩序が作り直される 1 つの流れとして、毎日読みます。";
 const YOUTUBE_URL = "https://www.youtube.com/@LiveMakersCom";
 
 type Entry = { lead: string; label: string; href: string; body: string };
@@ -51,6 +51,18 @@ const BY_TIME: readonly Entry[] = [
 ];
 
 const BY_QUESTION: readonly Entry[] = [
+  {
+    lead: "世界秩序と地政学の行方を読みたい",
+    label: "次の時代の地図",
+    href: "/articles/series/future-map",
+    body: "世界秩序、地政学、科学技術の動きを重ねて、次の時代の形を描く連載。毎週土曜。",
+  },
+  {
+    lead: "市場の 1 日を、時間ごとに追いたい",
+    label: "インテリジェンス・ターミナル",
+    href: "/sessions/archive",
+    body: "アジア、欧州、ニューヨーク、深夜の 1 日 4 回。その時間の市場と出来事の読み解き。",
+  },
   {
     lead: "この先どうなるのかを知りたい",
     label: "特集 2027年の予言",
