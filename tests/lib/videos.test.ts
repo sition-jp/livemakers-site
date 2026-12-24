@@ -322,6 +322,24 @@ describe("content/videos (repo の実データ)", () => {
     expect(getLatestPostedVideo()?.slug).toBe("prophecy-2027-kohen-ai-worker");
   });
 
+  it("quantum-01 は 7 章・YouTube 概要欄と同じ時刻・出典 51 件・シリーズ「特集 量子と暗号資産 #1」を持つ", () => {
+    const video = getVideoBySlug("quantum-01-two-clocks");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("quantum-01");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "02:53",
+      "05:08",
+      "08:48",
+      "11:13",
+      "14:44",
+      "19:45",
+    ]);
+    expect(video!.durationSeconds).toBe(21 * 60 + 53);
+    expect(video!.sources).toHaveLength(51);
+    expect(videoSeriesLabel(video!.series!)).toBe("特集 量子と暗号資産 #1");
+  });
+
   it("wonder-03 は第 30 回・6 章・YouTube 概要欄と同じ時刻・出典 9 件・シリーズ「未来の謎解き #3」を持つ", () => {
     const video = getVideoBySlug("wonder-03-ai-inner-speech");
     expect(video).not.toBeNull();
@@ -726,7 +744,7 @@ describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () 
     expect(videoSeriesLabel({ id: "future-mysteries", number: 1 })).toBe("未来の謎解き #1");
     expect(videoSeriesLabel({ id: "ai-robot-2050", number: 2 })).toBe("AI とロボットの 2050 年 #2");
     expect(videoSeriesLabel({ id: "prophecy-2027", number: 2 })).toBe("特集 2027年の予言 #2");
-    expect(VIDEO_SERIES_IDS).toEqual(["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027"]);
+    expect(VIDEO_SERIES_IDS).toEqual(["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027", "quantum-crypto"]);
   });
 });
 
@@ -753,6 +771,7 @@ describe("シリーズを始める前の、同じテーマの回 (2026-12-06 田
     expect(finance.map((video) => video.episodeId)).toContain("ep021");
     expect(getEarlierVideosForSeries("ai-robot-2050")).toEqual([]);
     expect(getEarlierVideosForSeries("prophecy-2027")).toEqual([]);
+    expect(getEarlierVideosForSeries("quantum-crypto")).toEqual([]);
   });
 
   it("札の付いた回は、id が表にあっても添えない", () => {

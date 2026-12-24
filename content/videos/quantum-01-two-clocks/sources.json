@@ -1,0 +1,362 @@
+{
+  "episodeId": "quantum-01",
+  "sources": [
+    {
+      "key": "google21",
+      "title": "Khattar, Zalcman, Babbush, Gidney, Ekerå — secp256k1 の鍵を量子計算機をつないで約 21 秒で割り出す見積もり (arXiv 2612.13694・2026-12-08)",
+      "url": "https://arxiv.org/abs/2612.13694",
+      "accessed": "2026-12-12",
+      "chapter": 1
+    },
+    {
+      "key": "us_joint",
+      "title": "ONCD・NSA・CISA — Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (2026-12-02)",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "accessed": "2026-12-12",
+      "chapter": 1
+    },
+    {
+      "key": "oa_an_joint",
+      "title": "OpenAI と Anthropic — 暗号の最近の進歩についての共同声明 (2026-12-05)",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "accessed": "2026-12-12",
+      "chapter": 1
+    },
+    {
+      "key": "an_joint",
+      "title": "Anthropic — Joint statement on recent advances in cryptography (2026-12-05)",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "cirg1",
+      "title": "CIRG — Statement 1 (格子の論文の評価・2026-11-30)",
+      "url": "https://cirg.org/statements/1/",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "an_lattice",
+      "title": "Anthropic — 格子暗号の理論の論文と Lean 4 の形式化 (GitHub・2026-12-01)",
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "roca",
+      "title": "Nemec ほか — The Return of Coppersmith's Attack (ROCA・ACM CCS 2017)",
+      "url": "https://crocs.fi.muni.cz/public/papers/rsa_ccs17",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "spectre",
+      "title": "Google Project Zero — Reading privileged memory with a side-channel (2018-01-03)",
+      "url": "https://projectzero.google/2018/01/reading-privileged-memory-with-side.html",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "vitalik",
+      "title": "Vitalik Buterin — What AI math is like (2026-12-07)",
+      "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "hoskinson",
+      "title": "Charles Hoskinson — 政府が明かした暗号の弱点についての動画 (2026-12-07)",
+      "url": "https://www.youtube.com/watch?v=fs3tRqnBEgA",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "an_aup",
+      "title": "Anthropic — Usage Policy「Do Not Develop Cryptographic Attacks」(2026-12-08 付)",
+      "url": "https://www.anthropic.com/legal/aup",
+      "accessed": "2026-12-12",
+      "chapter": 4
+    },
+    {
+      "key": "reuters_nsa",
+      "title": "ロイター — NSA が AI 企業の暗号の研究に制限を検討 (関係者 2 人・2026-12-06・報道のみ)",
+      "url": "https://livemakers.com/ja/articles/signal-20261207-2a610402",
+      "accessed": "2026-12-12",
+      "chapter": 4
+    },
+    {
+      "key": "chrome_p256",
+      "title": "Google — Keeping HTTPS connections safe in Chrome (2026-12-03)",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "edge_p256",
+      "title": "Microsoft — Post-quantum certificate changes coming to Microsoft Edge (2026-12-04)",
+      "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
+      "accessed": "2026-12-12",
+      "chapter": 4
+    },
+    {
+      "key": "cf_leap",
+      "title": "Cloudflare — Project Quantum Leap (2026-12-03)",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "accessed": "2026-12-12",
+      "chapter": 5
+    },
+    {
+      "key": "cf_pq",
+      "title": "Cloudflare — PQ is still safe (2026-12-01・ブラウザからの接続の 73% が耐量子)",
+      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+      "accessed": "2026-12-12",
+      "chapter": 4
+    },
+    {
+      "key": "coinbase_plan",
+      "title": "Coinbase — 耐量子の工程表 (公式 X・2026-12-10)",
+      "url": "https://x.com/coinbase/status/2131021776398274745",
+      "accessed": "2026-12-12",
+      "chapter": 5
+    },
+    {
+      "key": "binance_plan",
+      "title": "Binance — コールドウォレットの移行と業界の基金の告知 (2026-12)",
+      "url": "https://www.binance.com/en/support/announcement/b22b2ee7892c40daa7033f7c9298955a",
+      "accessed": "2026-12-12",
+      "chapter": 5
+    },
+    {
+      "key": "bybit_plan",
+      "title": "Bybit — 最初の耐量子セキュリティ計画 (公式 X・2026-12-10)",
+      "url": "https://x.com/Bybit_Official/status/2131090566699978947",
+      "accessed": "2026-12-12",
+      "chapter": 5
+    },
+    {
+      "key": "sui_mldsa",
+      "title": "Sui — ML-DSA-65 をメインネットで有効化 (公式 X・2026-12-09 / mainnet-v1.85.3)",
+      "url": "https://x.com/SuiNetwork/status/2130679748468883574",
+      "accessed": "2026-12-12",
+      "chapter": 5
+    },
+    {
+      "key": "solana_feb",
+      "title": "Solana Foundation — 耐量子の工程を 2027 年 2 月へ前倒し (2026-12-17・目標。12/20 は取得できず (HTTP 429)。LVM 特集「量子と暗号資産",
+      "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "ms_accel",
+      "title": "Microsoft Security Blog — Accelerating the transition to stronger cryptography (2026-12-18・マーク・ラッシノビッチ氏・2029 → 2027 年末・理由に frontier AI labs の発見)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "nyt_ecc",
+      "title": "Cointelegraph (2026-12-10) — NYT の報道 (関係者の話) として Anthropic の楕円曲線への攻撃を伝える。両社と NSA はどの曲線かを公にしていない (報道のみ)",
+      "url": "https://cointelegraph.com/news/anthropics-elliptic-curve-attack-could-cost-hundreds-of-millions-to-billions",
+      "accessed": "2026-12-12",
+      "chapter": 3
+    },
+    {
+      "key": "solana_pq",
+      "title": "Solana — Solana is going post-quantum (2026-12-03)",
+      "url": "https://solana.com/news/solana-is-going-post-quantum",
+      "accessed": "2026-12-12",
+      "chapter": 7
+    },
+    {
+      "key": "eth_pqai2",
+      "title": "イーサリアム財団 — PQAI #2: Cryptographic War Mode (2026-12-08)",
+      "url": "https://blog.ethereum.org/2026/12/08/pqai-2",
+      "accessed": "2026-12-12",
+      "chapter": 5
+    },
+    {
+      "key": "eth_x",
+      "title": "イーサリアム財団 — 2027 年末までに耐量子へ (公式 X・2026-12-02)",
+      "url": "https://x.com/ethereumfndn/status/2128199550837948711",
+      "accessed": "2026-12-12",
+      "chapter": 1
+    },
+    {
+      "key": "eth_pq_updates",
+      "title": "イーサリアム耐量子チーム — 更新の記録 (Hegotá に 2 つのアカウント移行の提案・2026-12-17 の開発者会議)",
+      "url": "https://pq.ethereum.org/updates/",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "cardano_ch",
+      "title": "Charles Hoskinson — Cardano の耐量子化の見通しとエディンバラの集まり (公式 X・2026-12)",
+      "url": "https://x.com/IOHK_Charles/status/2128753862945517667",
+      "accessed": "2026-12-12",
+      "chapter": 5
+    },
+    {
+      "key": "cardano_leios_pq",
+      "title": "Charles Hoskinson — Update on Leios (YouTube・2026-12-19 日本時間・次のハードフォークに耐量子の署名方式を加える案に触れた)",
+      "url": "https://www.youtube.com/watch?v=I7q6w7mfg_0",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "cardano_cip_pq",
+      "title": "Cardano CIPs PR",
+      "url": "https://github.com/cardano-foundation/CIPs/pull/1371",
+      "accessed": "2026-12-20",
+      "chapter": 5
+    },
+    {
+      "key": "btc_joint",
+      "title": "Delving Bitcoin — Joint statement on post-quantum signature prioritization (開発者 9 人・2026-12-03)",
+      "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "btc_design",
+      "title": "Delving Bitcoin — Design for a Bitcoin cryptography upgrade (2026-12-07・12-08 改訂)",
+      "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "lopp",
+      "title": "Jameson Lopp — Quantum attack game theory (P2PK の 171 万 5,000 BTC・2026-05-21)",
+      "url": "https://blog.lopp.net/quantum-attack-game-theory/",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "p2pk_moves",
+      "title": "2009〜2010 年の採掘報酬 6,500 BTC の移動 (ブロックチェーンの記録・2026-12-03〜05)",
+      "url": "https://btcparser.com/1/",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "qsb",
+      "title": "StarkWare (Avihu Levy) — Quantum-Safe Bitcoin Transactions (QSB・2026-08-26 に最初の取引)",
+      "url": "https://github.com/avihu28/Quantum-Safe-Bitcoin-Transactions",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "pqb",
+      "title": "Fireblocks — PQB (2026-10)",
+      "url": "https://github.com/fireblocks-labs/pqb",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "pqsb",
+      "title": "Espresso Systems — Practical Quantum Safe Bitcoin (PQSB・論文とコード・2026-12-04)",
+      "url": "https://github.com/EspressoSystems/PQSB",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "pqsb_paper",
+      "title": "PQSB の論文 (introspection-pqsb.pdf)",
+      "url": "https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.pdf",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "pqsb_delving",
+      "title": "Delving Bitcoin — Practical Quantum Safe Bitcoin (作者の投稿)",
+      "url": "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
+      "accessed": "2026-12-12",
+      "chapter": 6
+    },
+    {
+      "key": "zhang_l12",
+      "title": "張凱奕 (清華大学) — Elliptic Curve Discrete Logarithms in L[1/2] Time (第 1 版・主に AI が生成と本人が明記・2026-12-16)",
+      "url": "https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+      "accessed": "2026-12-19",
+      "chapter": 1
+    },
+    {
+      "key": "zhang_blog",
+      "title": "張凱奕 — 論文の説明 (256 ビットで約 2^151 の手間・理論の結果・2026-12)",
+      "url": "https://www.kaiyizhang.com/articles/discrete-logarithms.html",
+      "accessed": "2026-12-19",
+      "chapter": 1
+    },
+    {
+      "key": "waystone",
+      "title": "Pieter Wuille — Waystone (Bitcoin cryptography upgrade proposal・Delving Bitcoin・2026-12-17)",
+      "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+      "accessed": "2026-12-19",
+      "chapter": 6
+    },
+    {
+      "key": "zcash_nu8",
+      "title": "Zcash — NU8 の最初のブロック 3,685,000 (2026-12-17 03:33 UTC)",
+      "url": "https://mainnet.zcashexplorer.app/blocks/3685000",
+      "accessed": "2026-12-19",
+      "chapter": 5
+    },
+    {
+      "key": "binance_blog",
+      "title": "Binance — 耐量子の工程表 (ブログ・2026-12-17)",
+      "url": "https://www.binance.com/en/blog/security/768346706624897972",
+      "accessed": "2026-12-19",
+      "chapter": 5
+    },
+    {
+      "key": "coinbase_92",
+      "title": "Coinbase の保安責任者ラングホファー氏の X (2026-12-21) を伝える記事 — ビットコインの 92%・全資産の 76%",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-ceo-says-post-quantum-041636929.html",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    },
+    {
+      "key": "binance_research",
+      "title": "Binance Research — 公開鍵が見える BTC は供給の 36.15% から 31.6% へ・44 チェーンのうち 7 つで耐量子の署名 (公式 X・2026-12-21)",
+      "url": "https://x.com/binance/status/2135013406461558991",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    },
+    {
+      "key": "house_letter",
+      "title": "米下院の金融サービス委員会と情報委員会の 4 人 — 金融業界に耐量子への移行を求める手紙 (2026-12-22)",
+      "url": "https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    },
+    {
+      "key": "hashstone",
+      "title": "Delving Bitcoin — Hashstone: Hashcover + P-521 (Waystone への対案・2026-12-19)",
+      "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
+      "accessed": "2026-12-23",
+      "chapter": 6
+    },
+    {
+      "key": "claude_notes",
+      "title": "Anthropic — crypto-notes 000011: Notes on a design for a Bitcoin cryptography upgrade (Claude が執筆・2026-12-22)",
+      "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade",
+      "accessed": "2026-12-23",
+      "chapter": 6
+    },
+    {
+      "key": "an_opus56",
+      "title": "Anthropic — Introducing Claude Opus 5.6 and Claude Sonnet 5.6 (暗号の研究の依頼の扱いと、発見を段階的に明かす枠組み・2026-12-21)",
+      "url": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "lvm_feature",
+      "title": "LiveMakers 特集「量子と暗号資産」",
+      "url": "https://livemakers.com/ja/features/quantum-crypto",
+      "accessed": "2026-12-19",
+      "chapter": 1
+    }
+  ]
+}
