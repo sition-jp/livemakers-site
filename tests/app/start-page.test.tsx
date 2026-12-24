@@ -51,6 +51,16 @@ describe("はじめての方へ (/ja/start)", () => {
     expect(document.body.textContent).toContain("売買はすすめません");
   });
 
+  // 2026-12-24 田平氏指定の言葉
+  it("names the themes the owner asked for", async () => {
+    render(await StartPage(ja));
+    const meta = await generateMetadata(ja);
+    for (const word of ["世界秩序", "地政学", "科学技術", "インテリジェンス・ターミナル"]) {
+      expect(document.body.textContent).toContain(word);
+      expect(meta.description).toContain(word);
+    }
+  });
+
   it("is Japanese only", async () => {
     const en = { params: Promise.resolve({ locale: "en" }) };
     await expect(StartPage(en)).rejects.toThrow("NOT_FOUND");
