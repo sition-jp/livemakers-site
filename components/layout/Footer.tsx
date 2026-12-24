@@ -1,10 +1,11 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { XIcon } from "@/components/brand/XIcon";
 import { buildFlatNav } from "@/lib/home/nav-model";
 import { SITION_URL, X_HANDLE, X_PROFILE_URL } from "@/lib/site";
 
 export function Footer({ futureAtlasNav }: { futureAtlasNav: boolean }) {
+  const locale = useLocale();
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
   const follow = useTranslations("follow");
@@ -39,6 +40,8 @@ export function Footer({ futureAtlasNav }: { futureAtlasNav: boolean }) {
           className="mb-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] tracking-label text-text-tertiary"
           aria-label="footer-legal"
         >
+          {/* はじめての方へ (2026-12-24 田平氏 GO)。日本語だけのページ */}
+          {locale === "ja" && <Link href="/start">{t("start")}</Link>}
           <Link href="/editorial-policy">{t("editorialPolicy")}</Link>
           <Link href="/contact">{t("contact")}</Link>
           <Link href="/privacy">{t("privacy")}</Link>

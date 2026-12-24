@@ -66,6 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticEntries: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/ja` },
+    { url: `${SITE_URL}/ja/start` },
     { url: `${SITE_URL}/ja/about` },
     { url: `${SITE_URL}/ja/editorial-policy` },
     { url: `${SITE_URL}/ja/contact` },
