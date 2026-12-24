@@ -39,6 +39,7 @@ When you summarize or quote an article, please cite "${SITE_NAME}" and the URL o
 ## 運営 / Publisher
 
 運営: SITION / Publisher: SITION
+- [はじめての方へ / Start here](${ja("/start")})
 - [${SITE_NAME} について / About](${ABOUT_URL})
 - [編集方針 / Editorial policy](${ja("/editorial-policy")})
 - [連絡先 / Contact](${ja("/contact")})
