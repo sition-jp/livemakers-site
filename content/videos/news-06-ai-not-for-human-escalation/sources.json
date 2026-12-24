@@ -1,0 +1,47 @@
+{
+  "episodeId": "news-06",
+  "sources": [
+    {
+      "key": "metr_align",
+      "title": "METR — Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models (2026-12-22)",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+      "accessed": "2026-12-24",
+      "chapter": 2
+    },
+    {
+      "key": "metr_control",
+      "title": "METR — Independent Assessment of Anthropic's Agent Control and Monitoring Systems (2026-12-22)",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "accessed": "2026-12-24",
+      "chapter": 3
+    },
+    {
+      "key": "risk_dec",
+      "title": "Anthropic — Alignment Risk Update (2026-12-10)",
+      "url": "https://www.anthropic.com/dec-2026-alignment-risk-update",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "risk_news",
+      "title": "Anthropic — リスク報告の更新の要約 (2026-12-10)",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "accessed": "2026-12-24",
+      "chapter": 5
+    },
+    {
+      "key": "marks",
+      "title": "Samuel Marks 氏の X (2026-12-23)",
+      "url": "https://x.com/saprmarks/status/2135505070120931724",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "musk",
+      "title": "イーロン・マスク氏の X (2026-12-23)",
+      "url": "https://x.com/elonmusk/status/2135549533555662937",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    }
+  ]
+}
