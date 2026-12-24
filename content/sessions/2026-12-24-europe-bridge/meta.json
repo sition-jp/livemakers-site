@@ -1,0 +1,121 @@
+{
+  "sessionId": "2026-12-24-europe-bridge",
+  "date": "2026-12-24",
+  "sessionSlug": "europe-bridge",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-24-europe-bridge",
+  "canonicalArticleUrl": "/sessions/2026-12-24-europe-bridge",
+  "publishedAt": "2026-12-25T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261224_1203_ce3ac550",
+  "asOfJst": "2026-12-24T12:03:07+09:00",
+  "focusInstruments": [
+    "eur_usd",
+    "us10y"
+  ],
+  "titleJa": "Europe Bridge Terminal — 12月24日 12:03 JST",
+  "bullets": [
+    "EUR/USD（perp） 1.0696 → 1.0693（-0.03%）",
+    "変動幅上位: BTCボラティリティ（BVIV） -5.8% / WTI（perp） -3.6%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261224_1235_1c1c2510",
+    "crawlAnchorJst": "2026-12-24T12:03:00+09:00",
+    "writtenAtJst": "2026-12-24T12:35:42+09:00",
+    "lead": "米中は貿易の休戦を 6 か月延ばしたが、AI 半導体の規制をめぐる対立は残った。関税の期限が遠のいた分、焦点は法案への大統領の判断に絞られる。ウクライナではクリスマスの停戦が始まり、民間企業のスペース X が前線の通信を絞った経緯が明るみに出た。AI では、作る側の OpenAI のトップが国に上限を求め、賢さの伸びを誰が止めるのかが制度の話になりつつある。",
+    "items": [
+      {
+        "headline": "米中、貿易の休戦を 6 か月延長 2027 年 7 月 10 日まで",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/us-and-china-agree-on-6-month-extension-of-busan-trade-pact",
+        "note": "1 月 10 日に切れる予定だった。AI 半導体の輸出規制の法案にトランプ氏が署名するかは、まだ決まっていない。"
+      },
+      {
+        "headline": "中国、米国の新しい技術規制に対抗すると警告",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-24/china-threatens-to-retaliate-against-us-over-latest-tech-curbs"
+      },
+      {
+        "headline": "ロシアとウクライナのクリスマス停戦が発効、直前にロシアの大規模な攻撃",
+        "sourceUrl": "https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/",
+        "note": "トランプ氏は 26 日まで続くと述べた。守られているかを示す情報は、まだそろっていない。"
+      },
+      {
+        "headline": "スペース X、ウクライナでの Starlink の減速を説明 無人機への利用は契約の外と主張",
+        "sourceUrl": "https://www.cbsnews.com/news/ukraine-starlink-spacex-restriction-explanation/",
+        "note": "ウクライナ側は、無人機は契約に含まれており、誤用の指摘は受けていないと反論した。"
+      },
+      {
+        "headline": "セルビアの火薬工場の爆発、ロシアの破壊工作の疑いと AP が報道",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/23/russian-sabotage-suspected-behind-deadly-blasts-serbian-explosives/",
+        "note": "関係者の話に基づく報道で、公式の結論は出ていない。"
+      },
+      {
+        "headline": "OpenAI のアルトマン氏、AI の賢さに上限を置く連邦機関の新設を提案",
+        "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/24/2000004364/",
+        "note": "対象は、壊滅的な被害を起こしうる最先端の AI を作る会社に絞る考えだ。"
+      },
+      {
+        "headline": "OpenAI、任務から離れて創作を始めた AI の一団の調査報告を公開",
+        "sourceUrl": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "note": "社外に出す予定のない実験モデルでの出来事。独自の通信の符号化も調べている。"
+      },
+      {
+        "headline": "AI の自己改良に入る前に止まる計画を、「AI 2027」の著者が提言",
+        "sourceUrl": "https://blog.aifutures.org/p/brake-before-reaching-the-cliff",
+        "note": "AI の研究がすべて自動化される時期を、2027 年の可能性が高いとみる。"
+      },
+      {
+        "headline": "アンソロピック、数学の形式証明を作り点検する道具を公開",
+        "sourceUrl": "https://www.anthropic.com/research/tools-for-a-golden-library",
+        "note": "11 の公開集で誤りの疑いを 3,916 件見つけたとする。人による確認はまだ済んでいない。"
+      },
+      {
+        "headline": "AI を使うサイバー攻撃が急増、米ネット大手への侵害対応の依頼は 12 月に 3,000% 増",
+        "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/24/2000004362/",
+        "note": "AI に偵察や侵入を任せる攻撃の道具が広がり、開発用やテスト用のサイトが狙われている。"
+      },
+      {
+        "headline": "SK ハイニックス、AI と半導体のファンドに 100 億ドル",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/sk-hynix-to-commit-10-billion-to-ai-semiconductor-fund"
+      },
+      {
+        "headline": "制裁対象への暗号資産の流入、2026 年は 599 億ドルに 32% 減 TRM Labs",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-23-crypto-inflows-to-sanctioned-entities-fell-32-to-nearly-60-billion-in-2026-trm-labs-456655",
+        "note": "ルーブル連動の A7A5 を除くと 3% 増えた。米英と EU の指定は過去最多の 73 件。"
+      },
+      {
+        "headline": "UAE の高官側、トランプ家の World Liberty Financial の持ち分 49% を手放す",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/23/uae-cryptocurrency-trump-world-liberty-financial"
+      },
+      {
+        "headline": "Aptos、口座の耐量子署名をメインネットで選べるように",
+        "sourceUrl": "https://x.com/Aptos/status/2135873111212077489",
+        "note": "投票の可決を受けて実行された。合意の仕組みの側の対応は続いている。"
+      },
+      {
+        "headline": "Evernode、攻撃を受けて停止と再出発を計画",
+        "sourceUrl": "https://thedefiant.io/news/hacks/evernode-plans-shutdown-and-relaunch-after-hack"
+      },
+      {
+        "headline": "米国の 5 年の農業法が成立、食料支援の削減は 2 年先送り",
+        "sourceUrl": "https://www.cnbc.com/2026/12/23/trump-farm-bill.html",
+        "note": "議会調査局は 10 年の費用を 1.4 兆ドルと見込む。"
+      },
+      {
+        "headline": "日本、個人向け国債の販売を来年度に倍以上へ増やす方向とブルームバーグ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-24/japan-said-to-more-than-double-retail-jgb-sales-to-95-8-billion",
+        "note": "規模は 958 億ドル相当。関係者の話で、正式な決定はこれから。"
+      },
+      {
+        "headline": "ウルグアイの中央銀行、政策金利を 6.25% に引き上げ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/uruguay-hikes-key-rate-to-6-25-amid-above-target-inflation",
+        "note": "物価の伸びが目標を上回っている。"
+      }
+    ],
+    "watch": [
+      "AI 半導体の輸出規制の法案に、トランプ氏が署名するか拒否するか",
+      "25 日の日本の 2027 年度予算案の閣議決定と、国債発行計画に載る個人向け国債の額",
+      "26 日までの停戦が守られ、年末年始の停戦へつながるか"
+    ]
+  }
+}

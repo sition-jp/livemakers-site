@@ -1,0 +1,133 @@
+{
+  "sessionId": "2026-12-24-asia-open",
+  "date": "2026-12-24",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-24-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-24-asia-open",
+  "publishedAt": "2026-12-25T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261224_0730_40d1c27e",
+  "asOfJst": "2026-12-24T07:30:10+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月24日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 60,854 → 61,127（+0.45%）",
+    "変動幅上位: WTI（perp） -4.0% / BTCボラティリティ（BVIV） -3.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261224_0550_62a8ecc5",
+    "crawlAnchorJst": "2026-12-24T05:03:00+09:00",
+    "writtenAtJst": "2026-12-24T05:50:40+09:00",
+    "lead": "米議会が半導体で引いた線に、中国は材料で応じる構えを見せた。レアアースの禁輸まで検討していると報じられ、休戦が切れる 1 月 10 日が両国の共通の期限になった。大統領は法案への署名を明言せず、市場は拒否権を織り込み始めている。同じ朝に米国はステーブルコインの州の制度の決まりを固め、お金の新しい土台は対立の外側で一段ずつ組み上がっている。",
+    "items": [
+      {
+        "headline": "中国、米半導体法案への対抗でレアアースの禁輸も検討と報道",
+        "sourceUrl": "https://x.com/WatcherGuru/status/2135820041744474325",
+        "note": "議会が可決した輸出規制の法案が成立した場合の対抗策だという。中国政府は決定を発表していない。"
+      },
+      {
+        "headline": "予測市場、大統領の拒否権の見方が 18% から 64% へ",
+        "sourceUrl": "https://polymarket.com/event/will-trump-veto-the-chip-export-bill#2026-12-24",
+        "note": "AI 半導体の輸出規制の法案をめぐる Polymarket の値が、1 日で大きく動いた。"
+      },
+      {
+        "headline": "レアアースの制限、米国の防衛の調達にも波及のおそれ",
+        "sourceUrl": "https://www.foxnews.com/politics/china-turn-us-chip-crackdown-against-americas-military-cutting-rare-earths"
+      },
+      {
+        "headline": "ダウ平均が 5 万ドルを超え、レアアース関連の株が上昇",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dow-sp-500-nasdaq-dow-jones-steigt-ueber-50.000-punkte-seltene-erden-aktien-legen-zu/100279949.html",
+        "note": "主要な指数がそろって上げた。24 日の米国市場は半日で終わる。"
+      },
+      {
+        "headline": "米財務省、ステーブルコインの州の制度の最終規則を公表",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2135827414525583716",
+        "note": "州の免許を持つ発行体は、認定の手続きの間、最長 12 か月は事業を続けられる。"
+      },
+      {
+        "headline": "OCC、発行体の 12 か月分の備えの見直しを検討と記者が報告",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2135806714347680041",
+        "note": "費用が重く、事業が成り立たないという声が業界から出ていた。"
+      },
+      {
+        "headline": "米最高裁、予測市場の 3 件を 1 月 8 日の会議で検討へ",
+        "sourceUrl": "https://x.com/EleanorTerrett/status/2135767680602751083",
+        "note": "州の賭博の法律より、連邦の商品取引の法律が優先するかが争点になる。"
+      },
+      {
+        "headline": "UAE のタハヌーン氏側、World Liberty の 49% を手放す",
+        "sourceUrl": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html",
+        "note": "米国の慈善の信託への寄付という形をとったと、WSJ が報じた。"
+      },
+      {
+        "headline": "SEC と CFTC の暗号資産の規則づくりに、政治の逆風",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-23-sec-cftc-face-mounting-political-headwinds-as-they-reshape-crypto-prediction-markets-regulation-456028"
+      },
+      {
+        "headline": "Aptos、耐量子の署名がメインネットの口座で利用可能に",
+        "sourceUrl": "https://x.com/Aptos/status/2135782496482529640",
+        "note": "口座ごとに選んで切り替えられる。"
+      },
+      {
+        "headline": "XRP Ledger、耐量子の署名の試験に成功と伝えられる",
+        "sourceUrl": "https://x.com/WatcherGuru/status/2135780728264958302",
+        "note": "2027 年の完全な移行を目指すという。"
+      },
+      {
+        "headline": "イーサリアム財団、AI が次の改修を書けるかを測る試験を公開",
+        "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-23-ethereum-foundation-tests-whether-ai-can-handle-networks-future-upgrades-456647"
+      },
+      {
+        "headline": "Aave、米国の利用者に自分名義の銀行の振込口座を提供",
+        "sourceUrl": "https://x.com/aave/status/2135773185249575414"
+      },
+      {
+        "headline": "スペース X、ウクライナで Starlink を遅くした理由を説明",
+        "sourceUrl": "https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+        "note": "許可のない無人機での利用があったためだとしている。"
+      },
+      {
+        "headline": "イスラエル、シリアとの協議に応じると伝えられる",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/23/israel-agrees-talks-syria-trump-meeting/",
+        "note": "トランプ大統領とイスラエル首相の会談の後の動きだ。"
+      },
+      {
+        "headline": "ドイツの DAX、2 万 6,000 を超えて終える",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-setzt-gewinnserie-fort-und-schliesst-ueber-26.000-punkten/100279912.html"
+      },
+      {
+        "headline": "銅が下落、米国の半導体の規制の先行きを見極める動き",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/industrial-metals-fall-as-chip-export-concerns-sap-risk-appetite"
+      },
+      {
+        "headline": "2027 年の円の行方、為替の専門家の見方が割れる",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-23/yen-watchers-divided-on-prospect-for-currency-to-rebound-in-2027"
+      },
+      {
+        "headline": "メキシコの物価、予測市場の見方が 1 日で大きく変化",
+        "sourceUrl": "https://polymarket.com/event/mexico-annual-inflation-2026#2026-12-24",
+        "note": "2026 年の伸びが 4.00〜4.49% に収まるという見方が 72% から 15% へ下がった。"
+      },
+      {
+        "headline": "ドイツのデジタル身分証の財布、条件付きで承認",
+        "sourceUrl": "https://www.biometricupdate.com/202612/germanys-digital-id-wallet-gets-conditional-clearance-but-falls-short-of-eus-high-assurance-level",
+        "note": "1 月 2 日に始まる。EU で最も高い保証の水準には届いていない。"
+      },
+      {
+        "headline": "Epoch AI、エヌビディアの Rubin で計算力の伸びがどこまで速まるかを分析",
+        "sourceUrl": "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout"
+      }
+    ],
+    "watch": [
+      "AI 半導体の法案への大統領の判断と、中国商務省がレアアースについて出す発表",
+      "25 日 17 時（日本時間）に満期を迎える、約 92 億ドルのビットコインのオプション",
+      "25 日に予定される、日本の 2027 年度予算案の閣議決定と国債の発行額"
+    ]
+  }
+}
