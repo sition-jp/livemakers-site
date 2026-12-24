@@ -1,7 +1,7 @@
 {
   "slug": "quantum-01-two-clocks",
   "episodeId": "quantum-01",
-  "episodeNumber": 32,
+  "episodeNumber": 33,
   "series": {
     "id": "quantum-crypto",
     "number": 1
@@ -11,6 +11,8 @@
   "excerptJa": "量子コンピューターがそろえば、ビットコインの鍵を約 21 秒で割り出せる。Google の量子の研究チームが 2026 年 12 月 8 日に出した試算だ。その 3 日前、OpenAI と Anthropic は、AI が暗号の弱点を見つけたと共同で明かし、方式は伏せた。暗号の締め切りを決める時計が、量子と AI の 2 つになった。取引所・チェーン・ブラウザは期限を 2027 年に集め、ビットコインは 1 月末に耐量子署名の提案の一式を待つ。何が分かっていて、何が伏せられているのか、誰がいつまでに何を変えるのかを、一次の資料で確かめる。特集「量子と暗号資産」の本編の 1 本目。売買はすすめない。",
   "durationSeconds": 1313,
   "asOfDate": "2026-12-24",
+  "publishedAtJst": "2026-12-25T16:00:00+09:00",
+  "youtubeVideoId": "tN3CBNriiHI",
   "eyecatch": {
     "src": "/thumbnails/video-quantum-01-two-clocks.jpg",
     "width": 1600,

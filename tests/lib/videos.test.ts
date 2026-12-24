@@ -300,7 +300,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
   });
 
-  it("prophecy-kohen は第 31 回・8 章・YouTube 概要欄と同じ時刻・出典 41 件・シリーズ「特集 2027年の予言 #2」を持ち、最新の投稿になる", () => {
+  it("prophecy-kohen は第 31 回・8 章・YouTube 概要欄と同じ時刻・出典 41 件・シリーズ「特集 2027年の予言 #2」を持つ", () => {
     const video = getVideoBySlug("prophecy-2027-kohen-ai-worker");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("prophecy-kohen");
@@ -319,13 +319,14 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.youtubeVideoId).toBe("WXhihnOZi7Y");
     expect(video!.sources).toHaveLength(41);
     expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #2");
-    expect(getLatestPostedVideo()?.slug).toBe("prophecy-2027-kohen-ai-worker");
   });
 
-  it("quantum-01 は 7 章・YouTube 概要欄と同じ時刻・出典 51 件・シリーズ「特集 量子と暗号資産 #1」を持つ", () => {
+  it("quantum-01 は第 33 回・7 章・YouTube 概要欄と同じ時刻・出典 51 件・シリーズ「特集 量子と暗号資産 #1」を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("quantum-01-two-clocks");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("quantum-01");
+    expect(video!.episodeNumber).toBe(33);
+    expect(video!.youtubeVideoId).toBe("tN3CBNriiHI");
     expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
       "00:00",
       "02:53",
@@ -338,6 +339,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(21 * 60 + 53);
     expect(video!.sources).toHaveLength(51);
     expect(videoSeriesLabel(video!.series!)).toBe("特集 量子と暗号資産 #1");
+    expect(getLatestPostedVideo()?.slug).toBe("quantum-01-two-clocks");
   });
 
   it("wonder-03 は第 30 回・6 章・YouTube 概要欄と同じ時刻・出典 9 件・シリーズ「未来の謎解き #3」を持つ", () => {
