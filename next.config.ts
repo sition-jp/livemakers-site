@@ -59,6 +59,7 @@ const UNPREFIXED_PUBLIC_SECTIONS = [
   "future-atlas",
   "privacy",
   "sessions",
+  "start",
   "topics",
   "turning-points",
   "videos",

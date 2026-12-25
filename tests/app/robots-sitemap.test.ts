@@ -98,6 +98,7 @@ describe("app/sitemap.ts", () => {
     const urls = entries.map((entry) => entry.url);
 
     expect(urls).toContain("https://livemakers.com/ja");
+    expect(urls).toContain("https://livemakers.com/ja/start");
     expect(urls).toContain("https://livemakers.com/ja/about");
     expect(urls).toContain("https://livemakers.com/ja/editorial-policy");
     expect(urls).toContain("https://livemakers.com/ja/contact");

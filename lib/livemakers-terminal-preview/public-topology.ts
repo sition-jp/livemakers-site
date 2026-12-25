@@ -47,6 +47,8 @@ export const PAGE_CHROME_ROUTES = [
   "/future-atlas",
   "/future-atlas/ledger",
   "/future-atlas/methodology",
+  // はじめての方へ (2026-12-24 田平氏 GO)。フッタ専用・日本語だけ
+  "/start",
   // G3 (2026-09-11 田平氏 GO): Publisher Center 前提条件のフッタ専用リンク
   "/editorial-policy",
   "/contact",

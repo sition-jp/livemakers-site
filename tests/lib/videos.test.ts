@@ -300,6 +300,18 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #2");
   });
 
+  it("news-06 は第 33 回・5 章・YouTube 概要欄と同じ時刻・出典 6 件・シリーズ「金融再起動 × 世界の転換 #6」を持つ", () => {
+    const video = getVideoBySlug("news-06-ai-not-for-human-escalation");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-06");
+    expect(video!.episodeNumber).toBe(33);
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:34", "04:07", "07:26", "08:53"]);
+    expect(video!.durationSeconds).toBe(10 * 60 + 44);
+    expect(video!.youtubeVideoId).toBe("o9nDfruRypU");
+    expect(video!.sources).toHaveLength(6);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #6");
+  });
+
   it("news-05 は第 32 回・5 章・YouTube 概要欄と同じ時刻・出典 13 件・シリーズ「金融再起動 × 世界の転換 #5」を持つ", () => {
     const video = getVideoBySlug("news-05-anthropic-nasdaq100");
     expect(video).not.toBeNull();

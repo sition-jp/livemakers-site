@@ -11,8 +11,8 @@ import { NextRequest, type NextFetchEvent } from "next/server";
 
 import proxy from "@/proxy";
 import { checkForecastLab, FORECAST_LAB_PATH } from "@/lib/forecast-lab/gate";
-import { FEED_URL, loadForecastFeed } from "@/lib/forecast-lab/feed";
-import { averageProbability, compareWord, leadItem, usualLine } from "@/lib/forecast-lab/view";
+import { FEED_URL, loadForecastFeed, type Feed } from "@/lib/forecast-lab/feed";
+import { averageLine, averageProbability, cycleLine, cycleWhy, glance, jstTime, landmarkName, tpWord, turnNote } from "@/lib/forecast-lab/view";
 import { ROBOTS_DISALLOW } from "@/lib/ai-bots";
 
 const basic = (pw: string) => `Basic ${btoa(`lvm:${pw}`)}`;
@@ -87,16 +87,56 @@ describe("forecast-lab words", () => {
   const item = (diff: number | null) => ({ asset: "BTC", event: "turn" as const, event_ja: "", horizon: "30D" as const,
     probability: 0.3, base_rate: 0.48, diff_pt: diff, text: null, due_at: null, model_version: "it-2026-10",
     base_info: { start: "2021-12-28", end: "2025-10-16", days: 1329 } });
-  it("says what the usual rate counted, or that the period is unknown", () => {
-    expect(usualLine(item(0).base_info)).toBe(
-      "ふだんの確率 = 2021 年 12 月〜2025 年 10 月の 1,329 日のうち、この出来事が実際に起きた日の割合");
-    expect(usualLine(null)).toBe("ふだんの確率の期間の記録がありません");
+  it("says what the average counted, or that the period is unknown", () => {
+    expect(averageLine(item(0).base_info)).toBe(
+      "平均 = 2021 年 12 月〜2025 年 10 月の約 1,329 日のうち、この出来事が実際に起きた日の割合");
+    expect(averageLine(null)).toBe("平均を数えた期間の記録がありません");
   });
-  it("leads with the biggest gap only when it is 5 points or more", () => {
-    expect(leadItem([item(-18.4), item(2)])?.diff_pt).toBe(-18.4);
-    expect(leadItem([item(4.9), item(-3)])).toBeNull();
-    expect(compareWord(5).word).toBe("ふだんより高い");
-    expect(compareWord(-4.9).word).toBe("ふだんと同じくらい");
+  it("marks a question only when it is 5 points or more away from the average", () => {
+    expect(tpWord({ event: "move", diff_pt: 5 })).toEqual({ tone: "hi", word: "大きく動きやすい" });
+    expect(tpWord({ event: "move", diff_pt: -5 }).word).toBe("凪 (動きにくい)");
+    expect(tpWord({ event: "turn", diff_pt: 4.9 }).word).toBe("目立った兆しなし");
+    expect(tpWord({ event: "turn", diff_pt: null }).tone).toBe("same");
+  });
+  it("shows the newest turn and the candidate without promising which comes next", () => {
+    const turns = { BTC: { "7D": { last: { date: "2026-12-16", kind: "bottom" as const },
+      candidate: { date: "2026-12-22", kind: "top" as const } } } };
+    expect(turnNote(turns, "BTC", "7D")).toBe("いちばん新しい節目は 12/16 の底。いまは 12/22 が天井の候補");
+    expect(turnNote(turns, "ETH", "7D")).toBeNull();
+    expect(turnNote(undefined, "BTC", "7D")).toBeNull();
+  });
+  it("says the cycle forecast in one line without hiding a split", () => {
+    const n = { up: 0, flat: 0, down: 0, weak_up: 0, undecided: 0, missing: 0 };
+    expect(cycleLine({ ...n, up: 1, flat: 3 })).toBe("4 つの見方のうち 1 つが「上がりやすい」");
+    expect(cycleLine({ ...n, up: 1, down: 2, flat: 1 })).toBe("見方が分かれています (上向き 1・下向き 2・4 つのうち)");
+    expect(cycleLine({ ...n, weak_up: 1, flat: 1 })).toBe("2 つの見方のうち 1 つが「上がりにくい」");
+    expect(cycleLine({ ...n, flat: 4 })).toBe("目立った傾きなし");
+    expect(cycleLine({ ...n, down: 1, weak_up: 2, flat: 1 })).toBe("4 つの見方のうち 3 つが下向き");
+    expect(cycleLine({ ...n, missing: 3 })).toBe("欠測 (元のデータを読めなかった)");
+    expect(landmarkName("btc_mvrv_recover_1")).toBe("BTC を持つ人の平均が、含み益に戻った");
+    expect(landmarkName("something_new")).not.toContain("_");
+    expect(cycleLine({ ...n, undecided: 2 })).toBe("まだ決められない");
+    expect(cycleLine(n)).toBeNull();
+    expect(cycleLine(undefined)).toBeNull();
+  });
+  it("writes times in Japan time and the reason in plain words", () => {
+    expect(jstTime("2026-12-25T00:40:03Z")).toBe("12/25 9:40");
+    expect(jstTime("2026-12-31T15:05:00Z")).toBe("1/1 0:05");
+    expect(jstTime("x")).toBe("—");
+    const i = { skill_id: "s", name: "n", scope: "btc", status: "active", weather: "sunny",
+      published_up_pct: 73.2, published_base_pct: 56.7, since: "2014" };
+    expect(cycleWhy(i)).toBe("過去に同じ状態だった週は、12 週後に上がっていたのが 73% (2014 年からの平均は 57%)");
+    expect(cycleWhy({ ...i, published_up_pct: null })).toBe("過去の例が少ない");
+  });
+  it("leads with one short line per time span and survives an older feed", () => {
+    const feed = { today: { items: [item(5.3), item(-6), item(1)] }, landmark: { count: 0, items: [] },
+      cycle: { items: [] } } as unknown as Feed;
+    const g = glance(feed);
+    expect(g.map((x) => x.span)).toEqual(["今週〜今月", "3 か月", "数年"]);
+    expect(g[0].text).toMatch(/にくい \(ほか 1 つ\)$/);
+    expect(g[1].text).toBe("号の記録を読めません");
+    expect(g[2].text).toBe("点灯した節目なし");
+    expect(glance({ ...feed, today: { items: [item(1)] } } as unknown as Feed)[0].text).toBe("目立った兆しなし");
   });
   it("weights the average probability by count", () => {
     expect(averageProbability([{ p: 0.5, n: 1, hits: 1, rate: 1 }, { p: 0.8, n: 3, hits: 2, rate: 0.67 }])).toBeCloseTo(0.725);
