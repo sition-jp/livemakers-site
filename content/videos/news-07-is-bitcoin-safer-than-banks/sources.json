@@ -1,0 +1,117 @@
+{
+  "episodeId": "news-07",
+  "sources": [
+    {
+      "key": "lvm_dd",
+      "title": "LiveMakers Deep Dive — 「ビットコインは銀行より安全」、3週間で消えた但し書き (2026-12-23)",
+      "url": "https://livemakers.com/ja/articles/deep-dive-20261223-3402d4f6",
+      "accessed": "2026-12-23",
+      "chapter": 1
+    },
+    {
+      "key": "melker",
+      "title": "スコット・メルカー氏の X (2026-12-23)",
+      "url": "https://x.com/scottmelker/status/2135500698385277203",
+      "accessed": "2026-12-23",
+      "chapter": 1
+    },
+    {
+      "key": "chainalysis",
+      "title": "Chainalysis — 2026 年の盗難の集計 (2026-12-17)",
+      "url": "https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/",
+      "accessed": "2026-12-23",
+      "chapter": 1
+    },
+    {
+      "key": "cisa",
+      "title": "米 CISA — 暗号の発見に関する 3 機関の共同声明 (2026-12-02)",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "price",
+      "title": "CoinGecko — ビットコインの価格 (2026-12-03〜06・日本時間)",
+      "url": "https://www.coingecko.com/en/coins/bitcoin",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "saylor",
+      "title": "マイケル・セイラー氏の X (2026-12-04)",
+      "url": "https://x.com/saylor/status/2128525680870633533",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "waystone",
+      "title": "Delving Bitcoin — 改訂案 Waystone (2026-12-18)",
+      "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "piyolog",
+      "title": "piyolog — 三井住友銀行アプリの利用者の不正送金についてのまとめ (神戸新聞などの報道・2026-12-22 更新)",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/21/160920",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "itmedia",
+      "title": "ITmedia NEWS — 三井住友銀行への取材 (2026-12-21・報道)",
+      "url": "https://news.yahoo.co.jp/articles/052fe60e9811487d85c4317ffa44a217faba4fe4",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "whitepaper",
+      "title": "Satoshi Nakamoto — Bitcoin: A Peer-to-Peer Electronic Cash System (2008)",
+      "url": "https://bitcoin.org/bitcoin.pdf",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "bitkey",
+      "title": "Bitkey — 鍵 3 本のうち 2 本で動く財布の説明",
+      "url": "https://bitkey.world/product",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "safe",
+      "title": "Safe — 複数の鍵で動かす財布の説明",
+      "url": "https://safe.global/",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "liana",
+      "title": "Liana — 時間で開く予備の鍵を持つビットコインの財布の説明",
+      "url": "https://lianawallet.com/",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "vitalik",
+      "title": "Vitalik Buterin — Why we need wide adoption of social recovery wallets (2021-01-11)",
+      "url": "https://vitalik.eth.limo/general/2021/01/11/recovery.html",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "joint9",
+      "title": "Delving Bitcoin — 開発者 9 人の共同声明 (2026-12-04・提案を 2027 年 1 月末までにまとめる方針)",
+      "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    },
+    {
+      "key": "bip443",
+      "title": "BIP-443 — OP_CHECKCONTRACTVERIFY (草案・2026-12-23 時点)",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0443.mediawiki",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    }
+  ]
+}
