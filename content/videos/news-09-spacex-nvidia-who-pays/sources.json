@@ -1,0 +1,75 @@
+{
+  "episodeId": "news-09",
+  "sources": [
+    {
+      "key": "sedaily",
+      "title": "Seoul Economic Daily — SpaceX と Nvidia の報道 (ニューヨーク・タイムズ 2026-12-23 の記事を伝えるもの)",
+      "url": "https://en.sedaily.com/world/2026/12/24/spacex-becomes-nvidias-biggest-customer-taking-a-third-of",
+      "accessed": "2026-12-25",
+      "chapter": 2
+    },
+    {
+      "key": "tmgm",
+      "title": "TMGM — SpaceX と Nvidia の報道の整理 (The Information の「3 年で」という報道を伝えるもの)",
+      "url": "https://www.tmgm.com/en/analysis/market-insight/spacex-nvidia-chip-deal",
+      "accessed": "2026-12-25",
+      "chapter": 5
+    },
+    {
+      "key": "spx",
+      "title": "SpaceX — Form 10-Q (2026 年 9 月 30 日まで・SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+      "accessed": "2026-12-25",
+      "chapter": 2
+    },
+    {
+      "key": "lease",
+      "title": "SpaceX — Form 8-K (アポロ系の会社とのリース契約・2026-12-04・SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
+      "accessed": "2026-12-25",
+      "chapter": 3
+    },
+    {
+      "key": "ant",
+      "title": "Anthropic, PBC — 最終の目論見書 424B4 (2026-11-19・SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "accessed": "2026-12-25",
+      "chapter": 3
+    },
+    {
+      "key": "ant8k",
+      "title": "Anthropic, PBC — Form 8-K (上場と同時の株の引き受けの完了・2026-11-25・SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+      "accessed": "2026-12-25",
+      "chapter": 3
+    },
+    {
+      "key": "nv",
+      "title": "NVIDIA — Form 10-Q (2026 年 10 月 25 日まで・SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "accessed": "2026-12-25",
+      "chapter": 2
+    },
+    {
+      "key": "qqq",
+      "title": "Invesco — QQQ の保有一覧 (2026-12-24 時点)",
+      "url": "https://www.invesco.com/qqq-etf/en/about.html",
+      "accessed": "2026-12-25",
+      "chapter": 4
+    },
+    {
+      "key": "boj",
+      "title": "日本銀行 — 植田総裁の講演 (2026-12-24)",
+      "url": "https://www.boj.or.jp/about/press/koen_2026/data/ko261224a1.pdf",
+      "accessed": "2026-12-25",
+      "chapter": 4
+    },
+    {
+      "key": "ecb",
+      "title": "ECB — 参照為替レート (2026-12-24・1 ドル = 161.95 円はユーロ経由の計算)",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "accessed": "2026-12-25",
+      "chapter": 2
+    }
+  ]
+}

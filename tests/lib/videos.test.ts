@@ -358,6 +358,18 @@ describe("content/videos (repo の実データ)", () => {
     expect(getLatestPostedVideo()?.slug).toBe("news-08-us-rates-5-percent");
   });
 
+  it("news-09 は第 36 回・5 章・YouTube 概要欄と同じ時刻・出典 10 件・シリーズ「金融再起動 × 世界の転換 #9」を持つ", () => {
+    const video = getVideoBySlug("news-09-spacex-nvidia-who-pays");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-09");
+    expect(video!.episodeNumber).toBe(36);
+    expect(video!.youtubeVideoId).toBe("9bK6OjIFe8w");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:35", "03:01", "05:57", "07:45"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 41);
+    expect(video!.sources).toHaveLength(10);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
+  });
+
   it("wonder-04 は第 35 回・6 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #4」を持つ", () => {
     const video = getVideoBySlug("wonder-04-if-aging-stopped");
     expect(video).not.toBeNull();
