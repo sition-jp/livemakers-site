@@ -11,6 +11,14 @@ function mockDevice(prefersDark: boolean) {
   );
 }
 
+function blockStorage() {
+  for (const method of ["getItem", "setItem", "removeItem"] as const) {
+    vi.spyOn(Storage.prototype, method).mockImplementation(() => {
+      throw new Error("blocked");
+    });
+  }
+}
+
 const theme = () => document.documentElement.getAttribute("data-theme");
 const stored = () => window.localStorage.getItem(THEME_STORAGE_KEY);
 const click = (name: string) =>
@@ -26,6 +34,7 @@ function expectPressed(name: "Auto" | "Light" | "Dark") {
 
 beforeEach(() => {
   document.documentElement.removeAttribute("data-theme");
+  document.documentElement.removeAttribute("data-theme-choice");
   window.localStorage.clear();
 });
 
@@ -109,12 +118,32 @@ describe("ThemeToggle", () => {
     expect(theme()).toBeNull();
   });
 
+  it("follows a choice made in another tab", () => {
+    mockDevice(false);
+    render(<ThemeToggle />);
+    window.localStorage.setItem(THEME_STORAGE_KEY, "dark");
+    fireEvent(window, new StorageEvent("storage", { key: THEME_STORAGE_KEY }));
+    expectPressed("Dark");
+    expect(theme()).toBe("dark");
+    window.localStorage.removeItem(THEME_STORAGE_KEY);
+    fireEvent(window, new StorageEvent("storage", { key: THEME_STORAGE_KEY }));
+    expectPressed("Auto");
+    expect(theme()).toBeNull();
+  });
+
+  it("keeps the choice across a remount when storage is blocked", () => {
+    blockStorage();
+    mockDevice(false);
+    // SiteChrome は市場データが届くとボタンを作り直す
+    const { unmount } = render(<ThemeToggle />);
+    click("Dark");
+    unmount();
+    render(<ThemeToggle />);
+    expectPressed("Dark");
+  });
+
   it("still applies the choice when storage is blocked", () => {
-    for (const method of ["getItem", "setItem", "removeItem"] as const) {
-      vi.spyOn(Storage.prototype, method).mockImplementation(() => {
-        throw new Error("blocked");
-      });
-    }
+    blockStorage();
     mockDevice(false);
     render(<ThemeToggle />);
     expectPressed("Auto");

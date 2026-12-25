@@ -17,13 +17,18 @@ export type ThemeName = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "lmk-theme";
 
-/** 押して選んだ色。押したことがない・Auto に戻した・保存が使えないときは null。 */
+/** 保存が使えないブラウザで、押した色をそのページの間だけ <html> に控える属性。 */
+export const THEME_CHOICE_ATTRIBUTE = "data-theme-choice";
+
+const asTheme = (value: string | null): ThemeName | null =>
+  value === "light" || value === "dark" ? value : null;
+
+/** 押して選んだ色。押したことがない・Auto に戻したときは null。 */
 export function readStoredTheme(): ThemeName | null {
   try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return stored === "light" || stored === "dark" ? stored : null;
+    return asTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
-    return null;
+    return asTheme(document.documentElement.getAttribute(THEME_CHOICE_ATTRIBUTE));
   }
 }
 
@@ -38,7 +43,7 @@ export function prefersDarkDevice(): boolean {
 export const THEME_INIT_SCRIPT =
   `try{var d=document.documentElement,` +
   `m=typeof window.matchMedia==="function"?window.matchMedia("(prefers-color-scheme: dark)"):null;` +
-  `var a=function(){var s=null;try{s=localStorage.getItem("${THEME_STORAGE_KEY}")}catch(e){}` +
+  `var a=function(){var s=null;try{s=localStorage.getItem("${THEME_STORAGE_KEY}")}catch(e){s=d.getAttribute("${THEME_CHOICE_ATTRIBUTE}")}` +
   `if(s==="dark"||(s!=="light"&&m&&m.matches))d.setAttribute("data-theme","dark");` +
   `else d.removeAttribute("data-theme")};` +
   `a();if(m&&m.addEventListener)m.addEventListener("change",a)}catch(e){}`;

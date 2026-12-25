@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  THEME_CHOICE_ATTRIBUTE,
   THEME_STORAGE_KEY,
   prefersDarkDevice,
   readStoredTheme,
@@ -17,7 +18,9 @@ const OPTIONS: readonly { value: ThemeChoice; label: string }[] = [
   { value: "dark", label: "Dark" },
 ];
 
-function applyTheme(theme: ThemeName) {
+function applyTheme(choice: ThemeChoice) {
+  const theme =
+    choice === "auto" ? (prefersDarkDevice() ? "dark" : "light") : choice;
   // Light is the default: it is expressed as the *absence* of the attribute
   // so a fresh visitor with no storage gets light without any JS running.
   if (theme === "dark") {
@@ -35,11 +38,20 @@ export function ThemeToggle() {
 
   useEffect(() => {
     setChoice(readStoredTheme() ?? "auto");
+    // 別のタブで選び直したら、このタブの色とボタンも合わせる (key が null = 全消去)
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== THEME_STORAGE_KEY) return;
+      const next = readStoredTheme() ?? "auto";
+      setChoice(next);
+      applyTheme(next);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   function select(next: ThemeChoice) {
     setChoice(next);
-    applyTheme(next === "auto" ? (prefersDarkDevice() ? "dark" : "light") : next);
+    applyTheme(next);
     try {
       if (next === "auto") {
         // 保存した色を消す = 押したことがない状態に戻す。以後は初期化
@@ -49,8 +61,9 @@ export function ThemeToggle() {
         window.localStorage.setItem(THEME_STORAGE_KEY, next);
       }
     } catch {
-      // Storage unavailable (private mode etc.) — the theme still applies
-      // for the current page view.
+      // Storage unavailable (private mode etc.) — keep the choice on <html>
+      // so it survives a toggle remount and device switches on this page.
+      document.documentElement.setAttribute(THEME_CHOICE_ATTRIBUTE, next);
     }
   }
 
