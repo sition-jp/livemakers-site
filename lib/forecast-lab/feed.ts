@@ -23,14 +23,23 @@ export type Recent = {
   resolved_on: string; forecast_date: string; asset: string; event: string; horizon: string;
   probability: number; base_rate: number; outcome: "hit" | "miss"; before_ledger: boolean;
 };
-export type CycleItem = { skill_id: string; name: string | null; scope: string; status: string; weather: string };
+export type CycleLabel = "up" | "flat" | "down" | "weak_up" | "undecided" | "missing";
+export type CycleItem = {
+  skill_id: string; name: string | null; scope: string; status: string; weather: string; value_text?: string | null;
+  published_up_pct?: number | null; published_base_pct?: number | null; label?: CycleLabel | null; since?: string | null;
+};
+export type Turn = { date: string; kind: "top" | "bottom" };
+export type Turns = Record<string, Record<string, { last: Turn; candidate: Turn | null }>>;
 export type Totals = { sunny: number; cloudy: number; rain: number; missing: number };
 export type Feed = {
   schema: "lfa_v1"; generated_at: string; internal_only: true;
   today: { forecast_date: string | null; items: TodayItem[] };
+  /** 直近で確定した天井・底と、いまの候補 (資産 → 期間)。2026-12-25 より前の書き出しには無い */
+  turns?: Turns;
   landmark: { count: number; items: { indicator: string; lit_on: string; asset: string; direction: string | null }[] };
   cycle: { issue: string | null; week: string | null; due_at?: string; bootstrap?: boolean;
-           totals?: Record<string, Totals> | null; items: CycleItem[] };
+           totals?: Record<string, Totals> | null;
+           label_totals?: Record<string, Record<CycleLabel, number>> | null; items: CycleItem[] };
   scores: ScoreGroup[]; recent: Recent[];
   readiness: { live_natural_7d30d_resolved?: number; public_target?: number };
   chain: Record<string, { ok: boolean; rows: number; last_hash: string }>;
