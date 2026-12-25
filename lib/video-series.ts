@@ -8,7 +8,7 @@
  * fs を読まないので、ブラウザで描く部品からも使える。
  */
 
-export const VIDEO_SERIES_IDS = ["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027"] as const;
+export const VIDEO_SERIES_IDS = ["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027", "quantum-crypto"] as const;
 
 export type VideoSeriesId = (typeof VIDEO_SERIES_IDS)[number];
 
@@ -33,6 +33,12 @@ export const VIDEO_SERIES: Record<VideoSeriesId, { nameJa: string; descriptionJa
     nameJa: "特集 2027年の予言",
     descriptionJa:
       "2026 年の出来事から、2027 年に起きることを読み、期日と当たりの条件をつけた 20 枚の予言の札に書いた特集。前編はお金の作り直し、後編は AI が働き手になる年を読み、期日が来たら札のまま採点する。",
+  },
+  // 特集のページ (/features/quantum-crypto) の本編。2026-12-12 田平氏「札は『量子と暗号資産 #1』で」
+  "quantum-crypto": {
+    nameJa: "特集 量子と暗号資産",
+    descriptionJa:
+      "量子コンピューターと AI が、暗号資産を守る暗号の締め切りをどう早めるかを追う特集の本編。何が分かっていて何が伏せられているのか、取引所・チェーン・ビットコインの開発者がいつまでに何を変えるのかを、一次の資料で確かめる。",
   },
 };
 
@@ -66,6 +72,7 @@ export const EARLIER_EPISODES: Record<VideoSeriesId, readonly string[]> = {
     "ep021",
   ],
   "prophecy-2027": [],
+  "quantum-crypto": [],
 };
 
 export interface VideoSeriesRef {

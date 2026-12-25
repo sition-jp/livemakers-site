@@ -172,8 +172,8 @@ export const QUANTUM_CRYPTO: FeatureDef = {
   summaryTitlePattern: /特集「量子と暗号資産」まとめ\s*(.*)$/,
   episodesHeadingJa: "特集の記事",
   playlistUrl: null,
-  videoSlugs: [],
-  videoNoteJa: null,
+  videoSlugs: ["quantum-01-two-clocks"],
+  videoNoteJa: "本編の 1 本目。量子の試算と、AI が見つけた弱点を重ねて、暗号の締め切りの全体像を読む。",
   answerSection: null,
   statusTable: "quantum",
   // 量子と暗号資産を扱った公開済みの Signal / Deep Dive (新しい順・2026-12-06 時点)。

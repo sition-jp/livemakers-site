@@ -157,7 +157,7 @@ describe("特集のページ", () => {
     }
   });
 
-  it("量子の特集の並び: 回の一覧 → 状況表 → 関連記事 → 注記。動画の節は動画も注も再生リストも無いので見出しごと出さない", async () => {
+  it("量子の特集の並び: 回の一覧 → 状況表 → 動画の節 (本編の注・再生リストは無し) → 関連記事 → 注記", async () => {
     const feature = getFeature("quantum-crypto")!;
     const original = feature.relatedArticleHrefs;
     (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = ["/articles/rel1"];
@@ -173,7 +173,12 @@ describe("特集のページ", () => {
       expect(follows(related, note)).toBe(true);
       // 回の一覧の直後の節が状況表 (間に別の節が入らない)
       expect(episodes.closest("section")!.nextElementSibling).toBe(table);
-      expect(Array.from(container.querySelectorAll("h2")).map((h) => h.textContent)).not.toContain("動画");
+      const videoSection = Array.from(container.querySelectorAll("section")).find(
+        (el) => el.querySelector("h2")?.textContent === "動画",
+      )!;
+      expect(videoSection.textContent).toContain("本編の 1 本目。");
+      expect(follows(table, videoSection)).toBe(true);
+      expect(follows(videoSection, related)).toBe(true);
       expect(container.querySelector("[data-feature-playlist]")).toBeNull();
     } finally {
       (feature as { relatedArticleHrefs?: readonly string[] }).relatedArticleHrefs = original;
