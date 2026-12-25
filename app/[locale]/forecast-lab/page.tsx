@@ -164,7 +164,7 @@ function Today({ feed }: { feed: Feed }) {
               <span className="text-text-secondary">{md(o.lit_on)} に点灯{o.direction === "negative" ? "・下向き" : o.direction === "positive" ? "・上向き" : ""}</span></li>
           ))}</ul>
         ) : <div className={fine}>点灯した節目はありません。</div>}
-        <More><p>確率ではなく「点灯した・していない」で見ます。台帳を始めてから点灯したものだけを載せています。</p></More>
+        <More><p>確率ではなく「点灯した・していない」で見ます。台帳に記録があるものだけを載せています。</p></More>
       </div>
     </section>
   );

@@ -62,9 +62,9 @@ export function cycleLine(n: Record<CycleLabel, number> | undefined | null): str
   const down = n.down + n.weak_up;
   if (n.up && down) return `見方が分かれています (上向き ${n.up}・下向き ${down}・${total} つのうち)`;
   if (n.up) return `${total} つの見方のうち ${n.up} つが「上がりやすい」`;
-  if (down) return `${total} つの見方のうち ${down} つが「${n.down ? "下がりやすい" : "上がりにくい"}」`;
+  if (down) return `${total} つの見方のうち ${down} つが${n.down && n.weak_up ? "下向き" : n.down ? "「下がりやすい」" : "「上がりにくい」"}`;
   if (n.flat) return "目立った傾きなし";
-  return "まだ決められない";
+  return n.undecided ? "まだ決められない" : "欠測 (元のデータを読めなかった)";
 }
 
 export function cycleWhy(i: CycleItem): string {
@@ -74,11 +74,21 @@ export function cycleWhy(i: CycleItem): string {
     ` (${i.since ? `${i.since} 年からの` : ""}平均は ${Math.round(i.published_base_pct)}%)`;
 }
 
+// 節目の全部の種類 (SDE の analytics/landmark_chart.py と同じキー)。足りない時は、内部の名前を出さずに言う
 const LANDMARK_JA: Record<string, string> = {
   stablecoin_supply_yoy_flip: "ステーブルコインの量 (前の年と比べた増減) の向きが変わった",
+  stablecoin_supply_ath: "ステーブルコインの量が、久しぶりに過去最高になった",
   btc_mvrv_below_1: "BTC を持つ人の平均が、含み損に変わった",
+  btc_mvrv_recover_1: "BTC を持つ人の平均が、含み益に戻った",
+  btc_below_200wma: "BTC が、約 4 年の平均の値段を下回った",
+  btc_macd_2w_golden_below_zero: "BTC の 2 週間ごとの勢いが、下げの中で上向きに変わった",
+  btc_macd_1m_golden_cross: "BTC の月ごとの勢いが、上向きに変わった",
+  btc_macd_1m_dead_cross: "BTC の月ごとの勢いが、下向きに変わった",
+  btc_funding_30d_negative: "BTC の先物が、売りに傾いた",
+  btc_etf_cum_high: "BTC の現物 ETF に入ったお金が、久しぶりに過去最高になった",
+  eth_etf_cum_high: "ETH の現物 ETF に入ったお金が、久しぶりに過去最高になった",
 };
-export const landmarkName = (k: string) => LANDMARK_JA[k] ?? k;
+export const landmarkName = (k: string) => LANDMARK_JA[k] ?? "新しい節目が点灯した";
 
 /** 先頭に出す「期間 → ひとこと」の 3 行。混ぜて 1 つの結論にしない。 */
 export function glance(feed: Feed): { span: string; id: string; text: string }[] {

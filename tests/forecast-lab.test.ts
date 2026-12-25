@@ -12,7 +12,7 @@ import { NextRequest, type NextFetchEvent } from "next/server";
 import proxy from "@/proxy";
 import { checkForecastLab, FORECAST_LAB_PATH } from "@/lib/forecast-lab/gate";
 import { FEED_URL, loadForecastFeed, type Feed } from "@/lib/forecast-lab/feed";
-import { averageLine, averageProbability, cycleLine, cycleWhy, glance, jstTime, tpWord, turnNote } from "@/lib/forecast-lab/view";
+import { averageLine, averageProbability, cycleLine, cycleWhy, glance, jstTime, landmarkName, tpWord, turnNote } from "@/lib/forecast-lab/view";
 import { ROBOTS_DISALLOW } from "@/lib/ai-bots";
 
 const basic = (pw: string) => `Basic ${btoa(`lvm:${pw}`)}`;
@@ -111,6 +111,10 @@ describe("forecast-lab words", () => {
     expect(cycleLine({ ...n, up: 1, down: 2, flat: 1 })).toBe("見方が分かれています (上向き 1・下向き 2・4 つのうち)");
     expect(cycleLine({ ...n, weak_up: 1, flat: 1 })).toBe("2 つの見方のうち 1 つが「上がりにくい」");
     expect(cycleLine({ ...n, flat: 4 })).toBe("目立った傾きなし");
+    expect(cycleLine({ ...n, down: 1, weak_up: 2, flat: 1 })).toBe("4 つの見方のうち 3 つが下向き");
+    expect(cycleLine({ ...n, missing: 3 })).toBe("欠測 (元のデータを読めなかった)");
+    expect(landmarkName("btc_mvrv_recover_1")).toBe("BTC を持つ人の平均が、含み益に戻った");
+    expect(landmarkName("something_new")).not.toContain("_");
     expect(cycleLine({ ...n, undecided: 2 })).toBe("まだ決められない");
     expect(cycleLine(n)).toBeNull();
     expect(cycleLine(undefined)).toBeNull();
