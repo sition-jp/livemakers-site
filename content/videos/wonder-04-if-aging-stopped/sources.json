@@ -1,0 +1,89 @@
+{
+  "episodeId": "wonder-04",
+  "sources": [
+    {
+      "key": "berg",
+      "title": "ボン大学など — 血液の細胞を神経のもとの細胞へ直接変えた研究・Aging Cell (2026)",
+      "url": "https://doi.org/10.1111/acel.70751",
+      "accessed": "2026-12-22",
+      "chapter": 1
+    },
+    {
+      "key": "bonn",
+      "title": "ボン大学の発表文 (2026-10-09)",
+      "url": "https://www.uni-bonn.de/en/news/211-2026",
+      "accessed": "2026-12-22",
+      "chapter": 1
+    },
+    {
+      "key": "lifebio",
+      "title": "Life Biosciences — ER-100 の人での最初の結果 (2026-10-08)",
+      "url": "https://www.lifebiosciences.com/life-biosciences-announces-first-in-human-data-from-ongoing-phase-1-trial-evaluating-er-100-in-optic-neuropathies/",
+      "accessed": "2026-12-22",
+      "chapter": 3
+    },
+    {
+      "key": "nct",
+      "title": "ER-100 の試験の登録 — ClinicalTrials.gov NCT07290244",
+      "url": "https://clinicaltrials.gov/study/NCT07290244",
+      "accessed": "2026-12-22",
+      "chapter": 3
+    },
+    {
+      "key": "life25",
+      "title": "厚生労働省 — 令和 7 年簡易生命表 (何歳までの計算は LiveMakers)",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/life/life25/index.html",
+      "accessed": "2026-12-22",
+      "chapter": 2
+    },
+    {
+      "key": "jinko25",
+      "title": "厚生労働省 — 令和 7 年 人口動態統計月報年計 (概数)",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/geppo/nengai25/dl/gaikyouR7.pdf",
+      "accessed": "2026-12-22",
+      "chapter": 5
+    },
+    {
+      "key": "ipss",
+      "title": "国立社会保障・人口問題研究所 — 将来推計人口 令和 5 年推計 (2070 年の平均寿命の仮定)",
+      "url": "https://www.mhlw.go.jp/content/12601000/001091140.pdf",
+      "accessed": "2026-12-22",
+      "chapter": 6
+    },
+    {
+      "key": "abad",
+      "title": "Abad ほか — 体の中での初期化と奇形腫・Nature (2013)",
+      "url": "https://doi.org/10.1038/nature12586",
+      "accessed": "2026-12-22",
+      "chapter": 4
+    },
+    {
+      "key": "ohnishi",
+      "title": "Ohnishi ほか — 体の中での初期化を途中で止めた時の腫瘍・Cell (2014)",
+      "url": "https://doi.org/10.1016/j.cell.2014.01.005",
+      "accessed": "2026-12-22",
+      "chapter": 4
+    },
+    {
+      "key": "kakei25",
+      "title": "総務省統計局 — 家計調査報告 (貯蓄・負債編) 2025 年平均・二人以上の世帯",
+      "url": "https://www.stat.go.jp/data/sav/sokuhou/nen/pdf/2025_gai.pdf",
+      "accessed": "2026-12-22",
+      "chapter": 5
+    },
+    {
+      "key": "calc",
+      "title": "LiveMakers の計算 — 年 1% の複利 (税と物価の上がり下がりは入れない) と、働く年数の割合",
+      "url": "https://livemakers.com",
+      "accessed": "2026-12-22",
+      "chapter": 5
+    },
+    {
+      "key": "tdb25",
+      "title": "帝国データバンク — 全国「社長年齢」分析調査 (2025 年)",
+      "url": "https://www.zaikei.co.jp/releases/3304434/",
+      "accessed": "2026-12-22",
+      "chapter": 5
+    }
+  ]
+}
