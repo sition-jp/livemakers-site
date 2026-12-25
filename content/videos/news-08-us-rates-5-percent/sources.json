@@ -1,0 +1,145 @@
+{
+  "episodeId": "news-08",
+  "sources": [
+    {
+      "key": "ust",
+      "title": "米財務省 — 国債の利回り (日次・2026-12-22)",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "accessed": "2026-12-23",
+      "chapter": 1
+    },
+    {
+      "key": "dgs10",
+      "title": "FRED — 米 10 年国債の利回り (DGS10)",
+      "url": "https://fred.stlouisfed.org/series/DGS10",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "mts",
+      "title": "米財務省 — 月次財政報告 (Monthly Treasury Statement・2026 年 11 月分)",
+      "url": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/",
+      "accessed": "2026-12-23",
+      "chapter": 1
+    },
+    {
+      "key": "avgrate",
+      "title": "米財務省 — 国債の平均金利 (2026-11-30)",
+      "url": "https://fiscaldata.treasury.gov/datasets/average-interest-rates-treasury-securities/",
+      "accessed": "2026-12-23",
+      "chapter": 1
+    },
+    {
+      "key": "debt",
+      "title": "米財務省 — 国の債務の残高 (Debt to the Penny・2026-12-21)",
+      "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "cb",
+      "title": "コンファレンスボード — 消費者信頼感指数 (2026-12-22 発表)",
+      "url": "https://www.conference-board.org/topics/consumer-confidence/",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "umich",
+      "title": "ミシガン大学 — 消費者調査 (2026 年 12 月確報)",
+      "url": "https://www.sca.isr.umich.edu/",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "bea",
+      "title": "米商務省 BEA — 個人所得と支出 (2026 年 11 月・12-23 発表)",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "accessed": "2026-12-23",
+      "chapter": 2
+    },
+    {
+      "key": "frb",
+      "title": "FRB — FOMC の声明 (2026-12-09)",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "accessed": "2026-12-23",
+      "chapter": 3
+    },
+    {
+      "key": "pmms",
+      "title": "FRED — 米 30 年固定の住宅ローン金利 (Freddie Mac・MORTGAGE30US)",
+      "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+      "accessed": "2026-12-25",
+      "chapter": 1
+    },
+    {
+      "key": "mof",
+      "title": "財務省 — 国債金利情報 (2026-12-22)",
+      "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "dexjpus",
+      "title": "FRED — ドル円 (DEXJPUS・2026-12-18)",
+      "url": "https://fred.stlouisfed.org/series/DEXJPUS",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "boj",
+      "title": "日本銀行 — 金融市場調節方針の変更について (2026-12-18)",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "prime",
+      "title": "日本銀行 — 長・短期プライムレートの推移",
+      "url": "https://www.boj.or.jp/statistics/dl/loan/prime/prime.htm",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "ep014",
+      "title": "LiveMakers — GDP年率0.1%減でも日銀は12月に利上げか (2026 年 11 月の動画)",
+      "url": "https://youtu.be/vMjQPfRUGi4",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "emaxis",
+      "title": "三菱UFJアセットマネジメント — eMAXIS Slim 全世界株式 (オール・カントリー) 月報 (2026 年 11 月)",
+      "url": "https://www.am.mufg.jp/pdf/geppou/253425/253425_202611.pdf",
+      "accessed": "2026-12-23",
+      "chapter": 4
+    },
+    {
+      "key": "gdp",
+      "title": "米商務省 BEA — 実質 GDP (2026 年 7〜9 月期・3 次速報)",
+      "url": "https://www.bea.gov/data/gdp/gross-domestic-product",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    },
+    {
+      "key": "bls",
+      "title": "米労働省 — 雇用統計の発表日",
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    },
+    {
+      "key": "frbcal",
+      "title": "FRB — FOMC の日程",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    },
+    {
+      "key": "refund",
+      "title": "米財務省 — 四半期の国債発行計画",
+      "url": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/most-recent-quarterly-refunding-documents",
+      "accessed": "2026-12-23",
+      "chapter": 5
+    }
+  ]
+}

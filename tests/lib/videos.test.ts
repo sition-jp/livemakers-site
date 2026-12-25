@@ -345,7 +345,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #2");
   });
 
-  it("news-09 は第 36 回・5 章・YouTube 概要欄と同じ時刻・出典 10 件・シリーズ「金融再起動 × 世界の転換 #9」を持ち、最新の投稿になる", () => {
+  it("news-08 は第 37 回・5 章・YouTube 概要欄と同じ時刻・出典 20 件・シリーズ「金融再起動 × 世界の転換 #8」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-08-us-rates-5-percent");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-08");
+    expect(video!.episodeNumber).toBe(37);
+    expect(video!.youtubeVideoId).toBe("NN2Sp594ys8");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:25", "02:57", "05:25", "07:49"]);
+    expect(video!.durationSeconds).toBe(10 * 60 + 4);
+    expect(video!.sources).toHaveLength(20);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #8");
+    expect(getLatestPostedVideo()?.slug).toBe("news-08-us-rates-5-percent");
+  });
+
+  it("news-09 は第 36 回・5 章・YouTube 概要欄と同じ時刻・出典 10 件・シリーズ「金融再起動 × 世界の転換 #9」を持つ", () => {
     const video = getVideoBySlug("news-09-spacex-nvidia-who-pays");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-09");
@@ -355,7 +368,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 41);
     expect(video!.sources).toHaveLength(10);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
-    expect(getLatestPostedVideo()?.slug).toBe("news-09-spacex-nvidia-who-pays");
   });
 
   it("wonder-04 は第 35 回・6 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #4」を持つ", () => {
