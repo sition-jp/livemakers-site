@@ -1597,6 +1597,7 @@ from ops.publish_snapshot import (  # noqa: E402
     GitHubClient,
     PublishConfig,
     _is_transient_github_error,
+    _push_publication_branch,
 )
 
 
@@ -1631,6 +1632,8 @@ _PR_PAYLOAD = {
         ("HTTP 504", True),
         ("connection reset by peer", True),
         ("timed out", True),
+        ("GraphQL: Something went wrong while executing your query on 2026-11-17T23:01:08Z.", True),
+        ("remote: fatal error in commit_refs_rules", True),
         ("HTTP 422: Validation Failed", False),
         ("HTTP 401: Bad credentials", False),
         ("command could not run: gh", False),
@@ -1712,3 +1715,49 @@ def test_create_pr_gives_up_after_max_attempts(monkeypatch) -> None:
     with pytest.raises(PublishError, match="502"):
         client.create_pr("pivots/publish-x", "2026-09-21T23:00:00Z", frozenset(), sleep=lambda _s: None)
     assert attempts == PR_CREATE_ATTEMPTS
+
+
+# --- push と読み取りのやり直し (2026-11-06 の push・11-18 の GraphQL の失敗から) ---
+
+
+def _flaky(monkeypatch, message: str, failures: int):
+    calls: list[list[str]] = []
+    sleeps: list[float] = []
+
+    def fake_run(args, **kwargs):
+        calls.append(list(args))
+        if len(calls) <= failures:
+            raise PublishError(f"command failed ({args[0]}, rc=1): {message}")
+        return subprocess.CompletedProcess(args, 0, stdout="[]", stderr="")
+
+    monkeypatch.setattr("ops.publish_snapshot._run_command", fake_run)
+    monkeypatch.setattr("ops.publish_snapshot.time.sleep", sleeps.append)
+    return calls, sleeps
+
+
+def test_push_retries_a_transient_rejection(monkeypatch) -> None:
+    calls, sleeps = _flaky(monkeypatch, "remote: fatal error in commit_refs_rules", 2)
+    _push_publication_branch(Path("/tmp/unused"), "automation/pivots-x", env={})
+    assert calls == [["git", "push", "-u", "origin", "automation/pivots-x"]] * 3
+    assert sleeps == list(PR_CREATE_BACKOFF_SECONDS)
+
+
+def test_push_gives_up_after_three_attempts_and_never_retries_a_real_rejection(monkeypatch) -> None:
+    calls, _ = _flaky(monkeypatch, "remote: fatal error in commit_refs_rules", 9)
+    with pytest.raises(PublishError, match="commit_refs"):
+        _push_publication_branch(Path("/tmp/unused"), "b", env={})
+    assert len(calls) == 3
+    calls, sleeps = _flaky(monkeypatch, "! [rejected] non-fast-forward", 9)
+    with pytest.raises(PublishError, match="non-fast-forward"):
+        _push_publication_branch(Path("/tmp/unused"), "b", env={})
+    assert len(calls) == 1 and sleeps == []
+
+
+def test_reads_retry_but_merge_does_not(monkeypatch) -> None:
+    message = "GraphQL: Something went wrong while executing your query"
+    calls, _ = _flaky(monkeypatch, message, 1)
+    assert _client().find_pr("b") is None and len(calls) == 2
+    calls, sleeps = _flaky(monkeypatch, message, 1)
+    with pytest.raises(PublishError, match="Something went wrong"):
+        _client().squash_merge(1, "2026-11-17T23:00:00Z", "0" * 40)
+    assert len(calls) == 1 and sleeps == []

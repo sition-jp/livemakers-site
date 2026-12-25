@@ -524,6 +524,9 @@ _TRANSIENT_MARKERS = (
     "http 502", "http 503", "http 504", "bad gateway", "service unavailable",
     "gateway timeout", "timed out", "connection reset", "connection refused",
     "temporarily unavailable", "eof",
+    # 2026-11-18 (GraphQL) と 11-06 (push) に公開を止めた、GitHub 側の一時的な失敗の文言
+    "something went wrong while executing your query",
+    "fatal error in commit_refs",
 )
 
 
@@ -534,13 +537,36 @@ def _is_transient_github_error(message: str) -> bool:
     return any(marker in lowered for marker in _TRANSIENT_MARKERS)
 
 
+def _run_command_retrying(
+    args: Sequence[str],
+    *,
+    cwd: Path | None = None,
+    env: Mapping[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    """一時的な失敗なら間を空けてやり直す。何度実行しても結果が同じ操作 (読み取り・同じ branch の push) だけに使う。"""
+    for wait in (*PR_CREATE_BACKOFF_SECONDS, None):
+        try:
+            return _run_command(args, cwd=cwd, env=env)
+        except PublishError as exc:
+            if wait is None or not _is_transient_github_error(str(exc)):
+                raise
+            print(
+                f"[pivots-publisher] retry in {wait}s: {args[0]} {args[1]}",
+                file=sys.stderr,
+            )
+            time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 class GitHubClient:
     def __init__(self, config: PublishConfig, *, env: Mapping[str, str]):
         self.config = config
         self.env = dict(env)
 
-    def _json_command(self, args: Sequence[str]) -> object:
-        result = _run_command(args, env=self.env)
+    def _json_command(self, args: Sequence[str], *, retry: bool = True) -> object:
+        """`retry=False` は merge のように、やり直すと結果が変わりうる操作に使う。"""
+        run = _run_command_retrying if retry else _run_command
+        result = run(args, env=self.env)
         try:
             return json.loads(result.stdout)
         except json.JSONDecodeError as exc:
@@ -704,7 +730,8 @@ class GitHubClient:
                 f"commit_title=chore(pivots): publish daily snapshot {generated_at}",
                 "-f",
                 f"sha={expected_head}",
-            ]
+            ],
+            retry=False,
         )
         if not isinstance(payload, dict):
             raise PublishError("GitHub merge API returned an invalid payload")
@@ -930,7 +957,7 @@ def _push_publication_branch(
     *,
     env: Mapping[str, str],
 ) -> None:
-    _run_command(
+    _run_command_retrying(
         ["git", "push", "-u", "origin", branch],
         cwd=repo,
         env=env,
