@@ -1,0 +1,112 @@
+{
+  "sessionId": "2026-12-25-ny-open",
+  "date": "2026-12-25",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-25-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-25-ny-open",
+  "publishedAt": "2026-12-26T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261225_1803_481d1c12",
+  "asOfJst": "2026-12-25T18:03:33+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月25日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,386.40 → 7,415.40（+0.39%）",
+    "変動幅上位: BTC/USD +4.0% / Coinbase（perp） +2.4%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261225_1849_ddc0d6d2",
+    "crawlAnchorJst": "2026-12-25T18:03:00+09:00",
+    "writtenAtJst": "2026-12-25T18:49:20+09:00",
+    "lead": "日本は防衛と産業に過去最大の資金を振り向け、同じ日に、その土台となる暗号と個人情報の弱さも突きつけられた。政府は重要なシステムの暗号を 2031 年までに作り替える期限を示し、金融庁は暗号資産の業者を見る専門の部屋を置く。中国も来年の支出を増やすと約束し、財政で景気と安全を支える流れが東アジアで重なる。欧米が休場に入るなか、動くのは価格より制度のほうだ。",
+    "items": [
+      {
+        "headline": "高市首相、優先度の高い政府システムは 2031 年までに耐量子暗号へ",
+        "sourceUrl": "https://www.cyber.go.jp/pdf/council/cs/n08/08document4.pdf",
+        "note": "政府の資料は、原則 2035 年の目標を保ったまま、重要なシステムには早い期限を置くとする。2031 年は首相が会合で示した時期だと時事通信が伝えた。"
+      },
+      {
+        "headline": "金融庁、暗号資産の業者を見る「モニタリング室」を新設へ",
+        "sourceUrl": "https://www.fsa.go.jp/common/budget/yosan/9youkyuu-4.html",
+        "note": "2027 年度の体制の案で、26 人の増員が認められた。予算の総額は 364 億円で、金融機関の耐量子暗号への移行支援も入る。"
+      },
+      {
+        "headline": "三菱 UFJ の上乗せ資本、1.5% から 1.0% に引き下げ",
+        "sourceUrl": "https://www.fsa.go.jp/news/r8/ginkou/20261225.html",
+        "note": "国際的な選定の結果を受けた変更で、12 月 31 日から適用する。3 メガバンクが同じ水準に並ぶ。"
+      },
+      {
+        "headline": "防衛関係予算、13.4 兆円で過去最大 前年度から 48% 増",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-25/japan-to-spend-record-78-5-billion-on-defense-in-fy2027",
+        "note": "新しい防衛力整備計画の初年度にあたる。無人機と AI、国内の生産基盤に重点を置く。"
+      },
+      {
+        "headline": "米軍駐留経費の日本負担、5 年で 1.66 兆円に合意",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-25/japan-will-pay-50-more-to-host-american-troops-through-2032",
+        "note": "年平均は約 3,320 億円で、今の約 2,110 億円から大きく増える。"
+      },
+      {
+        "headline": "経産省の予算案は約 7 兆円、ロボットを動かす AI と半導体に重点",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-25/japan-s-industry-ministry-secures-44-billion-budget-for-fy2027",
+        "note": "複数年度の総額では 11 兆円を超える。先端半導体の国内拠点には 6,922 億円を充てる。"
+      },
+      {
+        "headline": "マイナポータルの不正アクセス、約 30 万人分の情報に漏えいの可能性",
+        "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/25/2000004415/",
+        "note": "マイナンバーが 9,000 人分、口座番号が 1.1 万人分含まれる。止まっている申請は 1 月の早い時期の再開を目指す。"
+      },
+      {
+        "headline": "金融庁のファンド調査、対象の純資産は 348 兆円に 2 割増",
+        "sourceUrl": "https://www.fsa.go.jp/news/r8/shouken/20261225/20261225.html",
+        "note": "投資信託のレバレッジは平均で約 1.02 倍にとどまる。不動産に投資する投資法人は約 2.09 倍だった。"
+      },
+      {
+        "headline": "ステーブルコインの会計処理、財務諸表の規則に反映",
+        "sourceUrl": "https://www.fsa.go.jp/news/r8/sonota/20261225.html",
+        "note": "企業会計基準委員会の取り扱いの改正を受けた内閣府令で、25 日に公布と施行を済ませた。"
+      },
+      {
+        "headline": "中国財政省、2027 年の支出拡大を表明 上積みの額は示さず",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-25/china-pledges-faster-fiscal-spending-in-2027-to-bolster-economy",
+        "note": "地方への移転支出を増やし、消費と民間投資を支える。隠れた地方債務の処理も続ける。"
+      },
+      {
+        "headline": "中国株、当局の異例の表明で上げた分を消す",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-25/china-stocks-erase-rally-sparked-by-authorities-rare-midday-vow"
+      },
+      {
+        "headline": "中国、米国の半導体規制は自国の技術の前進を促すと主張",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-25/china-says-us-chip-curbs-will-backfire-spurring-breakthroughs"
+      },
+      {
+        "headline": "中国、キューバへの「武力の威嚇」をやめるよう米国に要求",
+        "sourceUrl": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba",
+        "note": "トランプ大統領は、軍事行動が必要かを数週間のうちに判断すると話していた。"
+      },
+      {
+        "headline": "タイの 11 月の貿易赤字が過去最大、輸入は 68% 増",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-25/thailand-s-trade-deficit-import-growth-hit-records-on-ai-boom",
+        "note": "赤字は 148 億ドルに達した。AI 向けの設備と部材に加え、燃料の輸入も 2 倍に膨らんだ。"
+      },
+      {
+        "headline": "ロシア、クリミア橋の乗用車の通行を暫定的に再開",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-25/russia-reopens-crimea-bridge-to-passenger-cars-on-temporary-plan"
+      },
+      {
+        "headline": "マスク氏、AI は 2027 年に「ほぼ全員をほぼすべてで上回る」と投稿",
+        "sourceUrl": "https://x.com/elonmusk/status/2136330436267622853",
+        "note": "本人の予測で、根拠となる数字は投稿に示されていない。"
+      }
+    ],
+    "watch": [
+      "ロシアとウクライナのクリスマス停戦は 26 日が期限で、延長に応じるかが焦点になる。",
+      "トランプ大統領が、対中の半導体規制法案にいつ署名し、中国がどう応じるか。",
+      "12 月 30 日の大納会まで、薄い商いのなかで円と日本の金利がどう動くか。"
+    ]
+  }
+}
