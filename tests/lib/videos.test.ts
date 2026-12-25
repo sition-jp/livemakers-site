@@ -345,7 +345,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #2");
   });
 
-  it("wonder-04 は第 35 回・6 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #4」を持ち、最新の投稿になる", () => {
+  it("news-08 は第 37 回・5 章・YouTube 概要欄と同じ時刻・出典 20 件・シリーズ「金融再起動 × 世界の転換 #8」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-08-us-rates-5-percent");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-08");
+    expect(video!.episodeNumber).toBe(37);
+    expect(video!.youtubeVideoId).toBe("NN2Sp594ys8");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:25", "02:57", "05:25", "07:49"]);
+    expect(video!.durationSeconds).toBe(10 * 60 + 4);
+    expect(video!.sources).toHaveLength(20);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #8");
+    expect(getLatestPostedVideo()?.slug).toBe("news-08-us-rates-5-percent");
+  });
+
+  it("wonder-04 は第 35 回・6 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #4」を持つ", () => {
     const video = getVideoBySlug("wonder-04-if-aging-stopped");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-04");
@@ -362,7 +375,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(13 * 60 + 39);
     expect(video!.sources).toHaveLength(12);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #4");
-    expect(getLatestPostedVideo()?.slug).toBe("wonder-04-if-aging-stopped");
   });
 
   it("quantum-01 は第 34 回・7 章・YouTube 概要欄と同じ時刻・出典 51 件・シリーズ「特集 量子と暗号資産 #1」を持つ", () => {
