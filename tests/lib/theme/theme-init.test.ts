@@ -41,6 +41,7 @@ const theme = () => document.documentElement.getAttribute("data-theme");
 
 beforeEach(() => {
   document.documentElement.removeAttribute("data-theme");
+  document.documentElement.removeAttribute("data-theme-choice");
   window.localStorage.clear();
 });
 
@@ -93,6 +94,17 @@ describe("THEME_INIT_SCRIPT", () => {
     });
     runScript();
     expect(theme()).toBe("dark");
+  });
+
+  it("keeps an in-page choice on device switches when storage throws", () => {
+    const device = mockDevice(false);
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    runScript();
+    document.documentElement.setAttribute("data-theme-choice", "light");
+    device.flip(true);
+    expect(theme()).toBeNull();
   });
 
   it("tracks the device switching while the page is open (no choice stored)", () => {
