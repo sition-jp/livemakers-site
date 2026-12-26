@@ -1,0 +1,80 @@
+{
+  "sessionId": "2026-12-26-europe-bridge",
+  "date": "2026-12-26",
+  "sessionSlug": "europe-bridge",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-26-europe-bridge",
+  "canonicalArticleUrl": "/sessions/2026-12-26-europe-bridge",
+  "publishedAt": "2026-12-27T02:30:13+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261226_1203_c6cda376",
+  "asOfJst": "2026-12-26T12:03:03+09:00",
+  "focusInstruments": [
+    "eur_usd",
+    "us10y"
+  ],
+  "titleJa": "Europe Bridge Terminal — 12月26日 12:03 JST",
+  "bullets": [
+    "EUR/USD（perp） 1.0704 → 1.0711（+0.07%）",
+    "変動幅上位: Coinbase（perp） -3.5% / BTCボラティリティ（BVIV） -2.0%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261226_1236_f2544312",
+    "crawlAnchorJst": "2026-12-26T12:03:00+09:00",
+    "writtenAtJst": "2026-12-26T12:36:48+09:00",
+    "lead": "クリスマスの休みの間も、中東と北欧の緊張は続いた。イラクの武装組織はクウェートの米軍基地への攻撃を認め、イランはオーストラリア海軍を「テロ組織」に指定した。欧州では決済大手のカード情報が盗まれた。ブロックチェーンへの攻撃 2,050 件を調べた論文は、弱点が業務の論理と権限の管理に移ったとみる。",
+    "items": [
+      {
+        "headline": "イラクの親イラン武装組織、クウェートの米軍基地への攻撃を認める",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/25/iran-backed-militia-iraq-asserts-targeted-us-base-kuwait-mideast-news/",
+        "note": "カタイブ・ヒズボラが 24 日の攻撃を自分たちのものだと声明で述べたが、基地の名前と被害は示していない。米軍とクウェートは、この主張を確認していない。"
+      },
+      {
+        "headline": "イラン、オーストラリア海軍を「テロ組織」に指定",
+        "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
+        "note": "オーストラリアが革命防衛隊を指定したことへの報復だと、イラン外務省が説明した。カナダと英国の海軍に続く動きで、具体的な措置は示されていない。"
+      },
+      {
+        "headline": "NATO、フィンランドでの撃墜を受けて東側の防衛を強めると表明",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/25/nato-bolster-defences-suspected-russian-missile-shot-down-over-finland",
+        "note": "フィンランドが 23 日に撃ち落とした物体は、ロシアの巡航ミサイルの可能性が高いとされる。事務総長は連帯を示したが、増やす部隊や時期には触れていない。"
+      },
+      {
+        "headline": "トリニダード・トバゴ、キューバから外交官を引き揚げへ",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/25/trinidad-tobago-pulls-diplomatic-personnel-cuba-amid-fears-us/",
+        "note": "米国の軍事介入への懸念が理由だと AP が伝えた。米国は歓迎し、キューバは不当な決定だと反発した。"
+      },
+      {
+        "headline": "イタリアの決済大手 Nexi、カード情報を含む取引データの盗難を公表",
+        "sourceUrl": "https://www.straitstimes.com/world/europe/hackers-stole-payment-data-in-cyber-incident-at-italys-nexi-company-blog-says",
+        "note": "同社は 10 日に検知し、一部では裏面の番号も盗まれたとしている。25 日の追加の説明では、影響を約 4 万 2,000 件の取引とした。"
+      },
+      {
+        "headline": "ビットコインの耐量子移行、古い鍵の道を残すと守りに穴が残るとの研究",
+        "sourceUrl": "https://arxiv.org/abs/2612.38273v1",
+        "note": "過去の手数料をもとにした試算では、手数料収入の 1 割を移行にあてると、出力の 45% が動く。査読前の論文で、数字は休眠の割合などの仮定に左右される。"
+      },
+      {
+        "headline": "ブロックチェーンへの攻撃 2,050 件の分析、弱点は業務の論理と権限の管理へ",
+        "sourceUrl": "https://arxiv.org/abs/2612.40408v1",
+        "note": "集めた事件の被害は合計 110 億ドルを超える。攻撃から X での最初の報告までは、中央値で 4.39 時間だった（査読前の論文）。"
+      },
+      {
+        "headline": "Anthropic の量子の解法、別の種類の格子にはそのまま移せないと IBM と Google の研究者",
+        "sourceUrl": "https://eprint.iacr.org/2026/3587",
+        "note": "直接の移し替えを妨げる壁を 3 つ示した。ただし、別の解き方の可能性を否定するものではないと、論文は断っている。"
+      },
+      {
+        "headline": "SHA-512 を 38 段に減らした版で、実際に衝突する例",
+        "sourceUrl": "https://eprint.iacr.org/2026/3595",
+        "note": "これまでの 36 段から 2 段進んだ。完全版は 80 段で、この結果がそのまま届くわけではない。"
+      }
+    ],
+    "watch": [
+      "クウェートの基地への攻撃について、米軍とクウェートが被害と発射地点を確認するか",
+      "オーストラリア政府が、イランの海軍の指定にどう応じるか",
+      "27 日に見込まれるビットコインの採掘難易度の調整。24 日ごろの試算では 5% を超える低下"
+    ]
+  }
+}

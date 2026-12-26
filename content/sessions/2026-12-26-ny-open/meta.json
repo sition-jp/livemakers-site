@@ -1,0 +1,80 @@
+{
+  "sessionId": "2026-12-26-ny-open",
+  "date": "2026-12-26",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-26-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-26-ny-open",
+  "publishedAt": "2026-12-27T02:30:13+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261226_1803_93b0b24d",
+  "asOfJst": "2026-12-26T18:03:12+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月26日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,415.50 → 7,400.30（-0.20%）",
+    "変動幅上位: Coinbase（perp） -4.9% / BTC/USD -1.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261226_1829_a74e551c",
+    "crawlAnchorJst": "2026-12-26T18:03:00+09:00",
+    "writtenAtJst": "2026-12-26T18:29:48+09:00",
+    "lead": "欧州の午前は、中国の来年の政策と北欧の緊張が並んだ。中国は太陽光と電池の作りすぎを抑える一方で、AI に使うデータの規則づくりを急ぐ。絞る産業と伸ばす産業を、同じ週に分けて示した形になる。フィンランドは、ミサイルの撃墜から 2 日で、今度はロシア軍機の領空侵犯の疑いを調べ始めた。",
+    "items": [
+      {
+        "headline": "中国、2027 年に太陽光と電池の生産能力を抑える管理へ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-26/china-plans-controls-for-solar-battery-output-capacity-in-2027",
+        "note": "全国の工業の会議で、過当競争の是正と生産能力の調整が来年の仕事に入った。量や時期は示されていない。"
+      },
+      {
+        "headline": "中国、AI の学習を支えるデータの規則づくりを急ぐ",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+        "note": "国家データ局の 25 日の会議は、AI 向けのデータ活用を来年の 9 つの重点に入れた。意見を募った規則案は、まだ正式に決まっていない。"
+      },
+      {
+        "headline": "フィンランド、ロシア軍機による領空侵犯の疑いを調査",
+        "sourceUrl": "https://www.nzz.ch/international/ein-russischer-marschflugkoerper-mit-sprengstoff-dringt-in-den-finnischen-luftraum-ein-das-ist-ueber-den-vorfall-bekannt-ld.10101603",
+        "note": "25 日夜、ポルヴォー沖のフィンランド湾で起きた。巡航ミサイルとみられる物体を撃ち落としてから 2 日後になる。"
+      },
+      {
+        "headline": "AI に 37 のアプリを一から作り直させる試験、首位は Claude Sonnet 5.5",
+        "sourceUrl": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code/",
+        "note": "制限時間は 1 本 8 時間で、元のコードは見せない。首位でも、調べた使い方の 69% までしか動かなかった。"
+      },
+      {
+        "headline": "Qwen の AI から専門の部品を 97% 外しても、論理の問題は解けたと開発者",
+        "sourceUrl": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/",
+        "note": "首都の名前などの知識は失われた。外部の検証はまだ見当たらない。"
+      },
+      {
+        "headline": "耐量子の署名 SQIsign、小型チップでの確認を軽くする実装",
+        "sourceUrl": "https://eprint.iacr.org/2026/3610",
+        "note": "コシツェ工科大の論文で、査読の前になる。いちばん小さい型は約 2.9 キロバイトの容量で動く。"
+      },
+      {
+        "headline": "香港理工大、128 バイトのゼロ知識証明 NADIR を発表",
+        "sourceUrl": "https://eprint.iacr.org/2026/3611",
+        "note": "広く使われる Groth16 の 192 バイトより小さい。査読の前の論文になる。"
+      },
+      {
+        "headline": "販売後に開発が終わったゲーム『Thick As Thieves』、ソースコードを公開",
+        "sourceUrl": "https://automaton-media.com/articles/newsjp/20261226-487271/",
+        "note": "GitHub で誰でも読める。遊ぶ人と作る人に、作品の続きを託す判断になる。"
+      },
+      {
+        "headline": "14 種類の木管楽器を計算で鳴らす音源アプリ、1,500 円で登場",
+        "sourceUrl": "https://www.dtmstation.com/archives/83017.html",
+        "note": "録音した音は使わず、息と管の動きから音を作る。Mac と iPhone、iPad で動く。"
+      }
+    ],
+    "watch": [
+      "フィンランドの国境警備隊が、領空侵犯の疑いの調査結果をいつ示すか",
+      "28 日に米国の市場が開いた後、ビットコインの ETF に資金の流入が続くか",
+      "中国の太陽光と電池の調整に、具体的な量や対象の企業が出るか"
+    ]
+  }
+}
