@@ -1,6 +1,6 @@
 {
   "schema_version": "pivots_derivatives_history.v0.1",
-  "generated_at": "2026-12-25T23:01:11Z",
+  "generated_at": "2026-12-26T23:00:25Z",
   "provider": "binance_usdm",
   "assets": {
     "BTC": {
@@ -11245,6 +11245,39 @@
             "sum": 0.0002956,
             "avg": 9.85333e-05,
             "abs_avg": 9.85333e-05,
+            "max_abs": 0.0001,
+            "last": 0.0001
+          },
+          "completeness": {
+            "open_interest": 1.0,
+            "funding": 1.0,
+            "overall": 1.0
+          },
+          "source": {
+            "oi_period": "4h",
+            "funding_granularity": "8h",
+            "is_closed_bucket": true
+          }
+        },
+        {
+          "bucket_start": "2026-12-25T00:00:00Z",
+          "bucket_end": "2026-12-26T00:00:00Z",
+          "open_interest": {
+            "sample_count": 6,
+            "first": 114393.835,
+            "last": 115862.296,
+            "min": 114393.835,
+            "max": 117369.331,
+            "avg": 115740.6818333333,
+            "last_usd": 5727589896.0705595,
+            "avg_usd": 5739537191.753571,
+            "growth_pct": 0.0128368893
+          },
+          "funding": {
+            "sample_count": 3,
+            "sum": 0.00025841,
+            "avg": 8.61367e-05,
+            "abs_avg": 8.61367e-05,
             "max_abs": 0.0001,
             "last": 0.0001
           },
@@ -22505,6 +22538,39 @@
             "abs_avg": 0.0001,
             "max_abs": 0.0001,
             "last": 0.0001
+          },
+          "completeness": {
+            "open_interest": 1.0,
+            "funding": 1.0,
+            "overall": 1.0
+          },
+          "source": {
+            "oi_period": "4h",
+            "funding_granularity": "8h",
+            "is_closed_bucket": true
+          }
+        },
+        {
+          "bucket_start": "2026-12-25T00:00:00Z",
+          "bucket_end": "2026-12-26T00:00:00Z",
+          "open_interest": {
+            "sample_count": 6,
+            "first": 2776659.002,
+            "last": 2787049.444,
+            "min": 2772931.563,
+            "max": 2800776.411,
+            "avg": 2788558.8533333335,
+            "last_usd": 4392670033.026874,
+            "avg_usd": 4396594517.279438,
+            "growth_pct": 0.0037420663
+          },
+          "funding": {
+            "sample_count": 3,
+            "sum": 0.0001109,
+            "avg": 3.69667e-05,
+            "abs_avg": 3.69667e-05,
+            "max_abs": 9.266e-05,
+            "last": 9.266e-05
           },
           "completeness": {
             "open_interest": 1.0,
