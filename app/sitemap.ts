@@ -4,6 +4,7 @@ import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-fe
 import { fetchArticleTopicIndex } from "@/lib/articles/article-inflow-v2";
 import { SERIES_SLUGS } from "@/lib/articles/article-model";
 import { isSearchIndexableArticle, isSearchIndexableFamily } from "@/lib/articles/search-visibility";
+import { OUTLOOK_HREF } from "@/lib/future-map-outlook";
 import { SITE_URL } from "@/lib/site";
 import { videoSeriesHref } from "@/lib/video-series";
 import { getAllVideos, seriesWithVideos } from "@/lib/videos";
@@ -67,6 +68,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/ja` },
     { url: `${SITE_URL}/ja/start` },
+    // 見通しの一覧 (2026-12-26): 日本語だけ
+    { url: `${SITE_URL}/ja${OUTLOOK_HREF}` },
     { url: `${SITE_URL}/ja/about` },
     { url: `${SITE_URL}/ja/editorial-policy` },
     { url: `${SITE_URL}/ja/contact` },

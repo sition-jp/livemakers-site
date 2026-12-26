@@ -142,7 +142,7 @@ describe("proxy — pages keep the existing locale routing", () => {
 describe("proxy — article detail pages carry no hreflang Link header", () => {
   const intl = createMiddleware(routing);
 
-  for (const path of ["/ja/articles/signal-20261121-2f1a6015", "/en/articles/signal-20261121-2f1a6015"]) {
+  for (const path of ["/ja/articles/signal-20261121-2f1a6015", "/en/articles/signal-20261121-2f1a6015", "/ja/outlook"]) {
     it(`${path}: routed as before, without the Link header`, async () => {
       const { event } = fakeEvent();
       const res = await proxy(request(path, HUMAN_UA), event);

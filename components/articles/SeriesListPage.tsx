@@ -22,6 +22,7 @@ import {
 } from "@/lib/articles/series-pagination";
 import { loadFutureAtlas } from "@/lib/future-atlas/load";
 import { loadEffectiveSurfacePublished } from "@/lib/future-atlas/surface";
+import { OUTLOOK_COUNT, OUTLOOK_HREF, OUTLOOK_TITLE } from "@/lib/future-map-outlook";
 import { buildLandmarkRows } from "@/lib/landmark/meter-model";
 import { topicPageHref } from "@/lib/articles/topics";
 import { localeAlternates } from "@/lib/seo/locale-alternates";
@@ -125,6 +126,17 @@ export async function renderSeriesListPage({
               {t("futureAtlasGuide")}
             </Link>
           </p>
+        )}
+        {/* 見通しの一覧へのリンク: 日本語の 1 ページ目だけ。号の一覧を下げないよう 1 行にとどめる */}
+        {series === "future-map" && locale === "ja" && current.page === 1 && (
+          <Link
+            href={OUTLOOK_HREF}
+            data-outlook-link=""
+            className="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-sm border border-l-[3px] border-border-hover border-l-[var(--lmk-family-future-map)] bg-bg-secondary px-3 py-2 text-sm font-bold text-text-primary hover:bg-bg-tertiary"
+          >
+            {OUTLOOK_TITLE}、これまでの見通し{OUTLOOK_COUNT}件
+            <span aria-hidden="true">→</span>
+          </Link>
         )}
         {landmarkRows && meterT && <LandmarkMeter rows={landmarkRows} t={meterT} />}
         {series === "weekly-brief" && (

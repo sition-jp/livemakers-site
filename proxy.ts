@@ -44,6 +44,8 @@ const intl = createMiddleware(routing);
 //   • The <head> side is in lib/articles/article-metadata.ts (no languages,
 //     /en is noindex).
 const ARTICLE_DETAIL = /^\/(ja|en)\/articles\/(?!series(\/|$))[^/]+\/?$/;
+// 見通しの一覧 (/ja/outlook・2026-12-26) は日本語だけで、/en は 404。英語版を案内しない
+const JA_ONLY_PAGE = /^\/(ja|en)\/outlook\/?$/;
 
 const RECORDED: ReadonlySet<string> = new Set(RECORDED_FILES);
 
@@ -82,7 +84,9 @@ export default async function proxy(
     return inner;
   }
   const response = await intl(req);
-  if (ARTICLE_DETAIL.test(req.nextUrl.pathname)) response.headers.delete("link");
+  if (ARTICLE_DETAIL.test(req.nextUrl.pathname) || JA_ONLY_PAGE.test(req.nextUrl.pathname)) {
+    response.headers.delete("link");
+  }
   record(req, event, response.status >= 300 && response.status < 400 ? "redirect" : "page");
   return response;
 }
