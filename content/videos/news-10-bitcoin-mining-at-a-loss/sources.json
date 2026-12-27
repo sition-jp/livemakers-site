@@ -1,0 +1,61 @@
+{
+  "episodeId": "news-10",
+  "sources": [
+    {
+      "key": "riot",
+      "title": "Riot Platforms — 四半期報告書 10-Q (2026-09-30)・1 枚掘る費用と、Anthropic との土地の契約",
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+      "accessed": "2026-12-27",
+      "chapter": 1
+    },
+    {
+      "key": "clsk",
+      "title": "CleanSpark — 年次報告書 10-K (2026-09-30)・1 枚掘る費用",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm",
+      "accessed": "2026-12-27",
+      "chapter": 2
+    },
+    {
+      "key": "mara",
+      "title": "MARA Holdings — 株主への手紙 (2026 年 7〜9 月期)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000026/q326shareholderletter.htm",
+      "accessed": "2026-12-27",
+      "chapter": 4
+    },
+    {
+      "key": "blocks",
+      "title": "Blockstream Explorer — ビットコインのブロックの記録 (難易度と時刻・2021〜2026 年)",
+      "url": "https://blockstream.info/",
+      "accessed": "2026-12-27",
+      "chapter": 2
+    },
+    {
+      "key": "price",
+      "title": "Coinbase — ビットコインの価格 (2026-12-27 12:22 日本時間)",
+      "url": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
+      "accessed": "2026-12-27",
+      "chapter": 1
+    },
+    {
+      "key": "devguide",
+      "title": "Bitcoin Developer Guide — ブロックと難易度調整の決まり",
+      "url": "https://developer.bitcoin.org/devguide/block_chain.html",
+      "accessed": "2026-12-27",
+      "chapter": 2
+    },
+    {
+      "key": "whitepaper",
+      "title": "Satoshi Nakamoto — Bitcoin: A Peer-to-Peer Electronic Cash System (2008)",
+      "url": "https://bitcoin.org/bitcoin.pdf",
+      "accessed": "2026-12-27",
+      "chapter": 4
+    },
+    {
+      "key": "china",
+      "title": "中国政府網 — 国務院金融安定発展委員会 第 51 回会議 (2021-05-21)",
+      "url": "https://www.gov.cn/xinwen/2021-05/21/content_5610192.htm",
+      "accessed": "2026-12-27",
+      "chapter": 3
+    }
+  ]
+}

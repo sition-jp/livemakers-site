@@ -381,7 +381,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("wonder-05 は第 39 回・5 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #5」を持ち、最新の投稿になる", () => {
+  it("news-10 は第 40 回・5 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #10」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-10-bitcoin-mining-at-a-loss");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-10");
+    expect(video!.episodeNumber).toBe(40);
+    expect(video!.youtubeVideoId).toBe("ZqrQfEb1CZg");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:43", "03:38", "05:44", "08:03"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 54);
+    expect(video!.sources).toHaveLength(8);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #10");
+    expect(getLatestPostedVideo()?.slug).toBe("news-10-bitcoin-mining-at-a-loss");
+  });
+
+  it("wonder-05 は第 39 回・5 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #5」を持つ", () => {
     const video = getVideoBySlug("wonder-05-if-you-live-1000-years");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-05");
@@ -391,7 +404,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(11 * 60 + 38);
     expect(video!.sources).toHaveLength(12);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #5");
-    expect(getLatestPostedVideo()?.slug).toBe("wonder-05-if-you-live-1000-years");
   });
 
   it("wonder-04 は第 35 回・6 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #4」を持つ", () => {
