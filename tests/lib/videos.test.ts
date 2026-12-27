@@ -345,7 +345,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("特集 2027年の予言 #2");
   });
 
-  it("news-07 は第 38 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #7」を持ち、最新の投稿になる", () => {
+  it("news-07 は第 38 回・5 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #7」を持つ", () => {
     const video = getVideoBySlug("news-07-is-bitcoin-safer-than-banks");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-07");
@@ -355,7 +355,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 33);
     expect(video!.sources).toHaveLength(16);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #7");
-    expect(getLatestPostedVideo()?.slug).toBe("news-07-is-bitcoin-safer-than-banks");
   });
 
   it("news-08 は第 37 回・5 章・YouTube 概要欄と同じ時刻・出典 20 件・シリーズ「金融再起動 × 世界の転換 #8」を持つ", () => {
@@ -380,6 +379,19 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 41);
     expect(video!.sources).toHaveLength(10);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
+  });
+
+  it("wonder-05 は第 39 回・5 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #5」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("wonder-05-if-you-live-1000-years");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("wonder-05");
+    expect(video!.episodeNumber).toBe(39);
+    expect(video!.youtubeVideoId).toBe("jTR3H2_X1I4");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:45", "03:47", "05:50", "09:06"]);
+    expect(video!.durationSeconds).toBe(11 * 60 + 38);
+    expect(video!.sources).toHaveLength(12);
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #5");
+    expect(getLatestPostedVideo()?.slug).toBe("wonder-05-if-you-live-1000-years");
   });
 
   it("wonder-04 は第 35 回・6 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #4」を持つ", () => {
