@@ -1,29 +1,29 @@
 {
   "schema_version": "v0.1",
-  "generated_at": "2026-12-26T23:00:25Z",
+  "generated_at": "2026-12-27T23:00:48Z",
   "radar": [
     {
       "symbol": "BTC",
       "scores": {
         "7D": {
-          "overall": 28.0,
-          "price_pivot": 20.0,
+          "overall": 34.0,
+          "price_pivot": 35.0,
           "volatility_pivot": 20.0,
           "confidence_grade": "A",
-          "main_signal": "mixed"
+          "main_signal": "price"
         },
         "30D": {
-          "overall": 9.0,
-          "price_pivot": 0.0,
-          "volatility_pivot": 0.0,
-          "confidence_grade": "A",
-          "main_signal": "mixed"
-        },
-        "90D": {
           "overall": 16.0,
           "price_pivot": 15.0,
           "volatility_pivot": 0.0,
           "confidence_grade": "A",
+          "main_signal": "price"
+        },
+        "90D": {
+          "overall": 22.0,
+          "price_pivot": 30.0,
+          "volatility_pivot": 0.0,
+          "confidence_grade": "B+",
           "main_signal": "price"
         }
       }
@@ -62,113 +62,7 @@
         "name": "Bitcoin"
       },
       "horizon": "7D",
-      "timestamp": "2026-12-26T23:00:25Z",
-      "scores": {
-        "overall": 28.0,
-        "price_pivot": 20.0,
-        "volatility_pivot": 20.0,
-        "confidence": {
-          "grade": "A",
-          "score": 95.0
-        }
-      },
-      "direction_bias": {
-        "bullish": 0.0,
-        "bearish": 0.0,
-        "neutral": 100.0
-      },
-      "evidence": [
-        {
-          "category": "price",
-          "direction": "neutral",
-          "weight": 0.2,
-          "message": "Price is near a recent range boundary"
-        },
-        {
-          "category": "volatility",
-          "direction": "volatility",
-          "weight": 0.2,
-          "message": "Bollinger Band width is compressed (bottom 20% of lookback)",
-          "raw_value": 0.15151725050524806
-        }
-      ],
-      "summary": {
-        "level": "Low",
-        "headline": "Low turning point conditions in BTC 7D",
-        "explanation": "Direction bias leans neutral; main driver appears to be volatility. Evidence count: 2."
-      }
-    },
-    "BTC__30D": {
-      "asset": {
-        "symbol": "BTC",
-        "name": "Bitcoin"
-      },
-      "horizon": "30D",
-      "timestamp": "2026-12-26T23:00:25Z",
-      "scores": {
-        "overall": 9.0,
-        "price_pivot": 0.0,
-        "volatility_pivot": 0.0,
-        "confidence": {
-          "grade": "A",
-          "score": 94.0
-        }
-      },
-      "direction_bias": {
-        "bullish": 0.0,
-        "bearish": 0.0,
-        "neutral": 100.0
-      },
-      "evidence": [],
-      "summary": {
-        "level": "Low",
-        "headline": "Low turning point conditions in BTC 30D",
-        "explanation": "Direction bias leans neutral; main driver appears to be volatility. Evidence count: 0."
-      }
-    },
-    "BTC__90D": {
-      "asset": {
-        "symbol": "BTC",
-        "name": "Bitcoin"
-      },
-      "horizon": "90D",
-      "timestamp": "2026-12-26T23:00:25Z",
-      "scores": {
-        "overall": 16.0,
-        "price_pivot": 15.0,
-        "volatility_pivot": 0.0,
-        "confidence": {
-          "grade": "A",
-          "score": 88.0
-        }
-      },
-      "direction_bias": {
-        "bullish": 0.0,
-        "bearish": 0.0,
-        "neutral": 100.0
-      },
-      "evidence": [
-        {
-          "category": "price",
-          "direction": "neutral",
-          "weight": 0.15,
-          "message": "Price is far from its long moving average (top 20% of recent range)",
-          "raw_value": 0.286879136964966
-        }
-      ],
-      "summary": {
-        "level": "Low",
-        "headline": "Low turning point conditions in BTC 90D",
-        "explanation": "Direction bias leans neutral; main driver appears to be price reversal. Evidence count: 1."
-      }
-    },
-    "ETH__7D": {
-      "asset": {
-        "symbol": "ETH",
-        "name": "Ethereum"
-      },
-      "horizon": "7D",
-      "timestamp": "2026-12-26T23:00:25Z",
+      "timestamp": "2026-12-27T23:00:48Z",
       "scores": {
         "overall": 34.0,
         "price_pivot": 35.0,
@@ -201,7 +95,153 @@
           "direction": "volatility",
           "weight": 0.2,
           "message": "Bollinger Band width is compressed (bottom 20% of lookback)",
-          "raw_value": 0.18397664342384773
+          "raw_value": 0.15899925183003238
+        },
+        {
+          "category": "volatility",
+          "direction": "volatility",
+          "weight": 0.2,
+          "message": "Top trader positioning diverges from broader account positioning",
+          "raw_value": 0.3126148283117587
+        }
+      ],
+      "summary": {
+        "level": "Low",
+        "headline": "Low turning point conditions in BTC 7D",
+        "explanation": "Direction bias leans bearish; main driver appears to be price reversal. Evidence count: 4."
+      }
+    },
+    "BTC__30D": {
+      "asset": {
+        "symbol": "BTC",
+        "name": "Bitcoin"
+      },
+      "horizon": "30D",
+      "timestamp": "2026-12-27T23:00:48Z",
+      "scores": {
+        "overall": 16.0,
+        "price_pivot": 15.0,
+        "volatility_pivot": 0.0,
+        "confidence": {
+          "grade": "A",
+          "score": 88.0
+        }
+      },
+      "direction_bias": {
+        "bullish": 0.0,
+        "bearish": 100.0,
+        "neutral": 0.0
+      },
+      "evidence": [
+        {
+          "category": "price",
+          "direction": "bearish",
+          "weight": 0.15,
+          "message": "MACD momentum is weakening"
+        },
+        {
+          "category": "volatility",
+          "direction": "volatility",
+          "weight": 0.2,
+          "message": "Top trader positioning diverges from broader account positioning",
+          "raw_value": 0.3126148283117587
+        }
+      ],
+      "summary": {
+        "level": "Low",
+        "headline": "Low turning point conditions in BTC 30D",
+        "explanation": "Direction bias leans bearish; main driver appears to be price reversal. Evidence count: 2."
+      }
+    },
+    "BTC__90D": {
+      "asset": {
+        "symbol": "BTC",
+        "name": "Bitcoin"
+      },
+      "horizon": "90D",
+      "timestamp": "2026-12-27T23:00:48Z",
+      "scores": {
+        "overall": 22.0,
+        "price_pivot": 30.0,
+        "volatility_pivot": 0.0,
+        "confidence": {
+          "grade": "B+",
+          "score": 82.0
+        }
+      },
+      "direction_bias": {
+        "bullish": 0.0,
+        "bearish": 100.0,
+        "neutral": 0.0
+      },
+      "evidence": [
+        {
+          "category": "price",
+          "direction": "neutral",
+          "weight": 0.15,
+          "message": "Price is far from its long moving average (top 20% of recent range)",
+          "raw_value": 0.27890340345427883
+        },
+        {
+          "category": "price",
+          "direction": "bearish",
+          "weight": 0.15,
+          "message": "MACD momentum is weakening"
+        },
+        {
+          "category": "volatility",
+          "direction": "volatility",
+          "weight": 0.2,
+          "message": "Top trader positioning diverges from broader account positioning",
+          "raw_value": 0.3126148283117587
+        }
+      ],
+      "summary": {
+        "level": "Low",
+        "headline": "Low turning point conditions in BTC 90D",
+        "explanation": "Direction bias leans bearish; main driver appears to be price reversal. Evidence count: 3."
+      }
+    },
+    "ETH__7D": {
+      "asset": {
+        "symbol": "ETH",
+        "name": "Ethereum"
+      },
+      "horizon": "7D",
+      "timestamp": "2026-12-27T23:00:48Z",
+      "scores": {
+        "overall": 34.0,
+        "price_pivot": 35.0,
+        "volatility_pivot": 20.0,
+        "confidence": {
+          "grade": "A",
+          "score": 89.0
+        }
+      },
+      "direction_bias": {
+        "bullish": 0.0,
+        "bearish": 100.0,
+        "neutral": 0.0
+      },
+      "evidence": [
+        {
+          "category": "price",
+          "direction": "bearish",
+          "weight": 0.15,
+          "message": "MACD momentum is weakening"
+        },
+        {
+          "category": "price",
+          "direction": "neutral",
+          "weight": 0.2,
+          "message": "Price is near a recent range boundary"
+        },
+        {
+          "category": "volatility",
+          "direction": "volatility",
+          "weight": 0.2,
+          "message": "Bollinger Band width is compressed (bottom 20% of lookback)",
+          "raw_value": 0.19151957779300657
         }
       ],
       "summary": {
@@ -216,7 +256,7 @@
         "name": "Ethereum"
       },
       "horizon": "30D",
-      "timestamp": "2026-12-26T23:00:25Z",
+      "timestamp": "2026-12-27T23:00:48Z",
       "scores": {
         "overall": 16.0,
         "price_pivot": 15.0,
@@ -251,7 +291,7 @@
         "name": "Ethereum"
       },
       "horizon": "90D",
-      "timestamp": "2026-12-26T23:00:25Z",
+      "timestamp": "2026-12-27T23:00:48Z",
       "scores": {
         "overall": 16.0,
         "price_pivot": 15.0,
@@ -282,31 +322,31 @@
     }
   },
   "previous": {
-    "generated_at": "2026-12-25T23:01:11Z",
+    "generated_at": "2026-12-26T23:00:25Z",
     "radar": [
       {
         "symbol": "BTC",
         "scores": {
           "7D": {
-            "overall": 41.0,
-            "price_pivot": 35.0,
-            "volatility_pivot": 35.0,
+            "overall": 28.0,
+            "price_pivot": 20.0,
+            "volatility_pivot": 20.0,
             "confidence_grade": "A",
             "main_signal": "mixed"
           },
           "30D": {
-            "overall": 16.0,
+            "overall": 9.0,
             "price_pivot": 0.0,
-            "volatility_pivot": 15.0,
-            "confidence_grade": "A",
-            "main_signal": "volatility"
-          },
-          "90D": {
-            "overall": 23.0,
-            "price_pivot": 15.0,
-            "volatility_pivot": 15.0,
+            "volatility_pivot": 0.0,
             "confidence_grade": "A",
             "main_signal": "mixed"
+          },
+          "90D": {
+            "overall": 16.0,
+            "price_pivot": 15.0,
+            "volatility_pivot": 0.0,
+            "confidence_grade": "A",
+            "main_signal": "price"
           }
         }
       },
@@ -315,24 +355,24 @@
         "scores": {
           "7D": {
             "overall": 34.0,
-            "price_pivot": 20.0,
-            "volatility_pivot": 35.0,
+            "price_pivot": 35.0,
+            "volatility_pivot": 20.0,
             "confidence_grade": "A",
-            "main_signal": "volatility"
+            "main_signal": "price"
           },
           "30D": {
             "overall": 16.0,
-            "price_pivot": 0.0,
-            "volatility_pivot": 15.0,
+            "price_pivot": 15.0,
+            "volatility_pivot": 0.0,
             "confidence_grade": "A",
-            "main_signal": "volatility"
+            "main_signal": "price"
           },
           "90D": {
             "overall": 16.0,
-            "price_pivot": 0.0,
-            "volatility_pivot": 15.0,
+            "price_pivot": 15.0,
+            "volatility_pivot": 0.0,
             "confidence_grade": "A",
-            "main_signal": "volatility"
+            "main_signal": "price"
           }
         }
       }
@@ -340,20 +380,6 @@
   },
   "history": {
     "BTC": [
-      {
-        "date": "2026-06-11",
-        "close": 63625.99,
-        "overall": {
-          "7D": 15.0,
-          "30D": 28.0,
-          "90D": 28.0
-        },
-        "lean": {
-          "7D": 100.0,
-          "30D": 100.0,
-          "90D": 100.0
-        }
-      },
       {
         "date": "2026-06-12",
         "close": 63580.01,
@@ -2019,23 +2045,23 @@
           "30D": 0.0,
           "90D": 0.0
         }
+      },
+      {
+        "date": "2026-12-27",
+        "close": 49607.52,
+        "overall": {
+          "7D": 34.0,
+          "30D": 16.0,
+          "90D": 22.0
+        },
+        "lean": {
+          "7D": -100.0,
+          "30D": -100.0,
+          "90D": -100.0
+        }
       }
     ],
     "ETH": [
-      {
-        "date": "2026-06-11",
-        "close": 1673.46,
-        "overall": {
-          "7D": 15.0,
-          "30D": 28.0,
-          "90D": 15.0
-        },
-        "lean": {
-          "7D": 100.0,
-          "30D": 100.0,
-          "90D": 100.0
-        }
-      },
       {
         "date": "2026-06-12",
         "close": 1666.41,
@@ -3701,6 +3727,20 @@
           "30D": -100.0,
           "90D": -100.0
         }
+      },
+      {
+        "date": "2026-12-27",
+        "close": 1587.49,
+        "overall": {
+          "7D": 34.0,
+          "30D": 16.0,
+          "90D": 16.0
+        },
+        "lean": {
+          "7D": -100.0,
+          "30D": -100.0,
+          "90D": -100.0
+        }
       }
     ]
   },
@@ -3723,7 +3763,7 @@
       {
         "event": "turn",
         "horizon": "90D",
-        "today_pct": 19.3,
+        "today_pct": 8.8,
         "usual_pct": 15.0,
         "prev_today_pct": 19.3
       },
@@ -3800,12 +3840,12 @@
   },
   "trend": {
     "BTC": {
-      "ret_30d_pct": -18.7,
-      "ret_90d_pct": -41.7
+      "ret_30d_pct": -17.2,
+      "ret_90d_pct": -40.6
     },
     "ETH": {
-      "ret_30d_pct": -6.7,
-      "ret_90d_pct": -41.4
+      "ret_30d_pct": -4.5,
+      "ret_90d_pct": -41.0
     }
   },
   "ladder": {
@@ -4208,7 +4248,7 @@
   },
   "regime": {
     "BTC": {
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "long": {
         "state": "down",
         "since_week": "2026-02-01",
@@ -4216,7 +4256,7 @@
         "ath": {
           "date": "2025-10-06",
           "close": 124658.54,
-          "pct_from_ath": -60.47310517193607
+          "pct_from_ath": -60.205277552584846
         },
         "w100": 86497.65710000001,
         "last_close": 46442.97,
@@ -4231,19 +4271,19 @@
       "mid": {
         "state": "down",
         "since": "2026-12-15",
-        "days": 12
+        "days": 13
       },
       "near": {
         "state": "down",
         "since": "2026-10-31",
-        "days": 57,
-        "ret_30d_pct": -18.7,
-        "close_30d_ago": 60577.18,
-        "close": 49273.65
+        "days": 58,
+        "ret_30d_pct": -17.2,
+        "close_30d_ago": 59923.1,
+        "close": 49607.52
       }
     },
     "ETH": {
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "long": {
         "state": "down",
         "since_week": "2026-11-15",
@@ -4251,7 +4291,7 @@
         "ath": {
           "date": "2025-08-22",
           "close": 4832.07,
-          "pct_from_ath": -67.36719459776039
+          "pct_from_ath": -67.14865471733647
         },
         "w100": 2596.9874000000036,
         "last_close": 1541.58,
@@ -4266,32 +4306,32 @@
       "mid": {
         "state": "down",
         "since": "2026-12-12",
-        "days": 15
+        "days": 16
       },
       "near": {
         "state": "down",
         "since": "2026-10-22",
-        "days": 66,
-        "ret_30d_pct": -6.7,
-        "close_30d_ago": 1689.85,
-        "close": 1576.84
+        "days": 67,
+        "ret_30d_pct": -4.5,
+        "close_30d_ago": 1662.48,
+        "close": 1587.4
       }
     }
   },
   "range_band": {
     "BTC": {
-      "as_of": "2026-12-26",
-      "close": 49273.65,
-      "realized_vol_30d": 0.8982039956735254,
+      "as_of": "2026-12-27",
+      "close": 49607.52,
+      "realized_vol_30d": 0.8989535997972776,
       "items": [
         {
           "id": "either7",
           "side": "both",
           "horizon_days": 7,
           "k": 1.25,
-          "threshold": 0.15548467259321042,
-          "lo": 41612.35,
-          "hi": 56934.95,
+          "threshold": 0.15561443370796557,
+          "lo": 41887.87,
+          "hi": 57327.17,
           "usual_pct": 26.87
         },
         {
@@ -4299,9 +4339,9 @@
           "side": "both",
           "horizon_days": 30,
           "k": 1.5,
-          "threshold": 0.3862606232239076,
-          "lo": 30241.18,
-          "hi": 68306.12,
+          "threshold": 0.38658298045835143,
+          "lo": 30430.1,
+          "hi": 68784.94,
           "usual_pct": 27.0
         },
         {
@@ -4309,8 +4349,8 @@
           "side": "up",
           "horizon_days": 7,
           "k": 1.0,
-          "threshold": 0.12438773807456832,
-          "hi": 55402.69,
+          "threshold": 0.12449154696637245,
+          "hi": 55783.24,
           "usual_pct": 20.62
         },
         {
@@ -4318,8 +4358,8 @@
           "side": "down",
           "horizon_days": 7,
           "k": 1.0,
-          "threshold": 0.12438773807456832,
-          "lo": 43144.61,
+          "threshold": 0.12449154696637245,
+          "lo": 43431.8,
           "usual_pct": 17.58
         },
         {
@@ -4327,8 +4367,8 @@
           "side": "up",
           "horizon_days": 30,
           "k": 1.0,
-          "threshold": 0.2575070821492717,
-          "hi": 61961.96,
+          "threshold": 0.2577219869722343,
+          "hi": 62392.47,
           "usual_pct": 26.88
         },
         {
@@ -4336,14 +4376,14 @@
           "side": "down",
           "horizon_days": 30,
           "k": 1.0,
-          "threshold": 0.2575070821492717,
-          "lo": 36585.34,
+          "threshold": 0.2577219869722343,
+          "lo": 36822.57,
           "usual_pct": 21.35
         }
       ],
       "threshold_7d_365": {
         "min": 0.03796433520255689,
-        "max": 0.1555288707394764,
+        "max": 0.15561443370796557,
         "position": "high"
       },
       "source": {
@@ -4353,18 +4393,18 @@
       }
     },
     "ETH": {
-      "as_of": "2026-12-26",
-      "close": 1576.84,
-      "realized_vol_30d": 0.7709726457519744,
+      "as_of": "2026-12-27",
+      "close": 1587.4,
+      "realized_vol_30d": 0.7695259601714635,
       "items": [
         {
           "id": "either7",
           "side": "both",
           "horizon_days": 7,
           "k": 1.25,
-          "threshold": 0.13346013820967045,
-          "lo": 1366.39,
-          "hi": 1787.29,
+          "threshold": 0.13320970797899395,
+          "lo": 1375.94,
+          "hi": 1798.86,
           "usual_pct": 28.23
         },
         {
@@ -4372,9 +4412,9 @@
           "side": "both",
           "horizon_days": 30,
           "k": 1.5,
-          "threshold": 0.33154648172483087,
-          "lo": 1054.04,
-          "hi": 2099.64,
+          "threshold": 0.330924353926882,
+          "lo": 1062.09,
+          "hi": 2112.71,
           "usual_pct": 29.51
         },
         {
@@ -4382,8 +4422,8 @@
           "side": "up",
           "horizon_days": 7,
           "k": 1.0,
-          "threshold": 0.10676811056773634,
-          "hi": 1745.2,
+          "threshold": 0.10656776638319515,
+          "hi": 1756.57,
           "usual_pct": 21.18
         },
         {
@@ -4391,8 +4431,8 @@
           "side": "down",
           "horizon_days": 7,
           "k": 1.0,
-          "threshold": 0.10676811056773634,
-          "lo": 1408.48,
+          "threshold": 0.10656776638319515,
+          "lo": 1418.23,
           "usual_pct": 19.21
         },
         {
@@ -4400,8 +4440,8 @@
           "side": "up",
           "horizon_days": 30,
           "k": 1.0,
-          "threshold": 0.2210309878165539,
-          "hi": 1925.37,
+          "threshold": 0.22061623595125468,
+          "hi": 1937.61,
           "usual_pct": 27.85
         },
         {
@@ -4409,8 +4449,8 @@
           "side": "down",
           "horizon_days": 30,
           "k": 1.0,
-          "threshold": 0.2210309878165539,
-          "lo": 1228.31,
+          "threshold": 0.22061623595125468,
+          "lo": 1237.19,
           "usual_pct": 22.89
         }
       ],
@@ -4443,42 +4483,13 @@
         "last_365": 8
       },
       "small": {
-        "per_year": 41.3,
+        "per_year": 41.2,
         "last_365": 36
       }
     }
   },
   "forecast_history": {
     "BTC": [
-      {
-        "date": "2026-08-29",
-        "close": 78230.0,
-        "forecast": {
-          "turn": {
-            "7D": 44.6,
-            "30D": 29.9,
-            "90D": 5.4
-          },
-          "move": {
-            "7D": 56.9,
-            "30D": 67.9,
-            "90D": 65.4
-          }
-        },
-        "outcome": {
-          "turn": {
-            "7D": "hit",
-            "30D": "miss",
-            "90D": "hit"
-          },
-          "move": {
-            "7D": "miss",
-            "30D": "hit",
-            "90D": "hit"
-          }
-        },
-        "backfilled": true
-      },
       {
         "date": "2026-08-30",
         "close": 77682.0,
@@ -6179,7 +6190,7 @@
         "outcome": {
           "turn": {
             "7D": "miss",
-            "30D": "pending",
+            "30D": "miss",
             "90D": "pending"
           },
           "move": {
@@ -7903,7 +7914,7 @@
       },
       {
         "date": "2026-12-26",
-        "close": 49273.65,
+        "close": 49345.75,
         "forecast": {
           "turn": {
             "7D": 44.6,
@@ -7929,38 +7940,38 @@
           }
         },
         "backfilled": false
-      }
-    ],
-    "ETH": [
+      },
       {
-        "date": "2026-08-29",
-        "close": 2457.67,
+        "date": "2026-12-27",
+        "close": 49607.52,
         "forecast": {
           "turn": {
-            "7D": 55.8,
-            "30D": 58.6,
-            "90D": 68.0
+            "7D": 44.6,
+            "30D": 50.9,
+            "90D": 8.8
           },
           "move": {
-            "7D": 68.9,
-            "30D": 87.9,
-            "90D": 92.1
+            "7D": 64.3,
+            "30D": 67.9,
+            "90D": 65.4
           }
         },
         "outcome": {
           "turn": {
-            "7D": "miss",
-            "30D": "hit",
-            "90D": "hit"
+            "7D": "pending",
+            "30D": "pending",
+            "90D": "pending"
           },
           "move": {
-            "7D": "miss",
-            "30D": "hit",
-            "90D": "hit"
+            "7D": "pending",
+            "30D": "pending",
+            "90D": "pending"
           }
         },
-        "backfilled": true
-      },
+        "backfilled": false
+      }
+    ],
+    "ETH": [
       {
         "date": "2026-08-30",
         "close": 2416.88,
@@ -9661,7 +9672,7 @@
         "outcome": {
           "turn": {
             "7D": "hit",
-            "30D": "pending",
+            "30D": "miss",
             "90D": "pending"
           },
           "move": {
@@ -11202,7 +11213,7 @@
             "90D": "pending"
           },
           "move": {
-            "7D": "pending",
+            "7D": "miss",
             "30D": "pending",
             "90D": "pending"
           }
@@ -11385,7 +11396,36 @@
       },
       {
         "date": "2026-12-26",
-        "close": 1576.84,
+        "close": 1579.52,
+        "forecast": {
+          "turn": {
+            "7D": 55.8,
+            "30D": 57.7,
+            "90D": 52.5
+          },
+          "move": {
+            "7D": 75.7,
+            "30D": 87.9,
+            "90D": 92.1
+          }
+        },
+        "outcome": {
+          "turn": {
+            "7D": "pending",
+            "30D": "pending",
+            "90D": "pending"
+          },
+          "move": {
+            "7D": "pending",
+            "30D": "pending",
+            "90D": "pending"
+          }
+        },
+        "backfilled": false
+      },
+      {
+        "date": "2026-12-27",
+        "close": 1587.4,
         "forecast": {
           "turn": {
             "7D": 55.8,
