@@ -1,0 +1,75 @@
+{
+  "sessionId": "2026-12-27-ny-open",
+  "date": "2026-12-27",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-27-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-27-ny-open",
+  "publishedAt": "2026-12-28T02:30:03+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261227_1803_76b3cc70",
+  "asOfJst": "2026-12-27T18:03:03+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月27日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,400.20 → 7,402.20（+0.03%）",
+    "変動幅上位: ETH/USD +1.8% / BTCボラティリティ（BVIV） -1.6%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261227_1842_bee12c22",
+    "crawlAnchorJst": "2026-12-27T18:03:00+09:00",
+    "writtenAtJst": "2026-12-27T18:42:56+09:00",
+    "lead": "年の瀬の日曜、動いたのは市場より政治だった。ヒズボラは軍事部門トップの死亡を認め、6 月の停戦がどこまで持つかが問われる。セルビアでは、軍需工場の爆発の影で大統領選の投票が進む。中国では株価を支える基金と中央銀行の連携を求める提案が出て、来年の相場の支え方が早くも論点になった。",
+    "items": [
+      {
+        "headline": "ヒズボラ、軍事部門トップの死亡を認める",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+        "note": "イスラエルがベイルートの南を攻撃した翌日に発表した。6 月の停戦の後で、最も重い破れ方と報じられている。"
+      },
+      {
+        "headline": "セルビア、軍需工場の爆発の影で大統領選の投票",
+        "sourceUrl": "https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts",
+        "note": "学生の運動が推す候補の優勢が伝えられる。10 月の総選挙では、14 年続いた政権が倒れている。"
+      },
+      {
+        "headline": "中国の証券業界団体、株価を支える基金と中央銀行の連携を提案",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-27/china-s-stock-market-group-calls-for-coordinated-support-report",
+        "note": "業界団体の研究の中の提案で、政府の決定ではない。"
+      },
+      {
+        "headline": "ロシア北極圏の港ドゥディンカ、暖房と水の復旧が続く",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-27/russia-struggles-to-restore-heating-and-water-in-key-arctic-port",
+        "note": "22 日の送電線の事故から 6 日目に入った。非鉄大手ノリリスク・ニッケルの積み出し港でもある。"
+      },
+      {
+        "headline": "イスラエルの反政府デモ、一部が暴力に",
+        "sourceUrl": "https://www.npr.org/2026/12/26/nx-s1-6092810/israeli-protest-government-violent-eisenkot-incitement",
+        "note": "新しい首相のアイゼンコット氏は、扇動をやめるよう警告した。"
+      },
+      {
+        "headline": "予測市場、米国の年内のキューバ侵攻の見方が 16% から 6% へ",
+        "sourceUrl": "https://polymarket.com/event/will-the-us-invade-cuba-in-2026#2026-12-27",
+        "note": "Polymarket の 27 日 18 時台の値。賭けの値段であり、起きる確率の証明ではない。"
+      },
+      {
+        "headline": "Starlink の衛星 27 基を追加",
+        "sourceUrl": "https://x.com/elonmusk/status/2137041213614137374",
+        "note": "カリフォルニアからファルコン 9 で打ち上げた。"
+      },
+      {
+        "headline": "6 グラムのコーヒードリッパー、山や旅先の荷物の隙間に",
+        "sourceUrl": "https://www.gizmodo.jp/article/mofma_morks-dripper_review/",
+        "note": "薄い板 4 枚を組み立て、マグカップに載せて使う。"
+      }
+    ],
+    "watch": [
+      "セルビア大統領選の開票の結果",
+      "ヒズボラの報復の有無と、停戦を保つ動き",
+      "28 日に再開する米国市場の、年内最後の週の動き"
+    ]
+  }
+}
