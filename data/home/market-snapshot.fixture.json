@@ -16,7 +16,7 @@
     { "instrumentId": "gold", "nameJa": "Gold（perp）", "value": null, "changeLabel": null, "direction": null },
     { "instrumentId": "wti", "nameJa": "WTI（perp）", "value": null, "changeLabel": null, "direction": null },
     { "instrumentId": "us10y", "nameJa": "米10年金利", "value": null, "changeLabel": null, "direction": null },
-    { "instrumentId": "btc_vol", "nameJa": "BTCボラティリティ（BVIV）", "value": null, "changeLabel": null, "direction": null },
+    { "instrumentId": "btc_vol", "nameJa": "BTC変動率（過去14日）", "value": null, "changeLabel": null, "direction": null },
     { "instrumentId": "brent", "nameJa": "Brent（perp）", "value": null, "changeLabel": null, "direction": null },
     { "instrumentId": "rwa_tvl", "nameJa": "RWA TVL", "value": null, "changeLabel": null, "direction": null }
   ]

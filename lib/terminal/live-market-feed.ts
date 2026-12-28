@@ -2,7 +2,7 @@ import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { z } from "zod";
 import {
   CHARTABLE_INSTRUMENTS,
-  INSTRUMENT_DISPLAY_NAMES_JA,
+  isKnownInstrumentName,
   type InstrumentId,
 } from "@/lib/home/instruments";
 import {
@@ -448,7 +448,7 @@ const reviewedHomeSchema = z
       });
     }
     for (const cell of home.cells) {
-      if (cell.nameJa !== INSTRUMENT_DISPLAY_NAMES_JA[cell.instrumentId]) {
+      if (!isKnownInstrumentName(cell.instrumentId, cell.nameJa)) {
         context.addIssue({
           code: z.ZodIssueCode.custom,
           message: `home cell display name mismatch: ${cell.instrumentId}`,

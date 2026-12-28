@@ -30,12 +30,27 @@ export const INSTRUMENT_DISPLAY_NAMES_JA = {
   gold: "Gold（perp）",
   wti: "WTI（perp）",
   us10y: "米10年金利",
-  btc_vol: "BTCボラティリティ（BVIV）",
+  // 2026-12-29 田平氏 GO: BVIV の先物が 12/28 に上場廃止 → BTC の 1 時間足から計算する値へ。
+  // ID は観測の履歴に合わせて btc_vol のまま。
+  btc_vol: "BTC変動率（過去14日）",
   nasdaq: "米テック100（perp）",
   brent: "Brent（perp）",
   coin_stock: "Coinbase（perp）",
   rwa_tvl: "RWA TVL",
 } as const satisfies Record<InstrumentId, string>;
+
+// 銘柄名を変えた直後は、SDE が旧名で書いた最後の feed が残っている。旧名を弾くと
+// トップ全体が見本データに落ちるので、その間だけ旧名も受け入れる。
+const PREVIOUS_DISPLAY_NAMES_JA: Partial<Record<InstrumentId, string>> = {
+  btc_vol: "BTCボラティリティ（BVIV）",
+};
+
+export function isKnownInstrumentName(instrumentId: InstrumentId, nameJa: string): boolean {
+  return (
+    nameJa === INSTRUMENT_DISPLAY_NAMES_JA[instrumentId] ||
+    nameJa === PREVIOUS_DISPLAY_NAMES_JA[instrumentId]
+  );
+}
 
 interface InstrumentValueFormat {
   decimals: number;
@@ -57,7 +72,7 @@ const INSTRUMENT_VALUE_FORMATS: Partial<Record<InstrumentId, InstrumentValueForm
   gold: { decimals: 2, prefix: "$" },
   wti: { decimals: 2, prefix: "$" },
   us10y: { decimals: 2, suffix: "%" },
-  btc_vol: { decimals: 2 },
+  btc_vol: { decimals: 1, suffix: "%" },
   nasdaq: { decimals: 2 },
   brent: { decimals: 2, prefix: "$" },
   coin_stock: { decimals: 2, prefix: "$" },
