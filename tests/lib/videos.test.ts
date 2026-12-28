@@ -394,14 +394,14 @@ describe("content/videos (repo の実データ)", () => {
     expect(getLatestPostedVideo()?.slug).toBe("news-10-bitcoin-mining-at-a-loss");
   });
 
-  it("wonder-05 は第 39 回・5 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #5」を持つ", () => {
+  it("wonder-05 は第 39 回・6 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #5」を持つ", () => {
     const video = getVideoBySlug("wonder-05-if-you-live-1000-years");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-05");
     expect(video!.episodeNumber).toBe(39);
-    expect(video!.youtubeVideoId).toBe("jTR3H2_X1I4");
-    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:45", "03:47", "05:50", "09:06"]);
-    expect(video!.durationSeconds).toBe(11 * 60 + 38);
+    expect(video!.youtubeVideoId).toBe("ojPStn5yLTs");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:28", "02:22", "04:25", "06:39", "10:12"]);
+    expect(video!.durationSeconds).toBe(12 * 60 + 55);
     expect(video!.sources).toHaveLength(12);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #5");
   });
