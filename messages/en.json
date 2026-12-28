@@ -566,7 +566,7 @@
       },
       "movers": {
         "title": "Largest moves",
-        "subtitle": "From the same 12 instruments"
+        "subtitle": "From the same 12 instruments, excluding BTC volatility"
       }
     },
     "flashList": {

@@ -566,7 +566,7 @@
       },
       "movers": {
         "title": "変動幅 上位",
-        "subtitle": "同じ12銘柄データから"
+        "subtitle": "同じ12指標のうち BTC変動率を除く"
       }
     },
     "flashList": {
