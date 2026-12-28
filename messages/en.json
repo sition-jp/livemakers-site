@@ -462,7 +462,7 @@
       "source": "Source",
       "asOf": "as-of",
       "packet": "Packet ID",
-      "note": "Top-page market prices are Hyperliquid perpetual-futures prices (US 10Y from the U.S. Treasury)."
+      "note": "Top-page market prices are Hyperliquid perpetual-futures prices (US 10Y from the U.S. Treasury; BTC volatility is annualized from the past 14 days of BTC perp prices)."
     },
     "masthead": {
       "title": "See Now · Read Today · Draw Ahead",
@@ -566,7 +566,7 @@
       },
       "movers": {
         "title": "Largest moves",
-        "subtitle": "From the same 12 instruments"
+        "subtitle": "From the same 12 instruments, excluding BTC volatility"
       }
     },
     "flashList": {

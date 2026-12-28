@@ -3,6 +3,7 @@ import {
   CHARTABLE_INSTRUMENTS,
   CORE_INSTRUMENTS,
   INSTRUMENT_DISPLAY_NAMES_JA,
+  isKnownInstrumentName,
   LANE_ROWS,
   assertLaneRowsExcludeCore,
 } from "@/lib/home/instruments";
@@ -32,12 +33,19 @@ describe("home instrument registry (spec 2026-10-02 §4-1)", () => {
       gold: "Gold（perp）",
       wti: "WTI（perp）",
       us10y: "米10年金利",
-      btc_vol: "BTCボラティリティ（BVIV）",
+      btc_vol: "BTC変動率（過去14日）",
       nasdaq: "米テック100（perp）",
       brent: "Brent（perp）",
       coin_stock: "Coinbase（perp）",
       rwa_tvl: "RWA TVL",
     });
+  });
+
+  it("accepts the previous name of btc_vol only, so a feed written before the rename still loads", () => {
+    expect(isKnownInstrumentName("btc_vol", "BTC変動率（過去14日）")).toBe(true);
+    expect(isKnownInstrumentName("btc_vol", "BTCボラティリティ（BVIV）")).toBe(true);
+    expect(isKnownInstrumentName("btc_vol", "BTC/USD")).toBe(false);
+    expect(isKnownInstrumentName("btc_usd", "BTCボラティリティ（BVIV）")).toBe(false);
   });
 
   it("lanes: macro = brent, crypto = none (alt20 section), rwa = rwa_tvl", () => {

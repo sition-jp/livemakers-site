@@ -16,7 +16,8 @@ export function selectTopMovers(
   cells: MarketSnapshotCell[],
 ): MarketSnapshotCell[] {
   return [...cells]
-    .filter((cell) => cell.changeLabel !== null)
+    // BTC変動率の変化は価格の騰落率ではない。並べると BTC の下げ幅と読み違える
+    .filter((cell) => cell.changeLabel !== null && cell.instrumentId !== "btc_vol")
     .sort(
       (left, right) =>
         Math.abs(Number.parseFloat(right.changeLabel!)) -

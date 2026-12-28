@@ -462,7 +462,7 @@
       "source": "ソース",
       "asOf": "as-of",
       "packet": "パケットID",
-      "note": "トップの市場価格は Hyperliquid 上の先物（perp）価格です（米10年金利は米財務省）"
+      "note": "トップの市場価格は Hyperliquid 上の先物（perp）価格です（米10年金利は米財務省・BTC変動率は BTC の先物価格の過去14日の動きから計算した年率）"
     },
     "masthead": {
       "title": "いまを見る・今日を読む・未来を描く",
@@ -566,7 +566,7 @@
       },
       "movers": {
         "title": "変動幅 上位",
-        "subtitle": "同じ12銘柄データから"
+        "subtitle": "同じ12指標のうち BTC変動率を除く"
       }
     },
     "flashList": {
