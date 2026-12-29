@@ -1,0 +1,103 @@
+{
+  "sessionId": "2026-12-29-europe-bridge",
+  "date": "2026-12-29",
+  "sessionSlug": "europe-bridge",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-29-europe-bridge",
+  "canonicalArticleUrl": "/sessions/2026-12-29-europe-bridge",
+  "publishedAt": "2026-12-30T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261229_1203_056b35e4",
+  "asOfJst": "2026-12-29T12:03:02+09:00",
+  "focusInstruments": [
+    "eur_usd",
+    "us10y"
+  ],
+  "titleJa": "Europe Bridge Terminal — 12月29日 12:03 JST",
+  "bullets": [
+    "EUR/USD（perp） 1.0690 → 1.0674（-0.15%）",
+    "変動幅上位: ETH/USD +1.1% / BTC/USD +0.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261229_1239_074031d8",
+    "crawlAnchorJst": "2026-12-29T12:03:00+09:00",
+    "writtenAtJst": "2026-12-29T12:39:12+09:00",
+    "lead": "米軍のキューバ攻撃から 1 日たち、争点は戦場から議会と外交へ移った。年明けに多数派となる米民主党は軍事行動を止める構えで、トランプ大統領は報復があれば続けると警告している。一方、市場の反応は小さい。日本では利上げの影響が貸し出しに広がり、銀行の平均の金利は 11 月に 1.653% まで上がった。",
+    "items": [
+      {
+        "headline": "米の新しい議会、民主党がキューバへの軍事行動を止める構え",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/28/democrats-vow-flex-majority-muscle-new-congress-stop-trumps-military/",
+        "note": "1 月 3 日に始まる議会で多数派になる。攻撃の前に議会への相談が無かったと批判している。"
+      },
+      {
+        "headline": "トランプ氏、キューバが報復すれば「まだ終わっていない」と警告",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/28/trump-warns-cuba-us-not-finished-regime-retaliates-rejects-changes/"
+      },
+      {
+        "headline": "プーチン氏、フィンランドに入ったミサイルをロシアのものと認める 「技術的な不具合」",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/29/ukraine-war-briefing-putin-apology-cruise-missile-finland",
+        "note": "フィンランドのストゥブ大統領は、電話でプーチン氏から謝罪があったと説明した。"
+      },
+      {
+        "headline": "日本の銀行の貸出金利、11 月の平均は 1.653% に上昇",
+        "sourceUrl": "https://x.com/Bank_of_Japan_j/status/2137745493379670155",
+        "note": "日銀が 29 日に公表した残高全体の平均で、10 月の 1.614% から上がった。都市銀行は 1.721%。"
+      },
+      {
+        "headline": "円安でも当局の介入はまだ先との見方、市場の専門家から",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-29/strategists-downplay-intervention-threat-despite-yen-weakness"
+      },
+      {
+        "headline": "ブラジル財務省、政府の総債務はルラ大統領の 4 期目に増え続けると予測",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-28/brazil-treasury-projects-rising-gross-debt-in-lula-s-fourth-term"
+      },
+      {
+        "headline": "香港の鉄道会社 MTR、初めての人民元建て債券で 22 億ドルの調達を探る",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-29/hong-kong-s-mtr-seeks-2-2-billion-in-debut-panda-bond-offering"
+      },
+      {
+        "headline": "アップルに締め出された中国の AI 話し相手アプリ、評価額 10 億ドルに",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-29/chinese-ai-companion-app-barred-by-apple-scores-1-billion-value"
+      },
+      {
+        "headline": "Anthropic、Claude の PC アプリから未公表の端末調査の仕組みを削除",
+        "sourceUrl": "https://www.itmedia.co.jp/news/article/2612/29/2000004472/",
+        "note": "外部の開発者の解析で見つかった。会社は経緯を説明し、集めたデータの削除を進めるとしている。"
+      },
+      {
+        "headline": "SHA-256 を 45 段に減らした版で、新しい衝突の例を示す論文",
+        "sourceUrl": "https://arxiv.org/abs/2612.41972v1",
+        "note": "査読前の論文。出発点の値を選べる弱い条件での結果で、64 段の完全版には届いていない。"
+      },
+      {
+        "headline": "米国、負傷して除隊した元軍人の年金と障害手当の同時受給を認める法律が成立",
+        "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/28/trump-veterans-law",
+        "note": "対象は約 5 万 9,000 人。トランプ大統領が 28 日に署名した。"
+      },
+      {
+        "headline": "トランプ政権、ソマリアへの送金を禁じる方針 福祉の不正と安全保障を理由に",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/28/trump-moves-ban-remittances-somalia-citing-welfare-fraud-national/"
+      },
+      {
+        "headline": "Strike Finance、12 月の取引高が 3 億ドルを超える",
+        "sourceUrl": "https://x.com/strikeperps/status/2137652602351558793",
+        "note": "Cardano 上の先物の取引所。1 月は 5 億ドルを目標に掲げた。"
+      },
+      {
+        "headline": "Surf、SURF・NIGHT・USDM を含む初めての報酬を配布",
+        "sourceUrl": "https://x.com/surfcardano/status/2137657472890352109",
+        "note": "Cardano の貸し借りのサービス。今回の期間の総額は 1 万 1,000 ADA 相当。"
+      },
+      {
+        "headline": "金が小幅に上昇、キューバ攻撃の影響は限られるとの受け止め",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-29/gold-edges-higher-as-traders-look-beyond-us-airstrikes-on-cuba"
+      }
+    ],
+    "watch": [
+      "30 日に予定されるウクライナとロシアの捕虜の交換が、予定どおり行われるか",
+      "1 月 3 日に始まる米の新しい議会で、キューバへの攻撃を制限する動きが出るか",
+      "みずほ銀行が元日から 3 日朝までネットバンキングを止める。ほかの銀行が続くか"
+    ]
+  }
+}
