@@ -1,0 +1,138 @@
+{
+  "sessionId": "2026-12-29-asia-open",
+  "date": "2026-12-29",
+  "sessionSlug": "asia-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-29-asia-open",
+  "canonicalArticleUrl": "/sessions/2026-12-29-asia-open",
+  "publishedAt": "2026-12-30T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261229_0730_42cb0300",
+  "asOfJst": "2026-12-29T07:30:07+09:00",
+  "focusInstruments": [
+    "nikkei_futures",
+    "usd_jpy",
+    "btc_usd"
+  ],
+  "titleJa": "Asia Open Terminal — 12月29日 07:30 JST",
+  "bullets": [
+    "日経225（perp） 60,630 → 60,587（-0.07%）",
+    "変動幅上位: BTC/USD -2.1% / ETH/USD -1.9%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261229_0552_ccf72633",
+    "crawlAnchorJst": "2026-12-29T05:03:00+09:00",
+    "writtenAtJst": "2026-12-29T05:52:08+09:00",
+    "lead": "米軍がキューバのハバナの港を攻撃し、キューバは米国との国交を断つと宣言した。市場が買ったのは原油ではなくドルで、円とビットコインは売られた。同じ日に、中国向けの AI 半導体の輸出規制が、大統領の署名なしで法律になる道筋も固まった。年明けの最初の週は、軍事と貿易の両方で、議会と大統領のどちらが線を引くのかが問われる。",
+    "items": [
+      {
+        "headline": "トランプ氏、キューバへの攻撃を「本土への直接の脅威」への対応と説明",
+        "sourceUrl": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+        "note": "会見で述べた。次の攻撃の予定は無いとする当局者の説明と、大統領の強い言葉には差が残る。"
+      },
+      {
+        "headline": "ホワイトハウス、キューバの無人機とミサイルを壊したとする説明資料を公開",
+        "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-takes-decisive-action-to-eliminate-cubas-drone-and-missile-threat-to-the-american-homeland/"
+      },
+      {
+        "headline": "キューバの大統領は「正当な理由の無い攻撃」と非難、各国からも批判",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike"
+      },
+      {
+        "headline": "ロシアと中国は非難、アルゼンチンとコロンビアは歓迎",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/28/russia-china-condemn-us-strike-cuba-argentina-colombia-cheer/",
+        "note": "中南米の中でも受け止めが割れた。"
+      },
+      {
+        "headline": "ブラジルなど中南米の左派の政権が、攻撃を批判",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/28/brazil-leftwing-latin-america-denounce-trump-cuba-attack"
+      },
+      {
+        "headline": "欧州の多くは控えめな言い方で自制を求めた",
+        "sourceUrl": "https://www.nzz.ch/international/europa-mahnt-die-usa-in-leisen-toenen-einzig-linke-verurteilen-den-angriff-auf-kuba-deutlich-ld.10102804"
+      },
+      {
+        "headline": "米上院のシューマー氏、攻撃の前に議会への相談は無かったと批判",
+        "sourceUrl": "https://www.politico.com/live-updates/2026/12/28/congress/chuck-schumer-iran-strike-01228252"
+      },
+      {
+        "headline": "共和党の両院のトップも、議員への説明を政権に要求",
+        "sourceUrl": "https://www.politico.com/live-updates/2026/12/28/congress/gop-leaders-cuba-strikes-01228404"
+      },
+      {
+        "headline": "民主党の議員から、大統領の弾劾を求める声",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/28/congressional-democrats-call-trump-impeachment-cuba-strike/"
+      },
+      {
+        "headline": "大豆と穀物の先物が下落、中国の報復への警戒",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-28/soybeans-grains-tumble-as-us-chip-curbs-risk-china-retaliation",
+        "note": "米国の半導体の規制が、農産物の値段に先に響いた。"
+      },
+      {
+        "headline": "ストラテジーがビットコインの購入を休み、優先株を 2 億 4,300 万ドル買い戻し",
+        "sourceUrl": "https://www.theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923",
+        "note": "同じ週にストライブは 94 BTC を買い足した。"
+      },
+      {
+        "headline": "ベトナムが初めての暗号資産の取引所の免許を SCEX に",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936"
+      },
+      {
+        "headline": "Aave V4 の預かり額が 12.5 億ドルを超えた",
+        "sourceUrl": "https://x.com/aave/status/2137584400779125051",
+        "note": "公式の発表による。"
+      },
+      {
+        "headline": "ドイツの株価指数 DAX が 6 日続けて上昇",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-sechster-gewinntag-in-folge-dax-schliesst-erneut-im-plus/100280554.html",
+        "note": "軍需の株が買われた。"
+      },
+      {
+        "headline": "コメルツ銀行の監査役が、ウニクレディトの進める解任に反対",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/uebernahme-commerzbank-aufsichtsraete-wehren-sich-gegen-abwahl/100280677.html"
+      },
+      {
+        "headline": "ヘッジファンドが、買収に賭けながら政権の当局者と非公開で面会",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-28/hedge-funds-privately-meet-trump-officials-while-betting-on-deals",
+        "note": "ブルームバーグの報道。"
+      },
+      {
+        "headline": "ロシアの攻撃でウクライナの 4 人が死亡、停電が拡大",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/28/russian-strikes-ukraine-kill-four-bring-new-blackouts-ahead-planned/",
+        "note": "年末年始の停戦を前にした攻撃になる。"
+      },
+      {
+        "headline": "ガザの保健当局、戦争の死者が 7 万 5,000 人に達したと発表",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/28/palestinian-death-toll-israel-hamas-war-reaches-75000-gazas-health/"
+      },
+      {
+        "headline": "セルビアの大統領選、初期の公式集計でサイチッチ氏の勝利を確認",
+        "sourceUrl": "https://www.washingtontimes.com/news/2026/dec/28/early-official-tally-confirms-students-list-candidate-saicic-won/"
+      },
+      {
+        "headline": "トランプ氏、AI 半導体の輸出規制の法案に署名せず、成立は容認",
+        "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+      },
+      {
+        "headline": "アンソロピック、AI の PC 用アプリで端末を調べる機能を停止",
+        "sourceUrl": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
+        "note": "口座の大量作成と転売を見つける狙いだったと、社員が説明した。"
+      },
+      {
+        "headline": "AI エージェントの失敗の責任を、使った人が負う場合も",
+        "sourceUrl": "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/",
+        "note": "米国の法律についての解説。"
+      },
+      {
+        "headline": "イオンのネットスーパーがサイバー攻撃で停止",
+        "sourceUrl": "https://www.security-next.com/194806"
+      }
+    ],
+    "watch": [
+      "日本時間 30 日の夕方が期限の、大統領から議会への報告。攻撃の法的な根拠がどう書かれるか",
+      "日本時間 31 日 4 時に出る 12 月の FOMC の議事要旨と、30 日 19 時の日本の為替介入の実績",
+      "1 月 1 日に法律になる見通しの輸出規制と、中国の対抗策"
+    ]
+  }
+}
