@@ -24,7 +24,7 @@ interface Column<Row> {
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-block rounded border border-border-primary px-1.5 py-0.5 text-[11px] font-bold leading-tight text-text-primary">
+    <span className="inline-block whitespace-nowrap rounded border border-border-primary px-1.5 py-0.5 text-[11px] font-bold leading-tight text-text-primary">
       {children}
     </span>
   );
