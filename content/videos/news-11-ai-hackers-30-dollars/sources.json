@@ -1,0 +1,82 @@
+{
+  "episodeId": "news-11",
+  "sources": [
+    {
+      "key": "ms",
+      "title": "Microsoft Security Blog — ハッカーとAIの会話の記録 (2026-12-23)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "accessed": "2026-12-28",
+      "chapter": 1
+    },
+    {
+      "key": "cs290",
+      "title": "CrowdStrike — 約290の組織を狙った攻撃 (2026-12-10)",
+      "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+      "accessed": "2026-12-28",
+      "chapter": 3
+    },
+    {
+      "key": "cskr",
+      "title": "CrowdStrike — 韓国の金融機関への攻撃 (2026-10-07)",
+      "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+      "accessed": "2026-12-28",
+      "chapter": 3
+    },
+    {
+      "key": "fbi",
+      "title": "FBI — 注意の呼びかけ (2026-11-13)",
+      "url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+      "accessed": "2026-12-28",
+      "chapter": 3
+    },
+    {
+      "key": "h4ck",
+      "title": "YouTube h4ck0rman — AIの道具4つの実験 (2026-12-26)",
+      "url": "https://www.youtube.com/watch?v=a2yueEeZ3Uw",
+      "accessed": "2026-12-28",
+      "chapter": 4
+    },
+    {
+      "key": "s1",
+      "title": "SentinelOne — 会社に似せたネットワークでの実験 (2026-12-17)",
+      "url": "https://www.sentinelone.com/blog/artex-inside-the-enterprise-less-than-the-hype-a-preview-of-whats-coming/",
+      "accessed": "2026-12-28",
+      "chapter": 4
+    },
+    {
+      "key": "scan",
+      "title": "ScanNetSecurity — 日本の企業 約20社を標的にした攻撃の発表 (2026-10-21)",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/10/21/56522.html",
+      "accessed": "2026-12-28",
+      "chapter": 5
+    },
+    {
+      "key": "npa",
+      "title": "警察庁 — サイバー警察局便り Vol.20 (2026年10月)",
+      "url": "https://www.npa.go.jp/bureau/cyber/pdf/R8_Vol.20cpal.pdf",
+      "accessed": "2026-12-28",
+      "chapter": 5
+    },
+    {
+      "key": "zengin",
+      "title": "全国銀行協会 — 注意の呼びかけ (2026-12-21)",
+      "url": "https://www.zenginkyo.or.jp/topic/detail/nid/22236/",
+      "accessed": "2026-12-28",
+      "chapter": 5
+    },
+    {
+      "key": "google",
+      "title": "Google Threat Intelligence Group — 人の手を借りずに進むAIの仕組み (2026年11月)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+      "accessed": "2026-12-28",
+      "chapter": 6
+    },
+    {
+      "key": "ipa",
+      "title": "IPA — AIセキュリティ短信 (2026-12-11)",
+      "url": "https://www.ipa.go.jp/digital/ai/security/rcu1hd0000007gji-att/2026-6_1211.pdf",
+      "accessed": "2026-12-28",
+      "chapter": 6
+    }
+  ]
+}

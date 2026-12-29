@@ -381,7 +381,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("news-10 は第 40 回・5 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #10」を持ち、最新の投稿になる", () => {
+  it("news-11 は第 41 回・6 章・YouTube 概要欄と同じ時刻・出典 11 件・シリーズ「金融再起動 × 世界の転換 #11」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-11-ai-hackers-30-dollars");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-11");
+    expect(video!.episodeNumber).toBe(41);
+    expect(video!.youtubeVideoId).toBe("_e83XR6n--s");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:39", "01:30", "03:53", "06:58", "09:36"]);
+    expect(video!.durationSeconds).toBe(11 * 60 + 54);
+    expect(video!.sources).toHaveLength(11);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #11");
+    expect(getLatestPostedVideo()?.slug).toBe("news-11-ai-hackers-30-dollars");
+  });
+
+  it("news-10 は第 40 回・5 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #10」を持つ", () => {
     const video = getVideoBySlug("news-10-bitcoin-mining-at-a-loss");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-10");
@@ -391,7 +404,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 54);
     expect(video!.sources).toHaveLength(8);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #10");
-    expect(getLatestPostedVideo()?.slug).toBe("news-10-bitcoin-mining-at-a-loss");
   });
 
   it("wonder-05 は第 39 回・6 章・YouTube 概要欄と同じ時刻・出典 12 件・シリーズ「未来の謎解き #5」を持つ", () => {
