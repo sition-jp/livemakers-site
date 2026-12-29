@@ -174,10 +174,11 @@ export function formatDuration(started: string, ended: string): string {
   return days < 1 ? "その日のうち" : `約 ${days} 日`;
 }
 
-/** 再開の予定を過ぎたのに、再開をまだ確かめられていない行 (日付だけの予定は、その日の終わりまで待つ) */
+/** 止める・戻す予定の時刻を過ぎたのに、行がそのまま (日付だけの予定は、その日の終わりまで待つ) */
 export function isOverdue(row: BankHalt, generatedAt: string): boolean {
-  if (row.status === "resumed" || !row.resume_planned) return false;
-  const planned = row.resume_planned.includes("T") ? row.resume_planned : `${row.resume_planned}T23:59:59+09:00`;
+  const plan = row.status === "scheduled" ? row.started : row.resume_planned;
+  if (row.status === "resumed" || !plan) return false;
+  const planned = plan.includes("T") ? plan : `${plan}T23:59:59+09:00`;
   return Date.parse(planned) < Date.parse(generatedAt);
 }
 

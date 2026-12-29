@@ -26,7 +26,7 @@ describe("bank halts tables", () => {
   it("shows what the bank did not disclose, press sources, and an overdue plan", () => {
     const { container } = render(<OpenHaltsTable rows={[row]} generatedAt="2027-01-09T08:00:00+09:00" />);
     const text = container.textContent ?? "";
-    for (const part of ["先に閉じた", "止まっている", "公表なし", "B新聞 (報道)", "1/8 確認", "予定を過ぎた"]) {
+    for (const part of ["先に閉じた", "止まっている", "公表なし", "B新聞 (報道)", "1/8 確認", "予定の時刻を過ぎた"]) {
       expect(text).toContain(part);
     }
     expect(text).toContain("1/7 から公式ページを確認できていない");

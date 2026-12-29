@@ -24,7 +24,7 @@ import {
 } from "@/lib/features/bank-halts";
 import { stripTypeLabel } from "@/lib/features/features";
 import { localeAlternates } from "@/lib/seo/locale-alternates";
-import { SITE_NAME, X_SITE_HANDLE } from "@/lib/site";
+import { HOME_OG_IMAGE_PATH, SITE_NAME, X_SITE_HANDLE } from "@/lib/site";
 
 // 特設ページ「銀行の停止と再開」(2026-12-30 田平氏 GO)。行は SDE から 1 日 1 回届き、
 // 届いたときに /api/revalidate の合図で作り直す。時間での作り直しは保険 (6 時間)
@@ -41,8 +41,16 @@ export async function generateMetadata({
     title,
     description,
     alternates: localeAlternates(locale, BANK_HALTS_HREF),
-    openGraph: { title, description, type: "website", locale: "ja_JP", siteName: SITE_NAME },
-    twitter: { card: "summary_large_image", site: X_SITE_HANDLE },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      locale: "ja_JP",
+      siteName: SITE_NAME,
+      // 専用の絵が届くまではサイト共通の絵
+      images: [{ url: HOME_OG_IMAGE_PATH, width: 1200, height: 630, alt: SITE_NAME }],
+    },
+    twitter: { card: "summary_large_image", site: X_SITE_HANDLE, title, description, images: [HOME_OG_IMAGE_PATH] },
   };
 }
 

@@ -147,7 +147,7 @@ export function OpenHaltsTable({ rows, generatedAt }: { rows: readonly BankHalt[
         <span className="block">
           {row.resume_planned ? `${formatMoment(row.resume_planned)} に再開の予定` : "再開の予定は公表なし"}
         </span>
-        {isOverdue(row, generatedAt) ? <Small>予定を過ぎた。再開はまだ確かめられていない</Small> : null}
+        {isOverdue(row, generatedAt) ? <Small>予定の時刻を過ぎた。公式の続報はまだ確かめられていない</Small> : null}
       </>
     ),
   };

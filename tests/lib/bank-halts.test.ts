@@ -89,6 +89,7 @@ describe("dates", () => {
     const now = "2027-01-04T08:00:00+09:00";
     expect(isOverdue(halt({ resume_planned: "2027-01-03T08:00+09:00" }), now)).toBe(true);
     expect(isOverdue(halt({ resume_planned: "2027-01-04" }), now)).toBe(false);
+    expect(isOverdue(halt({ status: "scheduled", started: "2027-01-04T07:00+09:00" }), now)).toBe(true);
     expect(isOverdue(halt({ status: "resumed", resumed: "2027-01-03", resume_planned: "2027-01-03" }), now)).toBe(false);
   });
 });
