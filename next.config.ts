@@ -90,6 +90,8 @@ const nextConfig = {
     "/[locale]/videos": ["./content/videos/**/*"],
     // 特集の一覧とページ (2026-12-01) も右の列で動画の記事を混ぜる
     "/[locale]/features": ["./content/videos/**/*"],
+    // 銀行の停止と再開 (2026-12-30): 右の列だけ。表は Blob から読む
+    "/[locale]/features/bank-halts": ["./content/videos/**/*"],
     // 量子耐性化の特集は状況表 (content/features) とロゴ (public/features/*/logos) も
     // 作り直しのたびに実行時に読む。同梱しないと表が落ち、ロゴが全部空きの箱になる
     "/[locale]/features/[feature]": [

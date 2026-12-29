@@ -37,6 +37,8 @@ const SIX_HOURS = [
   // 特集の一覧とページ (2026-12-01): 記事の公開の合図で作り直す・時間は保険
   "app/[locale]/features/page.tsx",
   "app/[locale]/features/[feature]/page.tsx",
+  // 銀行の停止と再開 (2026-12-30): SDE の合図で作り直す・時間は保険
+  "app/[locale]/features/bank-halts/page.tsx",
   "app/[locale]/features/[feature]/[chain]/page.tsx",
   "app/sitemap-news.xml/route.ts",
 ];
