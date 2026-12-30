@@ -1,0 +1,61 @@
+{
+  "episodeId": "news-13",
+  "sources": [
+    {
+      "key": "help",
+      "title": "Anthropic ヘルプページ — 不正を防ぐ試験の取り除き",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "osmani1",
+      "title": "アディ・オスマニさんの X 投稿 (日本時間 2026-12-27)",
+      "url": "https://x.com/addyosmani/status/2137276318526148657",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "osmani2",
+      "title": "アディ・オスマニさんの X 投稿 — 謝罪 (日本時間 2026-12-29)",
+      "url": "https://x.com/addyosmani/status/2137782466043654191",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "llcc",
+      "title": "LiteLoaderCC — 外の開発者の報告",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "llccend",
+      "title": "LiteLoaderCC — 結論",
+      "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "wardle",
+      "title": "Objective-See — パトリック・ウォードルさんの解析 (2026-12-28)",
+      "url": "https://objective-see.org/blog/blog_0x8B.html",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "decrypt",
+      "title": "Decrypt — 7月の Claude Code の件 (2026-07-07)",
+      "url": "https://decrypt.co/372977/anthropic-removes-hidden-claude-code-tracker-privacy",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "mb",
+      "title": "Malwarebytes — 7月の Claude Code の件 (2026年7月)",
+      "url": "https://www.malwarebytes.com/blog/news/2026/07/claude-codes-hidden-tracker-was-an-experiment-says-anthropic",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    }
+  ]
+}
