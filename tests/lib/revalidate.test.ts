@@ -138,6 +138,7 @@ describe("on-demand revalidation decision (GO#2 追補・GO#3 まで inert)", ()
     // 記事詳細の「種類」は含めない — 公開レーンが記事ごとの path を送る
     expect(ARTICLE_LISTING_ROUTES).not.toContain("/[locale]/articles/[slug]");
     expect(ARTICLE_FEED_PATHS).toEqual([
+      "/sitemap.xml",
       "/sitemap-main.xml",
       "/sitemap-news.xml",
       "/ja/feed.xml",

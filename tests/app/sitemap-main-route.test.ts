@@ -21,8 +21,8 @@ describe("app/sitemap-main.xml/route.ts", () => {
     expect(existsSync("app/sitemap.ts")).toBe(false);
     expect(existsSync("app/sitemap.xml")).toBe(false);
     expect(await nextConfig.rewrites?.()).toEqual([{ source: "/sitemap.xml", destination: "/sitemap-main.xml" }]);
-    // 記事の公開の合図は、実体の path に届く
-    expect(ARTICLE_FEED_PATHS).toContain("/sitemap-main.xml");
+    // 記事の公開の合図は、公開の URL と実体の path の両方に送る
+    expect(ARTICLE_FEED_PATHS).toEqual(expect.arrayContaining(["/sitemap.xml", "/sitemap-main.xml"]));
   });
 
   it("serves the sitemap XML", async () => {
