@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { setRequestLocale } from "next-intl/server";
 
+import { checkForecastLab } from "@/lib/forecast-lab/gate";
 import { loadForecastFeed, type CycleLabel, type Feed, type ScoreGroup, type TodayItem } from "@/lib/forecast-lab/feed";
 import {
   CYCLE_WORDS, HORIZON_JA, MARK_PT, MOVE_SIZE_JA, TURN_SIZE_JA, averageLine, averageProbability, cycleLine, cycleWhy, glance,
@@ -13,6 +16,7 @@ import {
  *
  * 設計 = core 08_DOCS/knowledge/specs/2026-11-27-lvm-forecast-app-stage2-design.md (案 A' 2026-11-27 田平氏)。
  * - 入口の鍵は proxy.ts + lib/forecast-lab/gate.ts (FORECAST_APP_PASSWORD が無ければ 404)
+ * - 同じ鍵をこのページでも確かめる。proxy を通らずに届いた要求にも数字を出さないため (Next.js の CVE-2026-44575 / 45109)
  * - 数字は非公開の台帳 repo の app_feed.json を、読み取り専用の鍵で毎回読む (この repo には置かない)
  * - 今日の予報は、期間の順の 3 つの層 (今週〜今月 / 3 か月 / 数年)。先頭に、期間ごとのひとことを 3 行だけ出し、
  *   説明は折りたたむ (core 2026-12-25-at-turning-point-program-and-7d-redesign-design.md §4)
@@ -245,6 +249,8 @@ function Scores({ feed }: { feed: Feed }) {
 export default async function ForecastLabPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const gate = checkForecastLab((await headers()).get("authorization"), process.env.FORECAST_APP_PASSWORD);
+  if (!gate.ok) notFound();
   const feed = await loadForecastFeed();
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 text-text-primary">
