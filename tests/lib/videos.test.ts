@@ -381,7 +381,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("news-13 は第 43 回・6 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #13」を持ち、最新の投稿になる", () => {
+  it("news-12 は第 44 回・6 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「金融再起動 × 世界の転換 #12」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-12-us-strikes-cuba");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-12");
+    expect(video!.episodeNumber).toBe(44);
+    expect(video!.youtubeVideoId).toBe("B4Iy4B9u9hQ");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:39", "01:01", "03:14", "06:33", "08:06"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 54);
+    expect(video!.sources).toHaveLength(15);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #12");
+    expect(getLatestPostedVideo()?.slug).toBe("news-12-us-strikes-cuba");
+  });
+
+  it("news-13 は第 43 回・6 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #13」を持つ", () => {
     const video = getVideoBySlug("news-13-claude-device-check");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-13");
@@ -391,7 +404,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 50);
     expect(video!.sources).toHaveLength(8);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #13");
-    expect(getLatestPostedVideo()?.slug).toBe("news-13-claude-device-check");
   });
 
   it("news-14 は第 42 回・6 章・YouTube 概要欄と同じ時刻・出典 11 件・シリーズ「金融再起動 × 世界の転換 #14」を持つ", () => {

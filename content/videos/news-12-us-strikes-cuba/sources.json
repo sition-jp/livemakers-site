@@ -1,0 +1,110 @@
+{
+  "episodeId": "news-12",
+  "sources": [
+    {
+      "key": "kyodo",
+      "title": "共同通信 (東京新聞) — 円の値",
+      "url": "https://www.tokyo-np.co.jp/article/538012",
+      "accessed": "2026-12-30",
+      "chapter": 1
+    },
+    {
+      "key": "rev",
+      "title": "米大統領の会見の文字起こし — Rev (2026-12-28)",
+      "url": "https://webflow.rev.com/transcripts/trump-holds-press-conference-on-cuba-strikes",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "nbc",
+      "title": "NBC News — 攻撃の続報 (2026-12-28)",
+      "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "pbs",
+      "title": "PBS — 分かっていること (2026-12-28)",
+      "url": "https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "bbc",
+      "title": "BBC — 衛星写真と地図 (2026-12-29)",
+      "url": "https://www.yahoo.com/news/world/articles/us-strike-havana-maps-images-133717062.html",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "aa",
+      "title": "アナドル通信 — ワシントン・ポストの衛星写真の分析 (2026-12-29)",
+      "url": "https://www.anews.com.tr/world/2026/12/29/us-strike-damages-at-least-8-buildings-at-havana-port-satellite-images-show-report",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "minrex",
+      "title": "キューバ外務省の発表 (X)",
+      "url": "https://x.com/CubaMINREX/status/2137549485400088615",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "crec",
+      "title": "米上院の議事録 — 51対47の採決 (2026-04-28)",
+      "url": "https://www.govinfo.gov/content/pkg/CREC-2026-04-28/pdf/CREC-2026-04-28-pt1-PgS2066-2.pdf",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "usc1543",
+      "title": "戦争権限法 — 合衆国法典50編1543条 (48時間の報告)",
+      "url": "https://www.law.cornell.edu/uscode/text/50/1543",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "usc1544",
+      "title": "戦争権限法 — 合衆国法典50編1544条 (60日の期限)",
+      "url": "https://www.law.cornell.edu/uscode/text/50/1544",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "cbs",
+      "title": "CBS News — イランとの戦いの60日 (2026-05-01)",
+      "url": "https://www.cbsnews.com/news/trump-iran-war-powers-act-hostilities-terminated/",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "npr",
+      "title": "NPR — 新しい議会と戦争の権限 (2026-12-28)",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "ncc",
+      "title": "米国 国立憲法センター — 憲法から見た論点",
+      "url": "https://constitutioncenter.org/blog/united-states-military-action-in-cuba-raises-familiar-constitutional-questions",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "dentons",
+      "title": "Dentons — 選挙のあとの議席の数 (2026-12-10)",
+      "url": "https://www.dentons.com/en/insights/articles/2026/december/10/us-midterms-takeaways",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "ecb",
+      "title": "欧州中央銀行 — 参照為替レート",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "accessed": "2026-12-30",
+      "chapter": 5
+    }
+  ]
+}
