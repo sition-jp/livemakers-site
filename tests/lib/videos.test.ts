@@ -381,7 +381,28 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("news-13 は第 43 回・6 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #13」を持ち、最新の投稿になる", () => {
+  it("wonder-06 は第 44 回・7 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「未来の謎解き #6」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("quantum-money-banknote");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("wonder-06");
+    expect(video!.episodeNumber).toBe(44);
+    expect(video!.youtubeVideoId).toBe("6qByXEnalxo");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "00:42",
+      "02:21",
+      "04:24",
+      "06:02",
+      "07:46",
+      "09:57",
+    ]);
+    expect(video!.durationSeconds).toBe(12 * 60 + 39);
+    expect(video!.sources).toHaveLength(4);
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #6");
+    expect(getLatestPostedVideo()?.slug).toBe("quantum-money-banknote");
+  });
+
+  it("news-13 は第 43 回・6 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #13」を持つ", () => {
     const video = getVideoBySlug("news-13-claude-device-check");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-13");
@@ -391,7 +412,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 50);
     expect(video!.sources).toHaveLength(8);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #13");
-    expect(getLatestPostedVideo()?.slug).toBe("news-13-claude-device-check");
   });
 
   it("news-14 は第 42 回・6 章・YouTube 概要欄と同じ時刻・出典 11 件・シリーズ「金融再起動 × 世界の転換 #14」を持つ", () => {
