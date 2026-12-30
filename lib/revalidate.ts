@@ -112,9 +112,14 @@ export const ARTICLE_LISTING_ROUTES = [
   ...ARTICLE_HOURLY_ROUTES,
 ] as const;
 
-/** 記事カタログから作る RSS・sitemap (記事の合図で一緒に作り直す)。 */
+/**
+ * 記事カタログから作る RSS・sitemap (記事の合図で一緒に作り直す)。
+ * /sitemap.xml の実体は rewrites の先の /sitemap-main.xml。キャッシュのタグは、作り直しの
+ * きっかけのアクセスしだいでどちらの path でも付きうるので、両方に合図する
+ */
 export const ARTICLE_FEED_PATHS = [
   "/sitemap.xml",
+  "/sitemap-main.xml",
   "/sitemap-news.xml",
   "/ja/feed.xml",
   "/ja/feed",

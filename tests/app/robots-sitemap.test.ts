@@ -91,10 +91,10 @@ describe("app/robots.ts", () => {
   });
 });
 
-describe("app/sitemap.ts", () => {
+describe("lib/site-sitemap.ts", () => {
   it("includes static routes, series pages, the new legal pages, and ja-only article urls", async () => {
-    const { default: sitemap } = await import("@/app/sitemap");
-    const entries = await sitemap();
+    const { buildSitemapEntries } = await import("@/lib/site-sitemap");
+    const entries = await buildSitemapEntries();
     const urls = entries.map((entry) => entry.url);
 
     expect(urls).toContain("https://livemakers.com/ja");
@@ -120,8 +120,8 @@ describe("app/sitemap.ts", () => {
   });
 
   it("leaves flash articles and the flash series page out of the sitemap (2026-11-10)", async () => {
-    const { default: sitemap } = await import("@/app/sitemap");
-    const urls = (await sitemap()).map((entry) => entry.url);
+    const { buildSitemapEntries } = await import("@/lib/site-sitemap");
+    const urls = (await buildSitemapEntries()).map((entry) => entry.url);
     expect(urls.some((url) => url.includes("/articles/flash-"))).toBe(false);
     expect(urls).not.toContain("https://livemakers.com/ja/articles/series/flash");
     expect(urls).toContain("https://livemakers.com/ja/articles/series/signal");

@@ -139,6 +139,7 @@ describe("on-demand revalidation decision (GO#2 追補・GO#3 まで inert)", ()
     expect(ARTICLE_LISTING_ROUTES).not.toContain("/[locale]/articles/[slug]");
     expect(ARTICLE_FEED_PATHS).toEqual([
       "/sitemap.xml",
+      "/sitemap-main.xml",
       "/sitemap-news.xml",
       "/ja/feed.xml",
       "/ja/feed",

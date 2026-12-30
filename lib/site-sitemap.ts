@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { fetchArticleTopicIndex } from "@/lib/articles/article-inflow-v2";
 import { SERIES_SLUGS } from "@/lib/articles/article-model";
+import { escapeXml } from "@/lib/articles/xml-escape";
 import { isSearchIndexableArticle, isSearchIndexableFamily } from "@/lib/articles/search-visibility";
 import { OUTLOOK_HREF } from "@/lib/future-map-outlook";
 import { SITE_URL } from "@/lib/site";
@@ -23,9 +24,7 @@ import { getAllVideos, seriesWithVideos } from "@/lib/videos";
  * 載せると、Google に重複コンテンツとして扱われる URL を自ら増やすだけに
  * なるため、真の翻訳が入るまでは ja のみとする。
  */
-export const revalidate = 86400;
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export async function buildSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const catalog = await loadPublicArticleInflowCatalog();
 
   // 速報など検索に出さない種類と、印の無い Signal (2026-11-23) は載せない
@@ -83,4 +82,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...videoEntries,
     ...articleEntries,
   ];
+}
+
+export function renderSitemapXml(entries: MetadataRoute.Sitemap): string {
+  const urls = entries.map(({ url, lastModified }) => {
+    const lastmod = lastModified instanceof Date ? lastModified.toISOString() : lastModified;
+    return [
+      "<url>",
+      `<loc>${escapeXml(url)}</loc>`,
+      ...(lastmod ? [`<lastmod>${escapeXml(lastmod)}</lastmod>`] : []),
+      "</url>",
+    ].join("\n");
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>
+`;
 }

@@ -19,11 +19,11 @@ vi.mock("@/lib/articles/article-inflow-v2", () => ({
 const FUNDING = "https://livemakers.com/ja/topics/funding";
 
 async function urls() {
-  const { default: sitemap } = await import("@/app/sitemap");
-  return (await sitemap()).map((entry) => entry.url);
+  const { buildSitemapEntries } = await import("@/lib/site-sitemap");
+  return (await buildSitemapEntries()).map((entry) => entry.url);
 }
 
-describe("app/sitemap.ts topics", () => {
+describe("lib/site-sitemap.ts topics", () => {
   beforeEach(() => {
     mocks.topic.mockReset();
   });
@@ -52,7 +52,7 @@ describe("app/sitemap.ts topics", () => {
 });
 
 // 2026-11-23 (田平氏 GO・案 1): 発行側が search_index: false を付けた Signal は載せない
-describe("app/sitemap.ts search_index", () => {
+describe("lib/site-sitemap.ts search_index", () => {
   it("leaves out articles marked searchIndex: false and keeps the rest", async () => {
     mocks.topic.mockResolvedValue(null);
     const feed = await import("@/lib/articles/article-inflow-feed");
@@ -72,7 +72,7 @@ describe("app/sitemap.ts search_index", () => {
 });
 
 // 2026-12-05 (田平氏「B で進めて」): 回のあるシリーズの一覧を載せる
-describe("app/sitemap.ts video series", () => {
+describe("lib/site-sitemap.ts video series", () => {
   it("lists the series pages that have videos", async () => {
     mocks.topic.mockResolvedValue(null);
     const all = await urls();
