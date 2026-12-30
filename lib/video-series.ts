@@ -8,7 +8,7 @@
  * fs を読まないので、ブラウザで描く部品からも使える。
  */
 
-export const VIDEO_SERIES_IDS = ["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027", "quantum-crypto"] as const;
+export const VIDEO_SERIES_IDS = ["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027", "quantum-crypto", "freedom-makers"] as const;
 
 export type VideoSeriesId = (typeof VIDEO_SERIES_IDS)[number];
 
@@ -39,6 +39,12 @@ export const VIDEO_SERIES: Record<VideoSeriesId, { nameJa: string; descriptionJa
     nameJa: "特集 量子と暗号資産",
     descriptionJa:
       "量子コンピューターと AI が、暗号資産を守る暗号の締め切りをどう早めるかを追う特集の本編。何が分かっていて何が伏せられているのか、取引所・チェーン・ビットコインの開発者がいつまでに何を変えるのかを、一次の資料で確かめる。",
+  },
+  // 2026-12-28 田平氏「番組の看板 FREEDOM MAKERS｜新世界に、根を張れ。」
+  "freedom-makers": {
+    nameJa: "FREEDOM MAKERS",
+    descriptionJa:
+      "新世界に、根を張れ。行き先に、許可はいらない。守ってほしいと頼む代わりに、道具を自分たちで作ってきた人たちの話から、AI とロボットの時代の自由を探るシリーズ。鍵を誰が持つのか、止めるボタンは誰の手にあるのかを、一次の資料でたどる。",
   },
 };
 
@@ -73,6 +79,7 @@ export const EARLIER_EPISODES: Record<VideoSeriesId, readonly string[]> = {
   ],
   "prophecy-2027": [],
   "quantum-crypto": [],
+  "freedom-makers": [],
 };
 
 export interface VideoSeriesRef {
