@@ -44,7 +44,7 @@ const ONE_DAY = [
   "app/[locale]/articles/[slug]/page.tsx",
   "app/ja/feed.xml/route.ts",
   "app/ja/feed/route.ts",
-  "app/sitemap.ts",
+  "app/sitemap-main.xml/route.ts",
 ];
 
 // 短い間隔のまま残すページ (理由つき)。増やすときはここに理由を書く

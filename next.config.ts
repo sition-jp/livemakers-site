@@ -71,9 +71,9 @@ const nextConfig = {
   // なるので、本文ファイルを確実に同梱する
   outputFileTracingIncludes: {
     "/[locale]/search": ["./content/articles/**/*.md", "./content/videos/**/*"],
-    // sitemap は 1 時間ごとに実行時に作り直す。動画の一覧 (content/videos) を
+    // sitemap は記事の公開の合図で、実行時に作り直す。動画の一覧 (content/videos) を
     // 実行時にも読めるよう同梱する (動画のページ自体はビルド時に静的生成)
-    "/sitemap.xml": ["./content/videos/**/*"],
+    "/sitemap-main.xml": ["./content/videos/**/*"],
     // トップ (ISR 300s) と記事詳細 (ISR 3600s) も右の動画の窓のために実行時に読む
     "/[locale]": ["./content/videos/**/*"],
     "/[locale]/articles/[slug]": ["./content/videos/**/*"],
@@ -106,6 +106,11 @@ const nextConfig = {
     // 動画のシリーズの一覧 (2026-12-05) は 6 時間ごと・記事の公開で作り直す。
     // 同梱しないと作り直しで動画が 0 本になり 404 になる
     "/[locale]/videos/series/[series]": ["./content/videos/**/*"],
+  },
+  // /sitemap.xml という名前の route は固定ファイルになり、次の配備まで更新されない。
+  // 実体は app/sitemap-main.xml/route.ts に置き、URL だけをつなぐ (理由はそのファイル)
+  async rewrites() {
+    return [{ source: "/sitemap.xml", destination: "/sitemap-main.xml" }];
   },
   async redirects() {
     // 2026-11-09 到達の第 0 段: "/" → "/ja" を恒久 (308) にする。proxy (next-intl)
