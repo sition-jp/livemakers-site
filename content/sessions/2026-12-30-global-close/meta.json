@@ -1,0 +1,100 @@
+{
+  "sessionId": "2026-12-30-global-close",
+  "date": "2026-12-30",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-30-global-close",
+  "canonicalArticleUrl": "/sessions/2026-12-30-global-close",
+  "publishedAt": "2026-12-31T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261230_2303_1e356952",
+  "asOfJst": "2026-12-30T23:03:04+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 12月30日 23:03 JST",
+  "bullets": [
+    "BTC/USD $48,248 → $48,791（+1.13%）",
+    "変動幅上位: WTI（perp） -3.5% / ETH/USD +2.1%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261230_2342_2fcc8cd3",
+    "crawlAnchorJst": "2026-12-30T23:03:00+09:00",
+    "writtenAtJst": "2026-12-30T23:42:50+09:00",
+    "lead": "年の最後の夜を前に、守る側の動きが国と銀行の両方で強まった。フランスは国民議会のサイトを攻撃され、首相が新しいデジタル化より守りを先に置くと表明した。欧州では攻撃の前に自分でネット取引を閉じる銀行が続く。便利さを一時手放してでも止める判断が、金融と行政の普通の手順になりつつある。",
+    "items": [
+      {
+        "headline": "ウクライナに大規模なミサイルと無人機の攻撃、年末年始の停戦の前夜に",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
+        "note": "年末年始の停戦が始まる前の夜の攻撃。捕虜の交換は最終段階に入っている。"
+      },
+      {
+        "headline": "フランス首相「前例のない規模と激しさのサイバー攻撃」 国民議会のサイトも被害",
+        "sourceUrl": "https://x.com/business/status/2138274673146147219",
+        "note": "AI で攻撃が量産されていると述べた。1 月に各大臣へ守りの優先順位を示す。"
+      },
+      {
+        "headline": "ベルギーとオランダの銀行、ネット取引の停止を 2 日目も続ける",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken-belgische-und-niederlaendische-institute-sperren-dienste-weiter/100281100.html",
+        "note": "Degroof Petercam は予防の措置で、点検の時間を取るためと説明した。"
+      },
+      {
+        "headline": "中国の大手銀行、企業の支払いを再び人の手で確認",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/banken-versicherungen/cyber-risiko-chinas-grossbanken-pruefen-firmenzahlungen-wieder-manuell/100281085.html",
+        "note": "企業への攻撃を受けた対応で、関係者の話として報じられた。"
+      },
+      {
+        "headline": "アルファベット、Gemini のコードの盗難を「重要な事案」と米当局に届け出",
+        "sourceUrl": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/",
+        "note": "モデル本体の重みが取られたかどうかは、会社が明らかにしていない。"
+      },
+      {
+        "headline": "Anthropic、Opus 5.6 は記録を残さない契約の企業でも 30 日の保存を求める",
+        "sourceUrl": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/",
+        "note": "個人向けのアプリは変わらない。例外には承認が要る。"
+      },
+      {
+        "headline": "ユーロ圏の企業向け貸し出し、11 月は 4.8% 増で 2023 年 3 月以来の伸び",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-kreditvergabe-an-firmen-im-euro-raum-mit-groesstem-plus-seit-2023/100281072.html",
+        "note": "お金の量を示す M3 の伸びは 3.6% から 2.9% に鈍った。"
+      },
+      {
+        "headline": "財務省、11 月 27 日〜12 月 28 日の為替介入は 0 円",
+        "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/feio/data/monthly/20261230.html",
+        "note": "この期間、円を買い支える取引はしていなかった。"
+      },
+      {
+        "headline": "ドイツの DAX、2026 年を 8% 超の上昇で終える 8 日続けて高い",
+        "sourceUrl": "https://www.handelsblatt.com/finanzen/maerkte/marktberichte/dax-aktuell-dax-beendet-boersenjahr-2026-im-plus-achter-gewinntag-in-folge/100281042.html",
+        "note": "上げの多くは年末の 8 日間で稼いだ。"
+      },
+      {
+        "headline": "Zcash の保有者投票、55 件の助成の申請のうち可決は 11 件",
+        "sourceUrl": "https://x.com/Zcash/status/2138263847391670505",
+        "note": "配る額は 177 万ドル。中心の開発会社の 95 万ドルの申請は反対が 99.4% だった。"
+      },
+      {
+        "headline": "Zcash の匿名送金を量子計算機から守る「Hinoki」の提案、資金は同じ場所に残す設計",
+        "sourceUrl": "https://x.com/KeystoneWallet/status/2138237264845255133",
+        "note": "まだ提案の段階で、外部の監査は始まったばかりだ。"
+      },
+      {
+        "headline": "BNB Chain、新しい L1 の本番の目標を 2027 年後半に",
+        "sourceUrl": "https://thedefiant.io/news/blockchains/bnb-chain-pushes-new-l1-launch-target-to-second-half-of-2027",
+        "note": "7 月の計画では 2027 年の前半だった。"
+      },
+      {
+        "headline": "配膳ロボットの Pudu、約 1 億 5,000 万ドルを調達 評価額は 20 億ドル超",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/pudu-robotics-secures-approximately-us150-million-in-new-funding-post-money-valuation-exceeds-us2-billion-302976371.html",
+        "note": "累計の出荷は 15 万台を超えたとしている。"
+      }
+    ],
+    "watch": [
+      "31 日 4 時の FRB の議事要旨。利上げを決めた会合で、次の一手をめぐる意見の割れ方が見どころになる",
+      "ロシアとウクライナの捕虜の交換と、年末年始の停戦が守られるか",
+      "Bittensor のブロック生成の再開と、流出した資金の補償の財源"
+    ]
+  }
+}
