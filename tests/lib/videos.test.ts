@@ -381,7 +381,29 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("news-12 は第 44 回・6 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「金融再起動 × 世界の転換 #12」を持ち、最新の投稿になる", () => {
+  it("freedom-01 は第 47 回・8 章・YouTube 概要欄と同じ時刻・出典 24 件・シリーズ「FREEDOM MAKERS #1」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("freedom-01-why-bitcoin-was-born");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("freedom-01");
+    expect(video!.episodeNumber).toBe(47);
+    expect(video!.youtubeVideoId).toBe("AYUWSNykHa0");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "00:12",
+      "01:27",
+      "02:44",
+      "04:06",
+      "05:27",
+      "08:16",
+      "10:34",
+    ]);
+    expect(video!.durationSeconds).toBe(11 * 60 + 49);
+    expect(video!.sources).toHaveLength(24);
+    expect(videoSeriesLabel(video!.series!)).toBe("FREEDOM MAKERS #1");
+    expect(getLatestPostedVideo()?.slug).toBe("freedom-01-why-bitcoin-was-born");
+  });
+
+  it("news-12 は第 44 回・6 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「金融再起動 × 世界の転換 #12」を持つ", () => {
     const video = getVideoBySlug("news-12-us-strikes-cuba");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-12");
@@ -391,7 +413,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 54);
     expect(video!.sources).toHaveLength(15);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #12");
-    expect(getLatestPostedVideo()?.slug).toBe("news-12-us-strikes-cuba");
   });
 
   it("news-13 は第 43 回・6 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #13」を持つ", () => {
@@ -897,7 +918,15 @@ describe("動画のシリーズ (2026-12-05 田平氏「B で進めて」)", () 
     expect(videoSeriesLabel({ id: "future-mysteries", number: 1 })).toBe("未来の謎解き #1");
     expect(videoSeriesLabel({ id: "ai-robot-2050", number: 2 })).toBe("AI とロボットの 2050 年 #2");
     expect(videoSeriesLabel({ id: "prophecy-2027", number: 2 })).toBe("特集 2027年の予言 #2");
-    expect(VIDEO_SERIES_IDS).toEqual(["future-mysteries", "ai-robot-2050", "financial-reboot", "prophecy-2027", "quantum-crypto"]);
+    expect(videoSeriesLabel({ id: "freedom-makers", number: 1 })).toBe("FREEDOM MAKERS #1");
+    expect(VIDEO_SERIES_IDS).toEqual([
+      "future-mysteries",
+      "ai-robot-2050",
+      "financial-reboot",
+      "prophecy-2027",
+      "quantum-crypto",
+      "freedom-makers",
+    ]);
   });
 });
 
