@@ -341,7 +341,7 @@
         "checkedJst": "2026-12-20"
       },
       "plan": {
-        "text": "XLS 草案 #295 は NIST 標準の ML-DSA-44 を新しい鍵の種類として足す案 (アップデート名は Quantum)。XRPL Foundation は試験網 AlphaNet で ML-DSA-44・65、SLH-DSA、Falcon-512、SHRINCS、UOV の 6 種類の鍵を試し、旧方式の口座の署名を止める訓練も済ませた。メインネットには未搭載で、方式も日付も未定。",
+        "text": "XLS 草案 #295 は NIST 標準の ML-DSA-44 を新しい鍵の種類として足す案 (アップデート名は Quantum)。XRPL Foundation は試験網 AlphaNet で ML-DSA-44・65、SLH-DSA、Falcon-512、SHRINCS、UOV の 6 種類の鍵を試し、旧方式の口座の署名を止める訓練も済ませた。メインネットには未搭載で、採用する方式と有効になる日は未定。",
         "sources": [
           {
             "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
@@ -357,14 +357,18 @@
         "stageScopeJa": "試験網 AlphaNet のみ"
       },
       "targetYear": {
-        "text": "2028 年までに量子耐性署名への完全な移行を終える、と Ripple が示している。",
+        "text": "Ripple と XRPL Foundation は 12/23 に目標を早めた。量子耐性の署名を 2027 年 3 月末までにバリデーター (承認役) の投票にかけられる形にし、メインネットの全面的な移行は 2027 年を通して進める。4 月の計画では 2028 年が目標だった。詳しい工程表は 2027 年 1 月に公表の予定。",
         "sources": [
+          {
+            "url": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl",
+            "labelJa": "XRPL 公式ブログ: 量子耐性への備えを前倒し (2026-12-23)"
+          },
           {
             "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
             "labelJa": "Ripple「XRP レジャーの量子耐性への備え」(2026-04-20)"
           }
         ],
-        "checkedJst": "2026-12-06"
+        "checkedJst": "2026-12-30"
       },
       "decider": {
         "text": "バリデーター (承認役) の投票。信頼された承認役の 80% 超が 2 週間支持すると、アップデート (アメンドメント) が有効になる。",
