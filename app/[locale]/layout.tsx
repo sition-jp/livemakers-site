@@ -1,7 +1,7 @@
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Inter, Noto_Sans_JP } from "next/font/google";
+import { preload } from "react-dom";
 import { routing } from "@/i18n/routing";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
@@ -11,31 +11,16 @@ import { localeDefaultMetadata } from "@/lib/seo/locale-default-metadata";
 import { RSS_FEED_URL, SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import { THEME_INIT_SCRIPT } from "@/lib/theme/theme-init";
+import "../fonts.css";
 
-// Self-hosted via next/font so the design typeface renders identically on
-// every device (2026-07-04 review: system fallbacks drifted to serif when
-// Inter / Noto Sans JP were not installed locally). --font-sans in
-// globals.css consumes these variables.
-//
-// G48 (2026-07-25): the variable classes MUST be applied to <html>, not
-// <body>. globals.css declares --font-sans on :root, and a custom property
-// whose value contains an unresolvable var() computes to the
-// guaranteed-invalid value at the element where it is declared. With the
-// classes on <body>, --font-inter was absent from :root, so --font-sans
-// resolved to the empty string and every page silently fell back to the
-// Tailwind default ui-sans-serif stack.
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const notoSansJp = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-noto-sans-jp",
-  display: "swap",
-});
+// 文字 (Inter・Noto Sans JP) は app/fonts.css と public/fonts に置く。ビルド中に Google から
+// 受け取る next/font/google には戻さない — 受け取りの失敗で本番のビルドが落ちた (2026-12-29)。
+// ここの 3 つは、どのページでもすぐ使うので先に読む: Inter の英数字・Noto の英数字・よく出る漢字。
+const PRELOADED_FONTS = [
+  "/fonts/inter-v21/latin.woff2",
+  "/fonts/noto-sans-jp-v57/latin.woff2",
+  "/fonts/noto-sans-jp-v57/111.woff2",
+] as const;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -60,6 +45,9 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  for (const href of PRELOADED_FONTS) {
+    preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
 
   const messages = await getMessages();
   // 2026-10-26 (PR-A): 共通の枠は記事カタログを読まない。カタログは 1.6MB で
@@ -79,11 +67,7 @@ export default async function LocaleLayout({
   const themeInitScript = THEME_INIT_SCRIPT;
 
   return (
-    <html
-      lang={locale}
-      className={`${inter.variable} ${notoSansJp.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang={locale} suppressHydrationWarning>
       <head>
         {/* 2026-11-09 到達の第 0 段: RSS の自動検出。フィードリーダーやニュース
             アプリがページから購読先を見つけられるようにする。metadata の
