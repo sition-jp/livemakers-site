@@ -394,6 +394,18 @@ describe("content/videos (repo の実データ)", () => {
     expect(getLatestPostedVideo()?.slug).toBe("news-13-claude-device-check");
   });
 
+  it("news-14 は第 42 回・6 章・YouTube 概要欄と同じ時刻・出典 11 件・シリーズ「金融再起動 × 世界の転換 #14」を持つ", () => {
+    const video = getVideoBySlug("news-14-google-gemini-code");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-14");
+    expect(video!.episodeNumber).toBe(42);
+    expect(video!.youtubeVideoId).toBe("Jxau8pzeN1s");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:30", "01:07", "02:47", "05:34", "06:54"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 8);
+    expect(video!.sources).toHaveLength(11);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #14");
+  });
+
   it("news-11 は第 41 回・6 章・YouTube 概要欄と同じ時刻・出典 11 件・シリーズ「金融再起動 × 世界の転換 #11」を持つ", () => {
     const video = getVideoBySlug("news-11-ai-hackers-30-dollars");
     expect(video).not.toBeNull();

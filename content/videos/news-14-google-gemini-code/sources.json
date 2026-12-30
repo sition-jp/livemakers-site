@@ -1,0 +1,82 @@
+{
+  "episodeId": "news-14",
+  "sources": [
+    {
+      "key": "google",
+      "title": "Google — 試験用の環境への侵入の発表 (2026-12-29)",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "sec8k",
+      "title": "米SEC — アルファベットの届け出 8-K 項目1.05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "rand",
+      "title": "RAND — 重みの説明 (2024-05-30)",
+      "url": "https://rand.org/pubs/commentary/2024/05/securing-ai-model-weights-qa-with-sella-nevo.html",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "venturebeat",
+      "title": "VentureBeat — Claude Codeのコードが外に出た件 (2026-03-31)",
+      "url": "https://venturebeat.com/technology/claude-codes-source-code-appears-to-have-leaked-heres-what-we-know",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "decrypt-meta",
+      "title": "Decrypt — メタのAI、ラマの重みが出回った件 (2023-06-06)",
+      "url": "https://decrypt.co/143638/senators-question-meta-ceo-mark-zuckerberg-over-llama-ai-model-leak",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "deepmind",
+      "title": "Google DeepMind — 重みを守る理由 (2025-02-04)",
+      "url": "https://deepmind.google/blog/updating-the-frontier-safety-framework/",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "cyberscoop",
+      "title": "CyberScoop — 届け出と、説明を求めた報道 (2026-12-29)",
+      "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "reuters",
+      "title": "ロイター配信 (ABC) — 外の専門家の見方 (2026-12-30)",
+      "url": "https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "decrypt-ft",
+      "title": "Decrypt — フィナンシャル・タイムズの報道の紹介 (2026-12-29)",
+      "url": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
+      "accessed": "2026-12-30",
+      "chapter": 5
+    },
+    {
+      "key": "sec-form",
+      "title": "米SEC — 様式8-Kの説明 (書き足しの決まり)",
+      "url": "https://www.sec.gov/files/form8-k.pdf",
+      "accessed": "2026-12-30",
+      "chapter": 6
+    },
+    {
+      "key": "house",
+      "title": "米下院エネルギー・商業委員会 民主党 — 2月9日の公聴会の発表 (2026-12-29)",
+      "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos",
+      "accessed": "2026-12-30",
+      "chapter": 6
+    }
+  ]
+}
