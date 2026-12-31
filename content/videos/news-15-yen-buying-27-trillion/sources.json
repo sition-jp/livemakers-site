@@ -1,0 +1,117 @@
+{
+  "episodeId": "news-15",
+  "sources": [
+    {
+      "key": "mof-feio",
+      "title": "財務省 — 外国為替平衡操作の実施状況 (公表の予定と月ごとの発表)",
+      "url": "https://www.mof.go.jp/policy/international_policy/reference/feio/index.html",
+      "accessed": "2026-12-30",
+      "chapter": 1
+    },
+    {
+      "key": "mof-2026q2",
+      "title": "財務省 — 2026年4〜6月の日ごとの額 (英語)",
+      "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_2Qe.html",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "mof-2026q3",
+      "title": "財務省 — 2026年7〜9月の日ごとの額 (英語)",
+      "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "mof-202612",
+      "title": "財務省 — 11月27日〜12月28日の額 (2026-12-30)",
+      "url": "https://www.mof.go.jp/policy/international_policy/reference/feio/data/monthly/20261230.html",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "mof-csv",
+      "title": "財務省 — 1991年からの全記録 (CSV)",
+      "url": "https://www.mof.go.jp/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "mof-statement",
+      "title": "財務大臣の談話 (2026-08-03・英語)",
+      "url": "https://www.mof.go.jp/english/public_relations/statement/others/20260803073000.html",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "dir",
+      "title": "大和総研 — 1998年以来の日米の協調 (2026-09-14)",
+      "url": "https://www.dir.co.jp/report/research/economics/japan/20260914_026062.pdf",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "boj-intervention",
+      "title": "日本銀行 — 為替介入とは何ですか",
+      "url": "https://www.boj.or.jp/intl_finance/outline/expkainyu.htm",
+      "accessed": "2026-12-30",
+      "chapter": 3
+    },
+    {
+      "key": "boj-20240731",
+      "title": "日本銀行 — 2024年7月31日の決定",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2024/k240731a.pdf",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "boj-2026",
+      "title": "日本銀行 — 2026年の公表文",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/state_2026/index.htm",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "frb-rates",
+      "title": "FRB — 政策金利の記録",
+      "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "ecb",
+      "title": "欧州中央銀行 — 参照為替レート",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "accessed": "2026-12-30",
+      "chapter": 4
+    },
+    {
+      "key": "mof-account",
+      "title": "財務省 — 特別会計の資料 (外国為替資金特別会計・56〜57ページ)",
+      "url": "https://www.mof.go.jp/policy/budget/topics/special_account/fy2025/2025_kakuron_4.pdf",
+      "accessed": "2026-12-30",
+      "chapter": 5
+    },
+    {
+      "key": "mof-reserves-04",
+      "title": "財務省 — 外貨準備 (2026年4月末)",
+      "url": "https://www.mof.go.jp/policy/international_policy/reference/official_reserve_assets/data/0804.html",
+      "accessed": "2026-12-30",
+      "chapter": 5
+    },
+    {
+      "key": "mof-reserves-11",
+      "title": "財務省 — 外貨準備 (2026年11月末)",
+      "url": "https://www.mof.go.jp/policy/international_policy/reference/official_reserve_assets/data/0811.html",
+      "accessed": "2026-12-30",
+      "chapter": 5
+    },
+    {
+      "key": "fomc",
+      "title": "FRB — 会合の日程",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "accessed": "2026-12-30",
+      "chapter": 6
+    }
+  ]
+}
