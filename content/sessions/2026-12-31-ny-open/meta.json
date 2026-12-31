@@ -1,0 +1,100 @@
+{
+  "sessionId": "2026-12-31-ny-open",
+  "date": "2026-12-31",
+  "sessionSlug": "ny-open",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2026-12-31-ny-open",
+  "canonicalArticleUrl": "/sessions/2026-12-31-ny-open",
+  "publishedAt": "2027-01-01T02:30:04+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20261231_1803_d3cae33c",
+  "asOfJst": "2026-12-31T18:03:06+09:00",
+  "focusInstruments": [
+    "spx",
+    "us10y"
+  ],
+  "titleJa": "NY Open Terminal — 12月31日 18:03 JST",
+  "bullets": [
+    "S&P 500（perp） 7,392.40 → 7,299.40（-1.26%）",
+    "変動幅上位: BTC/USD +4.5% / ETH/USD +3.7%"
+  ],
+  "editorial": {
+    "digestId": "dig_20261231_1837_6751e8a9",
+    "crawlAnchorJst": "2026-12-31T18:03:00+09:00",
+    "writtenAtJst": "2026-12-31T18:37:17+09:00",
+    "lead": "大みそかの夕方、AES-256 の全段に届く解析と RIPEMD-128 の実際の衝突が、続けて論文になった。どちらも、いま動いている財布や通信をすぐに破るものではない。同じ日に米国の 5 機関は、耐量子への移行を急ぐ方式を名指しした。壊れてから替えるのではなく、余裕が縮むのを見て順番を決める段階に入った。",
+    "items": [
+      {
+        "headline": "米 5 機関、耐量子への移行で優先する暗号を名指し P-256 と Ed25519 も",
+        "sourceUrl": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072",
+        "note": "DSA やペアリング暗号はすぐに対策を、楕円曲線は早めの移行を求めた。見立ては今月 2 日の警告から変わっていない。"
+      },
+      {
+        "headline": "暗号 AES-256 の鍵を全 14 段で解く解析、総当たりには近い計算量",
+        "sourceUrl": "https://eprint.iacr.org/2026/3697",
+        "note": "査読前の論文で、2011 年からの記録をわずかに縮めた。計算量は 2 の 251.5 乗以上で、実際に破れる水準ではない。"
+      },
+      {
+        "headline": "ハッシュ関数 RIPEMD-128、全 64 段で実際に衝突が見つかる",
+        "sourceUrl": "https://eprint.iacr.org/2026/3700",
+        "note": "清華大学の王小雲氏らの論文で、これまでは 54 段までだった。ビットコインの住所に使う RIPEMD-160 は今回の対象ではない。"
+      },
+      {
+        "headline": "SHA-3 の逆算の解析が 5 段まで進む 全 24 段の版には届かず",
+        "sourceUrl": "https://eprint.iacr.org/2026/3702",
+        "note": "段数を減らした版の研究で、計算量も実用の範囲から遠い。"
+      },
+      {
+        "headline": "楕円曲線を解く新しい計算法、256 ビットの鍵には効かないとの試算",
+        "sourceUrl": "https://eprint.iacr.org/2026/3711",
+        "note": "速くなるのは 3,000 ビットを超える大きな曲線だけ。証明の一部は未完と著者が書いている。"
+      },
+      {
+        "headline": "耐量子の電子投票、試作 6 つのうち 5 つで不正な証明が検証を通る",
+        "sourceUrl": "https://eprint.iacr.org/2026/3709",
+        "note": "研究チームが直したうえで性能を比べた。使用中の選挙の仕組みの話ではない。"
+      },
+      {
+        "headline": "AI モデルの中身を入出力だけから復元、小型の GPT-2 型で実証",
+        "sourceUrl": "https://arxiv.org/abs/2612.48674v1",
+        "note": "6 層の小さなモデルではほぼ復元できた。出力の数値をすべて返す窓口があることが前提になる。"
+      },
+      {
+        "headline": "AI エージェントの権限の受け渡しを耐量子で記録する方式「EPA」",
+        "sourceUrl": "https://arxiv.org/abs/2612.48789v1",
+        "note": "8 回の受け渡しで、記録の大きさは比較した署名より約 7〜8 割小さい。処理の速さでは認可サーバー方式に及ばなかった。"
+      },
+      {
+        "headline": "カンボジア、北朝鮮籍の男を拘束 12 億ドル分のビットコイン取引に関与の疑い",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079",
+        "note": "25 歳の男で、19 か月に 1,154 回、約 1 万 2,889 BTC を動かしたとされる。米国とカナダの人を狙った投資詐欺の容疑。"
+      },
+      {
+        "headline": "ロシアの高速の攻撃ドローン、エンジンの多くは中国製と専門家",
+        "sourceUrl": "https://www.theguardian.com/world/2026/dec/31/russia-drones-engines-made-china-ukraine",
+        "note": "最高で時速約 600km。中国企業が直接ロシア軍に売った証拠ではないと、英紙も断っている。"
+      },
+      {
+        "headline": "中国の MERS、遺伝子がカザフスタンのラクダのウイルスとほぼ一致",
+        "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON639",
+        "note": "患者は新疆ウルムチの 3 人のままで、1 人が死亡。互いのつながりは見つからず、感染の経路は分かっていない。"
+      },
+      {
+        "headline": "2027 年の新成人は 110 万人、前年より 1 万人増 総務省の推計",
+        "sourceUrl": "https://www.soumu.go.jp/menu_news/s-news/01toukei03_01000144.html",
+        "note": "1 月 1 日時点で 18 歳の人口。未年生まれは 987 万人だった。"
+      },
+      {
+        "headline": "1988 年のモリスワーム、元の設計図が 38 年ぶりに公開",
+        "sourceUrl": "https://hackaday.com/2026/12/31/the-morris-worm-source-code-surfaces/",
+        "note": "裁判の資料に残っていたテープから見つかった。止まった原因の通説も見直しを迫られている。"
+      }
+    ],
+    "watch": [
+      "米国がイランへの大規模な攻撃を再開するか。大統領は安保チームと協議中と報じられ、原油が上がっている。",
+      "ロシアとウクライナの 48 時間の新年停戦が、期限まで守られるか。",
+      "AES-256 の解析に、ほかの研究者の検証や反論が出るか。"
+    ]
+  }
+}
