@@ -1,0 +1,89 @@
+{
+  "episodeId": "wonder-08",
+  "sources": [
+    {
+      "key": "science-evo",
+      "title": "Science「Generative design of bacteriophages with genome language models」(2026-08-06)",
+      "url": "https://doi.org/10.1126/science.aec2657",
+      "accessed": "2026-12-31",
+      "chapter": 1
+    },
+    {
+      "key": "arc",
+      "title": "Arc Institute — 研究者の説明",
+      "url": "https://arcinstitute.org/news/hie-king-first-synthetic-phage",
+      "accessed": "2026-12-31",
+      "chapter": 3
+    },
+    {
+      "key": "pnas2003",
+      "title": "PNAS — ΦX174 の化学合成 (2003 年)",
+      "url": "https://doi.org/10.1073/pnas.2237126100",
+      "accessed": "2026-12-31",
+      "chapter": 2
+    },
+    {
+      "key": "crook",
+      "title": "bioRxiv — AI が書いたウイルスの再分析 (2026-06・査読前)",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.12.731871v1",
+      "accessed": "2026-12-31",
+      "chapter": 3
+    },
+    {
+      "key": "ieee",
+      "title": "IEEE Spectrum — AI が設計したウイルス (2026-08)",
+      "url": "https://spectrum.ieee.org/ai-designed-virus",
+      "accessed": "2026-12-31",
+      "chapter": 4
+    },
+    {
+      "key": "lancet",
+      "title": "The Lancet — 抗生物質が効かない細菌による死者の推計 (2022 年)",
+      "url": "https://www.thelancet.com/pdfs/journals/lancet/PIIS0140-6736(21)02724-0.pdf",
+      "accessed": "2026-12-31",
+      "chapter": 3
+    },
+    {
+      "key": "deccan",
+      "title": "Deccan Chronicle — ウールフソン氏の取材 (2026-02-20)",
+      "url": "https://www.deccanchronicle.com/books/can-build-the-human-genome-in-20-years-adrian-woolfson-1938610",
+      "accessed": "2026-12-31",
+      "chapter": 4
+    },
+    {
+      "key": "gen",
+      "title": "GEN — Genyro の共同創業者 (ウールフソン氏とヒー氏)",
+      "url": "https://www.genengnews.com/topics/artificial-intelligence/complex-dna-written-at-scale-genyro-licenses-caltechs-sidewinder/",
+      "accessed": "2026-12-31",
+      "chapter": 4
+    },
+    {
+      "key": "minimal",
+      "title": "Science — 一番小さい設計図の細菌 (2016 年)",
+      "url": "https://doi.org/10.1126/science.aad6253",
+      "accessed": "2026-12-31",
+      "chapter": 5
+    },
+    {
+      "key": "ecoli",
+      "title": "Science — 大腸菌の設計図 (1997 年)",
+      "url": "https://doi.org/10.1126/science.277.5331.1453",
+      "accessed": "2026-12-31",
+      "chapter": 5
+    },
+    {
+      "key": "human",
+      "title": "Science — 人の設計図 (2022 年)",
+      "url": "https://doi.org/10.1126/science.abj6987",
+      "accessed": "2026-12-31",
+      "chapter": 5
+    },
+    {
+      "key": "nstm6",
+      "title": "ホワイトハウス — DNA の注文の決まり (NSTM-6・2026-11-05)",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/11/NSTM-6-NASS-Policy.pdf",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    }
+  ]
+}
