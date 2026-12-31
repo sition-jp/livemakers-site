@@ -1,0 +1,75 @@
+{
+  "episodeId": "wonder-07",
+  "sources": [
+    {
+      "key": "officechai",
+      "title": "OfficeChai — インドの AI サミットでのハサビス氏の発言 (2026-02-20)",
+      "url": "https://officechai.com/ai/a-test-of-agi-could-be-if-a-system-trained-till-1911-data-could-discover-general-relativity-google-deepmind-ceo-demis-hassabis",
+      "accessed": "2026-12-29",
+      "chapter": 1
+    },
+    {
+      "key": "keating",
+      "title": "Brian Keating「The Artificial Einstein Test」",
+      "url": "https://keating.ai/einstein-test/",
+      "accessed": "2026-12-29",
+      "chapter": 4
+    },
+    {
+      "key": "mathshistory",
+      "title": "セント・アンドルーズ大学 数学史「General relativity」",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/General_relativity/",
+      "accessed": "2026-12-29",
+      "chapter": 2
+    },
+    {
+      "key": "mpg",
+      "title": "マックス・プランク協会 — 1919 年の日食 (2019-05-29)",
+      "url": "https://www.mpg.de/9244824/solar-eclipse-1919",
+      "accessed": "2026-12-29",
+      "chapter": 2
+    },
+    {
+      "key": "vulcan",
+      "title": "Wikipedia「Vulcan (hypothetical planet)」",
+      "url": "https://en.wikipedia.org/wiki/Vulcan_%28hypothetical_planet%29",
+      "accessed": "2026-12-29",
+      "chapter": 3
+    },
+    {
+      "key": "hla",
+      "title": "Michael Hla「Machina Mirabilis」(2026 年 3 月)",
+      "url": "https://michaelhla.com/blog/machina-mirabilis.html",
+      "accessed": "2026-12-29",
+      "chapter": 4
+    },
+    {
+      "key": "gpt1900",
+      "title": "GPT-1900 の公開資料 — 問題文・答え・採点の記録",
+      "url": "https://github.com/michaelhla/gpt1900",
+      "accessed": "2026-12-29",
+      "chapter": 4
+    },
+    {
+      "key": "daedalus",
+      "title": "Daedalus — ハサビス氏の対談 (2026-05-21 公開)",
+      "url": "https://www.amacad.org/publication/daedalus/ai-ultimate-tool-science-conversation-demis-hassabis",
+      "accessed": "2026-12-29",
+      "chapter": 5
+    },
+    {
+      "key": "typewriter",
+      "title": "TypewriterLM の論文 (arXiv 2606.02991)",
+      "url": "https://arxiv.org/abs/2606.02991",
+      "accessed": "2026-12-29",
+      "chapter": 5
+    },
+    {
+      "key": "geneva",
+      "title": "スイス連邦通信局 — ジュネーブ AI サミット 2027",
+      "url": "https://www.bakom.admin.ch/en/geneva-ai-summit-2027-international-summit-on-artificial-intelligence-in-geneva",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    }
+  ]
+}
