@@ -122,6 +122,18 @@ export default async function PrivacyPage({
         </p>
       </section>
 
+      {/* メルマガの案内は日本語のページだけに出る (lib/site.ts)。2027-01-01 田平氏 GO。 */}
+      {locale === "ja" && (
+        <section className="mb-12">
+          <h2 className="mb-4 text-2xl font-light tracking-title">
+            {t("newsletterTitle")}
+          </h2>
+          <p className="leading-relaxed text-text-secondary">
+            {t("newsletterBody")}
+          </p>
+        </section>
+      )}
+
       <SectionDivider />
 
       <section>
