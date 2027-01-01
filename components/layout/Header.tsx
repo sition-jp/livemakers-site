@@ -2,14 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { LogoMark } from "@/components/brand/LogoMark";
+import { MailIcon } from "@/components/brand/MailIcon";
 import { XIcon } from "@/components/brand/XIcon";
+import { YouTubeIcon } from "@/components/brand/YouTubeIcon";
 import { LogoColorBand } from "@/components/layout/LogoColorBand";
 import { SearchBar } from "@/components/search/SearchBar";
 import { SearchIcon } from "@/components/search/SearchIcon";
 import { buildFlatNav } from "@/lib/home/nav-model";
-import { X_HANDLE, X_PROFILE_URL } from "@/lib/site";
+import {
+  X_HANDLE,
+  X_PROFILE_URL,
+  newsletterSubscribeUrl,
+  youtubeSubscribeUrl,
+} from "@/lib/site";
 
 /**
  * ヘッダ 1 段目 (2026-08-14 田平氏指示で再構成):
@@ -25,8 +32,10 @@ import { X_HANDLE, X_PROFILE_URL } from "@/lib/site";
  * 検索 (2026-10-02 田平氏 GO): 🔍 ボタンは nav の外・右端 (スマホは ☰ の左)。
  * 押すか `/` キーでヘッダー直下に検索バーを開く。☰ パネルとは同時に開かない。
  * 公式 X (2026-10-12 田平氏 GO): 🔍 の左にアイコン。全幅で表示する。
+ * メルマガと YouTube の登録 (2027-01-01 田平氏 GO): X の左にアイコン。日本語だけ・全幅。
  */
 export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
+  const locale = useLocale();
   const t = useTranslations("nav");
   const tSearch = useTranslations("search");
   const tFollow = useTranslations("follow");
@@ -89,6 +98,29 @@ export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
               </Link>
             ))}
           </nav>
+
+          {locale === "ja" ? (
+            <>
+              <a
+                href={newsletterSubscribeUrl("header")}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={tFollow("newsletterLink")}
+                className="shrink-0 text-text-secondary hover:text-text-primary"
+              >
+                <MailIcon className="h-[18px] w-[18px]" />
+              </a>
+              <a
+                href={youtubeSubscribeUrl("header")}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={tFollow("youtubeLink")}
+                className="shrink-0 text-text-secondary hover:text-text-primary"
+              >
+                <YouTubeIcon className="h-[18px] w-[18px]" />
+              </a>
+            </>
+          ) : null}
 
           <a
             href={X_PROFILE_URL}

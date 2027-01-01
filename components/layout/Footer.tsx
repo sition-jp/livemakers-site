@@ -1,8 +1,16 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { MailIcon } from "@/components/brand/MailIcon";
 import { XIcon } from "@/components/brand/XIcon";
+import { YouTubeIcon } from "@/components/brand/YouTubeIcon";
 import { buildFlatNav } from "@/lib/home/nav-model";
-import { SITION_URL, X_HANDLE, X_PROFILE_URL } from "@/lib/site";
+import {
+  SITION_URL,
+  X_HANDLE,
+  X_PROFILE_URL,
+  newsletterSubscribeUrl,
+  youtubeSubscribeUrl,
+} from "@/lib/site";
 
 export function Footer({ futureAtlasNav }: { futureAtlasNav: boolean }) {
   const locale = useLocale();
@@ -51,8 +59,30 @@ export function Footer({ futureAtlasNav }: { futureAtlasNav: boolean }) {
             {t("operator")}
           </a>
         </nav>
-        {/* 公式 X (2026-10-12 田平氏 GO) */}
-        <div className="mb-6 flex justify-center">
+        {/* 公式 X (2026-10-12 田平氏 GO)・メルマガと YouTube の登録 (2027-01-01 田平氏 GO・日本語だけ) */}
+        <div className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
+          {locale === "ja" ? (
+            <>
+              <a
+                href={newsletterSubscribeUrl("footer")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 tracking-label text-text-secondary hover:text-text-primary"
+              >
+                <MailIcon className="h-3.5 w-3.5" />
+                {follow("newsletterLink")}
+              </a>
+              <a
+                href={youtubeSubscribeUrl("footer")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 tracking-label text-text-secondary hover:text-text-primary"
+              >
+                <YouTubeIcon className="h-3.5 w-3.5" />
+                {follow("youtubeLink")}
+              </a>
+            </>
+          ) : null}
           <a
             href={X_PROFILE_URL}
             target="_blank"

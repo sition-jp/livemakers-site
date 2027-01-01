@@ -229,7 +229,8 @@ describe("G44 gradient safety regression gates (page-wide, fail-closed)", () => 
     // 2026-12-24: 同じ段に「はじめての方へ」(/start) を 1 本
     const FOOTER_LEGAL_LINK_COUNT = 5;
     // 2026-10-12: 公式 X をヘッダー (アイコン) とフッターに 1 本ずつ
-    const SOCIAL_LINK_COUNT = 2;
+    // 2027-01-01: メルマガと YouTube の登録を、ヘッダーとフッターに 1 本ずつ (日本語だけ)
+    const SOCIAL_LINK_COUNT = 2 + 4;
     expect(chromeAnchors).toHaveLength(
       1 + flat.length + flat.length + FOOTER_LEGAL_LINK_COUNT + SOCIAL_LINK_COUNT,
     );
