@@ -381,17 +381,19 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("本編「お金の仕組みは、どう変わるのか」は第 47 回・7 章・YouTube 概要欄と同じ時刻・出典 16 件を持つ", () => {
+  it("本編「お金の仕組みは、どう変わるのか」は第 47 回・7 章・YouTube 概要欄と同じ時刻・出典 16 件を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("how-money-system-changes");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("restart-01");
     expect(video!.episodeNumber).toBe(47);
+    expect(video!.youtubeVideoId).toBe("_VF1Kj2YHBY");
     expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:17", "01:39", "03:02", "05:24", "07:26", "09:21"]);
     expect(video!.durationSeconds).toBe(12 * 60 + 33);
     expect(video!.sources).toHaveLength(16);
+    expect(getLatestPostedVideo()?.slug).toBe("how-money-system-changes");
   });
 
-  it("news-16 は第 46 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #16」を持ち、最新の投稿になる", () => {
+  it("news-16 は第 46 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #16」を持つ", () => {
     const video = getVideoBySlug("news-16-grok-claude-answers");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-16");
@@ -401,7 +403,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(8 * 60 + 16);
     expect(video!.sources).toHaveLength(7);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #16");
-    expect(getLatestPostedVideo()?.slug).toBe("news-16-grok-claude-answers");
   });
 
   it("news-15 は第 45 回・6 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #15」を持つ", () => {
