@@ -33,6 +33,7 @@ import {
  * 押すか `/` キーでヘッダー直下に検索バーを開く。☰ パネルとは同時に開かない。
  * 公式 X (2026-10-12 田平氏 GO): 🔍 の左にアイコン。全幅で表示する。
  * メルマガと YouTube の登録 (2027-01-01 田平氏 GO): X の左にアイコン。日本語だけ・全幅。
+ * 幅 360 未満は間隔を詰め、☰ が 2 行目に落ちないようにする。
  */
 export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
   const locale = useLocale();
@@ -69,7 +70,7 @@ export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
   return (
     <header className="sticky top-0 z-50 border-b border-border-primary bg-bg-primary/95 backdrop-blur">
       <LogoColorBand />
-      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6 sm:py-4">
+      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-3 gap-y-2 px-4 min-[360px]:gap-x-5 py-3 sm:px-6 sm:py-4">
         <Link
           href="/"
           aria-label="LIVEMAKERS"
@@ -82,7 +83,7 @@ export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
         {/* ナビ + 検索をひと塊で右寄せ。🔍 は nav の外だが同じ箱に入れ、ナビが
             ロゴの下へ回り込む幅 (≤1280px) でも 🔍 だけが次の行に落ちないようにする。
             スマホ (lg 未満) はナビが隠れ、🔍 が ☰ の左隣になる */}
-        <div className="ml-auto flex min-w-0 items-center gap-x-4">
+        <div className="ml-auto flex min-w-0 items-center gap-x-2.5 min-[360px]:gap-x-4">
           {/* フラット 1 列ナビ (lg 以上・右寄せ — 2026-08-14 田平氏指示) */}
           <nav
             className="hidden min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-1 lg:flex"

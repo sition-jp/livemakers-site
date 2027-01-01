@@ -81,7 +81,7 @@ export function SubscribeStrip({ copy }: { copy: SubscribeCopy }) {
   return (
     <aside
       data-subscribe="home"
-      aria-label={copy.newsletterTitle}
+      aria-label={`${copy.newsletterButton}・${copy.youtubeLink}`}
       className="flex flex-col gap-3 rounded-lg border border-border-primary bg-bg-secondary px-3 py-3 sm:flex-row sm:px-4 sm:items-center sm:justify-between sm:gap-6"
     >
       <p className="min-w-0 text-[13px] leading-snug text-text-secondary">
