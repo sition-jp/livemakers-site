@@ -5,6 +5,7 @@ import { Fragment } from "react";
 import { FeatureMastheadStack } from "@/components/features/FeatureCards";
 import { HomeComposition } from "@/components/home/HomeComposition";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
+import { SubscribeStrip } from "@/components/subscribe/SubscribePanels";
 import { buildFeaturePromos } from "@/lib/features/promo";
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { loadFutureAtlas } from "@/lib/future-atlas/load";
@@ -77,6 +78,7 @@ export default async function OverviewPage({
   );
 
   const tVideos = await getTranslations("videos");
+  const tFollow = await getTranslations("follow");
   const latestVideo = getLatestPostedVideo();
   const videoCard = latestVideo
     ? {
@@ -102,7 +104,7 @@ export default async function OverviewPage({
       {/* masthead は勾配台帳の対象外 (chrome 項 0) — data-ledger-group の
           外側・page 直下の全幅 header として描画する (G44 D8/P3-6)。 */}
       <header className="w-full">
-        <div className="mx-auto max-w-[1760px] px-4 pt-6 md:px-8">
+        <div className="mx-auto max-w-[1760px] px-4 pt-6 md:px-8 xl:flex xl:items-center xl:justify-between xl:gap-8">
           <div className="min-w-0">
             {/* 2026-10-12: 3 句 (見る・読む・描く) になり mobile で折り返すため、
                 句の途中では折らず区切り記号の直後だけで折る。split の奇数番は
@@ -131,6 +133,23 @@ export default async function OverviewPage({
               絵が小さい)。狭い画面だけ見出しの下に出す。2026-12-18 田平氏「2 つ並べて」:
               右の列と同じく有効な特集を全部並べる (以前は先頭の 1 つだけで、2 つ目が出なかった) */}
           <FeatureMastheadStack promos={featurePromos} />
+          {/* 2027-01-01 田平氏 GO: メルマガと YouTube の登録の細いカード (日本語だけ)。
+              広い画面 (xl) では見出しの右の空きに入れ、下の 3 列を押し下げない */}
+          {locale === "ja" ? (
+            <div className="mt-2 xl:mt-0 xl:shrink-0">
+              <SubscribeStrip
+                copy={{
+                  newsletterTitle: tFollow("newsletterTitle"),
+                  newsletterBody: tFollow("newsletterBody"),
+                  newsletterButton: tFollow("newsletterButton"),
+                  youtubeTitle: tFollow("youtubeTitle"),
+                  youtubeBody: tFollow("youtubeBody"),
+                  youtubeButton: tFollow("youtubeButton"),
+                  youtubeLink: tFollow("youtubeLink"),
+                }}
+              />
+            </div>
+          ) : null}
         </div>
       </header>
       <HomeComposition
