@@ -1,6 +1,6 @@
 {
   "marketCapAsOfJst": "2026-12-06",
-  "updatedJst": "2026-12-30",
+  "updatedJst": "2027-01-01",
   "chains": [
     {
       "key": "bitcoin",
@@ -1085,7 +1085,7 @@
         "Sui Network"
       ],
       "signature": {
-        "text": "標準は Ed25519 (公式ブログが「既存の鍵の種類」とする方式)。2026 年 12 月 9 日から、ポスト量子の ML-DSA-65 (NIST の標準署名) の口座署名もメインネットで使える。",
+        "text": "口座の標準は Ed25519 (公式ブログが「既存の鍵の種類」とする方式)。2026 年 12 月 9 日から、ポスト量子の ML-DSA-65 (NIST の標準署名) の口座署名もメインネットで使える。検証者がチェックポイント (取引の確定の記録) に付ける署名は、束ねた BLS 署名。",
         "sources": [
           {
             "url": "https://www.sui.io/blog/suis-post-quantum-signature-schemes",
@@ -1094,9 +1094,13 @@
           {
             "url": "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3",
             "labelJa": "Sui mainnet-v1.85.3 リリースノート (プロトコル版 145)"
+          },
+          {
+            "url": "https://docs.sui.io/develop/sui-architecture/checkpoint-verification",
+            "labelJa": "Sui 公式ドキュメント: チェックポイントの検証"
           }
         ],
-        "checkedJst": "2026-12-12"
+        "checkedJst": "2027-01-01"
       },
       "keyExposure": {
         "text": "公開鍵は最初の取引で永続的にチェーンへ公開される (公式ブログの説明)。",
@@ -1622,7 +1626,7 @@
         "stageScopeJa": "秘匿側の暗号化だけ"
       },
       "targetYear": {
-        "text": "公表なし。Midnight 自身の目標年は示されていない (記事は NIST の 2030・2035 年の期限を引用するだけ)。",
+        "text": "公表なし。Midnight 自身の目標年は示されていない。12/4 の公式記事が引用する NIST の 2030・2035 年は前倒し前の期限で、NIST は 12/30 に、384 ビット未満の楕円曲線を 2027 年末の後は新しい署名に使えなくすると改めた。",
         "sources": [
           {
             "url": "https://midnight.network/blog/the-post-quantum-clock-and-midnights-path",
@@ -1631,9 +1635,13 @@
           {
             "url": "https://midnight.network/roadmap",
             "labelJa": "Midnight ロードマップ"
+          },
+          {
+            "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines",
+            "labelJa": "NIST: 暗号方式の移行の期限 (2026-12-30 改定)"
           }
         ],
-        "checkedJst": "2026-12-20"
+        "checkedJst": "2027-01-01"
       },
       "decider": {
         "text": "改善提案 (MIP) は Proposed、Review、Accepted、Implemented の順に進み、Accepted への移行は投票の後に記録される (12/15 の投票で 6 件)。量子耐性の方式を誰が決めるかは公表なし。",
