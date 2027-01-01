@@ -1,0 +1,54 @@
+{
+  "episodeId": "news-19",
+  "sources": [
+    {
+      "key": "tesla-soccer",
+      "title": "Tesla — Optimus 第 3 世代のサッカーの映像 (X の投稿・2026年12月31日 米国時間)",
+      "url": "https://x.com/Tesla/status/2138683271575994818",
+      "accessed": "2027-01-01",
+      "chapter": 1
+    },
+    {
+      "key": "tesla-optimus-gen3",
+      "title": "Tesla — Optimus 第 3 世代の映像 (X の投稿・2026年12月31日 米国時間)",
+      "url": "https://x.com/Tesla/status/2138675713834365309",
+      "accessed": "2027-01-01",
+      "chapter": 3
+    },
+    {
+      "key": "tesla-q3-2026-call",
+      "title": "The Motley Fool — テスラ 2026年7〜9月期の決算説明会の書き起こし (2026年10月21日)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/",
+      "accessed": "2027-01-01",
+      "chapter": 1
+    },
+    {
+      "key": "tesla-q3-2026-update",
+      "title": "Tesla — 2026年7〜9月期の決算資料",
+      "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf",
+      "accessed": "2027-01-01",
+      "chapter": 4
+    },
+    {
+      "key": "techcrunch-2024",
+      "title": "TechCrunch — 2024年の発表会でのロボットの遠隔操作",
+      "url": "https://techcrunch.com/2024/10/14/tesla-optimus-bots-were-controlled-by-humans-during-the-we-robot-event/",
+      "accessed": "2027-01-01",
+      "chapter": 5
+    },
+    {
+      "key": "1x-delivery",
+      "title": "1X — 家庭用ロボットの引き渡しの状況",
+      "url": "https://www.1x.tech/discover/1x-delivery-update",
+      "accessed": "2027-01-01",
+      "chapter": 5
+    },
+    {
+      "key": "figure-loop",
+      "title": "Figure — 400 台のロボットで練習する施設 The Loop",
+      "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+      "accessed": "2027-01-01",
+      "chapter": 5
+    }
+  ]
+}
