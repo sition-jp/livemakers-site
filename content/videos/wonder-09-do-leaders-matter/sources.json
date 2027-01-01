@@ -1,0 +1,110 @@
+{
+  "episodeId": "wonder-09",
+  "sources": [
+    {
+      "key": "valuation",
+      "title": "StockAnalysis — エヌビディアの会社の値段の増え方 (2026-11-23)",
+      "url": "https://stockanalysis.com/news/nvidia-record-one-day-market-value-gain/",
+      "accessed": "2026-12-31",
+      "chapter": 1
+    },
+    {
+      "key": "jones-olken",
+      "title": "Jones・Olken「Do Leaders Matter?」— 任期中に亡くなった指導者の研究 (2005 年)",
+      "url": "https://www.kellogg.northwestern.edu/faculty/jones-ben/htm/LeadersPaper.pdf",
+      "accessed": "2026-12-31",
+      "chapter": 2
+    },
+    {
+      "key": "easterly-pennings",
+      "title": "Easterly・Pennings「Leader Value Added」— およそ 650 人の指導者の研究 (世界銀行・2020 年)",
+      "url": "https://documents1.worldbank.org/curated/en/787101587041484119/pdf/Leader-Value-Added-Assessing-the-Growth-Contribution-of-Individual-National-Leaders.pdf",
+      "accessed": "2026-12-31",
+      "chapter": 4
+    },
+    {
+      "key": "ucla",
+      "title": "UCLA — ジャレド・ダイアモンド氏の取材記事 (2026-10-06)",
+      "url": "https://newsroom.ucla.edu/magazine/jared-diamond-prophets-profits-coaches-kings-leaders-interview",
+      "accessed": "2026-12-31",
+      "chapter": 5
+    },
+    {
+      "key": "bennedsen",
+      "title": "Bennedsen ほか「Do CEOs Matter?」— デンマークの会社の研究 (2007 年)",
+      "url": "https://research-api.cbs.dk/ws/portalfiles/portal/59048411/wp13_2007.pdf",
+      "accessed": "2026-12-31",
+      "chapter": 5
+    },
+    {
+      "key": "harvard",
+      "title": "Harvard Law School Forum — 米国の会社 449 件の株の反応 (2023-10-24)",
+      "url": "https://corpgov.law.harvard.edu/2023/10/24/good-and-bad-ceos/",
+      "accessed": "2026-12-31",
+      "chapter": 5
+    },
+    {
+      "key": "van-ours",
+      "title": "van Ours・van Tuijl — オランダのサッカーの監督の研究 (2016 年・要約)",
+      "url": "https://pure.eur.nl/en/publications/in-season-head-coach-dismissals-and-the-performance-of-profession/",
+      "accessed": "2026-12-31",
+      "chapter": 5
+    },
+    {
+      "key": "nvda-1112",
+      "title": "NVIDIA — フアン氏の辞任と、初めての議長 (2026-11-12)",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    },
+    {
+      "key": "nvda-1123",
+      "title": "NVIDIA — フアン氏の復帰 (2026-11-23)",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    },
+    {
+      "key": "nvda-price",
+      "title": "StockAnalysis — エヌビディアの日ごとの終値",
+      "url": "https://stockanalysis.com/stocks/nvda/history/",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    },
+    {
+      "key": "smh-price",
+      "title": "StockAnalysis — 半導体株の投資信託 SMH の日ごとの終値",
+      "url": "https://stockanalysis.com/etf/smh/history/",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    },
+    {
+      "key": "reuters",
+      "title": "The Standard (ロイター) — 急な不在への備え (2026-12)",
+      "url": "https://www.thestandard.com.hk/world/article/352127/Nvidia-forms-interim-team-to-keep-firm-running-in-a-crisis-CEO-Huang-says",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    },
+    {
+      "key": "sp",
+      "title": "CNBC — S&P の格下げ (2026-12-22)",
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    },
+    {
+      "key": "nvda-1117",
+      "title": "NVIDIA — 8〜10 月期の決算と、次の四半期の見通し (2026-11-17)",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "accessed": "2026-12-31",
+      "chapter": 7
+    },
+    {
+      "key": "nvda-10q",
+      "title": "NVIDIA — 四半期報告書 (10-Q・2026-10-25 時点)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+      "accessed": "2026-12-31",
+      "chapter": 7
+    }
+  ]
+}
