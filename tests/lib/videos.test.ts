@@ -381,7 +381,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("本編「お金の仕組みは、どう変わるのか」は第 47 回・7 章・YouTube 概要欄と同じ時刻・出典 16 件を持ち、最新の投稿になる", () => {
+  it("本編「お金の仕組みは、どう変わるのか」は第 47 回・7 章・YouTube 概要欄と同じ時刻・出典 16 件を持つ", () => {
     const video = getVideoBySlug("how-money-system-changes");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("restart-01");
@@ -390,7 +390,19 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:17", "01:39", "03:02", "05:24", "07:26", "09:21"]);
     expect(video!.durationSeconds).toBe(12 * 60 + 33);
     expect(video!.sources).toHaveLength(16);
-    expect(getLatestPostedVideo()?.slug).toBe("how-money-system-changes");
+  });
+
+  it("news-18 は第 48 回・6 章・YouTube 概要欄と同じ時刻・出典 2 件・シリーズ「金融再起動 × 世界の転換 #17」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-18-bitcoin-first-back-to-back-down-years");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-18");
+    expect(video!.episodeNumber).toBe(48);
+    expect(video!.youtubeVideoId).toBe("9c3ijheS4wQ");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:40", "01:19", "03:19", "05:11", "06:24"]);
+    expect(video!.durationSeconds).toBe(8 * 60 + 21);
+    expect(video!.sources).toHaveLength(2);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #17");
+    expect(getLatestPostedVideo()?.slug).toBe("news-18-bitcoin-first-back-to-back-down-years");
   });
 
   it("news-16 は第 46 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #16」を持つ", () => {
