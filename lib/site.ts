@@ -44,6 +44,32 @@ export const X_FOLLOW_URL = `https://x.com/intent/follow?screen_name=${X_HANDLE}
 export const YOUTUBE_CHANNEL_URL = `https://www.youtube.com/@${X_HANDLE}`;
 
 /**
+ * メルマガ (Substack・毎週金曜・無料・2027-01-01 創刊) と YouTube の登録の案内。
+ * 2027-01-01 田平氏 GO。どちらも日本語だけなので、出すのも日本語のページだけ。
+ *
+ * 置き場所ごとに utm_campaign を変えてあり、どこから押されたかは GA4 の
+ * 「離脱クリック」(link_url) と Substack の流入元で見分ける。YouTube は utm を
+ * 使わないが、GA4 で見分けるために同じ印を付ける。
+ */
+export type SubscribePlace = "article" | "home" | "header" | "footer";
+
+export const NEWSLETTER_URL = "https://livemakers.substack.com";
+
+function subscribeParams(place: SubscribePlace): string {
+  return `utm_source=livemakers.com&utm_medium=site&utm_campaign=${place}`;
+}
+
+/** 押すとメールアドレスの入力欄だけの登録ページが開く。 */
+export function newsletterSubscribeUrl(place: SubscribePlace): string {
+  return `${NEWSLETTER_URL}/subscribe?${subscribeParams(place)}`;
+}
+
+/** 押すとチャンネル登録の確認が出る (YouTube にログイン中の場合)。 */
+export function youtubeSubscribeUrl(place: SubscribePlace): string {
+  return `${YOUTUBE_CHANNEL_URL}?sub_confirmation=1&${subscribeParams(place)}`;
+}
+
+/**
  * Google 検索の「優先ソース」(トップニュースで優先表示)。Google ニュースの
  * 媒体ページ (フォロー) は自動生成のみで、livemakers.com にはまだ無い
  * (2026-10-12 実測) ため、こちらを使う。スクリプトが無くても開ける直リンク。

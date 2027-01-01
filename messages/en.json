@@ -188,7 +188,15 @@
     "body": "New articles are announced on X. Add LiveMakers as a preferred source on Google Search to see more of our stories in Top Stories.",
     "xButton": "Follow @{handle}",
     "googleButton": "Add as a preferred source on Google",
-    "xProfile": "LiveMakers on X (@{handle})"
+    "xProfile": "LiveMakers on X (@{handle})",
+    "newsletterTitle": "A free newsletter, every Friday (in Japanese)",
+    "newsletterBody": "One development that caught our eye, explained slowly.",
+    "newsletterButton": "Get the free newsletter",
+    "newsletterLink": "Get the free newsletter (Fridays, in Japanese)",
+    "youtubeTitle": "Also on YouTube (in Japanese)",
+    "youtubeBody": "Videos that explain money and the world with diagrams and words.",
+    "youtubeButton": "Subscribe",
+    "youtubeLink": "Subscribe on YouTube"
   },
   "overview": {
     "tagline": "The financial reboot: reading the next finance, rebuilt by crypto, AI, quantum, and synthetic biology.",

@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useEffect, type MouseEvent } from "react";
 
 import { XIcon } from "@/components/brand/XIcon";
+import { SubscribePanels, type SubscribeCopy } from "@/components/subscribe/SubscribePanels";
 import { GOOGLE_PREFERRED_SOURCE_URL, X_FOLLOW_URL } from "@/lib/site";
 
 /**
@@ -14,6 +15,9 @@ import { GOOGLE_PREFERRED_SOURCE_URL, X_FOLLOW_URL } from "@/lib/site";
  * サイト側で描く。自動モードは読み込み時にあったボタンしか描かず、記事間を
  * クライアント遷移すると消えるため。スクリプトが使えない間は直リンクのまま
  * 動く (登録後に記事へ戻る導線だけがスクリプト経由の利点)。
+ *
+ * 2027-01-01 田平氏 GO: 日本語の記事では、メルマガと YouTube の登録を上に大きく
+ * 出し、X と Google はその下に小さく置く (subscribe を渡したとき)。
  */
 
 const PREFERRED_SOURCE_SCRIPT = "https://news.google.com/swg/js/v1/publisher.js";
@@ -50,7 +54,18 @@ function GoogleIcon({ className }: { className?: string }) {
 const BUTTON_CLASS =
   "inline-flex items-center justify-center gap-2 rounded-full border border-border-primary bg-bg-primary px-4 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-bg-tertiary";
 
-export function FollowBox({ copy }: { copy: FollowBoxCopy }) {
+const SMALL_BUTTON_CLASS =
+  "inline-flex items-center justify-center gap-1.5 rounded-full border border-border-primary bg-bg-primary px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-bg-tertiary hover:text-text-primary";
+
+export function FollowBox({
+  copy,
+  subscribe = null,
+}: {
+  copy: FollowBoxCopy;
+  subscribe?: SubscribeCopy | null;
+}) {
+  const buttonClass = subscribe ? SMALL_BUTTON_CLASS : BUTTON_CLASS;
+  const iconClass = subscribe ? "h-3.5 w-3.5" : "h-4 w-4";
   useEffect(() => {
     const host = window as unknown as { PREFERRED_SOURCE?: PreferredSourceQueue };
     host.PREFERRED_SOURCE = host.PREFERRED_SOURCE ?? [];
@@ -74,16 +89,21 @@ export function FollowBox({ copy }: { copy: FollowBoxCopy }) {
       aria-label={copy.heading}
       className="mt-10 rounded-lg border border-border-primary bg-bg-secondary p-5"
     >
+      {subscribe ? (
+        <div className="mb-5">
+          <SubscribePanels copy={subscribe} />
+        </div>
+      ) : null}
       <p className="text-sm font-bold text-text-primary">{copy.heading}</p>
       <p className="mt-1 text-[13px] leading-relaxed text-text-secondary">{copy.body}</p>
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className={subscribe ? "mt-3 flex flex-wrap gap-2" : "mt-4 flex flex-wrap gap-3"}>
         <a
           href={X_FOLLOW_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className={BUTTON_CLASS}
+          className={buttonClass}
         >
-          <XIcon className="h-4 w-4" />
+          <XIcon className={iconClass} />
           {copy.xButton}
         </a>
         <a
@@ -91,9 +111,9 @@ export function FollowBox({ copy }: { copy: FollowBoxCopy }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={onPreferredSourceClick}
-          className={BUTTON_CLASS}
+          className={buttonClass}
         >
-          <GoogleIcon className="h-4 w-4" />
+          <GoogleIcon className={iconClass} />
           {copy.googleButton}
         </a>
       </div>

@@ -188,7 +188,15 @@
     "body": "新しい記事は X でお知らせしています。Google 検索の優先ソースに追加すると、トップニュースで LiveMakers の記事が表示されやすくなります。",
     "xButton": "@{handle} をフォロー",
     "googleButton": "Google の優先ソースに追加",
-    "xProfile": "LiveMakers の X（@{handle}）"
+    "xProfile": "LiveMakers の X（@{handle}）",
+    "newsletterTitle": "毎週金曜、無料で届くメルマガ",
+    "newsletterBody": "いちばん気になった動きを 1 つ選んで、ゆっくり読み解きます。",
+    "newsletterButton": "メルマガに無料で登録",
+    "newsletterLink": "メルマガに無料で登録（毎週金曜）",
+    "youtubeTitle": "YouTube でも配信中",
+    "youtubeBody": "お金と世界の仕組みを、図と言葉でほどく解説動画です。",
+    "youtubeButton": "チャンネル登録",
+    "youtubeLink": "YouTube でチャンネル登録"
   },
   "overview": {
     "tagline": "金融再起動 — 暗号資産・AI・量子・合成生物が作り直す、次の金融を読む。",

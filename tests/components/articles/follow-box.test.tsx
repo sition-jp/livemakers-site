@@ -71,6 +71,35 @@ describe("FollowBox (記事末のフォロー枠)", () => {
     expect(event.defaultPrevented).toBe(true);
   });
 
+  it("puts the newsletter and YouTube sign-up above X and Google when given (2027-01-01)", () => {
+    const { container } = render(
+      <FollowBox
+        copy={COPY}
+        subscribe={{
+          newsletterTitle: ja.follow.newsletterTitle,
+          newsletterBody: ja.follow.newsletterBody,
+          newsletterButton: ja.follow.newsletterButton,
+          youtubeTitle: ja.follow.youtubeTitle,
+          youtubeBody: ja.follow.youtubeBody,
+          youtubeButton: ja.follow.youtubeButton,
+          youtubeLink: ja.follow.youtubeLink,
+        }}
+      />,
+    );
+    expect([...container.querySelectorAll("a")].map((link) => link.getAttribute("href"))).toEqual([
+      "https://livemakers.substack.com/subscribe?utm_source=livemakers.com&utm_medium=site&utm_campaign=article",
+      "https://www.youtube.com/@LiveMakersCom?sub_confirmation=1&utm_source=livemakers.com&utm_medium=site&utm_campaign=article",
+      "https://x.com/intent/follow?screen_name=LiveMakersCom",
+      "https://www.google.com/preferences/source?q=livemakers.com",
+    ]);
+  });
+
+  it("shows only X and Google without the sign-up copy (English pages)", () => {
+    const { container } = renderBox();
+    expect(container.querySelector("[data-subscribe]")).toBeNull();
+    expect(container.querySelectorAll("a")).toHaveLength(2);
+  });
+
   it("keeps modifier clicks as plain links (new-tab intent)", () => {
     const addPreferredSource = vi.fn();
     (window as unknown as { PREFERRED_SOURCE: PreferredSourceQueue }).PREFERRED_SOURCE = {
