@@ -381,7 +381,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("wonder-06 は第 51 回・7 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「未来の謎解き #6」を持ち、最新の投稿になる", () => {
+  it("wonder-06 は第 51 回・7 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「未来の謎解き #6」を持つ", () => {
     const video = getVideoBySlug("quantum-money-banknote");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-06");
@@ -399,7 +399,19 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(12 * 60 + 39);
     expect(video!.sources).toHaveLength(4);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #6");
-    expect(getLatestPostedVideo()?.slug).toBe("quantum-money-banknote");
+  });
+
+  it("news-20 は第 52 回・6 章・YouTube 概要欄と同じ時刻・出典 9 件・シリーズ「金融再起動 × 世界の転換 #20」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-20-math-grand-unified-theory-anonymous-proof");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-20");
+    expect(video!.episodeNumber).toBe(52);
+    expect(video!.youtubeVideoId).toBe("74qv8ch8cDQ");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:41", "01:19", "03:17", "05:42", "08:37"]);
+    expect(video!.durationSeconds).toBe(11 * 60 + 15);
+    expect(video!.sources).toHaveLength(9);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #20");
+    expect(getLatestPostedVideo()?.slug).toBe("news-20-math-grand-unified-theory-anonymous-proof");
   });
 
   it("本編「お金の仕組みは、どう変わるのか」は第 47 回・7 章・YouTube 概要欄と同じ時刻・出典 16 件を持つ", () => {

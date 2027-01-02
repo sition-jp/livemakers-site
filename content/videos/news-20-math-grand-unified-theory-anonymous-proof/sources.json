@@ -1,0 +1,68 @@
+{
+  "episodeId": "news-20",
+  "sources": [
+    {
+      "key": "mit-gln",
+      "title": "MIT サザーランド氏 — 1,816 万行のコードの検査の結果 (2027年1月1日更新)",
+      "url": "https://math.mit.edu/~drew/gln/",
+      "accessed": "2027-01-02",
+      "chapter": 4
+    },
+    {
+      "key": "constantterm-gln",
+      "title": "GitHub — 匿名の作者が公開したコード (2026年12月29日)",
+      "url": "https://github.com/constantterm/gln",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "rubinstein-overview",
+      "title": "ルービンスタイン氏 (ウォータールー大学) — 対象の範囲の案内",
+      "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-overview.pdf",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "scientific-american",
+      "title": "Scientific American — 匿名の証明と構想の歴史 (2026年12月29日)",
+      "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "erdos-124",
+      "title": "Erdős Problems — 124 番の掲示板",
+      "url": "https://www.erdosproblems.com/forum/thread/124",
+      "accessed": "2027-01-02",
+      "chapter": 4
+    },
+    {
+      "key": "lubotzky-expander",
+      "title": "ルボツキー氏 — 少ない線でよくつながる網の論文 (2011年)",
+      "url": "https://arxiv.org/abs/1105.2389",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    },
+    {
+      "key": "plus-number-theory",
+      "title": "Plus Magazine — 素数の研究が「役に立たない」と言われた話",
+      "url": "https://plus.maths.org/content/node/6725",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    },
+    {
+      "key": "plus-rsa",
+      "title": "Plus Magazine — カードの番号と、素数で作る錠",
+      "url": "https://plus.maths.org/content/safety-numbers",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    },
+    {
+      "key": "raum-notes",
+      "title": "ラウム氏 (チャルマース工科大学) — 29 個の問題文を読み解いた資料 (文章は AI・2026年12月30日)",
+      "url": "https://hexagonmath.org/2612.12112v1",
+      "accessed": "2027-01-02",
+      "chapter": 6
+    }
+  ]
+}
