@@ -1,0 +1,71 @@
+{
+  "slug": "news-17-grok-5-path-to-number-one",
+  "episodeId": "news-17",
+  "episodeNumber": 50,
+  "series": {
+    "id": "financial-reboot",
+    "number": 19
+  },
+  "titleJa": "Grok 5は世界一？",
+  "subtitleJa": "独立評価では4位、マスク氏は「1位への道」｜金融再起動 × 世界の転換 #19",
+  "excerptJa": "マスク氏は新しい AI「Grok 5」で、1 位への道がはっきり見えたと書いた。外の会社の総合点では 60 点で 4 位、自社の試験では首位。点数と費用を同じ表から数え直し、だれが何で測った 1 位なのかを、ものさしの競技場でたどる。",
+  "durationSeconds": 541,
+  "asOfDate": "2027-01-02",
+  "publishedAtJst": "2027-01-02T11:49:00+09:00",
+  "youtubeVideoId": "qpBD_GxSmYo",
+  "eyecatch": {
+    "src": "/thumbnails/video-news-17-grok-5-path-to-number-one.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "動画のサムネイル。大きな字で「Grok 5 本当に1位？」、左上に「マスク氏『道が見えた』」の札。水色の背景の右で、巻き尺の頭をした審判のキャラクターが、1 と書いた黄色い旗のさおをにぎっている"
+  },
+  "relatedArticles": [
+    {
+      "titleJa": "SpaceX の AI 部門、Grok 5 の試験版を公開 自社の比較表で総合 3 番手",
+      "href": "/articles/signal-20270101-29b32faf",
+      "family": "signal"
+    },
+    {
+      "titleJa": "マスク氏、次の AI を「Grok 5」と命名 予告の 4.8 の扱いは不明",
+      "href": "/articles/signal-20270101-bd1cb946",
+      "family": "signal"
+    },
+    {
+      "titleJa": "Grok 4.8 と中国勢の AI、大きくせずに計算の繰り返しで賢く",
+      "href": "/articles/deep-dive-20261228-63cd5876",
+      "family": "deep-dive"
+    }
+  ],
+  "chapters": [
+    {
+      "start": "00:00",
+      "title": "1位への道が、見えた",
+      "summaryJa": "マスク氏は Grok 5 について、1 位への道がはっきり見えたと書いた。先に答えを言うと、外の会社の総合点では 60 点で、いまは 4 位。ところが、1 位になる測り方もある。"
+    },
+    {
+      "start": "00:26",
+      "title": "Grok 5は、世界一？",
+      "summaryJa": "何が起きたか、どうしてこうなったか、暮らしへの影響、次に見る所の順で進む。比べる相手の Claude を使って作った動画なので、勝ちも負けも同じ表から数える。"
+    },
+    {
+      "start": "01:07",
+      "title": "何が起きたか｜34点から、60点へ",
+      "summaryJa": "Opus 5.6 が 65 点、Fable 5.2 が 62 点、Astra が 61 点、Grok 5 が 60 点。会社ごとなら 3 番目になる。一つ前の Grok は 34 点で、3 か月あまりで先頭の集団に追いついた。"
+    },
+    {
+      "start": "03:03",
+      "title": "どうしてこうなったか｜ものさしを、替えてみる",
+      "summaryJa": "SpaceX とテスラの試験では Grok 5 が首位。ただし、マスク氏の会社の中の試験だ。発表の 19 の試験で単独の首位は九つ、Claude の Opus 5.6 とは 7 勝 7 敗。得意な仕事がちがう。"
+    },
+    {
+      "start": "04:59",
+      "title": "暮らしへの影響｜安いは、本当か",
+      "summaryJa": "同じ試験を 1 問解く費用は、Grok 5 が約 480 円、Opus 5.6 は深さの設定で約 360 円から約 1,900 円。いつも頼む仕事を一つ決めて、二つの AI に同じように頼むと、自分のものさしができる。"
+    },
+    {
+      "start": "06:45",
+      "title": "次に見る所｜倍の大きさの、次のGrok",
+      "summaryJa": "倍の大きさの次のモデルが育っている。見るのは、だれでも使える日、外の人による確かめ、ベータのあとの値段。LiveMakers は、3 月 31 日までに Grok が総合点で単独の 1 位になることはないと読む。4 月に答え合わせをする。"
+    }
+  ]
+}

@@ -404,7 +404,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #17");
   });
 
-  it("news-19 は第 49 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #18」を持ち、最新の投稿になる", () => {
+  it("news-19 は第 49 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #18」を持つ", () => {
     const video = getVideoBySlug("news-19-tesla-optimus-retries-by-itself");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-19");
@@ -414,7 +414,19 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(6 * 60 + 24);
     expect(video!.sources).toHaveLength(7);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #18");
-    expect(getLatestPostedVideo()?.slug).toBe("news-19-tesla-optimus-retries-by-itself");
+  });
+
+  it("news-17 は第 50 回・6 章・YouTube 概要欄と同じ時刻・出典 6 件・シリーズ「金融再起動 × 世界の転換 #19」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("news-17-grok-5-path-to-number-one");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-17");
+    expect(video!.episodeNumber).toBe(50);
+    expect(video!.youtubeVideoId).toBe("qpBD_GxSmYo");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:26", "01:07", "03:03", "04:59", "06:45"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 1);
+    expect(video!.sources).toHaveLength(6);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #19");
+    expect(getLatestPostedVideo()?.slug).toBe("news-17-grok-5-path-to-number-one");
   });
 
   it("news-16 は第 46 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #16」を持つ", () => {

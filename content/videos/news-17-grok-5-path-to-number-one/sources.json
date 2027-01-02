@@ -1,0 +1,47 @@
+{
+  "episodeId": "news-17",
+  "sources": [
+    {
+      "key": "artificial-analysis-models",
+      "title": "Artificial Analysis — AI モデルの総合点と 1 問の費用の一覧",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "accessed": "2027-01-02",
+      "chapter": 1
+    },
+    {
+      "key": "spacexsi-grok-5",
+      "title": "SpaceXSI — Grok 5 の発表と 19 項目の比較表 (2026年12月31日)",
+      "url": "https://spacexsi.com/news/grok-5",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "musk-path-to-1",
+      "title": "イーロン・マスク氏 — 「1 位への道」の投稿 (X・2027年1月1日 日本時間)",
+      "url": "https://x.com/elonmusk/status/2138741044728733747",
+      "accessed": "2027-01-01",
+      "chapter": 1
+    },
+    {
+      "key": "grok-5-beta",
+      "title": "Grok — Grok 5 ベータの案内のページ",
+      "url": "https://grok.com/grok-5-beta",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "aa-opus-5-6",
+      "title": "Artificial Analysis — Claude Opus 5.6 の設定ごとの点数と費用",
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    },
+    {
+      "key": "latent-space-grok-5",
+      "title": "Latent Space — Grok 5 の試験の読み方と次のモデルの進み具合",
+      "url": "https://latent.space/p/ainews-grok-5/",
+      "accessed": "2027-01-01",
+      "chapter": 4
+    }
+  ]
+}
