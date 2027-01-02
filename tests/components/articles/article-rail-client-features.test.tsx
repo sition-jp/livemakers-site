@@ -9,7 +9,7 @@ import {
 } from "@/components/articles/ArticleRailClient";
 import { buildTestSeriesRailCopy } from "@/components/articles/SeriesRail";
 import type { ArticleMeta } from "@/lib/articles/article-model";
-import { buildFeaturePromos, type FeaturePromo } from "@/lib/features/promo";
+import { buildFeaturePlacement, buildFeaturePromos, type FeaturePromo } from "@/lib/features/promo";
 
 vi.mock("@/i18n/navigation", () => ({
   Link: ({
@@ -75,6 +75,18 @@ describe("記事のページの右の列の特集 (2026-12-07 田平氏: 2 つ�
       "/features/quantum-crypto",
       "/features/2027-prophecy",
     ]);
+  });
+
+  it("棚にある特集の記事を読んでいるときは、その特集を一番上へ出し、残りを棚に出す", async () => {
+    const { top, shelf } = buildFeaturePlacement({
+      articles: [],
+      locale: "ja",
+      now: new Date("2027-01-12T00:00:00Z"),
+    });
+    stubFeed({ articles: [], surfacePublished: false, features: top, featureShelf: shelf, feature: null });
+    expect(await railHrefs({ preferFeatureSlug: "quantum-crypto" })).toEqual(["/features/quantum-crypto"]);
+    const items = [...document.querySelectorAll("[data-feature-shelf-item]")];
+    expect(items.map((item) => item.getAttribute("data-feature-shelf-item"))).toEqual(["2027-prophecy"]);
   });
 
   it("古い形 (feature 1 つ) の応答でも 1 つ出す", async () => {

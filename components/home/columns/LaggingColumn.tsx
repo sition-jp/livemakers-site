@@ -13,7 +13,7 @@ import {
   LaneValuesModule,
   Mkt12TilesModule,
 } from "../SplitModuleBodies";
-import { FeatureRailCard } from "@/components/features/FeatureCards";
+import { FeatureRailCard, FeatureShelf } from "@/components/features/FeatureCards";
 import { VideoRailCard } from "@/components/videos/VideoRailCard";
 
 const REGION = "lagging" satisfies GradientRegion;
@@ -44,6 +44,7 @@ export type LaggingColumnProps = Pick<
   | "videoCard"
   | "latestVideoRows"
   | "featurePromos"
+  | "featureShelf"
   | "snapshot"
   | "coreCells"
   | "laneCells"
@@ -60,6 +61,7 @@ export function LaggingColumn({
   videoCard = null,
   latestVideoRows = null,
   featurePromos = [],
+  featureShelf = [],
   snapshot,
   coreCells,
   laneCells,
@@ -142,6 +144,9 @@ export function LaggingColumn({
             />
           </div>
         );
+      case "feature-shelf":
+        // 2027-01-02 田平氏 GO: 一番上の期間を終えた特集 (無ければ枠ごと隠す)
+        return <FeatureShelf promos={featureShelf} />;
       case "latest-articles":
         return (
           <LatestArticlesCard
@@ -198,7 +203,8 @@ export function LaggingColumn({
       ) : null}
       {modules.map((module) =>
         module === "turning-point-reserved" ||
-        (module === "video" && !videoCard) ? (
+        (module === "video" && !videoCard) ||
+        (module === "feature-shelf" && featureShelf.length === 0) ? (
           <div
             key={module}
             data-column-module={module}

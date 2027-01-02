@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { FeatureRailCard } from "@/components/features/FeatureCards";
+import { FeatureRailCard, FeatureShelf } from "@/components/features/FeatureCards";
 import { LatestArticlesCard } from "@/components/home/LatestArticlesCard";
 import { VideoRailCard } from "@/components/videos/VideoRailCard";
 import type { LatestArticlesRailData } from "@/lib/articles/latest-articles-rail";
@@ -11,7 +11,7 @@ import type { LatestArticlesRailData } from "@/lib/articles/latest-articles-rail
  * 寸法は記事詳細の右レール (max-w 1200 / 右 360px) と揃える。lg 未満は本体の下へ回る。
  * 行は LatestArticlesCard 側で indexNav (data-index-nav) 付き = 索引扱い。
  * 右の列の並び = 最新の動画 (2026-12-07 田平氏 GO・記事のページと同じく一番上) →
- * 特集のカード → 最新の記事。
+ * 特集のカード → 「特集」の棚 (2027-01-02) → 最新の記事。
  */
 export function LatestArticlesRailLayout({
   rail,
@@ -41,6 +41,11 @@ export function LatestArticlesRailLayout({
             <FeatureRailCard promo={promo} />
           </div>
         ))}
+        {rail.featureShelf && rail.featureShelf.length > 0 ? (
+          <div className="mb-6">
+            <FeatureShelf promos={rail.featureShelf} />
+          </div>
+        ) : null}
         <LatestArticlesCard articles={rail.articles} copy={rail.copy} videos={rail.videos} />
       </aside>
     </div>

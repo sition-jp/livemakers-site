@@ -10,15 +10,17 @@ import {
   FeatureMastheadCard,
   FeatureMastheadStack,
   FeatureRailCard,
+  FeatureShelf,
 } from "@/components/features/FeatureCards";
 import { HomeComposition } from "@/components/home/HomeComposition";
 import { buildHomeCompositionProps } from "@/lib/home/build-home-props";
 import { buildTestHomeCopy } from "@/lib/home/home-copy";
 import {
+  buildFeaturePlacement,
   buildFeaturePromo,
   buildFeaturePromos,
   featureProgressLabelJa,
-  preferFeaturePromo,
+  preferFeaturePlacement,
   type FeaturePromo,
 } from "@/lib/features/promo";
 import { isAllowedChromeRoute } from "@/lib/livemakers-terminal-preview/public-topology";
@@ -155,14 +157,87 @@ describe("buildFeaturePromos (2026-12-07 田平氏: 2 つまで並べる)", () =
     expect(featureProgressLabelJa(quantum)).toBe("19 チェーンの状況表を公開中");
   });
 
-  it("preferFeaturePromo はその特集だけを先頭へ動かす (無ければそのまま)", () => {
-    const both = buildFeaturePromos({ articles: ARTICLES, locale: "ja", now: AFTER_QUANTUM });
-    expect(slugs(preferFeaturePromo(both, "quantum-crypto"))).toEqual([
-      "quantum-crypto",
-      "2027-prophecy",
+});
+
+describe("特集の置き場所: 一番上と棚 (2027-01-02 田平氏 GO)", () => {
+  const LAST_DAY = new Date("2027-01-11T14:59:00Z"); // 1/11 23:59 JST
+  const MOVED = new Date("2027-01-11T15:00:00Z"); // 1/12 00:00 JST
+  const place = (now: Date, options: { locale?: string; exceptSlug?: string } = {}) =>
+    buildFeaturePlacement({ articles: ARTICLES, locale: "ja", now, ...options });
+  const slugs = ({ top, shelf }: { top: FeaturePromo[]; shelf: FeaturePromo[] }) => ({
+    top: top.map((item) => item.slug),
+    shelf: shelf.map((item) => item.slug),
+  });
+
+  it("1/11 までは 2 つとも一番上・1/12 からは 2 つとも棚・その後も棚に残る", () => {
+    expect(slugs(place(LAST_DAY))).toEqual({ top: ["quantum-crypto", "2027-prophecy"], shelf: [] });
+    const moved = { top: [], shelf: ["quantum-crypto", "2027-prophecy"] };
+    expect(slugs(place(MOVED))).toEqual(moved);
+    expect(slugs(place(new Date("2028-01-01T00:00:00Z")))).toEqual(moved);
+  });
+
+  it("入口の期間が始まる前の特集は棚にも出さない・英語では両方空・特集のページ自身は出さない", () => {
+    expect(slugs(place(new Date("2026-12-05T00:00:00Z")))).toEqual({
+      top: ["2027-prophecy"],
+      shelf: [],
+    });
+    expect(place(MOVED, { locale: "en" })).toEqual({ top: [], shelf: [] });
+    expect(slugs(place(MOVED, { exceptSlug: "quantum-crypto" }))).toEqual({
+      top: [],
+      shelf: ["2027-prophecy"],
+    });
+  });
+
+  it("読んでいる記事の特集は棚から一番上へ・あふれた特集は棚へ・どれも 1 回だけ出る", () => {
+    expect(slugs(preferFeaturePlacement(place(MOVED), "2027-prophecy"))).toEqual({
+      top: ["2027-prophecy"],
+      shelf: ["quantum-crypto"],
+    });
+    expect(slugs(preferFeaturePlacement(place(LAST_DAY), "2027-prophecy"))).toEqual({
+      top: ["2027-prophecy", "quantum-crypto"],
+      shelf: [],
+    });
+    const named = (slug: string): FeaturePromo => ({ ...promo(), slug });
+    const full = { top: [named("a"), named("b")], shelf: [named("c"), named("d")] };
+    expect(slugs(preferFeaturePlacement(full, "d"))).toEqual({ top: ["d", "a"], shelf: ["b", "c"] });
+    expect(slugs(preferFeaturePlacement(full, null))).toEqual({ top: ["a", "b"], shelf: ["c", "d"] });
+    expect(slugs(preferFeaturePlacement(full, "none"))).toEqual({ top: ["a", "b"], shelf: ["c", "d"] });
+  });
+
+  it("予定日がすべて過ぎた特集は、渡された記事に回が無くても「まもなく」と出さない", () => {
+    const { shelf } = buildFeaturePlacement({ articles: [], locale: "ja", now: MOVED });
+    expect(shelf.map(featureProgressLabelJa)).toEqual(["19 チェーンの状況表を公開中", "全 20 本"]);
+    // 最後の予定日 (12/20) のうちはまだ「まもなく」
+    const before = buildFeaturePromos({ articles: [], locale: "ja", now: new Date("2026-12-20T14:59:00Z") });
+    expect(featureProgressLabelJa(before[0]!)).toBe("全 20 本・まもなく");
+  });
+
+  it("棚は小さな絵と題の行で特集のページへ飛び、一覧へのリンクを持つ・空なら枠ごと出さない", () => {
+    const { container } = render(<FeatureShelf promos={place(MOVED).shelf} />);
+    const shelf = container.querySelector("[data-feature-shelf]")!;
+    expect(shelf.hasAttribute("data-index-nav")).toBe(true);
+    expect([...shelf.querySelectorAll("a")].map((link) => link.getAttribute("href"))).toEqual([
+      "/features",
+      "/features/quantum-crypto",
+      "/features/2027-prophecy",
     ]);
-    expect(slugs(preferFeaturePromo(both, null))).toEqual(["2027-prophecy", "quantum-crypto"]);
-    expect(slugs(preferFeaturePromo(both, "none"))).toEqual(["2027-prophecy", "quantum-crypto"]);
+    expect(shelf.querySelector("img")?.getAttribute("src")).toBe("/features/quantum-crypto/thumb.jpg");
+    expect(render(<FeatureShelf promos={[]} />).container.querySelector("[data-feature-shelf]")).toBeNull();
+  });
+
+  it("記事の右の列では、金融再起動の現在地の次・最新の記事の直前に出る", () => {
+    const { container } = render(
+      <SeriesRail
+        articles={[]}
+        current={null}
+        surfacePublished={false}
+        copy={buildTestSeriesRailCopy()}
+        featureShelf={place(MOVED).shelf}
+      />,
+    );
+    const shelf = container.querySelector("[data-feature-shelf]")!;
+    expect(shelf.previousElementSibling?.getAttribute("data-rail-section")).toBe("restart-map");
+    expect(shelf.nextElementSibling?.getAttribute("data-rail-section")).toBe("latest-articles");
   });
 });
 

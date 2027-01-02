@@ -12,7 +12,7 @@ import {
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { selectLatestArticles } from "@/lib/articles/latest-articles";
 import { resolveTodayJst } from "@/lib/home/resolve-today";
-import { buildFeaturePromos, type FeaturePromo } from "@/lib/features/promo";
+import { buildFeaturePlacement, type FeaturePromo } from "@/lib/features/promo";
 import { getLatestPostedVideo, getPostedVideoCards } from "@/lib/videos";
 import type { VideoRailCardProps } from "@/components/videos/VideoRailCard";
 
@@ -23,6 +23,8 @@ export interface LatestArticlesRailData {
   videos: LatestVideoRows;
   /** 右の列の上の特集のカード (2026-12-01 田平氏 GO・12/7 から 2 つまで・期間の外・日本語以外では空) */
   features?: FeaturePromo[];
+  /** 「特集」の棚 (2027-01-02 田平氏 GO・「最新の記事」のすぐ上) */
+  featureShelf?: FeaturePromo[];
   /**
    * 右の列の一番上の「最新の動画」(2026-12-07 田平氏 GO・記事のページと同じ位置)。
    * YouTube に上がった回が無いとき・動画の一覧のページでは null
@@ -59,6 +61,11 @@ export async function loadLatestArticlesRail({
   ) as Record<ArticleFamily, string>;
 
   const latestVideo = showVideo ? getLatestPostedVideo() : null;
+  const placement = buildFeaturePlacement({
+    articles: catalogArticles,
+    locale,
+    exceptSlug: exceptFeatureSlug,
+  });
 
   return {
     articles: selectLatestArticles(
@@ -73,7 +80,8 @@ export async function loadLatestArticlesRail({
           watchLabel: tVideos("railWatch"),
         }
       : null,
-    features: buildFeaturePromos({ articles: catalogArticles, locale, exceptSlug: exceptFeatureSlug }),
+    features: placement.top,
+    featureShelf: placement.shelf,
     copy: {
       title: tHome("gradient.latestTitle"),
       familyLabels,

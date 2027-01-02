@@ -47,7 +47,7 @@ describe("gradient ledger", () => {
     // (最新の記事の後) へ (mkt12-tiles-mobile / lane-values-mobile・PC は中央の列のまま)。
     expect(REGION_MODULES.lagging).toEqual([
       "deep-dive", "atlas-entry", "mkt12-weekend", "weekly-brief", "restart-map", "video", "event-risk-mobile",
-      "latest-articles", "mkt12-tiles-mobile", "lane-values-mobile", "turning-point-reserved",
+      "feature-shelf", "latest-articles", "mkt12-tiles-mobile", "lane-values-mobile", "turning-point-reserved",
     ]);
   });
   it("marks index-nav modules (dedup-exempt)", () => {

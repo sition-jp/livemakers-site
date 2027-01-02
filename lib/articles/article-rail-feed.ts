@@ -20,6 +20,8 @@ export type ArticleRailFeed = {
   surfacePublished: boolean;
   /** 右の列の上の特集のカード (2026-12-07 から 2 つまで)。日本語の記事のページだけで出す */
   features?: FeaturePromo[];
+  /** 「特集」の棚 (2027-01-02 から)。日本語の記事のページだけで出す */
+  featureShelf?: FeaturePromo[];
   /** 12/7 より前の形 (先頭の 1 つ)。古い記事のページの読み込みのために残す */
   feature?: FeaturePromo | null;
 };

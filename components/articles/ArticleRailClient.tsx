@@ -9,7 +9,11 @@ import type { VideoRailCardProps } from "@/components/videos/VideoRailCard";
 import type { ArticleFamily, ArticleMeta } from "@/lib/articles/article-model";
 import { isArticleRailFeed, type ArticleRailFeed } from "@/lib/articles/article-rail-feed";
 import { getRelatedArticles } from "@/lib/articles/related";
-import { preferFeaturePromo, type FeaturePromo } from "@/lib/features/promo";
+import {
+  preferFeaturePlacement,
+  type FeaturePlacement,
+  type FeaturePromo,
+} from "@/lib/features/promo";
 
 export const ARTICLE_RAIL_ENDPOINT = "/api/article-rail";
 
@@ -66,7 +70,7 @@ export function ArticleSeriesRailClient({
   copy: SeriesRailCopy;
   /** 特集のカードを出すか (日本語の記事のページだけ・2026-12-01) */
   showFeature?: boolean;
-  /** この記事が属する特集 (先頭に並べる・2026-12-07) */
+  /** この記事が属する特集 (先頭に並べる・2026-12-07。棚にあっても上へ出す・2027-01-02) */
   preferFeatureSlug?: string | null;
   relatedVideo?: Omit<VideoRailCardProps, "placement"> | null;
   latestVideo?: Omit<VideoRailCardProps, "placement"> | null;
@@ -89,6 +93,9 @@ export function ArticleSeriesRailClient({
       </aside>
     );
   }
+  const placement = showFeature
+    ? preferFeaturePlacement(feedPlacement(feed), preferFeatureSlug)
+    : { top: [], shelf: [] };
   return (
     <SeriesRail
       articles={feed.articles}
@@ -98,15 +105,17 @@ export function ArticleSeriesRailClient({
       relatedVideo={relatedVideo}
       latestVideo={latestVideo}
       latestVideoRows={latestVideoRows}
-      features={showFeature ? preferFeaturePromo(feedFeatures(feed), preferFeatureSlug) : []}
+      features={placement.top}
+      featureShelf={placement.shelf}
     />
   );
 }
 
-/** 応答の特集のカード (新しい形 features・無ければ古い形 feature・形が違うものは捨てる) */
-function feedFeatures(feed: ArticleRailFeed): FeaturePromo[] {
-  const list: unknown[] = Array.isArray(feed.features) ? feed.features : [feed.feature];
-  return list.filter(isFeaturePromo);
+/** 応答の特集 (新しい形 features・無ければ古い形 feature。棚は 2027-01-02 から・形が違うものは捨てる) */
+function feedPlacement(feed: ArticleRailFeed): FeaturePlacement {
+  const top: unknown[] = Array.isArray(feed.features) ? feed.features : [feed.feature];
+  const shelf: unknown[] = Array.isArray(feed.featureShelf) ? feed.featureShelf : [];
+  return { top: top.filter(isFeaturePromo), shelf: shelf.filter(isFeaturePromo) };
 }
 
 /** /api/article-rail の特集のカード (古い応答には無い・形が違えば出さない) */
