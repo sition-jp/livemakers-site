@@ -1,0 +1,73 @@
+{
+  "sessionId": "2027-01-02-europe-bridge",
+  "date": "2027-01-02",
+  "sessionSlug": "europe-bridge",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2027-01-02-europe-bridge",
+  "canonicalArticleUrl": "/sessions/2027-01-02-europe-bridge",
+  "publishedAt": "2027-01-03T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20270102_1203_de087dd4",
+  "asOfJst": "2027-01-02T12:03:34+09:00",
+  "focusInstruments": [
+    "eur_usd",
+    "us10y"
+  ],
+  "titleJa": "Europe Bridge Terminal — 1月2日 12:03 JST",
+  "bullets": [
+    "EUR/USD（perp） 1.0546 → 1.0542（-0.04%）",
+    "変動幅上位: WTI（perp） +7.4% / BTC/USD -4.4%"
+  ],
+  "editorial": {
+    "digestId": "dig_20270102_1245_cac3e94c",
+    "crawlAnchorJst": "2027-01-02T12:03:00+09:00",
+    "writtenAtJst": "2027-01-02T12:45:02+09:00",
+    "lead": "株式市場が閉じた元日に、米国とイスラエルがイランへの攻撃を再開した。値段が先に動いたのは、休みの無いビットコインと原油の先物である。米国の議会は 3 日に民主党が主導する体制へ替わり、戦争の権限がその最初の争点になる。攻撃がどこまで続くかは、日本時間 23 時の会見が最初の手がかりだ。",
+    "items": [
+      {
+        "headline": "米国とイスラエル、イランへの大規模な攻撃を再開",
+        "sourceUrl": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+        "note": "軍の司令官、ミサイルの発射拠点、防空網が最初の標的になった。トランプ氏は、地域のエネルギー設備を攻撃すればイランの設備を破壊すると警告した。"
+      },
+      {
+        "headline": "イランの最高指導者モジタバ師も標的と報道、生死は不明",
+        "sourceUrl": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations"
+      },
+      {
+        "headline": "米国防長官らの会見は日本時間 2 日 23 時",
+        "sourceUrl": "https://x.com/WhiteHouse/status/2139187390711578984",
+        "note": "トランプ氏も出席する。攻撃の範囲と、いつまで続けるかが最初の確認点になる。"
+      },
+      {
+        "headline": "トランプ氏、イランが米国の都市への化学攻撃を計画と主張",
+        "sourceUrl": "https://www.washingtontimes.com/news/2027/jan/1/aerosolized-fentanyl-attack-trump-says-intel-shows-iranian-plots-hit/",
+        "note": "攻撃の根拠として機密情報の解除を表明した。主張の裏付けは、まだ第三者が確かめていない。"
+      },
+      {
+        "headline": "米下院の民主党、戦争権限とカナダ関税の採決を早期に計画",
+        "sourceUrl": "https://www.politico.com/news/2027/01/01/house-democrats-rules-first-bills-01232379",
+        "note": "次の下院議長ジェフリーズ氏は、イランでの戦争を終わらせる拘束力のある法案を来週前半に進めると表明した。"
+      },
+      {
+        "headline": "英国、イランの大使館から職員を退避",
+        "sourceUrl": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html"
+      },
+      {
+        "headline": "韓国のデジタル資産基本法、2026 年内に成立せず",
+        "sourceUrl": "https://www.theblock.co/news/regulation/2027-01-01-south-koreas-landmark-crypto-bill-stuck-in-limbo-456105",
+        "note": "取引所の大株主の持ち分を 20% に抑える案と、ウォン建てステーブルコインの発行で銀行に過半の出資を求める案が争点になっている。"
+      },
+      {
+        "headline": "Cardano の Indigo、ドル連動通貨 iUSD を借りる金利を引き下げ",
+        "sourceUrl": "https://x.com/Indigo_protocol/status/2139098741428850740",
+        "note": "ADA を担保にすると年 7.5% から 5% に、NIGHT では 10% から 7.5% に下がった。"
+      }
+    ],
+    "watch": [
+      "日本時間 2 日 23 時の会見で、攻撃の期間と次の標的がどう説明されるか",
+      "イランの報復が、湾岸の石油設備とホルムズ海峡の航行に及ぶか",
+      "4 日に再開する株式市場が、休みの間の原油高をどう織り込むか"
+    ]
+  }
+}
