@@ -3,11 +3,12 @@ import type { ReactNode } from "react";
 import { buildAtlasEntry } from "@/lib/home/atlas-entry";
 import { moduleClassName, type GradientRegion } from "@/lib/home/gradient-ledger";
 import { orderLaggingModules } from "@/lib/home/lagging-order";
-import { restartStageSummary } from "@/lib/restart-map/stages";
+import { restartStageLine } from "@/lib/restart-map/stages";
 import type { HomeCompositionProps } from "../HomeComposition";
 import { EventRiskModule } from "../EventRiskModule";
 import { IndexEntryCard } from "../IndexEntryCard";
 import { LatestArticlesCard } from "../LatestArticlesCard";
+import { RestartBoardRows } from "../RestartBoardRows";
 import {
   DeepDiveModule,
   LaneValuesModule,
@@ -52,7 +53,7 @@ export type LaggingColumnProps = Pick<
   | "alt20"
   | "mkt12Provenance"
 > &
-  Partial<Pick<HomeCompositionProps, "heatmap">>;
+  Partial<Pick<HomeCompositionProps, "heatmap" | "restartBoard">>;
 
 export function LaggingColumn({
   slots,
@@ -69,6 +70,7 @@ export function LaggingColumn({
   alt20,
   mkt12Provenance,
   heatmap = null,
+  restartBoard = null,
 }: LaggingColumnProps) {
   const atlas = buildAtlasEntry(surfacePublished, slots.atlasLatest);
   const indexCopy = { familyLabels: copy.familyLabels };
@@ -125,9 +127,10 @@ export function LaggingColumn({
             copy={indexCopy}
             stageLine={
               slots.restartMapLatest
-                ? restartStageSummary(slots.restartMapLatest.articleId)
+                ? restartStageLine(slots.restartMapLatest, restartBoard?.stagesByIssue)
                 : null
             }
+            footer={restartBoard ? <RestartBoardRows rows={restartBoard.rows} /> : null}
           />
         );
       case "video":

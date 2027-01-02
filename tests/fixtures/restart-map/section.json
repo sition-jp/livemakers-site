@@ -1,0 +1,37 @@
+{
+    "schemaVersion": "livemakers_restart_v0.1",
+    "rows": [
+        {
+            "key": "net_interest_receipts",
+            "value": "20.10%",
+            "asOf": "2026-11-30",
+            "checkedOn": "2027-01-02"
+        },
+        {
+            "key": "standing_repo_week_peak",
+            "value": "205",
+            "asOf": "2026-12-31",
+            "checkedOn": "2027-01-02"
+        },
+        {
+            "key": "stablecoin_m2",
+            "value": "1.18%",
+            "asOf": "2027-01-01",
+            "checkedOn": "2027-01-02"
+        }
+    ],
+    "stages": [
+        {
+            "issue": 1,
+            "stages": {
+                "payments": 1,
+                "reserves": 2,
+                "legacy_stress": 3,
+                "tokenization": 2,
+                "off_bank": 2,
+                "institutions": 2,
+                "machine_economy": 1
+            }
+        }
+    ]
+}

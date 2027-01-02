@@ -153,6 +153,8 @@ describe("home catalog overlay (P2-LVM-HOME-G1)", () => {
       // recentClosed / recentClosedProvenance を追加 (切替中の埋め草)。
       "recentClosed",
       "recentClosedProvenance",
+      // 2027-01-02: 金融再起動の現在地の枠 (配信の restart・無ければ null)
+      "restartBoard",
       "schedule",
       "sessionProvenance",
       "slots",

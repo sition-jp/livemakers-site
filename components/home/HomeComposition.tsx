@@ -58,6 +58,7 @@ export function HomeComposition({
   laneProvenance,
   alt20,
   heatmap,
+  restartBoard,
   mkt12Provenance,
   sessionProvenance,
   copy,
@@ -124,6 +125,7 @@ export function HomeComposition({
           alt20={alt20}
           mkt12Provenance={mkt12Provenance}
           heatmap={heatmap}
+          restartBoard={restartBoard}
         />
       </div>
     </div>

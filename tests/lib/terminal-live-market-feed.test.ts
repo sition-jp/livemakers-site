@@ -1697,3 +1697,16 @@ describe("landmark section", () => {
     expect(mapTerminalFeed(v01)?.landmark ?? null).toBeNull();
   });
 });
+
+describe("restart section", () => {
+  const restart = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "tests/fixtures/restart-map/section.json"), "utf8"),
+  );
+
+  it("maps a valid restart section and drops only it when malformed", () => {
+    expect(mapTerminalFeed({ ...sampleHomeV03(), restart })?.restart?.rows).toHaveLength(3);
+    const feed = mapTerminalFeed({ ...sampleHomeV03(), restart: { ...restart, extra: 1 } });
+    expect(feed).not.toBeNull();
+    expect(feed?.restart).toBeNull();
+  });
+});

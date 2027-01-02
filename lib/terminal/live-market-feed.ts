@@ -17,6 +17,7 @@ import type {
 import { findLiveTokenViolations, matchesTerm } from "@/lib/home/matches-term";
 import { mapLandmarkMeter, type LandmarkMeterData } from "@/lib/landmark/meter-feed";
 import type { ProvenanceState } from "@/lib/provenance/window-provenance";
+import { mapRestartBoard, type RestartBoard } from "@/lib/restart-map/board-feed";
 import type { FocusSeries } from "@/lib/sessions/focus-series";
 import {
   SessionMetaSchema,
@@ -1097,6 +1098,7 @@ export interface LiveMarketData {
   alt20: Alt20Data | null;
   heatmap: HeatmapData | null;
   landmark: LandmarkMeterData | null;
+  restart: RestartBoard | null;
 }
 
 /** "2026-07-04T07:30:00+09:00" → "2026-07-04 07:30 JST"; bare dates pass through. */
@@ -1337,6 +1339,13 @@ export function mapTerminalFeed(payload: unknown): LiveMarketData | null {
       schemaVersion === TERMINAL_FEED_SCHEMA_V03 ||
       schemaVersion === TERMINAL_FEED_SCHEMA_V04
         ? mapLandmarkMeter((parsed.data as Record<string, unknown>).landmark)
+        : null,
+    // 2027-01-02: 金融再起動の現在地の枠 (lib/restart-map/board-feed.ts)
+    restart:
+      schemaVersion === TERMINAL_FEED_SCHEMA_V02 ||
+      schemaVersion === TERMINAL_FEED_SCHEMA_V03 ||
+      schemaVersion === TERMINAL_FEED_SCHEMA_V04
+        ? mapRestartBoard((parsed.data as Record<string, unknown>).restart)
         : null,
   };
 }
