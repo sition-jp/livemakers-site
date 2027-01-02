@@ -381,6 +381,27 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
+  it("wonder-06 は第 51 回・7 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「未来の謎解き #6」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("quantum-money-banknote");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("wonder-06");
+    expect(video!.episodeNumber).toBe(51);
+    expect(video!.youtubeVideoId).toBe("6qByXEnalxo");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
+      "00:00",
+      "00:42",
+      "02:21",
+      "04:24",
+      "06:02",
+      "07:46",
+      "09:57",
+    ]);
+    expect(video!.durationSeconds).toBe(12 * 60 + 39);
+    expect(video!.sources).toHaveLength(4);
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #6");
+    expect(getLatestPostedVideo()?.slug).toBe("quantum-money-banknote");
+  });
+
   it("本編「お金の仕組みは、どう変わるのか」は第 47 回・7 章・YouTube 概要欄と同じ時刻・出典 16 件を持つ", () => {
     const video = getVideoBySlug("how-money-system-changes");
     expect(video).not.toBeNull();
@@ -416,7 +437,7 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #18");
   });
 
-  it("news-17 は第 50 回・6 章・YouTube 概要欄と同じ時刻・出典 6 件・シリーズ「金融再起動 × 世界の転換 #19」を持ち、最新の投稿になる", () => {
+  it("news-17 は第 50 回・6 章・YouTube 概要欄と同じ時刻・出典 6 件・シリーズ「金融再起動 × 世界の転換 #19」を持つ", () => {
     const video = getVideoBySlug("news-17-grok-5-path-to-number-one");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-17");
@@ -426,7 +447,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 1);
     expect(video!.sources).toHaveLength(6);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #19");
-    expect(getLatestPostedVideo()?.slug).toBe("news-17-grok-5-path-to-number-one");
   });
 
   it("news-16 は第 46 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #16」を持つ", () => {

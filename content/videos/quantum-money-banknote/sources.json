@@ -1,0 +1,33 @@
+{
+  "episodeId": "wonder-06",
+  "sources": [
+    {
+      "key": "snb",
+      "title": "Hänggi, Moser — SNB Working Paper 2026-15「Beyond post-quantum cryptography: How to issue central bank quantum currency (CBQC)」(2026-12-28)",
+      "url": "https://www.snb.ch/en/publications/research/working-papers/2026/working_paper_2026_15",
+      "accessed": "2026-12-29",
+      "chapter": 1
+    },
+    {
+      "key": "memory",
+      "title": "量子の記憶を使った実験 (Science Advances 2025)",
+      "url": "https://arxiv.org/abs/2504.00094",
+      "accessed": "2026-12-29",
+      "chapter": 1
+    },
+    {
+      "key": "payment",
+      "title": "量子の光を使った支払いの実験 (Nature Communications 2023)",
+      "url": "https://arxiv.org/abs/2305.14504",
+      "accessed": "2026-12-29",
+      "chapter": 6
+    },
+    {
+      "key": "hslu",
+      "title": "ルツェルン応用科学芸術大学 — 共同研究のページ (2026-05-16 の保存版)",
+      "url": "https://web.archive.org/web/20260516113708/https://www.hslu.ch/en/lucerne-university-of-applied-sciences-and-arts/research/projects/detail/?pid=7191",
+      "accessed": "2026-12-29",
+      "chapter": 7
+    }
+  ]
+}
