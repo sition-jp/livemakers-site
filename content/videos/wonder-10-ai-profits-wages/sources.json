@@ -1,0 +1,103 @@
+{
+  "episodeId": "wonder-10",
+  "sources": [
+    {
+      "key": "bls-prod2",
+      "title": "米国労働統計局 — 生産性と費用 2026 年 7〜9 月期・改定 (2026-12-08)",
+      "url": "https://www.bls.gov/news.release/prod2.nr0.htm",
+      "accessed": "2027-01-01",
+      "chapter": 1
+    },
+    {
+      "key": "bls-long",
+      "title": "米国労働統計局 — 主要部門の労働生産性の長い記録 (表計算ファイル)",
+      "url": "https://www.bls.gov/web/prod2/labor-productivity-major-sectors.xlsx",
+      "accessed": "2027-01-01",
+      "chapter": 2
+    },
+    {
+      "key": "acemoglu-johnson",
+      "title": "Acemoglu・Johnson — リカードと手織り職人の論文 (2024 年)",
+      "url": "https://shapingwork.mit.edu/wp-content/uploads/2024/04/Acemoglu_Johnson_April-2024.pdf",
+      "accessed": "2027-01-01",
+      "chapter": 3
+    },
+    {
+      "key": "kline",
+      "title": "Kline ほか — 特許のもうけと給料の研究 (2019 年)",
+      "url": "https://www.nber.org/papers/w25245",
+      "accessed": "2027-01-01",
+      "chapter": 4
+    },
+    {
+      "key": "humlum",
+      "title": "Humlum・Vestergaard — デンマークの AI チャットと賃金の研究 (2026 年 3 月改訂)",
+      "url": "https://www.nber.org/papers/w33777",
+      "accessed": "2027-01-01",
+      "chapter": 5
+    },
+    {
+      "key": "azar",
+      "title": "Azar ほか — 米国の生成 AI と賃金の研究 (2026 年 8 月)",
+      "url": "https://cz.cerge-ei.cz/pdf/events/papers/ssrn-5842084.pdf",
+      "accessed": "2027-01-01",
+      "chapter": 5
+    },
+    {
+      "key": "anthropic",
+      "title": "Anthropic — 経済指数の報告 (2026 年 12 月)",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "accessed": "2027-01-01",
+      "chapter": 5
+    },
+    {
+      "key": "acemoglu-autor-johnson",
+      "title": "Acemoglu・Autor・Johnson — 技術の五つの分け方 (2026 年 2 月)",
+      "url": "https://www.nber.org/papers/w34854",
+      "accessed": "2027-01-01",
+      "chapter": 6
+    },
+    {
+      "key": "eggleston",
+      "title": "Eggleston ほか — 日本の介護施設のロボットの研究 (2021 年)",
+      "url": "https://www.nber.org/papers/w28322",
+      "accessed": "2027-01-01",
+      "chapter": 6
+    },
+    {
+      "key": "cowen",
+      "title": "Conversations with Tyler — コーエン氏とアセモグル氏の対談 (2026 年 8 月)",
+      "url": "https://conversationswithtyler.com/episodes/daron-acemoglu-2/",
+      "accessed": "2027-01-01",
+      "chapter": 6
+    },
+    {
+      "key": "mcginnis",
+      "title": "Econlib — マクギニス氏の書評 (2026 年 9 月)",
+      "url": "https://www.econlib.org/the-economist-who-forgot-economics",
+      "accessed": "2027-01-01",
+      "chapter": 6
+    },
+    {
+      "key": "mof",
+      "title": "財務省 — 年次別法人企業統計調査 2025 年度",
+      "url": "https://www.mof.go.jp/pri/reference/ssc/results/r7.pdf",
+      "accessed": "2027-01-01",
+      "chapter": 7
+    },
+    {
+      "key": "mhlw",
+      "title": "厚生労働省 — 毎月勤労統計調査 2026 年 10 月分 確報",
+      "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2610r/dl/pdf2610r.pdf",
+      "accessed": "2027-01-01",
+      "chapter": 7
+    },
+    {
+      "key": "keidanren",
+      "title": "共同通信 (熊本日日新聞) — 経団連の指針の骨子案 (2026-09-02)",
+      "url": "https://kumanichi.com/articles/2031872",
+      "accessed": "2027-01-01",
+      "chapter": 7
+    }
+  ]
+}
