@@ -1,0 +1,105 @@
+{
+  "sessionId": "2027-01-02-global-close",
+  "date": "2027-01-02",
+  "sessionSlug": "global-close",
+  "liveStatus": "closed",
+  "articleStatus": "published",
+  "currentUrl": "/sessions/2027-01-02-global-close",
+  "canonicalArticleUrl": "/sessions/2027-01-02-global-close",
+  "publishedAt": "2027-01-03T02:30:05+09:00",
+  "publishLogId": null,
+  "packetId": "sess_20270102_2303_a032cd8a",
+  "asOfJst": "2027-01-02T23:03:04+09:00",
+  "focusInstruments": [
+    "btc_usd",
+    "gold"
+  ],
+  "titleJa": "Global Close / Frontier Terminal — 1月2日 23:03 JST",
+  "bullets": [
+    "BTC/USD $49,514 → $46,897（-5.29%）",
+    "変動幅上位: WTI（perp） +13.2% / ETH/USD -6.0%"
+  ],
+  "editorial": {
+    "digestId": "dig_20270102_2338_a1b3b774",
+    "crawlAnchorJst": "2027-01-02T23:03:00+09:00",
+    "writtenAtJst": "2027-01-02T23:38:09+09:00",
+    "lead": "イラン攻撃の再開から 1 日、焦点は攻撃の規模から根拠へ移った。米政府は機密の文書を公開し、トランプ氏が会見に立ったが、その中身への評価は割れている。日本では高市首相が、湾岸の国々への渡航中止勧告を出す方針を示した。暗号資産では、イーサリアムが量子対策の鍵の登録を前に、穴を探す懸賞を 5 倍に引き上げた。",
+    "items": [
+      {
+        "headline": "トランプ氏がイラン攻撃の会見、日本時間 2 日夜にフロリダの邸宅で開始",
+        "sourceUrl": "https://www.npr.org/2027/01/02/nx-s1-6099132/trump-iran-attacks-news-conference",
+        "note": "国防長官や統合参謀本部議長、情報機関のトップが同席した。トランプ氏は、機密の情報から、行動する義務があったと説明している。"
+      },
+      {
+        "headline": "ホワイトハウス、イランの海外での攻撃計画とする文書を公開",
+        "sourceUrl": "https://www.foxnews.com/politics/white-house-declassifies-documents-detailing-irans-alleged-global-terror-plots",
+        "note": "機密を解除した文書で、米政府の主張にあたる。"
+      },
+      {
+        "headline": "公開された機密情報は攻撃の根拠を十分に支えていない、とガーディアン",
+        "sourceUrl": "https://www.theguardian.com/us-news/2027/jan/02/white-house-intelligence-release-trump-attack-iran",
+        "note": "同じ文書への評価は割れている。"
+      },
+      {
+        "headline": "高市首相がイラン情勢で会見、湾岸諸国に渡航中止勧告を出す方針",
+        "sourceUrl": "https://www.kantei.go.jp/jp/105/statement/2027/0102kaiken.html",
+        "note": "この会見の時点で、日本人の被害の情報には接していないと述べた。燃料の補助など、エネルギーの対応は機動的に行うとした。"
+      },
+      {
+        "headline": "イーサリアム財団、量子対策の署名の穴に最大 500 万ドルの懸賞",
+        "sourceUrl": "https://thedefiant.io/news/security/ethereum-raises-post-quantum-bug-bounty-cap-to-5-million",
+        "note": "通常の 5 倍で、遅くとも 1 月 7 日まで。検証者が新しい鍵を登録する契約も対象に入る。"
+      },
+      {
+        "headline": "World の関連会社、WLD を担保にした借り入れなどで 2,550 万ドルを調達",
+        "sourceUrl": "https://thedefiant.io/news/tokens/world-assets-raises-25-5m-with-wld-backed-loan-token-sales",
+        "note": "約 1.16 億枚の WLD を担保に 1,200 万ドルを借り、残りは 3 回の相対取引で集めた。"
+      },
+      {
+        "headline": "中国の AI 法案、無料で公開する開発者を賠償責任から外す条文",
+        "sourceUrl": "https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability/",
+        "note": "機能と安全上の危険を公に説明することなどが条件になる。意見の募集は 1 月 29 日まで。"
+      },
+      {
+        "headline": "Google DeepMind、AI エージェントの操作を実行前に点検する仕組み",
+        "sourceUrl": "https://the-decoder.com/developers-keep-rubber-stamping-requests-from-ai-agents-so-google-is-automating-the-checks/",
+        "note": "同社の試験では、攻撃の成功が AI だけの監視の約 4 分の 1 に減った。何回かに分けた攻撃には、まだ弱い。"
+      },
+      {
+        "headline": "OpenAI、AI の集団に課題を与えず数学を研究させているとの報道",
+        "sourceUrl": "https://the-decoder.com/openai-reportedly-lets-ai-agents-research-math-and-computer-science-without-fixed-goals/",
+        "note": "ニューヨーク・タイムズの報道を The Decoder が伝えた。"
+      },
+      {
+        "headline": "株式トークンの xStocks、保有者が 100 万人に達したと発表",
+        "sourceUrl": "https://x.com/solana/status/2139362611624087794",
+        "note": "保有者の多い 10 銘柄のうち 6 つは Solana の上にあるという。"
+      },
+      {
+        "headline": "暗号資産の法整備に関わったルミス米上院議員、退任のあいさつ",
+        "sourceUrl": "https://x.com/SenLummis/status/2139361082011742263",
+        "note": "地元ワイオミング州の人々に感謝を伝えた。"
+      },
+      {
+        "headline": "Cardano の代表「CryptoCrow」、任された票が約 3.1 億 ADA に",
+        "sourceUrl": "https://songmarketcap.com/cardanonews/crypto-crow-rises-to-no-2-in-cardano-governance",
+        "note": "チェーンのデータでも約 3.1 億 ADA を確認できる。"
+      },
+      {
+        "headline": "Cardano の PALM、ステーキングの流出について調査報告を公開",
+        "sourceUrl": "https://x.com/palmeconomy/status/2139338574025691414",
+        "note": "流出の影響と、取り戻す作業の今の状況を載せたという。"
+      },
+      {
+        "headline": "Cardano の財布 VESPR、散らばった資産を数回の操作で整理できる版",
+        "sourceUrl": "https://x.com/vesprwallet/status/2139311116039970934",
+        "note": "送金する前の点検も厳しくした。"
+      }
+    ],
+    "watch": [
+      "日本時間 3 日: トランプ氏の会見の全容。作戦の期間と、ホルムズ海峡の船の安全をどう説明したか",
+      "日本時間 4 日未明: 米国の新しい議会が開会。民主党が戦争を止める法案をいつ採決にかけるか",
+      "1 月 7 日: イーサリアムの懸賞の期限。鍵を登録する契約がそれより早く本番に置かれるか"
+    ]
+  }
+}
