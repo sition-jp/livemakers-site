@@ -75,6 +75,13 @@ export const EARLIER_EPISODES: Record<VideoSeriesId, readonly string[]> = {
   "quantum-crypto": [],
 };
 
+/**
+ * どのシリーズにも入れない単独の回。動画の一覧には出て、シリーズの一覧には出ない。
+ * restart-01 = 「金融再起動とは何か」に 1 本で答える本編 (第 1 回の作り直し・2027-01-01)。
+ * 新しい作り方の回なので「シリーズを始める前の回」(EARLIER_EPISODES) には入れない。
+ */
+export const STANDALONE_EPISODES: readonly string[] = ["restart-01"];
+
 export interface VideoSeriesRef {
   id: VideoSeriesId;
   number: number;

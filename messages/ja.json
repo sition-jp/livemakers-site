@@ -8,7 +8,6 @@
     "about": "About",
     "futureAtlas": "未来アトラス",
     "snapshot": "SNAPSHOT",
-    "stage": "ベータ版",
     "articlesGroup": "記事",
     "menu": "メニュー",
     "dailyIntel": "Daily Intel",
@@ -189,7 +188,15 @@
     "body": "新しい記事は X でお知らせしています。Google 検索の優先ソースに追加すると、トップニュースで LiveMakers の記事が表示されやすくなります。",
     "xButton": "@{handle} をフォロー",
     "googleButton": "Google の優先ソースに追加",
-    "xProfile": "LiveMakers の X（@{handle}）"
+    "xProfile": "LiveMakers の X（@{handle}）",
+    "newsletterTitle": "毎週金曜、無料で届くメルマガ",
+    "newsletterBody": "いちばん気になった動きを 1 つ選んで、ゆっくり読み解きます。",
+    "newsletterButton": "メルマガに無料で登録",
+    "newsletterLink": "メルマガに無料で登録（毎週金曜）",
+    "youtubeTitle": "YouTube でも配信中",
+    "youtubeBody": "お金と世界の仕組みを、図と言葉でほどく解説動画です。",
+    "youtubeButton": "チャンネル登録",
+    "youtubeLink": "YouTube でチャンネル登録"
   },
   "overview": {
     "tagline": "金融再起動 — 暗号資産・AI・量子・合成生物が作り直す、次の金融を読む。",
@@ -1572,6 +1579,8 @@
     "cookieBody": "本サイトで使う Cookie は、上記の Google Analytics によるアクセス解析のためのものだけです。広告を目的とした Cookie は使用していません。",
     "embedsTitle": "外部サービスの埋め込み",
     "embedsBody": "記事内に、X の投稿、YouTube の動画、出典ページの紹介画像を表示することがあります。これらはご利用のブラウザが各サービス (X・YouTube・出典元のサイト) から直接読み込むため、その際に IP アドレスや User-Agent などが各サービスへ送られます。YouTube の動画はプライバシー強化モード (youtube-nocookie.com) で埋め込んでおり、再生した場合は YouTube のプライバシーポリシーが適用されます。各サービスでの情報の取り扱いは、それぞれのプライバシーポリシーをご確認ください。",
+    "newsletterTitle": "メルマガ",
+    "newsletterBody": "メルマガの登録は Substack のページで行います。入力されたメールアドレスは Substack に登録され、メルマガの配信に使います。",
     "contactTitle": "お問い合わせ",
     "contactBody": "本ポリシーに関するお問い合わせは、お問い合わせページの窓口までお願いします。"
   },

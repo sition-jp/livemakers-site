@@ -1,0 +1,19 @@
+{
+  "episodeId": "news-18",
+  "sources": [
+    {
+      "key": "bitstamp",
+      "title": "Bitstamp — ビットコインの日ごとの値段 (公開データ)",
+      "url": "https://www.bitstamp.net/api/",
+      "accessed": "2027-01-01",
+      "chapter": 3
+    },
+    {
+      "key": "coinmetrics",
+      "title": "Coin Metrics — 平均の買値に対する倍率 (CapMVRVCur・公開データ)",
+      "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=CapMVRVCur",
+      "accessed": "2027-01-01",
+      "chapter": 4
+    }
+  ]
+}

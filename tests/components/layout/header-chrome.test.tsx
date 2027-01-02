@@ -18,6 +18,7 @@ import {
   isAllowedChromeExternalLink,
   isAllowedChromeRoute,
 } from "@/lib/livemakers-terminal-preview/public-topology";
+import { newsletterSubscribeUrl, youtubeSubscribeUrl } from "@/lib/site";
 import en from "@/messages/en.json";
 import ja from "@/messages/ja.json";
 
@@ -102,11 +103,33 @@ describe("G41 page chrome", () => {
       expect(links[0]).toHaveAttribute("rel", "noopener noreferrer");
       expect(links[0]).toHaveAccessibleName("LiveMakers の X（@LiveMakersCom）");
     }
-    // 外部リンクの許可は公式 X と運営元 sition.jp だけ (他の外部 URL は chrome に出さない)
+    // 外部リンクの許可は公式 X・運営元 sition.jp・メルマガと YouTube の登録だけ (他の外部 URL は chrome に出さない)
     expect(isAllowedChromeExternalLink("https://x.com/LiveMakersCom")).toBe(true);
     expect(isAllowedChromeExternalLink("https://sition.jp")).toBe(true);
     expect(isAllowedChromeExternalLink("https://x.com/SITIONjp")).toBe(false);
     expect(isAllowedChromeExternalLink("https://example.com")).toBe(false);
+  });
+
+  it("puts the newsletter and YouTube sign-up links in the Japanese header and footer only (2027-01-01)", () => {
+    const { container } = renderChrome();
+    for (const region of ["header", "footer"] as const) {
+      for (const [href, name] of [
+        [newsletterSubscribeUrl(region), ja.follow.newsletterLink],
+        [youtubeSubscribeUrl(region), ja.follow.youtubeLink],
+      ]) {
+        // href に ? と & が入ると jsdom の属性セレクタが当たらないので、値で比べる
+        const links = [...container.querySelectorAll(`${region} a`)].filter(
+          (anchor) => anchor.getAttribute("href") === href,
+        );
+        expect(links, href).toHaveLength(1);
+        expect(links[0]).toHaveAccessibleName(name);
+        expect(links[0]).toHaveAttribute("target", "_blank");
+        expect(links[0]).toHaveAttribute("rel", "noopener noreferrer");
+      }
+    }
+    // メルマガも動画も日本語なので、英語のページには出さない
+    const english = renderEnglishChrome(false).container;
+    expect(english.querySelectorAll('a[href*="substack.com"], a[href*="youtube.com"]')).toHaveLength(0);
   });
 
   it("names the operator SITION and links sition.jp from the footer (2026-10-16 田平氏決定)", () => {

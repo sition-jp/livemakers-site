@@ -2,14 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { LogoMark } from "@/components/brand/LogoMark";
+import { MailIcon } from "@/components/brand/MailIcon";
 import { XIcon } from "@/components/brand/XIcon";
+import { YouTubeIcon } from "@/components/brand/YouTubeIcon";
 import { LogoColorBand } from "@/components/layout/LogoColorBand";
 import { SearchBar } from "@/components/search/SearchBar";
 import { SearchIcon } from "@/components/search/SearchIcon";
 import { buildFlatNav } from "@/lib/home/nav-model";
-import { X_HANDLE, X_PROFILE_URL } from "@/lib/site";
+import {
+  X_HANDLE,
+  X_PROFILE_URL,
+  newsletterSubscribeUrl,
+  youtubeSubscribeUrl,
+} from "@/lib/site";
 
 /**
  * ヘッダ 1 段目 (2026-08-14 田平氏指示で再構成):
@@ -20,12 +27,16 @@ import { X_HANDLE, X_PROFILE_URL } from "@/lib/site";
  * 非表示 (日本語版のみ稼働中、EN 導線は読者を迷わせるため)。
  * ロゴ横の段階バッジは 2026-09-21 田平氏指示で ALPHA → ベータ版 (nav.stage)。
  * ロゴは 2026-12-03 田平氏指示でライムの四角 + 黒いマーク (正式版の 1/1 を待たずに先行)。
+ * 2027-01-01 正式版: 段階バッジ (ベータ版) を外す (田平氏 2026-12-01)。
  * ナビ順の正本 = buildFlatNav。
  * 検索 (2026-10-02 田平氏 GO): 🔍 ボタンは nav の外・右端 (スマホは ☰ の左)。
  * 押すか `/` キーでヘッダー直下に検索バーを開く。☰ パネルとは同時に開かない。
  * 公式 X (2026-10-12 田平氏 GO): 🔍 の左にアイコン。全幅で表示する。
+ * メルマガと YouTube の登録 (2027-01-01 田平氏 GO): X の左にアイコン。日本語だけ・全幅。
+ * 幅 360 未満は間隔を詰め、☰ が 2 行目に落ちないようにする。
  */
 export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
+  const locale = useLocale();
   const t = useTranslations("nav");
   const tSearch = useTranslations("search");
   const tFollow = useTranslations("follow");
@@ -59,25 +70,20 @@ export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
   return (
     <header className="sticky top-0 z-50 border-b border-border-primary bg-bg-primary/95 backdrop-blur">
       <LogoColorBand />
-      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6 sm:py-4">
+      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-3 gap-y-2 px-4 min-[360px]:gap-x-5 py-3 sm:px-6 sm:py-4">
         <Link
           href="/"
           aria-label="LIVEMAKERS"
           className="flex items-center gap-2.5 text-text-primary"
         >
           <LogoMark tile className="h-7 w-7 shrink-0" />
-          <span className="flex items-center gap-2">
-            <span className="text-sm font-bold tracking-logo">LIVEMAKERS</span>
-            <span className="hidden rounded border border-border-primary px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-label text-text-secondary sm:inline-block">
-              {t("stage")}
-            </span>
-          </span>
+          <span className="text-sm font-bold tracking-logo">LIVEMAKERS</span>
         </Link>
 
         {/* ナビ + 検索をひと塊で右寄せ。🔍 は nav の外だが同じ箱に入れ、ナビが
             ロゴの下へ回り込む幅 (≤1280px) でも 🔍 だけが次の行に落ちないようにする。
             スマホ (lg 未満) はナビが隠れ、🔍 が ☰ の左隣になる */}
-        <div className="ml-auto flex min-w-0 items-center gap-x-4">
+        <div className="ml-auto flex min-w-0 items-center gap-x-2.5 min-[360px]:gap-x-4">
           {/* フラット 1 列ナビ (lg 以上・右寄せ — 2026-08-14 田平氏指示) */}
           <nav
             className="hidden min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-1 lg:flex"
@@ -93,6 +99,29 @@ export function Header({ futureAtlasNav }: { futureAtlasNav: boolean }) {
               </Link>
             ))}
           </nav>
+
+          {locale === "ja" ? (
+            <>
+              <a
+                href={newsletterSubscribeUrl("header")}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={tFollow("newsletterLink")}
+                className="shrink-0 text-text-secondary hover:text-text-primary"
+              >
+                <MailIcon className="h-[18px] w-[18px]" />
+              </a>
+              <a
+                href={youtubeSubscribeUrl("header")}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={tFollow("youtubeLink")}
+                className="shrink-0 text-text-secondary hover:text-text-primary"
+              >
+                <YouTubeIcon className="h-[18px] w-[18px]" />
+              </a>
+            </>
+          ) : null}
 
           <a
             href={X_PROFILE_URL}

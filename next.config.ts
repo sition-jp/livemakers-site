@@ -112,6 +112,16 @@ const nextConfig = {
   async rewrites() {
     return [{ source: "/sitemap.xml", destination: "/sitemap-main.xml" }];
   },
+  // 文字データ (public/fonts)。public の既定は毎回の確かめ直しなので、next/font の時と同じ
+  // 1 年のキャッシュにする。フォルダ名に版が入っているので、中身が変われば URL も変わる
+  async headers() {
+    return [
+      {
+        source: "/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   async redirects() {
     // 2026-11-09 到達の第 0 段: "/" → "/ja" を恒久 (308) にする。proxy (next-intl)
     // のままだと 307 (一時) になり、検索エンジンが "/" と "/ja" のどちらを

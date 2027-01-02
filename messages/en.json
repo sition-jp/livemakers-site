@@ -8,7 +8,6 @@
     "about": "ABOUT",
     "futureAtlas": "FUTURE ATLAS",
     "snapshot": "SNAPSHOT",
-    "stage": "BETA",
     "articlesGroup": "ARTICLES",
     "menu": "MENU",
     "dailyIntel": "DAILY INTEL",
@@ -189,7 +188,15 @@
     "body": "New articles are announced on X. Add LiveMakers as a preferred source on Google Search to see more of our stories in Top Stories.",
     "xButton": "Follow @{handle}",
     "googleButton": "Add as a preferred source on Google",
-    "xProfile": "LiveMakers on X (@{handle})"
+    "xProfile": "LiveMakers on X (@{handle})",
+    "newsletterTitle": "A free newsletter, every Friday (in Japanese)",
+    "newsletterBody": "One development that caught our eye, explained slowly.",
+    "newsletterButton": "Get the free newsletter",
+    "newsletterLink": "Get the free newsletter (Fridays, in Japanese)",
+    "youtubeTitle": "Also on YouTube (in Japanese)",
+    "youtubeBody": "Videos that explain money and the world with diagrams and words.",
+    "youtubeButton": "Subscribe",
+    "youtubeLink": "Subscribe on YouTube"
   },
   "overview": {
     "tagline": "The financial reboot: reading the next finance, rebuilt by crypto, AI, quantum, and synthetic biology.",
@@ -1572,6 +1579,8 @@
     "cookieBody": "The only cookies this site uses are those set by Google Analytics for the analytics described above. We do not use advertising cookies.",
     "embedsTitle": "Embedded content from external services",
     "embedsBody": "Articles may display posts from X, videos from YouTube, and preview images from source pages. Your browser loads these directly from each service (X, YouTube, or the source site), which sends information such as your IP address and user agent to that service. YouTube videos are embedded in privacy-enhanced mode (youtube-nocookie.com); if you play a video, YouTube's privacy policy applies. Please see each service's privacy policy for how it handles information.",
+    "newsletterTitle": "Newsletter (in Japanese)",
+    "newsletterBody": "You sign up for the newsletter on Substack. The email address you enter is registered with Substack and used to send the newsletter.",
     "contactTitle": "Contact",
     "contactBody": "For questions about this policy, please reach us via the contact page."
   },

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -40,30 +40,38 @@ const globalsRules = globalsCss.replace(/\/\*[\s\S]*?\*\//g, "");
  *
  * globals.css の `--font-sans` は `@theme` により `:root` で宣言される。その値は
  * `var(--font-inter)` / `var(--font-noto-sans-jp)` を参照するため、これらが `:root`
- * （= <html>）に存在しないと `--font-sans` は guaranteed-invalid になり、<body> は
- * その空値を継承して Tailwind 既定の ui-sans-serif へ落ちる（2026-07-25 本番で実証）。
- * したがって next/font の variable class は必ず <html> 側に置く。
+ * に存在しないと `--font-sans` は guaranteed-invalid になり、<body> はその空値を
+ * 継承して Tailwind 既定の ui-sans-serif へ落ちる（2026-07-25 本番で実証）。
+ *
+ * 2026-12-31: 文字データはサイトの中に置く。ビルド中に Google から受け取る形に戻すと、
+ * 受け取りの失敗で本番のビルドが落ちる。
  */
-describe("G48 D1: next/font variable classes", () => {
-  // ⚠️ ファイル全体を match してはいけない — 上記の解説コメントが `<html>` /
-  // `<body>` という文字列を含むため、`.match()` が実 JSX より先にコメントを掴む
-  // (掴んだ場合 `<body>` 側の否定 assertion が空振りで PASS してしまう)。
-  // JSX (return 以降) だけを対象にする。
-  const jsx = layoutSource.slice(layoutSource.indexOf("return ("));
-  const htmlTag = jsx.match(/<html[\s\S]*?>/)?.[0] ?? "";
-  const bodyTag = jsx.match(/<body[\s\S]*?>/)?.[0] ?? "";
+describe("G48 D1: self-hosted fonts", () => {
+  const fontsCss = readFileSync(path.join(process.cwd(), "app", "fonts.css"), "utf-8");
+  const publicFile = (url: string) => path.join(process.cwd(), "public", url);
+  const urls = [...fontsCss.matchAll(/url\("([^"]+)"\)/g)].map(([, url]) => url);
 
-  it("applies both font variables on <html>", () => {
-    // 実 JSX の <html> を掴めていることの自己ガード。抽出に失敗すると
-    // htmlTag は "" になり、この assertion が必ず落ちる。
-    expect(htmlTag).toContain("lang={locale}");
-    expect(htmlTag).toContain("inter.variable");
-    expect(htmlTag).toContain("notoSansJp.variable");
+  it("declares both font variables on :root", () => {
+    const root = fontsCss.match(/^:root\s*\{([\s\S]*?)\n\}/m)?.[1] ?? "";
+    expect(root).toContain('--font-inter: "Inter"');
+    expect(root).toContain('--font-noto-sans-jp: "Noto Sans JP"');
+    expect(layoutSource).toContain('import "../fonts.css"');
   });
 
-  it("does not leave the font variables on <body>", () => {
-    expect(bodyTag).not.toContain("inter.variable");
-    expect(bodyTag).not.toContain("notoSansJp.variable");
+  it("ships every font file the CSS points at", () => {
+    // Inter 7 + Noto Sans JP 124。外の URL は existsSync で落ちる
+    expect(urls).toHaveLength(131);
+    expect(urls.filter((url) => !existsSync(publicFile(url)))).toEqual([]);
+  });
+
+  it("preloads only files the CSS uses", () => {
+    const preloaded = [...layoutSource.matchAll(/"(\/fonts\/[^"]+)"/g)].map(([, url]) => url);
+    expect(preloaded).toHaveLength(3);
+    expect(preloaded.filter((url) => !urls.includes(url))).toEqual([]);
+  });
+
+  it("does not fetch fonts from Google at build time", () => {
+    expect(layoutSource).not.toMatch(/from "next\/font\/google"/);
   });
 });
 

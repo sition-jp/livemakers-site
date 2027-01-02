@@ -1,0 +1,54 @@
+{
+  "episodeId": "news-16",
+  "sources": [
+    {
+      "key": "musk-x",
+      "title": "マスク氏の X (日本時間 2026-12-31 3:14)",
+      "url": "https://x.com/elonmusk/status/2138338069463912780",
+      "accessed": "2026-12-31",
+      "chapter": 3
+    },
+    {
+      "key": "tnw",
+      "title": "TNW — ニューヨーク・タイムズの報道の紹介 (2026-12-30)",
+      "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+      "accessed": "2026-12-31",
+      "chapter": 3
+    },
+    {
+      "key": "reuters-aol",
+      "title": "ロイター配信 (AOL・2026-12-30)",
+      "url": "https://www.aol.com/articles/spacex-covertly-used-anthropic-ai-165400000.html",
+      "accessed": "2026-12-31",
+      "chapter": 3
+    },
+    {
+      "key": "anthropic-terms",
+      "title": "Anthropic — 商用規約 (B・D.4)",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "accessed": "2026-12-31",
+      "chapter": 4
+    },
+    {
+      "key": "spacexsi-terms",
+      "title": "SpaceXSI — 企業向け規約 (2026-10-27 版)",
+      "url": "https://spacexsi.com/legal/terms-of-service-enterprise",
+      "accessed": "2026-12-31",
+      "chapter": 4
+    },
+    {
+      "key": "anthropic-distillation",
+      "title": "Anthropic — 蒸留について (2026-02-23)",
+      "url": "https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks",
+      "accessed": "2026-12-31",
+      "chapter": 4
+    },
+    {
+      "key": "anthropic-424b4",
+      "title": "Anthropic の目論見書 (米 SEC・424B4)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "accessed": "2026-12-31",
+      "chapter": 6
+    }
+  ]
+}

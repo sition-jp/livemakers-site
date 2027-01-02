@@ -350,7 +350,8 @@ export default async function ArticleDetailPage({
             hatena: tShare("hatena"),
           }}
         />
-        {/* 2026-10-12 田平氏 GO: 本文の直後・前後記事の前に X / Google のフォロー枠 */}
+        {/* 2026-10-12 田平氏 GO: 本文の直後・前後記事の前に X / Google のフォロー枠。
+            2027-01-01 田平氏 GO: 日本語の記事ではメルマガと YouTube の登録を上に大きく出す */}
         <FollowBox
           copy={{
             heading: tFollow("heading"),
@@ -358,6 +359,19 @@ export default async function ArticleDetailPage({
             xButton: tFollow("xButton", { handle: X_HANDLE }),
             googleButton: tFollow("googleButton"),
           }}
+          subscribe={
+            language === "ja"
+              ? {
+                  newsletterTitle: tFollow("newsletterTitle"),
+                  newsletterBody: tFollow("newsletterBody"),
+                  newsletterButton: tFollow("newsletterButton"),
+                  youtubeTitle: tFollow("youtubeTitle"),
+                  youtubeBody: tFollow("youtubeBody"),
+                  youtubeButton: tFollow("youtubeButton"),
+                  youtubeLink: tFollow("youtubeLink"),
+                }
+              : null
+          }
         />
         <ArticlePrevNext
           prev={neighbors.prev}

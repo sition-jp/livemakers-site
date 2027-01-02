@@ -17,7 +17,7 @@ import {
   timestampToSeconds,
   youtubeWatchUrl,
 } from "@/lib/videos";
-import { EARLIER_EPISODES, VIDEO_SERIES_IDS, videoSeriesLabel } from "@/lib/video-series";
+import { EARLIER_EPISODES, STANDALONE_EPISODES, VIDEO_SERIES_IDS, videoSeriesLabel } from "@/lib/video-series";
 
 const EP001 = "ep001-finance-reboot";
 
@@ -381,11 +381,11 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("wonder-06 は第 44 回・7 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「未来の謎解き #6」を持ち、最新の投稿になる", () => {
+  it("wonder-06 は第 51 回・7 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「未来の謎解き #6」を持ち、最新の投稿になる", () => {
     const video = getVideoBySlug("quantum-money-banknote");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-06");
-    expect(video!.episodeNumber).toBe(44);
+    expect(video!.episodeNumber).toBe(51);
     expect(video!.youtubeVideoId).toBe("6qByXEnalxo");
     expect(video!.chapters.map((chapter) => chapter.start)).toEqual([
       "00:00",
@@ -400,6 +400,89 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.sources).toHaveLength(4);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #6");
     expect(getLatestPostedVideo()?.slug).toBe("quantum-money-banknote");
+  });
+
+  it("本編「お金の仕組みは、どう変わるのか」は第 47 回・7 章・YouTube 概要欄と同じ時刻・出典 16 件を持つ", () => {
+    const video = getVideoBySlug("how-money-system-changes");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("restart-01");
+    expect(video!.episodeNumber).toBe(47);
+    expect(video!.youtubeVideoId).toBe("_VF1Kj2YHBY");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:17", "01:39", "03:02", "05:24", "07:26", "09:21"]);
+    expect(video!.durationSeconds).toBe(12 * 60 + 33);
+    expect(video!.sources).toHaveLength(16);
+  });
+
+  it("news-18 は第 48 回・6 章・YouTube 概要欄と同じ時刻・出典 2 件・シリーズ「金融再起動 × 世界の転換 #17」を持つ", () => {
+    const video = getVideoBySlug("news-18-bitcoin-first-back-to-back-down-years");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-18");
+    expect(video!.episodeNumber).toBe(48);
+    expect(video!.youtubeVideoId).toBe("9c3ijheS4wQ");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:40", "01:19", "03:19", "05:11", "06:24"]);
+    expect(video!.durationSeconds).toBe(8 * 60 + 21);
+    expect(video!.sources).toHaveLength(2);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #17");
+  });
+
+  it("news-19 は第 49 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #18」を持つ", () => {
+    const video = getVideoBySlug("news-19-tesla-optimus-retries-by-itself");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-19");
+    expect(video!.episodeNumber).toBe(49);
+    expect(video!.youtubeVideoId).toBe("k4OSVVRBwT4");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:36", "00:58", "02:06", "03:25", "04:42"]);
+    expect(video!.durationSeconds).toBe(6 * 60 + 24);
+    expect(video!.sources).toHaveLength(7);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #18");
+  });
+
+  it("news-17 は第 50 回・6 章・YouTube 概要欄と同じ時刻・出典 6 件・シリーズ「金融再起動 × 世界の転換 #19」を持つ", () => {
+    const video = getVideoBySlug("news-17-grok-5-path-to-number-one");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-17");
+    expect(video!.episodeNumber).toBe(50);
+    expect(video!.youtubeVideoId).toBe("qpBD_GxSmYo");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:26", "01:07", "03:03", "04:59", "06:45"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 1);
+    expect(video!.sources).toHaveLength(6);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #19");
+  });
+
+  it("news-16 は第 46 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #16」を持つ", () => {
+    const video = getVideoBySlug("news-16-grok-claude-answers");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-16");
+    expect(video!.episodeNumber).toBe(46);
+    expect(video!.youtubeVideoId).toBe("jyF98QhUmQY");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:33", "01:13", "02:50", "04:49", "05:55"]);
+    expect(video!.durationSeconds).toBe(8 * 60 + 16);
+    expect(video!.sources).toHaveLength(7);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #16");
+  });
+
+  it("news-15 は第 45 回・6 章・YouTube 概要欄と同じ時刻・出典 16 件・シリーズ「金融再起動 × 世界の転換 #15」を持つ", () => {
+    const video = getVideoBySlug("news-15-yen-buying-27-trillion");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-15");
+    expect(video!.episodeNumber).toBe(45);
+    expect(video!.youtubeVideoId).toBe("NSssKKeFuh8");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:58", "01:24", "03:17", "05:59", "07:58"]);
+    expect(video!.durationSeconds).toBe(10 * 60);
+    expect(video!.sources).toHaveLength(16);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #15");
+  });
+
+  it("news-12 は第 44 回・6 章・YouTube 概要欄と同じ時刻・出典 15 件・シリーズ「金融再起動 × 世界の転換 #12」を持つ", () => {
+    const video = getVideoBySlug("news-12-us-strikes-cuba");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("news-12");
+    expect(video!.episodeNumber).toBe(44);
+    expect(video!.youtubeVideoId).toBe("B4Iy4B9u9hQ");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "00:39", "01:01", "03:14", "06:33", "08:06"]);
+    expect(video!.durationSeconds).toBe(9 * 60 + 54);
+    expect(video!.sources).toHaveLength(15);
+    expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #12");
   });
 
   it("news-13 は第 43 回・6 章・YouTube 概要欄と同じ時刻・出典 8 件・シリーズ「金融再起動 × 世界の転換 #13」を持つ", () => {
@@ -914,7 +997,8 @@ describe("シリーズを始める前の、同じテーマの回 (2026-12-06 田
     const listed = Object.values(EARLIER_EPISODES).flat();
     expect(new Set(listed).size).toBe(listed.length);
     const plain = getAllVideos().filter((video) => !video.series).map((video) => video.episodeId);
-    expect([...plain].sort()).toEqual([...listed].sort());
+    expect([...plain].sort()).toEqual([...listed, ...STANDALONE_EPISODES].sort());
+    expect(listed.filter((id) => STANDALONE_EPISODES.includes(id))).toEqual([]);
   });
 
   it("添えるのは旧回 21 本 (数学・AI の 4 本 = 未来の謎解き・ほか 17 本 = 金融再起動)", () => {

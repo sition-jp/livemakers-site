@@ -117,6 +117,15 @@ describe("privacy page", () => {
     expect(screen.getByText(/youtube-nocookie\.com/)).toBeInTheDocument();
   });
 
+  it("says on the Japanese page that newsletter addresses go to Substack (2027-01-01)", async () => {
+    const { unmount } = render(await PrivacyPage({ params: Promise.resolve({ locale: "ja" }) }));
+    expect(screen.getByRole("heading", { level: 2, name: "メルマガ" })).toBeInTheDocument();
+    expect(screen.getByText(/入力されたメールアドレスは Substack に登録され/)).toBeInTheDocument();
+    unmount();
+    render(await PrivacyPage({ params: Promise.resolve({ locale: "en" }) }));
+    expect(document.body.textContent).not.toMatch(/Substack|newsletter/);
+  });
+
   it("has generateMetadata", async () => {
     const meta = await privacyMetadata({ params: Promise.resolve({ locale: "ja" }) });
     expect(meta.alternates?.canonical).toBe("/ja/privacy");

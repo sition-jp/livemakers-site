@@ -1,0 +1,117 @@
+{
+  "episodeId": "restart-01",
+  "sources": [
+    {
+      "key": "mts",
+      "title": "米財務省 — 月次財政収支 MTS (2025年12月〜2026年11月)",
+      "url": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/",
+      "accessed": "2026-12-29",
+      "chapter": 1
+    },
+    {
+      "key": "mof-budget",
+      "title": "財務省 — 令和9年度予算 政府案 (2026-12-25)",
+      "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf",
+      "accessed": "2026-12-29",
+      "chapter": 1
+    },
+    {
+      "key": "zengin",
+      "title": "全銀ネット — 全銀システム",
+      "url": "https://www.zengin-net.jp/zengin_system/",
+      "accessed": "2026-12-29",
+      "chapter": 3
+    },
+    {
+      "key": "jpx",
+      "title": "日本取引所グループ — 内国株の売買制度",
+      "url": "https://www.jpx.co.jp/equities/trading/domestic/02.html",
+      "accessed": "2026-12-29",
+      "chapter": 3
+    },
+    {
+      "key": "omb",
+      "title": "米行政管理予算局 — 長期統計",
+      "url": "https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/",
+      "accessed": "2026-12-29",
+      "chapter": 4
+    },
+    {
+      "key": "mof-jgb",
+      "title": "財務省 — 国債金利情報",
+      "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm",
+      "accessed": "2026-12-29",
+      "chapter": 4
+    },
+    {
+      "key": "genius-rule",
+      "title": "米連邦官報 — GENIUS 法の規則 (2026-10-23)",
+      "url": "https://www.federalregister.gov/d/2026-21706",
+      "accessed": "2026-12-29",
+      "chapter": 4
+    },
+    {
+      "key": "defillama-stable",
+      "title": "DefiLlama — ドルのステーブルコイン",
+      "url": "https://defillama.com/stablecoins",
+      "accessed": "2026-12-29",
+      "chapter": 5
+    },
+    {
+      "key": "frb-h6",
+      "title": "FRB — 通貨供給量 H.6 (2026-12-22)",
+      "url": "https://www.federalreserve.gov/releases/h6/current/default.htm",
+      "accessed": "2026-12-29",
+      "chapter": 5
+    },
+    {
+      "key": "defillama-rwa",
+      "title": "DefiLlama — 国債などのトークン化ファンド (2026年10月末)",
+      "url": "https://defillama.com/rwa/category/bond-mmf-funds",
+      "accessed": "2026-12-29",
+      "chapter": 5
+    },
+    {
+      "key": "mspd",
+      "title": "米財務省 — 国債残高 MSPD (2026年10月末)",
+      "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+      "accessed": "2026-12-29",
+      "chapter": 5
+    },
+    {
+      "key": "three-banks",
+      "title": "3つの銀行ほか — ステーブルコイン共同発行の実証 (2026-10-16)",
+      "url": "https://prtimes.jp/main/html/rd/p/000000384.000036656.html",
+      "accessed": "2026-12-29",
+      "chapter": 5
+    },
+    {
+      "key": "genius-act",
+      "title": "米議会 — GENIUS 法 Public Law 119-27",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm",
+      "accessed": "2026-12-29",
+      "chapter": 5
+    },
+    {
+      "key": "x402",
+      "title": "x402 財団 — 始動の発表 (2026-07-14)",
+      "url": "https://x402.org/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications/",
+      "accessed": "2026-12-29",
+      "chapter": 6
+    },
+    {
+      "key": "circle",
+      "title": "Circle — AI エージェントの支払いの見本",
+      "url": "https://github.com/circlefin/agent-stack-starter-kits",
+      "accessed": "2026-12-29",
+      "chapter": 6
+    },
+    {
+      "key": "fsa",
+      "title": "金融庁 — 預金保険制度",
+      "url": "https://www.fsa.go.jp/policy/payoff/index.html",
+      "accessed": "2026-12-29",
+      "chapter": 7
+    }
+  ]
+}
