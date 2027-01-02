@@ -48,6 +48,7 @@ describe("restart board feed", () => {
     const stages = { ...mapRestartBoard(section)!.stagesByIssue[1], payments: 2 as const, machine_economy: 2 as const };
     const second = { articleId: "restart-map-20270107-deadbeef", titleJa: "🗺️ 金融再起動の現在地 #2｜見出し" };
     expect(restartIssueNumber(second.titleJa)).toBe(2);
+    expect(restartIssueNumber("見出し｜金融再起動の現在地 #12")).toBe(12); // ラベルが後ろの形
     expect(restartIssueNumber("ほかの記事 #2｜見出し")).toBeNull();
     expect(restartStageLine(second, { 2: stages })).toBe("③ 旧システムの負荷 = 緊張 ／ ほか 6 系統は実験");
     expect(restartStageLine(second, { 1: stages })).toBeNull(); // 前の号の段階を付けない
