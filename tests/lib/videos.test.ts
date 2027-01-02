@@ -416,7 +416,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #18");
   });
 
-  it("news-17 は第 50 回・6 章・YouTube 概要欄と同じ時刻・出典 6 件・シリーズ「金融再起動 × 世界の転換 #19」を持ち、最新の投稿になる", () => {
+  it("wonder-10 は第 56 回・7 章・YouTube 概要欄と同じ時刻・出典 14 件・シリーズ「未来の謎解き #10」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("wonder-10-ai-profits-wages");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("wonder-10");
+    expect(video!.episodeNumber).toBe(56);
+    expect(video!.youtubeVideoId).toBe("tIwzfQWOIDQ");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:09", "02:51", "05:41", "07:23", "09:51", "12:34"]);
+    expect(video!.durationSeconds).toBe(15 * 60 + 14);
+    expect(video!.sources).toHaveLength(14);
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #10");
+    expect(getLatestPostedVideo()?.slug).toBe("wonder-10-ai-profits-wages");
+  });
+
+  it("news-17 は第 50 回・6 章・YouTube 概要欄と同じ時刻・出典 6 件・シリーズ「金融再起動 × 世界の転換 #19」を持つ", () => {
     const video = getVideoBySlug("news-17-grok-5-path-to-number-one");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("news-17");
@@ -426,7 +439,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(9 * 60 + 1);
     expect(video!.sources).toHaveLength(6);
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #19");
-    expect(getLatestPostedVideo()?.slug).toBe("news-17-grok-5-path-to-number-one");
   });
 
   it("news-16 は第 46 回・6 章・YouTube 概要欄と同じ時刻・出典 7 件・シリーズ「金融再起動 × 世界の転換 #16」を持つ", () => {
