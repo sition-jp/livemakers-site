@@ -381,7 +381,20 @@ describe("content/videos (repo の実データ)", () => {
     expect(videoSeriesLabel(video!.series!)).toBe("金融再起動 × 世界の転換 #9");
   });
 
-  it("wonder-06 は第 51 回・7 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「未来の謎解き #6」を持ち、最新の投稿になる", () => {
+  it("wonder-11 は第 58 回・7 章・YouTube 概要欄と同じ時刻・出典 18 件・シリーズ「未来の謎解き #11」を持ち、最新の投稿になる", () => {
+    const video = getVideoBySlug("wonder-11-ai-own-brakes");
+    expect(video).not.toBeNull();
+    expect(video!.episodeId).toBe("wonder-11");
+    expect(video!.episodeNumber).toBe(58);
+    expect(video!.youtubeVideoId).toBe("pVJIQ018bYE");
+    expect(video!.chapters.map((chapter) => chapter.start)).toEqual(["00:00", "01:04", "02:49", "05:00", "07:03", "09:44", "12:36"]);
+    expect(video!.durationSeconds).toBe(14 * 60 + 58);
+    expect(video!.sources).toHaveLength(18);
+    expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #11");
+    expect(getLatestPostedVideo()?.slug).toBe("wonder-11-ai-own-brakes");
+  });
+
+  it("wonder-06 は第 51 回・7 章・YouTube 概要欄と同じ時刻・出典 4 件・シリーズ「未来の謎解き #6」を持つ", () => {
     const video = getVideoBySlug("quantum-money-banknote");
     expect(video).not.toBeNull();
     expect(video!.episodeId).toBe("wonder-06");
@@ -399,7 +412,6 @@ describe("content/videos (repo の実データ)", () => {
     expect(video!.durationSeconds).toBe(12 * 60 + 39);
     expect(video!.sources).toHaveLength(4);
     expect(videoSeriesLabel(video!.series!)).toBe("未来の謎解き #6");
-    expect(getLatestPostedVideo()?.slug).toBe("quantum-money-banknote");
   });
 
   it("本編「お金の仕組みは、どう変わるのか」は第 47 回・7 章・YouTube 概要欄と同じ時刻・出典 16 件を持つ", () => {

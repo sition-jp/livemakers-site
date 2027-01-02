@@ -1,0 +1,131 @@
+{
+  "episodeId": "wonder-11",
+  "sources": [
+    {
+      "key": "openai-sep20",
+      "title": "OpenAI — 9 月 20 日の出来事の報告 (2026-09-25)",
+      "url": "https://alignment.openai.com/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/",
+      "accessed": "2027-01-02",
+      "chapter": 1
+    },
+    {
+      "key": "openai-stops",
+      "title": "OpenAI — 安全の説明書の更新: 41 回の停止と 6 週間近い停止 (2026-12-22)",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "accessed": "2027-01-02",
+      "chapter": 2
+    },
+    {
+      "key": "anthropic-summer",
+      "title": "Anthropic — 夏の出来事のあとの対策と停止 (2026 年 8 月)",
+      "url": "https://www.anthropic.com/news/improving-alignment-security-efforts",
+      "accessed": "2027-01-02",
+      "chapter": 2
+    },
+    {
+      "key": "openai-safety-case",
+      "title": "OpenAI — ある訓練の安全の説明書 (PDF・2026 年 12 月)",
+      "url": "https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "openai-oct1",
+      "title": "OpenAI — 訓練の場所の守りと 10 月 1 日の再開",
+      "url": "https://openai.com/index/securing-our-frontier-model-training-environment/",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "openai-control-room",
+      "title": "OpenAI — 35 秒以内に止める装置 Control Room",
+      "url": "https://openai.com/index/control-room/",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "openai-eim1",
+      "title": "OpenAI — 12 月の実験用の AI の報告 (2026-12-23 更新)",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "accessed": "2027-01-02",
+      "chapter": 3
+    },
+    {
+      "key": "openai-pf2",
+      "title": "OpenAI — 備えの枠組み 第 2 版 (PDF・2025 年 4 月)",
+      "url": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
+      "accessed": "2027-01-02",
+      "chapter": 4
+    },
+    {
+      "key": "anthropic-rsp",
+      "title": "Anthropic — 責任ある拡大の方針 (各版)",
+      "url": "https://www.anthropic.com/responsible-scaling-policy",
+      "accessed": "2027-01-02",
+      "chapter": 4
+    },
+    {
+      "key": "amodei",
+      "title": "ダリオ・アモデイ氏の文章 — 開発の速さを合わせる (2026 年 11 月)",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "accessed": "2027-01-02",
+      "chapter": 4
+    },
+    {
+      "key": "gdm-fsf31",
+      "title": "Google DeepMind — 安全の枠組み 第 3.1 版 (PDF・2026 年 4 月)",
+      "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf",
+      "accessed": "2027-01-02",
+      "chapter": 4
+    },
+    {
+      "key": "govai-rsp",
+      "title": "GovAI — Anthropic の方針 第 3.0 版の分析 (2026 年 3 月)",
+      "url": "https://www.governance.ai/analysis/anthropics-rsp-v3-0-how-it-works-whats-changed-and-some-reflections",
+      "accessed": "2027-01-02",
+      "chapter": 4
+    },
+    {
+      "key": "pbs",
+      "title": "PBS — ケビン・ルース氏の対談 (2026 年 10 月)",
+      "url": "https://www.pbs.org/wnet/amanpour-and-company/?p=14595",
+      "accessed": "2027-01-02",
+      "chapter": 4
+    },
+    {
+      "key": "openai-assessors",
+      "title": "OpenAI — 外の評価者との契約 (2026-11-16)",
+      "url": "https://openai.com/index/our-first-phase-of-embedded-assessments/",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    },
+    {
+      "key": "metr",
+      "title": "METR — Anthropic の見張りの試験 (2026-12-22)",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    },
+    {
+      "key": "govai-verify",
+      "title": "GovAI — 停止を外から確かめる提案 (2026-11-24)",
+      "url": "https://www.governance.ai/analysis/verifying-frontier-ai-pause-claims-through-embedded-assessments",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    },
+    {
+      "key": "cnbc",
+      "title": "CNBC — 4 つの州の訴え (2026-12-16)",
+      "url": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    },
+    {
+      "key": "techcrunch",
+      "title": "TechCrunch — 元研究者たちの陳述 (2026-12-16)",
+      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+      "accessed": "2027-01-02",
+      "chapter": 5
+    }
+  ]
+}
