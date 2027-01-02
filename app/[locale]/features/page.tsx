@@ -6,6 +6,7 @@ import { FeatureArt, FeatureBadge } from "@/components/features/FeatureCards";
 import { Link } from "@/i18n/navigation";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { loadLatestArticlesRail } from "@/lib/articles/latest-articles-rail";
+import { BANK_HALTS_COPY, BANK_HALTS_HREF } from "@/lib/features/bank-halts";
 import { FEATURES, featureHref } from "@/lib/features/features";
 import { featureProgressLabelJa, toFeaturePromo } from "@/lib/features/promo";
 import { localeAlternates } from "@/lib/seo/locale-alternates";
@@ -38,10 +39,19 @@ export default async function FeaturesIndexPage({
   const t = await getTranslations({ locale, namespace: "features" });
   const catalog = await loadPublicArticleInflowCatalog();
   const rail = await loadLatestArticlesRail({ locale, articles: catalog.articles });
-  const cards = FEATURES.map((feature) => ({
-    feature,
-    progress: featureProgressLabelJa(toFeaturePromo(feature, catalog.articles)),
-  }));
+  const cards = [
+    // 回の無い特設ページ (行は毎日更新・FEATURES には入れない)
+    {
+      feature: { slug: "bank-halts", hero: null, ...BANK_HALTS_COPY },
+      href: BANK_HALTS_HREF,
+      progress: "毎日更新",
+    },
+    ...FEATURES.map((feature) => ({
+      feature,
+      href: featureHref(feature),
+      progress: featureProgressLabelJa(toFeaturePromo(feature, catalog.articles)),
+    })),
+  ];
 
   return (
     // 一覧そのものに特集のカードを重ねない
@@ -50,9 +60,9 @@ export default async function FeaturesIndexPage({
         <h1 className="text-2xl font-bold text-text-primary">{t("title")}</h1>
         <p className="mt-2 text-sm text-text-secondary">{t("intro")}</p>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
-          {cards.map(({ feature, progress }) => (
+          {cards.map(({ feature, href, progress }) => (
             <li key={feature.slug} data-feature-card={feature.slug}>
-              <Link href={featureHref(feature)} className="group block rounded-lg border border-border-primary bg-bg-secondary p-3 hover:border-[#c94a2e]">
+              <Link href={href} className="group block rounded-lg border border-border-primary bg-bg-secondary p-3 hover:border-[#c94a2e]">
                 <div className="aspect-[16/9] overflow-hidden rounded">
                   <FeatureArt hero={feature.hero} titleJa={feature.titleJa} size="md" />
                 </div>

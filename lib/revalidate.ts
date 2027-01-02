@@ -25,8 +25,9 @@ const MAX_PATHS = 50;
 // 許可 path = locale 直下 / 記事一覧 / series / 記事詳細 / セッション
 // (archive + 詳細)。sessions は 2026-08-14 Phase 1 で追加 — セッション
 // ライフサイクル (crystallize 着地・live 切替) にも on-demand purge 経路を持たせる。
+// features/bank-halts は SDE が 1 日 1 回、表を置いた直後に送る (2026-12-30)。
 const PATH_RE =
-  /^\/(ja|en)(\/articles(\/series\/[a-z0-9-]+|\/[a-z0-9-]+)?|\/sessions(\/archive|\/[a-z0-9-]+)?)?$/;
+  /^\/(ja|en)(\/articles(\/series\/[a-z0-9-]+|\/[a-z0-9-]+)?|\/sessions(\/archive|\/[a-z0-9-]+)?|\/features\/bank-halts)?$/;
 
 /**
  * 2026-10-26 (PR-A): ページの path に Next.js が付ける印 (暗黙タグ)。
@@ -102,6 +103,8 @@ export const ARTICLE_HOURLY_ROUTES = [
   // 特集の一覧とページ (2026-12-01): 記事の題から回を拾うので記事の公開で作り直す
   "/[locale]/features",
   "/[locale]/features/[feature]",
+  // 銀行の停止と再開 (2026-12-30): 「最新の記事」の欄。表そのものは SDE の合図で作り直す
+  "/[locale]/features/bank-halts",
   // チェーン別のページ: 「このチェーンを扱った記事」の欄が記事の題で決まる
   "/[locale]/features/[feature]/[chain]",
 ] as const;

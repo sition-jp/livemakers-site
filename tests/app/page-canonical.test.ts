@@ -81,6 +81,7 @@ const STATIC_PAGES: Array<[string, string, Record<string, string>?]> = [
   ["@/app/[locale]/sessions/archive/past/page", "/sessions/archive/past"],
   ["@/app/[locale]/videos/page", "/videos"],
   ["@/app/[locale]/features/page", "/features"],
+  ["@/app/[locale]/features/bank-halts/page", "/features/bank-halts"],
   [
     "@/app/[locale]/features/[feature]/page",
     "/features/2027-prophecy",
