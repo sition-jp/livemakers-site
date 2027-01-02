@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SeriesRail } from "@/components/articles/SeriesRail";
-import { buildFeaturePromos } from "@/lib/features/promo";
+import { buildFeaturePlacement } from "@/lib/features/promo";
 import { VideoJsonLd } from "@/components/seo/VideoJsonLd";
 import { VideoArticle } from "@/components/videos/VideoArticle";
 import { loadRailContext } from "@/lib/articles/article-detail-context";
@@ -89,6 +89,7 @@ export default async function VideoDetailPage({
         railArticles: (await loadPublicArticleInflowCatalog()).articles,
         surfacePublished: await loadEffectiveSurfacePublished(futureAtlas),
       };
+  const features = buildFeaturePlacement({ articles: railArticles, locale });
   const tVideos = await getTranslations("videos");
   // いま見ている回は「最新の動画」の窓にも「最新の記事」の行にも出さない
   const latestVideo = getLatestPostedVideo();
@@ -103,7 +104,8 @@ export default async function VideoDetailPage({
       <VideoArticle video={video} />
       <SeriesRail
         articles={railArticles}
-        features={buildFeaturePromos({ articles: railArticles, locale })}
+        features={features.top}
+        featureShelf={features.shelf}
         current={null}
         surfacePublished={surfacePublished}
         copy={await loadSeriesRailCopy()}

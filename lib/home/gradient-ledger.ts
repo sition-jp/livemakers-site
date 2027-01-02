@@ -94,6 +94,10 @@ export const REGION_MODULES: Readonly<Record<GradientRegion, readonly string[]>>
     "restart-map",
     "video",
     "event-risk-mobile",
+    // 2027-01-02 田平氏 GO: 一番上の期間を終えた特集の棚。「最新の記事」のすぐ上に固定
+    //   (金融再起動の現在地は新しい号で上へ動くので、一緒に動かさない)
+    //   記事を載せない枠なので、video と同じく INDEX_NAV_MODULES には入れず棚自身が data-index-nav を持つ
+    "feature-shelf",
     "latest-articles",
     // 2026-12-18 田平氏 GO: スマホだけ 12指標のマス (変動幅上位・昨夜の米国市場を含む) と
     //   レーン補完値をページの一番下 (最新の記事の後) へ。PC は中央の列のまま (SPLIT_MODULES)

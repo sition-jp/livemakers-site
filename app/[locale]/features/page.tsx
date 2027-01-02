@@ -45,7 +45,7 @@ export default async function FeaturesIndexPage({
 
   return (
     // 一覧そのものに特集のカードを重ねない
-    <LatestArticlesRailLayout rail={{ ...rail, features: [] }}>
+    <LatestArticlesRailLayout rail={{ ...rail, features: [], featureShelf: [] }}>
       <section data-features-index="" className="min-w-0">
         <h1 className="text-2xl font-bold text-text-primary">{t("title")}</h1>
         <p className="mt-2 text-sm text-text-secondary">{t("intro")}</p>

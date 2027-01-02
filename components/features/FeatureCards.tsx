@@ -142,3 +142,55 @@ export function FeatureMastheadStack({ promos }: { promos: readonly FeaturePromo
   );
 }
 
+
+/**
+ * 「特集」の棚 (2027-01-02 田平氏 GO)。一番上の期間を終えた特集を、小さな絵と題の行で並べる。
+ * 置き場所は「最新の記事」のすぐ上に固定 (トップ・記事・動画・一覧の右の列)。期限は無い。
+ * 索引扱い (data-index-nav)。特集が無ければ枠ごと出さない。
+ */
+export function FeatureShelf({ promos }: { promos: readonly FeaturePromo[] }) {
+  if (promos.length === 0) return null;
+  return (
+    <section
+      data-feature-shelf=""
+      data-index-nav=""
+      className="rounded-lg border border-border-primary bg-bg-secondary p-3"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-xs font-bold text-text-primary">特集</h2>
+        <Link
+          href="/features"
+          className="whitespace-nowrap text-[11px] font-bold text-accent hover:underline"
+        >
+          特集の一覧
+        </Link>
+      </div>
+      <ul className="mt-2 divide-y divide-border-primary border-t border-border-primary">
+        {promos.map((promo) => (
+          <li key={promo.slug}>
+            <Link
+              href={promo.href}
+              data-feature-shelf-item={promo.slug}
+              className="group flex min-w-0 items-center gap-3 py-2.5"
+            >
+              <span className="block h-[54px] w-24 shrink-0 overflow-hidden rounded">
+                <FeatureArt hero={promo.thumb ?? promo.hero} titleJa={promo.titleJa} size="sm" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold leading-snug text-text-primary group-hover:text-accent">
+                  {promo.titleJa.replace(/^特集\s*/, "")}
+                </span>
+                <span className="mt-0.5 block text-[11px] leading-snug text-text-secondary">
+                  {promo.taglineJa}
+                </span>
+                <span className="mt-0.5 block text-[11px] text-text-tertiary">
+                  {featureProgressLabelJa(promo)}
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

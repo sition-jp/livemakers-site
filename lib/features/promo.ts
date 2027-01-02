@@ -1,9 +1,13 @@
 import type { ArticleMeta } from "@/lib/articles/article-model";
 
 import {
+  FEATURES,
+  PROMO_LIMIT,
   activePromoFeatures,
   buildFeatureIndex,
   featureHref,
+  isFeaturePromoStarted,
+  jstDate,
   type FeatureDef,
   type FeatureImage,
 } from "./features";
@@ -26,15 +30,26 @@ export interface FeaturePromo {
   latestPublishedN: number;
   /** 予定日の無い特集 (全体の本数を約束しない)。無ければ予定日のある特集 */
   undated?: true;
+  /** 予定日がすべて過ぎた (渡された記事に回が残っていなくても「全 N 本」と出す) */
+  completed?: true;
   /** 回がまだ無いときの 1 行 (無ければ「まもなく」) */
   idleLabelJa?: string;
 }
 
 type PromoArticle = Pick<ArticleMeta, "titleJa" | "href" | "publishedAtJst">;
 
-/** 特集 1 つ分のカードの中身 (期間に関係なく作る・特集の一覧のカードもこれを使う) */
-export function toFeaturePromo(feature: FeatureDef, articles: readonly PromoArticle[]): FeaturePromo {
+/**
+ * 特集 1 つ分のカードの中身 (期間に関係なく作る・特集の一覧のカードもこれを使う)。
+ * 記事のページに渡る記事 (rail.json) は新しいものだけで、終わった特集の回は入っていない。
+ * 本数を数えると「まもなく」になるので、予定日がすべて過ぎた特集には completed を付ける
+ */
+export function toFeaturePromo(
+  feature: FeatureDef,
+  articles: readonly PromoArticle[],
+  now: Date = new Date(),
+): FeaturePromo {
   const index = buildFeatureIndex(feature, articles);
+  const lastPlanned = feature.plannedDates?.at(-1);
   return {
     slug: feature.slug,
     href: featureHref(feature),
@@ -46,6 +61,7 @@ export function toFeaturePromo(feature: FeatureDef, articles: readonly PromoArti
     publishedCount: index.publishedCount,
     latestPublishedN: index.latestPublishedN,
     ...(feature.plannedDates ? {} : { undated: true as const }),
+    ...(lastPlanned && jstDate(now) > lastPlanned ? { completed: true as const } : {}),
     ...(feature.promoIdleLabelJa ? { idleLabelJa: feature.promoIdleLabelJa } : {}),
   };
 }
@@ -71,23 +87,55 @@ export function buildFeaturePromos({
   if (locale !== "ja") return [];
   return activePromoFeatures(now, preferSlug)
     .filter((feature) => feature.slug !== exceptSlug)
-    .map((feature) => toFeaturePromo(feature, articles));
+    .map((feature) => toFeaturePromo(feature, articles, now));
 }
 
-/** 並べたカードのうち preferSlug の特集を先頭へ (ブラウザで読む記事のページ用・他の順は保つ) */
-export function preferFeaturePromo(
-  promos: readonly FeaturePromo[],
+/** 特集の置き場所。top = 一番上の大きなカード・shelf = 「最新の記事」のすぐ上の小さな棚 */
+export interface FeaturePlacement {
+  top: FeaturePromo[];
+  shelf: FeaturePromo[];
+}
+
+/**
+ * 特集を一番上と棚に分ける (2027-01-02 田平氏 GO)。一番上 = 入口の期間の中 (最大 PROMO_LIMIT)・
+ * 棚 = 入口の期間が始まった残り全部 (期限なし・FEATURES の順)。どの特集も 1 か所にだけ出る。
+ * 日本語以外は両方とも空。特集のページ自身では同じ特集を出さない (exceptSlug)
+ */
+export function buildFeaturePlacement({
+  articles,
+  locale,
+  now = new Date(),
+  exceptSlug = null,
+}: {
+  articles: readonly PromoArticle[];
+  locale: string;
+  now?: Date;
+  exceptSlug?: string | null;
+}): FeaturePlacement {
+  if (locale !== "ja") return { top: [], shelf: [] };
+  const onTop = new Set(activePromoFeatures(now).map((feature) => feature.slug));
+  return {
+    top: buildFeaturePromos({ articles, locale, now, exceptSlug }),
+    shelf: FEATURES.filter(
+      (feature) =>
+        isFeaturePromoStarted(feature, now) && !onTop.has(feature.slug) && feature.slug !== exceptSlug,
+    ).map((feature) => toFeaturePromo(feature, articles, now)),
+  };
+}
+
+/**
+ * 読んでいる記事の特集 (preferSlug) を、棚にあっても一番上の先頭へ動かす (ブラウザで読む記事の
+ * ページ用)。一番上は最大 PROMO_LIMIT のままで、あふれた特集は棚の先頭へ回る
+ */
+export function preferFeaturePlacement(
+  { top, shelf }: FeaturePlacement,
   preferSlug: string | null,
-): FeaturePromo[] {
-  if (!preferSlug) return [...promos];
-  return promos
-    .map((promo, order) => ({ promo, order }))
-    .toSorted(
-      (a, b) =>
-        Number(b.promo.slug === preferSlug) - Number(a.promo.slug === preferSlug) ||
-        a.order - b.order,
-    )
-    .map(({ promo }) => promo);
+): FeaturePlacement {
+  const all = [...top, ...shelf];
+  const preferred = preferSlug ? all.find((promo) => promo.slug === preferSlug) : undefined;
+  if (!preferred) return { top, shelf };
+  const nextTop = [preferred, ...top.filter((promo) => promo !== preferred)].slice(0, PROMO_LIMIT);
+  return { top: nextTop, shelf: all.filter((promo) => !nextTop.includes(promo)) };
 }
 
 /** 札に出す 1 つ (並びの先頭)。無ければ null */
@@ -106,7 +154,7 @@ export function featureProgressLabelJa(promo: FeaturePromo): string {
     if (promo.latestPublishedN === 0) return promo.idleLabelJa ?? "まもなく";
     return `#${promo.latestPublishedN} まで公開`;
   }
-  if (promo.publishedCount >= promo.totalEpisodes) return `全 ${promo.totalEpisodes} 本`;
+  if (promo.completed || promo.publishedCount >= promo.totalEpisodes) return `全 ${promo.totalEpisodes} 本`;
   if (promo.latestPublishedN === 0) return `全 ${promo.totalEpisodes} 本・まもなく`;
   return `#${promo.latestPublishedN} まで公開中・全 ${promo.totalEpisodes} 本`;
 }

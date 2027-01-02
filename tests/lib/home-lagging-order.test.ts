@@ -70,6 +70,7 @@ describe("lagging-order (2026-08-23 田平氏 GO A: 記事の枠は新着順・�
       "restart-map",
       "video",
       "event-risk-mobile",
+      "feature-shelf",
       "latest-articles",
       "mkt12-tiles-mobile",
       "lane-values-mobile",
@@ -97,6 +98,7 @@ describe("lagging-order (2026-08-23 田平氏 GO A: 記事の枠は新着順・�
       "weekly-brief",
       "video",
       "event-risk-mobile",
+      "feature-shelf",
       "latest-articles",
       "mkt12-tiles-mobile",
       "lane-values-mobile",
@@ -141,8 +143,9 @@ describe("lagging-order (2026-08-23 田平氏 GO A: 記事の枠は新着順・�
       videoPublishedAtJst: "2026-08-22T12:24:07+09:00",
     });
     expect(ordered.slice(0, 3)).toEqual(["video", "atlas-entry", "mkt12-weekend"]);
-    expect(ordered.slice(-5)).toEqual([
+    expect(ordered.slice(-6)).toEqual([
       "event-risk-mobile",
+      "feature-shelf",
       "latest-articles",
       "mkt12-tiles-mobile",
       "lane-values-mobile",
@@ -161,6 +164,7 @@ describe("lagging-order (2026-08-23 田平氏 GO A: 記事の枠は新着順・�
       "deep-dive",
       "restart-map",
       "event-risk-mobile",
+      "feature-shelf",
       "latest-articles",
       "mkt12-tiles-mobile",
       "lane-values-mobile",

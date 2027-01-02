@@ -15,6 +15,7 @@ import {
   REGION_MODULES,
   SPLIT_MODULES,
 } from "@/lib/home/gradient-ledger";
+import { buildFeaturePlacement } from "@/lib/features/promo";
 import { orderLaggingModules } from "@/lib/home/lagging-order";
 import { buildTestHomeCopy } from "@/lib/home/home-copy";
 
@@ -133,6 +134,7 @@ describe("gradient home composition (doctrine §4 gradient ledger, G44)", () => 
   // 資金調達が 0 本なら枠は hidden (列の余白を取らない) — 見える並びから外す
   // 動画の窓 (video) も YouTube に上がった回が無ければ hidden。この fixture には無い
   const funding = props.slots.fundingArticles.length > 0 ? ["funding"] : [];
+  // 「特集」の棚 (feature-shelf) も、棚に移った特集が無ければ hidden。この fixture には無い
 
   // 2026-10-26 田平氏 GO (2 回目): スマホも Intelligence Terminal を先頭に PC と同じ
   // 部品 (セッションカード + 本日の更新予定の全行) で出し、その下に Daily Intel・12指標。
@@ -147,6 +149,7 @@ describe("gradient home composition (doctrine §4 gradient ledger, G44)", () => 
           "deep-dive",
           "video",
           "event-risk-mobile",
+          "feature-shelf",
           "latest-articles",
           "mkt12-tiles-mobile",
           "lane-values-mobile",
@@ -192,7 +195,7 @@ describe("gradient home composition (doctrine §4 gradient ledger, G44)", () => 
     // スマホ専用の部品 (SPLIT_MODULES のキー) は PC では見えない
     const lagging = orderLaggingModules(props.slots).filter(
       (module) =>
-        !["video", "turning-point-reserved"].includes(module) && !(module in SPLIT_MODULES),
+        !["video", "feature-shelf", "turning-point-reserved"].includes(module) && !(module in SPLIT_MODULES),
     );
     expect(visibleModules(container, "xl")).toEqual([
       "session-now",
@@ -209,6 +212,25 @@ describe("gradient home composition (doctrine §4 gradient ledger, G44)", () => 
       "lane-values",
       ...lagging,
     ]);
+  });
+
+  // 2027-01-02 田平氏 GO: 一番上の期間を終えた特集は「最新の記事」のすぐ上の棚へ (どの幅でも同じ位置)
+  it("puts the feature shelf right above the latest articles on both widths", () => {
+    const { shelf } = buildFeaturePlacement({
+      articles: [],
+      locale: "ja",
+      now: new Date("2027-01-12T00:00:00Z"),
+    });
+    const { container } = render(
+      <HomeComposition {...props} surfacePublished={false} copy={copy} featureShelf={shelf} />,
+    );
+    for (const width of ["mobile", "xl"] as const) {
+      const visible = visibleModules(container, width);
+      expect(visible.indexOf("feature-shelf")).toBe(visible.indexOf("latest-articles") - 1);
+      expect(visible).toContain("feature-shelf");
+    }
+    expect(container.querySelectorAll("[data-feature-shelf-item]")).toHaveLength(2);
+    expect(container.querySelector("[data-feature-rail]")).toBeNull();
   });
 
   it("shows the latest video right under Deep Dive on mobile, and keeps the desktop video in the right column", () => {

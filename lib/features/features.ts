@@ -54,7 +54,11 @@ export interface FeatureDef {
   episodeTitlePattern: RegExp;
   /** まとめの記事の照合 (1 つ目の捕獲 = 見出し) */
   summaryTitlePattern: RegExp;
-  /** トップの札・右の列のカードを出す期間 (JST・両端を含む)。どちらか無ければ札を出さない */
+  /**
+   * 一番上 (右の列のカード・スマホの札) に出す期間 (JST・両端を含む)。どちらか無ければ出さない。
+   * 終わりの目安 = 最後の記事から 2 週間。過ぎた特集は「特集」の棚へ移り、棚に期限は無い
+   * (2027-01-02 田平氏 GO)。新しい回や動画が出て上へ戻すときは promoUntilJst を延ばす
+   */
   promoFromJst?: string;
   promoUntilJst?: string;
   /**
@@ -116,7 +120,8 @@ export const PROPHECY_2027: FeatureDef = {
   episodeTitlePattern: /特集「2027年の予言[＃#](\d{1,2})」\s*(.*)$/,
   summaryTitlePattern: /特集「2027年の予言」まとめ\s*(.*)$/,
   promoFromJst: "2026-12-01",
-  promoUntilJst: "2027-01-31",
+  // 2027-01-02 田平氏 GO: 1/12 に棚へ (🪦 旧 2027-01-31)
+  promoUntilJst: "2027-01-11",
   promoLeadUntilJst: "2026-12-20",
   playlistUrl: "https://www.youtube.com/playlist?list=PLZLPaVCHCNio",
   videoSlugs: ["prophecy-2027-zenpen-money-remade", "prophecy-2027-kohen-ai-worker"],
@@ -133,8 +138,7 @@ export const PROPHECY_2027: FeatureDef = {
 
 /**
  * 特集「量子耐性化」(2026-12-06 田平氏 GO)。チェーンごとに量子計算への備えの進み具合を追う。
- * 回数・日付は決めない (公開済みの回だけ並べる)・答え合わせの節なし・札は出さない
- * (トップの札と右の列は 2027-01-31 まで予言の特集のまま)。
+ * 回数・日付は決めない (公開済みの回だけ並べる)・答え合わせの節なし。
  * 題「量子と暗号資産」と slug `quantum-crypto` は 2026-12-06 田平氏が確定。題を変えるときは
  * titleJa・episodeTitlePattern・summaryTitlePattern を合わせて直す (slug は URL なので変えない)。
  */
@@ -164,9 +168,10 @@ export const QUANTUM_CRYPTO: FeatureDef = {
     alt: "水色の地に斜めに置かれた銀の古い鍵。鍵の先がシアン・青・琥珀の小さな立方体にほどけ、格子の上で新しい形に組み替わっていく",
   },
   totalEpisodes: 4,
-  // 2026-12-07 田平氏: トップ・カテゴリー・記事のページの右の列に出す (3 月末に延ばすか見直す)
+  // 2026-12-07 田平氏: トップ・カテゴリー・記事のページの右の列に出す。
+  // 2027-01-02 田平氏 GO: 1/12 に棚へ (🪦 旧 2027-03-31)
   promoFromJst: "2026-12-07",
-  promoUntilJst: "2027-03-31",
+  promoUntilJst: "2027-01-11",
   promoIdleLabelJa: "19 チェーンの状況表を公開中",
   episodeTitlePattern: /特集「量子と暗号資産[＃#](\d{1,2})」\s*(.*)$/,
   summaryTitlePattern: /特集「量子と暗号資産」まとめ\s*(.*)$/,
@@ -372,6 +377,11 @@ export function activePromoFeatures(
     .toSorted((a, b) => rank(a.feature) - rank(b.feature) || a.order - b.order)
     .slice(0, PROMO_LIMIT)
     .map(({ feature }) => feature);
+}
+
+/** 入口の期間が始まっているか (始まる前の特集は棚にも出さない) */
+export function isFeaturePromoStarted(feature: FeatureDef, now: Date = new Date()): boolean {
+  return Boolean(feature.promoFromJst) && jstDate(now) >= feature.promoFromJst!;
 }
 
 /** 札に出す 1 つ = 並びの先頭 (期間外なら null) */

@@ -92,16 +92,16 @@ describe("特集「2027年の予言」の 20 回", () => {
 });
 
 describe("札・カードの期間 (JST の日付で両端を含む)", () => {
-  it("2026-12-01 〜 2027-01-31 の間だけ出す", () => {
-    // 2027-01-31 23:59 JST = 14:59 UTC
-    expect(isFeaturePromoActive(PROPHECY_2027, new Date("2027-01-31T14:59:00Z"))).toBe(true);
-    // 2027-02-01 00:00 JST = 2027-01-31 15:00 UTC
-    expect(isFeaturePromoActive(PROPHECY_2027, new Date("2027-01-31T15:00:00Z"))).toBe(false);
+  it("予言は 2026-12-01 〜 2027-01-11 の間だけ一番上に出す (2027-01-02 田平氏 GO)", () => {
+    // 2027-01-11 23:59 JST = 14:59 UTC
+    expect(isFeaturePromoActive(PROPHECY_2027, new Date("2027-01-11T14:59:00Z"))).toBe(true);
+    // 2027-01-12 00:00 JST = 2027-01-11 15:00 UTC
+    expect(isFeaturePromoActive(PROPHECY_2027, new Date("2027-01-11T15:00:00Z"))).toBe(false);
     // 2026-12-01 00:00 JST = 2026-11-30 15:00 UTC
     expect(isFeaturePromoActive(PROPHECY_2027, new Date("2026-11-30T15:00:00Z"))).toBe(true);
     expect(isFeaturePromoActive(PROPHECY_2027, new Date("2026-11-30T14:59:00Z"))).toBe(false);
-    // 2/1 からは予言の期間の外 (量子の特集は 3/31 まで出るので先頭は量子)
-    expect(activePromoFeature(new Date("2027-02-02T00:00:00Z"))?.slug).toBe("quantum-crypto");
+    // 1/12 からは 2 つとも一番上の期間の外 (棚へ移る・2027-01-02 田平氏 GO)
+    expect(activePromoFeature(new Date("2027-01-12T00:00:00Z"))).toBeNull();
     expect(activePromoFeature(new Date("2026-12-10T00:00:00Z"))?.slug).toBe("2027-prophecy");
   });
 });
@@ -177,13 +177,13 @@ describe("回数・日付の決まっていない特集 (量子耐性化の特�
     expect(buildFeatureIndex(QUANTUM_CRYPTO, []).episodes).toEqual([]);
   });
 
-  it("量子の特集の入口の期間は 2026-12-07 〜 2027-03-31 (12/7 田平氏)", () => {
+  it("量子の特集を一番上に出す期間は 2026-12-07 〜 2027-01-11 (2027-01-02 田平氏 GO)", () => {
     expect(QUANTUM_CRYPTO.promoFromJst).toBe("2026-12-07");
-    expect(QUANTUM_CRYPTO.promoUntilJst).toBe("2027-03-31");
+    expect(QUANTUM_CRYPTO.promoUntilJst).toBe("2027-01-11");
     expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2026-12-06T14:59:00Z"))).toBe(false);
     expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2026-12-06T15:00:00Z"))).toBe(true);
-    expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2027-03-31T14:59:00Z"))).toBe(true);
-    expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2027-03-31T15:00:00Z"))).toBe(false);
+    expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2027-01-11T14:59:00Z"))).toBe(true);
+    expect(isFeaturePromoActive(QUANTUM_CRYPTO, new Date("2027-01-11T15:00:00Z"))).toBe(false);
   });
 
   it("quantum episode title matches full and half width hash", () => {
@@ -270,11 +270,11 @@ describe("特集を 2 つまで並べる (2026-12-07 田平氏)", () => {
     expect(activePromoFeature(new Date("2026-12-21T00:00:00Z"))).toBe(QUANTUM_CRYPTO);
   });
 
-  it("期間の外の特集は落とす (予言は 1/31 まで・量子は 3/31 まで)", () => {
+  it("期間の外の特集は落とす (予言も量子も 1/11 まで)", () => {
     expect(slugs("2026-12-06T00:00:00Z")).toEqual(["2027-prophecy"]);
-    expect(slugs("2027-02-01T00:00:00Z")).toEqual(["quantum-crypto"]);
-    expect(slugs("2027-04-01T00:00:00Z")).toEqual([]);
-    expect(activePromoFeature(new Date("2027-04-01T00:00:00Z"))).toBeNull();
+    expect(slugs("2027-01-11T14:59:00Z")).toEqual(["quantum-crypto", "2027-prophecy"]);
+    expect(slugs("2027-01-11T15:00:00Z")).toEqual([]);
+    expect(activePromoFeature(new Date("2027-01-11T15:00:00Z"))).toBeNull();
   });
 
   it("読んでいる記事の特集を先頭にする (期間の外の特集は先頭にしない)", () => {
@@ -286,7 +286,7 @@ describe("特集を 2 つまで並べる (2026-12-07 田平氏)", () => {
       "2027-prophecy",
       "quantum-crypto",
     ]);
-    expect(slugs("2027-02-01T00:00:00Z", "2027-prophecy")).toEqual(["quantum-crypto"]);
+    expect(slugs("2027-01-12T00:00:00Z", "2027-prophecy")).toEqual([]);
     expect(slugs("2026-12-10T00:00:00Z", "no-such-feature")).toEqual([
       "2027-prophecy",
       "quantum-crypto",

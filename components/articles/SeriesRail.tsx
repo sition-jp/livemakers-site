@@ -8,7 +8,7 @@ import { resolveTodayJst } from "@/lib/home/resolve-today";
 import { buildAtlasEntry } from "@/lib/home/atlas-entry";
 import { restartStageSummary } from "@/lib/restart-map/stages";
 import { VideoRailCard, type VideoRailCardProps } from "@/components/videos/VideoRailCard";
-import { FeatureRailCard } from "@/components/features/FeatureCards";
+import { FeatureRailCard, FeatureShelf } from "@/components/features/FeatureCards";
 import type { FeaturePromo } from "@/lib/features/promo";
 
 /**
@@ -28,6 +28,8 @@ import type { FeaturePromo } from "@/lib/features/promo";
  * - 金融再起動の現在地 (restart-map) は 2026-10-29 田平氏 GO で常設の枠に (10 カテゴリ)。
  *   月 1 回の号を見落とさないよう Signal の後・最新の記事 20 本の前に置き、確定した
  *   段階の 1 行 (lib/restart-map/stages) を添える。
+ * - 「特集」の棚 (2027-01-02 田平氏 GO) は「最新の記事」のすぐ上 = 金融再起動の現在地の下。
+ *   現在地の記事の閲覧中に現在地の枠が先頭へ移っても、棚はこの位置のまま。
  * - 動画の記事 (/videos/<slug>) にも同じレールを置く (2026-10-31 田平氏 GO)。記事では
  *   ないので current = null (先頭へ移す枠なし・カテゴリは spec §4 の順のまま)。
  * - 動画の窓 (2026-10-31 田平氏 GO・YouTube に上がった回だけ): この記事を関連記事に
@@ -128,6 +130,7 @@ export function SeriesRail({
   latestVideo = null,
   latestVideoRows = null,
   features = [],
+  featureShelf = [],
   today,
 }: {
   articles: ArticleMeta[];
@@ -140,6 +143,8 @@ export function SeriesRail({
   latestVideoRows?: LatestVideoRows | null;
   /** 右の列の上の特集のカード (2026-12-01 田平氏 GO・12/7 から 2 つまで) */
   features?: readonly FeaturePromo[];
+  /** 「特集」の棚 (2027-01-02 田平氏 GO)。「最新の記事」のすぐ上 = 金融再起動の現在地の下 */
+  featureShelf?: readonly FeaturePromo[];
   /** 記事の時計 (JST の今日・YYYY-MM-DD)。省略時は今の時刻から (テストで固定する) */
   today?: string;
 }) {
@@ -156,9 +161,12 @@ export function SeriesRail({
       .slice(0, count);
 
   const currentSection = current ? sectionForFamily(current.family) : null;
-  const order: RailSection[] = currentSection
+  const sections: RailSection[] = currentSection
     ? [currentSection, ...RAIL_SECTIONS.filter((section) => section !== currentSection)]
     : [...RAIL_SECTIONS];
+  const order = sections.flatMap((section): (RailSection | "feature-shelf")[] =>
+    section === "latest-articles" && featureShelf.length > 0 ? ["feature-shelf", section] : [section],
+  );
 
   const atlas = buildAtlasEntry(
     surfacePublished,
@@ -189,6 +197,9 @@ export function SeriesRail({
       </p>
       <div className="space-y-4">
         {order.map((section) => {
+          if (section === "feature-shelf") {
+            return <FeatureShelf key={section} promos={featureShelf} />;
+          }
           const isCurrent = section === currentSection;
           const family = SECTION_FAMILY[section];
           const count = SECTION_COUNT[section] ?? 1;

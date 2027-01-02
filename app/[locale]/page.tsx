@@ -6,7 +6,7 @@ import { FeatureMastheadStack } from "@/components/features/FeatureCards";
 import { HomeComposition } from "@/components/home/HomeComposition";
 import { loadPublicArticleInflowCatalog } from "@/lib/articles/article-inflow-feed";
 import { SubscribeStrip } from "@/components/subscribe/SubscribePanels";
-import { buildFeaturePromos } from "@/lib/features/promo";
+import { buildFeaturePlacement } from "@/lib/features/promo";
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { loadFutureAtlas } from "@/lib/future-atlas/load";
 import { loadEffectiveSurfacePublished } from "@/lib/future-atlas/surface";
@@ -91,7 +91,8 @@ export default async function OverviewPage({
   // 特集の札 (2026-12-01 田平氏の案: 見出しの右の空いた場所)。カタログは
   // loadHomeCompositionProps と同じ呼び方なので、同じ request の中では取りに行き直さない
   // 2026-12-07 田平氏: 右の列は 2 つまで並べる。2026-12-18 田平氏: スマホの札も同じく全部並べる
-  const featurePromos = buildFeaturePromos({
+  // 2027-01-02 田平氏 GO: 一番上の期間を終えた特集は「最新の記事」の上の棚へ
+  const { top: featurePromos, shelf: featureShelf } = buildFeaturePlacement({
     articles: (await loadPublicArticleInflowCatalog()).articles,
     locale,
   });
@@ -164,6 +165,7 @@ export default async function OverviewPage({
         videoCard={videoCard}
         latestVideoRows={latestVideoRows}
         featurePromos={featurePromos}
+        featureShelf={featureShelf}
       />
     </>
   );

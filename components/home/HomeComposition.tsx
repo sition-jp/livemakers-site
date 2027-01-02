@@ -32,6 +32,8 @@ export type HomeCompositionProps = ReturnType<
   latestVideoRows?: LatestVideoRows | null;
   /** 特集のカード (2026-12-01 田平氏 GO・12/7 から 2 つまで)。広い画面 (xl) では右の列の上に出す */
   featurePromos?: FeaturePromo[];
+  /** 「特集」の棚 (2027-01-02 田平氏 GO)。「最新の記事」のすぐ上・どの幅でも出す */
+  featureShelf?: FeaturePromo[];
 };
 
 /**
@@ -68,6 +70,7 @@ export function HomeComposition({
   videoCard = null,
   latestVideoRows = null,
   featurePromos = [],
+  featureShelf = [],
 }: HomeCompositionProps) {
   return (
     <div
@@ -113,6 +116,7 @@ export function HomeComposition({
           videoCard={videoCard}
           latestVideoRows={latestVideoRows}
           featurePromos={featurePromos}
+          featureShelf={featureShelf}
           snapshot={snapshot}
           coreCells={coreCells}
           laneCells={laneCells}
