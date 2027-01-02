@@ -691,6 +691,45 @@ describe("LaggingColumn (gradient lagging, D7)", () => {
     );
   });
 
+  // 2027-01-02 田平氏 GO: 記事は月 1 回・枠の 3 つの数字は週 1 回
+  it("shows the weekly numbers with their own dates and the stages from the feed", () => {
+    const stages = {
+      payments: 1, reserves: 2, legacy_stress: 3, tokenization: 2, off_bank: 3, institutions: 2, machine_economy: 1,
+    } as const;
+    const { container } = render(
+      <LaggingColumn
+        {...laggingData}
+        slots={{
+          ...props.slots,
+          restartMapLatest: {
+            ...restartIssue("restart-map-20270128-deadbeef"),
+            titleJa: "🗺️ 金融再起動の現在地 #3｜見出し",
+          },
+        }}
+        restartBoard={{
+          rows: [
+            { key: "net_interest_receipts", value: "20.10%", asOf: "2026-11-30", checkedOn: "2027-01-02" },
+            { key: "standing_repo_week_peak", value: "205", asOf: "2026-12-31", checkedOn: "2027-01-02" },
+          ],
+          stagesByIssue: { 3: stages },
+        }}
+        surfacePublished={false}
+        copy={copy}
+      />,
+    );
+    const card = container.querySelector('[data-column-module="restart-map"]')!;
+    expect(card.querySelector("[data-restart-stages]")?.textContent).toBe(
+      "③ 旧システムの負荷 = 緊張 ／ ほか 6 系統は兆し〜制度化",
+    );
+    const board = card.querySelector("[data-restart-board]")!;
+    expect(board.textContent).toContain("1/2 更新");
+    expect(board.querySelector('[data-restart-row="net_interest_receipts"]')?.textContent).toBe(
+      "米国の利払い ÷ 税収20.10%11/30 時点",
+    );
+    expect(board.querySelector('[data-restart-row="standing_repo_week_peak"]')?.textContent).toContain("205 億ドル");
+    expect(board.querySelector('[data-restart-row="stablecoin_m2"]')).toBeNull();
+  });
+
   it("omits the stage line for an issue whose stages are not confirmed in the table", () => {
     const { container } = render(
       <LaggingColumn

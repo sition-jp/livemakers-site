@@ -101,6 +101,7 @@ export const loadHomeCompositionProps = cache(async () => {
       rwaLive: extractRwaLive(feed),
       alt20: feed?.alt20 ?? null,
       heatmap: feed?.heatmap ?? null,
+      restartBoard: feed?.restart ?? null,
       articles: inflow.articles,
       fundingArticles,
       sessionRecords,

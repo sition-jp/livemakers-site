@@ -2,6 +2,7 @@ import {
   getAllArticles,
   type ArticleMeta,
 } from "@/lib/articles/article-model";
+import type { RestartBoard } from "@/lib/restart-map/board-feed";
 import {
   getAllSessionRecords,
   getTodaySchedule,
@@ -77,6 +78,8 @@ export interface BuildHomeCompositionArgs {
   alt20?: Alt20Data | null;
   /** 配信の昨夜の米国市場 (mapTerminalFeed)。無ければ null (UI は枠ごと出さない)。 */
   heatmap?: HeatmapData | null;
+  /** 配信の金融再起動の現在地の枠 (週 1 回の数字と確定した段階)。無ければ null。 */
+  restartBoard?: RestartBoard | null;
   /** Test injection — highest priority when either is provided. */
   radar?: readonly RadarObservation[];
   promotions?: Readonly<Record<string, string>>;
@@ -727,6 +730,7 @@ export function buildHomeCompositionProps(
     laneProvenance,
     alt20: args.alt20 ?? null,
     heatmap: args.heatmap ?? null,
+    restartBoard: args.restartBoard ?? null,
     pageProvenance,
     mkt12Provenance,
     sessionProvenance,

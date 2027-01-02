@@ -4,8 +4,8 @@
  * 1 行を添えるための表。
  *
  * - 正本 = SDE の `state/financial_restart/stages_confirmed.json` (田平氏が号の承認と
- *   一緒に確定)。号を公開したら、その号の articleId と段階をここに 1 件足す
- *   (core runbook 2026-10-26-financial-restart-monthly-issue)
+ *   一緒に確定)。2027-01-02 から、トップの枠は terminal feed の `restart` で号の番号ごとに
+ *   受け取る (board-feed.ts)。この表は feed が無いときの控えと、記事ページの枠のために残す
  * - 表に無い号は 1 行を出さない (前の号の段階を新しい号に付けない)
  * - 公開面に台帳キー (payments 等) を出さない — 文字はすべてこの表の日本語
  * - 段階は 1〜4。③ だけ傷みを測るので段階名が別 (spec 2026-10-26 §4-1)
@@ -47,8 +47,26 @@ export function restartStageSummary(
   table: Readonly<Record<string, Readonly<Record<string, number>>>> = CONFIRMED_RESTART_STAGES,
 ): string | null {
   const stages = table[articleId];
-  if (!stages) return null;
+  return stages ? formatRestartStages(stages) : null;
+}
 
+/** 題の「金融再起動の現在地 #2｜…」から号の番号を読む (題の形は SDE の組み立てが固定している) */
+export function restartIssueNumber(titleJa: string): number | null {
+  const match = /金融再起動の現在地 #(\d+)｜/.exec(titleJa);
+  return match ? Number(match[1]) : null;
+}
+
+/** トップの枠の 1 行: feed の確定した段階を号の番号で引く。無ければ stages.ts の表 */
+export function restartStageLine(
+  article: { articleId: string; titleJa: string },
+  stagesByIssue: Readonly<Record<number, RestartStages>> | undefined,
+): string | null {
+  const issue = restartIssueNumber(article.titleJa);
+  const stages = issue === null ? undefined : stagesByIssue?.[issue];
+  return stages ? formatRestartStages(stages) : restartStageSummary(article.articleId);
+}
+
+function formatRestartStages(stages: Readonly<Record<string, number>>): string {
   const stress = RESTART_TRACKS.find((track) => track.key === STRESS_TRACK)!;
   const growth = RESTART_TRACKS.filter((track) => track.key !== STRESS_TRACK).map(
     (track) => stages[track.key],
